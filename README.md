@@ -46,16 +46,39 @@ For comparison, 1936 infantry equipment has 6 soft attack, 22 defense and 3 brea
 
 ## Installation
 
-1. Put this repository in your HOI4 mod folder as `goys40k`:
-   - Windows: `Documents\Paradox Interactive\Hearts of Iron IV\mod\goys40k`
-   - Linux: `~/.local/share/Paradox Interactive/Hearts of Iron IV/mod/goys40k`
-   - macOS: `~/Documents/Paradox Interactive/Hearts of Iron IV/mod/goys40k`
-2. Copy `goys40k.mod` from the repository into the `mod` folder next to it, so you have `mod/goys40k.mod` and `mod/goys40k/`.
-3. Enable "Goys40K: Adeptus Astartes" in your playset in the launcher.
+The mod is two things that sit side by side in your HOI4 `mod` folder: the launcher file `goys40k.mod` and the folder `goys40k`.
+
+```
+Documents/Paradox Interactive/Hearts of Iron IV/mod/
+├── goys40k.mod        <- launcher file (contains path="mod/goys40k")
+└── goys40k/           <- the mod itself
+    ├── descriptor.mod
+    ├── common/ gfx/ interface/ localisation/
+    └── thumbnail.png
+```
+
+1. Get the files:
+   - **Easiest:** if you have the install ZIP (`Goys40K-install.zip`), extract it straight into the `mod` folder. It contains exactly `goys40k.mod` and `goys40k/`.
+   - **From GitHub:** download the repository ZIP or clone it. The download folder has a different name (for example `goys40k-claude-charming-wozniak-lrgtwy`); that's fine, because you only copy the two items **inside** it.
+2. Copy `goys40k.mod` **and** the `goys40k` folder into your HOI4 `mod` folder:
+   - Windows: `Documents\Paradox Interactive\Hearts of Iron IV\mod\`
+   - Linux: `~/.local/share/Paradox Interactive/Hearts of Iron IV/mod/`
+   - macOS: `~/Documents/Paradox Interactive/Hearts of Iron IV/mod/`
+3. Restart the launcher, then add "Goys40K: Adeptus Astartes" to a playset and enable it.
 
 DLC:
 - **No Step Back** is needed for the equipment designer. Without it, you can still build Space Marines, but only the three default designs.
 - **Götterdämmerung** adds the special projects. Without it, Gene-Seed Implantation and The Primaris Project are normal research.
+
+### Can't enable the mod in a playset?
+
+The launcher lists a mod from its `.mod` file, but can only enable it if `path=` points at a real folder. Check:
+
+- The folder is named exactly `goys40k`, not `goys40k-main`, `goys40k-claude-...` or a doubled `goys40k/goys40k`. `goys40k/descriptor.mod` must exist directly inside it.
+- `goys40k.mod` sits in the `mod` folder **next to** the `goys40k` folder, not inside it.
+- You used the `mod` folder in **Documents** (or `~/.local/share` on Linux), not the one in the game install directory.
+- If you moved files while the launcher was open, close it completely and start it again. It caches the mod list.
+- If it still fails, delete the mod from the playset, remove `goys40k.mod`, copy it back and restart the launcher.
 
 ## How to play
 
@@ -78,8 +101,11 @@ Like any mod that adds a research tab, it conflicts with other mods that also ov
 
 ## Files
 
-| Path | What it is |
+Everything the game loads is inside `goys40k/`; `tools/` is only for modders.
+
+| Path (inside `goys40k/`) | What it is |
 |---|---|
+| `descriptor.mod` | Mod descriptor (the launcher also needs `../goys40k.mod`) |
 | `common/units/goys40k_space_marines.txt` | Space Marine battalion |
 | `common/units/equipment/goys40k_astartes_wargear.txt` | Designable wargear: slots, defaults, limits, the three patterns |
 | `common/units/equipment/modules/goys40k_astartes_modules.txt` | All 44 wargear modules and their stats |

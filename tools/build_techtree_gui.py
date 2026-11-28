@@ -25,8 +25,9 @@ import os
 import re
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PATCH_DIR = os.path.join(ROOT, "tools", "techtree_patch")
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.join(REPO, "goys40k")  # the mod folder players install
+PATCH_DIR = os.path.join(REPO, "tools", "techtree_patch")
 OUT = os.path.join(ROOT, "interface", "countrytechtreeview.gui")
 REL = os.path.join("interface", "countrytechtreeview.gui")
 

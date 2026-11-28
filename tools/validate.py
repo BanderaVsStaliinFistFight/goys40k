@@ -14,7 +14,8 @@ import os
 import re
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.join(REPO, "goys40k")  # the mod folder players install
 
 # Sprites the mod uses from the base game.
 VANILLA_SPRITES = {
@@ -111,7 +112,45 @@ def values(block):
 
 # --------------------------------------------------------------------------
 
+def read_descriptor(path):
+    raw = open(path, "rb").read()
+    if raw.startswith(b"\xef\xbb\xbf"):
+        err(f"{os.path.relpath(path, REPO)}: must not start with a BOM (launcher can't parse it)")
+    text = raw.decode("utf-8-sig")
+    return dict(re.findall(r'^\s*(\w+)\s*=\s*"([^"]*)"', text, re.M))
+
+
+def check_launcher_files():
+    """The launcher reads <Documents>/.../mod/goys40k.mod, follows its path= to
+    the mod folder, and reads descriptor.mod there.  Any mismatch means the mod
+    shows up but can't be enabled."""
+    outer_path = os.path.join(REPO, "goys40k.mod")
+    inner_path = os.path.join(ROOT, "descriptor.mod")
+    if not os.path.isfile(outer_path):
+        err("goys40k.mod (launcher file) missing next to the mod folder")
+        return
+    if not os.path.isfile(inner_path):
+        err("goys40k/descriptor.mod missing")
+        return
+    outer, inner = read_descriptor(outer_path), read_descriptor(inner_path)
+    folder = os.path.basename(ROOT)
+    if outer.get("path") != f"mod/{folder}":
+        err(f'goys40k.mod: path must be "mod/{folder}" (the mod folder name), got {outer.get("path")!r}')
+    if "path" in inner:
+        err("goys40k/descriptor.mod must not contain path=")
+    for key in ("name", "version", "supported_version", "picture"):
+        if outer.get(key) != inner.get(key):
+            err(f"goys40k.mod and descriptor.mod disagree on {key}")
+        if not outer.get(key):
+            err(f"goys40k.mod: missing {key}")
+    pic = inner.get("picture")
+    if pic and not os.path.isfile(os.path.join(ROOT, pic)):
+        err(f"descriptor picture {pic} not found in the mod folder")
+
+
 def main():
+    check_launcher_files()
+
     # ---- modules ---------------------------------------------------------
     mod_file = "common/units/equipment/modules/goys40k_astartes_modules.txt"
     modules = {}
@@ -348,7 +387,7 @@ def main():
         if e != "astartes_wargear":
             need.append(e + "_short")
     need += sorted(folders) + [f + "_desc" for f in folders] + sorted(tech_cats) + sp_loc
-    snippet = open(os.path.join(ROOT, "tools", "techtree_patch", "astartes_folder.gui"),
+    snippet = open(os.path.join(REPO, "tools", "techtree_patch", "astartes_folder.gui"),
                    encoding="utf-8").read()
     need += re.findall(r'text = "([A-Z][A-Z_]+)"', snippet)
     for k in need:
@@ -383,8 +422,8 @@ def main():
         if f"GFX_unit_{u}_icon_medium" not in sprites:
             err(f"sub-unit {u} has no icon sprite")
     gui_files = glob.glob(os.path.join(ROOT, "interface", "**", "*.gui"), recursive=True)
-    gui_files.append(os.path.join(ROOT, "tools", "techtree_patch", "astartes_folder.gui"))
-    gui_files.append(os.path.join(ROOT, "tools", "techtree_patch", "astartes_folder_tab.gui"))
+    gui_files.append(os.path.join(REPO, "tools", "techtree_patch", "astartes_folder.gui"))
+    gui_files.append(os.path.join(REPO, "tools", "techtree_patch", "astartes_folder_tab.gui"))
     for p in gui_files:
         rel = os.path.relpath(p, ROOT)
         text = open(p, encoding="utf-8-sig", errors="replace").read()
