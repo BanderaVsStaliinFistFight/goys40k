@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+# Personal official-art build (Games Workshop artwork) - never commit
+build/
+art_cache/

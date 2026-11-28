@@ -15,7 +15,7 @@ import re
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ROOT = os.path.join(REPO, "goys40k")  # the mod folder players install
+ROOT = os.environ.get("GOYS40K_MOD_DIR") or os.path.join(REPO, "goys40k")  # mod folder to check
 
 # Sprites the mod uses from the base game.
 VANILLA_SPRITES = {
@@ -455,9 +455,10 @@ def main():
             err(f"designer GUI has no window for slot {s}")
         if f"{s}@highlight" not in names:
             err(f"designer GUI has no highlight for slot {s}")
-    for c in categories:
-        if c not in names:
-            err(f"designer GUI has no window for category {c}")
+    for c, mods in categories.items():
+        # a window per category, or (official-art build) a window per module
+        if c not in names and not all(m in names for m in mods):
+            err(f"designer GUI has no window for category {c} or its modules")
 
     # ---- every script file parses --------------------------------------
     for p in glob.glob(os.path.join(ROOT, "common", "**", "*.txt"), recursive=True):

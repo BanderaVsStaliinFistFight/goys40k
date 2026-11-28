@@ -135,6 +135,20 @@ Playing the mod doesn't need any of these. They are for changing it. All tools n
 - `python3 tools/generate_art.py` redraws all icons, the research tab, the equipment pictures, the designer blueprint and `thumbnail.png`. It writes `interface/goys40k_astartes.gfx` and the designer `.gui`. Run it after adding a module or a tech, and add a glyph for it in `MODULE_GLYPHS` / `TECH_GLYPHS`.
 - `python3 tools/build_techtree_gui.py [game folder or .gui file]` re-adds the Astartes tab to a different `countrytechtreeview.gui` (see above).
 
+## Official-artwork build (personal use)
+
+The repository ships its own generated art, so it can stay public. `tools/build_official_art.py` makes a **personal** build that replaces it with official Warhammer 40,000 artwork from the [Warhammer 40k Fandom wiki](https://warhammer40k.fandom.com):
+
+- module, technology, equipment, special-project and research-tab icons, and the launcher thumbnail;
+- a new equipment-designer view: the centre panel shows the fitted armour (Mk VI–X plates, Gravis, Terminator, Scout), and side panels show the artwork of the fitted primary weapon, melee weapon, sidearm, backpack and the four wargear slots.
+
+```bash
+pip install pillow numpy
+python3 tools/build_official_art.py
+```
+
+It downloads the images into `art_cache/`, writes the mod to `build/goys40k/` and the install ZIP to `build/Goys40K-install.zip`. Both folders are gitignored. The artwork is © Games Workshop: keep the build for yourself and don't commit or upload it. Credits are listed in `build/goys40k/ART_CREDITS.txt`.
+
 ## Adding a new module
 
 1. Add it to `goys40k_astartes_modules.txt` with a `category` that one of the slots allows.
