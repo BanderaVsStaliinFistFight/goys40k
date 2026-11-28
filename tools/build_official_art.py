@@ -7,7 +7,8 @@ Fandom wiki (warhammer40k.fandom.com) instead:
 
   * downloads the images listed in ART_SOURCES into art_cache/ (gitignored),
   * copies goys40k/ to build/goys40k/ (gitignored) and replaces the module,
-    technology, equipment, special-project and research-tab textures,
+    technology, equipment, special-project, research-tab and Imperial Cult
+    textures (window, national spirits, news picture, flag),
   * replaces the equipment designer with a loadout view that shows the
     artwork of every fitted module (armour, weapons, backpack, wargear),
   * writes build/Goys40K-install.zip (goys40k.mod + goys40k/).
@@ -34,6 +35,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cult_art  # noqa: E402
 import designer_layout  # noqa: E402
 import sp_icons  # noqa: E402
 import unit_icons  # noqa: E402
@@ -125,6 +127,30 @@ ART_SOURCES = {
     "bike_painting": "SpaceMarineBiker.jpg",
     "attack_bike": "AttackBike05.png",
     "raider_bike_schematic": "RaiderPatternCombatBikeSchematic.png",
+    # Imperial Cult
+    "golden_throne": "Golden Throne.jpg",
+    "imperial_palace": "Imperial Palace Terra2.jpg",
+    "emperor_upon_throne": "Emperor Upon Throne.jpg",
+    "emperor_master": "Emperor Master of Mankind.jpg",
+    "emperor_crusade": "Emperor Great Crusade.jpg",
+    "emperor_armour": "The Emperor of Mankind.jpg",
+    "missionary_preaching": "Imperial Missionary Preaching.png",
+    "missionary": "Imperial Missionary.png",
+    "sororitas_icon": "Adeptus Sororitas Icon.jpg",
+    "canoness": "Adepta Sororitas Canoness.jpg",
+    "saint_celestine": "Saint Celestine.jpg",
+    "administratum_icon": "Administratum Icon.png",
+    "administratum_medal": "9. Administratum Medal.png",
+    "inquisition_logo": "Inquisition Logo.jpg",
+    "inquisitor": "Inquisitor-Ordo Xenos.jpg",
+    "holy_terra": "Holy Terra.png",
+    "adeptus_terra_icon": "Adeptus Terra Icon.png",
+    "cathedral": "Imperial Cathedral.jpg",
+    "cardinal": "Imperial Cardinal and retinue.jpg",
+    "ecclesiarchy_priest": "Ecclesiarchy Priest Cadians.jpg",
+    "chaplain_halo": "UM Chaplain Iron Halo.jpg",
+    "wolves_crusade": "Great Crusade Wolves.jpg",
+    "da_crusade": "Dark Angels - Great Crusade.jpg",
 }
 
 # art spec: (source key, options).  Options:
@@ -277,6 +303,43 @@ PROJECT_ART = {  # sprite -> (key, opts), 161x98
     "GFX_sp_astartes_land_raider_stc": ("land_raider_painting", dict(fit="cover", crop=(0.0, 0.1, 1.0, 0.8))),
 }
 
+# Imperial Cult window pictures: purpose (see tools/cult_art.py) -> (key, opts).
+# bg="ink" turns a dark emblem on white into a silhouette coloured `tint`.
+C = lambda *box: dict(fit="cover", crop=box)  # noqa: E731
+INK_GOLD = dict(bg="ink", tint=(232, 190, 92))
+CULT_ART = {
+    "m_a1": ("missionary_preaching", C(0.28, 0.08, 0.78, 0.75)),
+    "m_a2": ("missionary", dict(bg="white")),
+    "m_a3": ("sororitas_icon", dict(bg="white")),
+    "m_a4": ("emperor_upon_throne", C(0.12, 0.0, 0.88, 0.62)),
+    "m_b1": ("da_crusade", C(0.02, 0.0, 0.45, 1.0)),
+    "m_b2": ("tactical_battle", C(0.2, 0.0, 0.8, 0.75)),
+    "m_b3": ("wolves_crusade", C(0.2, 0.05, 0.8, 0.7)),
+    "m_b4": ("emperor_crusade", C(0.3, 0.0, 0.82, 0.78)),
+    "m_c1": ("emperor_master", C(0.15, 0.0, 0.85, 0.75)),
+    "m_c2": ("administratum_icon", INK_GOLD),
+    "m_c3": ("inquisition_logo", C(0.08, 0.08, 0.92, 0.92)),
+    "m_c4": ("holy_terra", C(0.3, 0.0, 0.72, 0.95)),
+    "d_found": ("adeptus_terra_icon", INK_GOLD),
+    "d_shrines": ("cathedral", C(0.42, 0.15, 0.78, 0.85)),
+    "d_proclaim": ("emperor_armour", C(0.3, 0.0, 0.8, 0.62)),
+    "d_missionaries": ("missionary_preaching", C(0.35, 0.08, 0.72, 0.55)),
+    "d_bless": ("chaplain_halo", C(0.15, 0.05, 0.85, 0.85)),
+    "d_tithe": ("administratum_medal", dict(bg="white", crop=(0.0, 0.48, 1.0, 1.0))),
+    "d_ecclesiarchy": ("cardinal", C(0.2, 0.12, 0.8, 0.6)),
+    "d_triumph": ("saint_celestine", C(0.3, 0.0, 0.7, 0.8)),
+    "d_purge": ("inquisitor", dict(bg="white")),
+    "declare": ("adeptus_terra_icon", INK_GOLD),
+    "idea_cult": ("ecclesiarchy_priest", C(0.36, 0.18, 0.7, 0.52)),
+    "idea_sororitas": ("canoness", C(0.15, 0.0, 0.85, 0.55)),
+    "idea_imperium": ("golden_throne", C(0.3, 0.0, 0.7, 1.0)),
+    "banner": ("imperial_palace", C(0.0, 0.30, 1.0, 0.62)),
+    "category": ("golden_throne", C(0.1, 0.25, 0.9, 0.75)),
+    "news": ("emperor_crusade", C(0.0, 0.05, 1.0, 0.62)),
+    "project": ("cathedral", dict(fit="cover")),
+    "flag_emblem": ("adeptus_terra_icon", dict(bg="ink", tint=(12, 10, 8))),
+}
+
 GOLD = (214, 170, 72, 255)
 PLATE_BG = (22, 26, 34, 255)
 
@@ -363,7 +426,19 @@ def art(key, opts, max_side=900):
     if max(img.size) > max_side:
         s = max_side / max(img.size)
         img = img.resize((int(img.width * s), int(img.height * s)), Image.Resampling.LANCZOS)
-    if opts.get("bg") == "luma":
+    if opts.get("bg") == "ink":
+        # dark emblem on a light background -> silhouette in the tint colour
+        a = np.asarray(img).astype(np.float32)
+        lum = a[..., :3].mean(axis=2)
+        alpha = np.clip((215.0 - lum) * 1.6, 0, 255) * (a[..., 3] / 255.0)
+        out = np.zeros_like(a)
+        out[..., :3] = opts.get("tint", (0, 0, 0))
+        out[..., 3] = alpha
+        img = Image.fromarray(out.astype(np.uint8), "RGBA")
+        bbox = img.getchannel("A").point(lambda v: 255 if v > 10 else 0).getbbox()
+        if bbox:
+            img = img.crop(bbox)
+    elif opts.get("bg") == "luma":
         # alpha from brightness: keeps bright artwork (e.g. a gold emblem)
         # and drops a dark, textured background
         a = np.asarray(img).astype(np.float32)
@@ -498,6 +573,12 @@ def build_textures(tex):
     out("GFX_astartes_techtree_watermark", Image.fromarray(a.astype(np.uint8)))
 
 
+def build_cult():
+    """Imperial Cult window, national spirits, news picture and flags with official art."""
+    pictures = {p: (art(key, opts), opts.get("fit", "contain")) for p, (key, opts) in CULT_ART.items()}
+    cult_art.build(MOD_OUT, pictures)
+
+
 def build_thumbnail():
     size = 256
     img = framed(art("tactical_battle", dict(fit="cover", crop=(0.0, 0.0, 1.0, 0.7))), size, size,
@@ -607,6 +688,7 @@ def main():
     tex = sprite_textures()
     print("Rendering textures...")
     build_textures(tex)
+    build_cult()
     build_thumbnail()
     print("Building equipment designer loadout views...")
     build_designers()

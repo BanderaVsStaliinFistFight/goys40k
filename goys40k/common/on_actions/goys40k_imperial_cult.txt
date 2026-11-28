@@ -1,0 +1,12 @@
+# Goys40K - monthly Devotion growth of the Imperial Cult.
+
+on_actions = {
+	on_monthly = {
+		effect = {
+			if = {
+				limit = { has_country_flag = goys40k_imperial_cult_founded }
+				goys40k_cult_monthly = yes
+			}
+		}
+	}
+}

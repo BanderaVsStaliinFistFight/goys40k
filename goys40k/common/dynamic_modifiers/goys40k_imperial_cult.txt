@@ -1,0 +1,15 @@
+# Goys40K - the Imperial Cult national modifier.  Added when the cult is
+# founded; the values are country variables kept up to date by the scripted
+# effect goys40k_cult_refresh (Devotion-scaled) or set by missions/decisions.
+
+goys40k_imperial_cult_modifier = {
+	icon = GFX_idea_goys40k_imperial_cult
+
+	enable = { always = yes }
+
+	stability_factor = goys40k_cult_stability
+	war_support_factor = goys40k_cult_war_support
+	conscription = goys40k_cult_conscription
+	political_power_gain = goys40k_cult_pp
+	army_attack_factor = goys40k_cult_attack
+}

@@ -1,9 +1,22 @@
 # Goys40K - decision category for the Adeptus Astartes.
 
 goys40k_astartes_decisions = {
-	icon = generic_research
+	icon = generic_industry
 	allowed = {
 		has_dlc = "Gotterdammerung"
 	}
 	priority = 50
+}
+
+# The Imperial Cult: no decisions of its own.  The category shows a banner
+# (scripted GUI goys40k_cult_category_ui) with the button that opens the
+# Imperial Cult window, whose Decisions tab holds the cult's decisions.
+goys40k_imperial_cult_category = {
+	icon = generic_propaganda
+	visible = {
+		goys40k_cult_unlocked = yes
+	}
+	visible_when_empty = yes
+	scripted_gui = goys40k_cult_category_ui
+	priority = 60
 }

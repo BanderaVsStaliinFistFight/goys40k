@@ -2,7 +2,7 @@
 
 A Hearts of Iron IV mod that adds **Space Marines**. Install it like any other mod; there's nothing to run.
 
-- **Adeptus Astartes special research (Götterdämmerung)**: a new special-project specialization with its own facility, the **Fortress-Monastery** (one special project facility per state, like the vanilla ones). It shows the Imperial Aquila on the map and in the special projects screen. Five projects run there, with prototype trial events (four of them have their own choice events):
+- **Adeptus Astartes special research (Götterdämmerung)**: a new special-project specialization with its own facility, the **Fortress-Monastery** (one special project facility per state, like the vanilla ones). It shows the Imperial Aquila on the map and in the special projects screen. Six projects run there, with prototype trial events (five of them have their own choice events):
   | Project | Grants | Needs |
   |---|---|---|
   | Project Astartes | Gene-Seed Implantation: Space Marines, Crusade wargear | Infantry Equipment I, 2 land breakthroughs |
@@ -10,8 +10,33 @@ A Hearts of Iron IV mod that adds **Space Marines**. Install it like any other m
   | Tactical Dreadnought Armour | Terminator armour, storm bolter, teleport homer | Mk VII Aquila Armour, 2 Astartes breakthroughs |
   | The Land Raider STC | Land Raider tech and battalion | Razorback, 2 Astartes breakthroughs |
   | The Primaris Project | Primaris wargear, Mk X armour, bolt rifle | Mk VIII Errant Armour, 3 Astartes breakthroughs |
+  | The Lectitio Divinitatus | The **Imperial Cult** (see below) | Project Astartes, 1 Astartes breakthrough |
 
   Astartes breakthroughs come from researching any Adeptus Astartes technology (all of them are tagged with the specialization) and from basic research in a Fortress-Monastery. The **Request Techmarines from Mars** decision (50 political power, every 180 days) recruits a scientist with Adeptus Astartes skill to run it.
+- **The Imperial Cult**: a window of its own, unlocked by the *Lectitio Divinitatus* special project (without Götterdämmerung: by Gene-Seed Implantation). Open it from the **The Imperial Cult** category in the decisions screen. You build a cult of the God-Emperor around your country leader and, after a while, declare the **Imperium of Mankind**.
+  - **Devotion** (0–100) grows every month (1 per month at first, more from shrines, missions and the Ecclesiarchy; −2 per month while stability is below 30%). The cult's national modifier grows with it, up to +15% stability, +15% war support and +2% recruitable population at 100.
+  - **Missions tab**: an EU4-style mission tree in three columns. A mission lights up when the missions above it are done and its requirements are met; click it to complete it and get its reward. Hover over a mission to see each requirement with a green tick or a red cross.
+    | The Faith | The Sword | The Throne |
+    |---|---|---|
+    | The Lectitio Divinitatus | The First Founding | Ave Imperator |
+    | Missionaria Galaxia | The Codex Astartes | The Adeptus Administratum |
+    | The Adepta Sororitas | Angels of Death | The Holy Inquisition |
+    | The God-Emperor Enthroned (+ Codex Astartes) | The Great Crusade (+ Administratum) | One Imperium (+ Angels of Death) |
+
+    Requirements include Devotion, stability, war support, Space Marine techs, army size, factories, controlled states and decisions taken. Rewards include political power, army experience, stability, the *Orders Militant of the Adepta Sororitas* spirit, +5% division attack and faster Devotion growth.
+  - **Decisions tab**: EU4-style decisions with a political power cost, cooldown and requirements (hover for green/red requirement lists). Most need a mission first:
+    | Decision | Needs | Does |
+    |---|---|---|
+    | Found the Imperial Cult | – | Starts the cult (50 PP) |
+    | Raise Shrines to the God-Emperor | – | +4 Devotion, +0.1 growth per shrine (up to 10; every 60 days) |
+    | Proclaim the Emperor's Chosen | 10 Devotion | The leader gets the *Chosen of the Emperor* trait |
+    | Dispatch the Missionaria | Missionaria Galaxia | +8 Devotion, +2% stability (every 120 days) |
+    | Bless the Chapters | The First Founding | +15 army experience, +4 Devotion (every 180 days) |
+    | Levy the Imperial Tithe | Ave Imperator | +100 PP, +10k manpower, −10 Devotion (every 180 days) |
+    | Convene the Synod of the Ecclesiarchy | The Adepta Sororitas | +1 Devotion per month, +0.2 daily PP (once) |
+    | Celebrate an Imperial Triumph | Angels of Death | +10 Devotion, war support and stability (every year) |
+    | Purge the Heretics | The Holy Inquisition | +12 Devotion, +5% stability, −5k manpower (every 180 days) |
+  - **Declare the Imperium of Mankind** (bottom of the window): needs *The God-Emperor Enthroned* and *One Imperium*, 90 Devotion, 24 months since founding and 150 PP. Your country becomes the *Imperium of Mankind* (new name and flag), gets the *Imperium of Mankind* national spirit, and your leader becomes *Master of Mankind*. Every country gets a news event.
 - **Five Space Marine battalions**, each with its own unit counter (a picture icon and a NATO symbol with a gold Astartes bar, for the division designer and the map):
   | Battalion | Needs | Role |
   |---|---|---|
@@ -124,6 +149,7 @@ The launcher lists a mod from its `.mod` file, but can only enable it if `path=`
    Then continue down the Adeptus Astartes tab for better armour, weapons and battalion bonuses.
 2. Open the production screen. Under the armour/tank equipment, create a new design using the **Astartes Wargear** pattern and fit armour, weapons and wargear. This uses army experience like tank design does.
 3. Add **Space Marines** battalions to a division template and produce your design.
+4. **Imperial Cult:** run the **Lectitio Divinitatus** special project in a Fortress-Monastery (without the DLC, research Gene-Seed Implantation instead). Then open the decisions screen, find **The Imperial Cult**, click **Open the Imperial Cult** and take **Found the Imperial Cult** in the Decisions tab.
 
 ## Research tab compatibility
 
@@ -153,20 +179,24 @@ Everything the game loads is inside `goys40k/`; `tools/` is only for modders.
 | `common/special_projects/projects/goys40k_astartes_projects.txt` | The five Adeptus Astartes special projects |
 | `common/special_projects/specialization/goys40k_specializations.txt` | The Adeptus Astartes specialization |
 | `common/buildings/goys40k_buildings.txt` | The Fortress-Monastery facility |
-| `common/decisions/` | Request Techmarines from Mars |
+| `common/decisions/` | Request Techmarines from Mars; the Imperial Cult category |
+| `common/scripted_guis/`, `interface/goys40k_imperial_cult.gui`, `common/scripted_triggers/`, `common/scripted_effects/`, `common/scripted_localisation/`, `localisation/english/goys40k_imperial_cult_l_english.yml` | Generated: the Imperial Cult window, missions and decisions |
+| `common/ideas/`, `common/country_leader/`, `common/dynamic_modifiers/`, `common/on_actions/`, `events/` | Imperial Cult national spirits, leader traits, the Devotion modifier, monthly growth, the declaration news event |
+| `gfx/flags/GOYS40K_IMPERIUM.tga` (+ `medium/`, `small/`) | Generated: flag of the Imperium of Mankind |
 | `common/technology_tags/goys40k_technology_tags.txt` | Research folder and category |
 | `interface/goys40k_astartes_techtree.gui` | Research item templates for the new tab |
 | `interface/countrytechtreeview.gui` | Vanilla research screen + Astartes tab |
 | `interface/equipmentdesigner/tanks/goys40k_astartes_*.gui` | Generated: equipment designer layouts (wargear, Dreadnought) |
-| `interface/goys40k_astartes.gfx`, `gfx/interface/goys40k/` | Generated: sprites and textures |
+| `interface/goys40k_astartes.gfx`, `interface/goys40k_imperial_cult.gfx`, `gfx/interface/goys40k/` | Generated: sprites and textures |
 | `localisation/english/goys40k_astartes_l_english.yml` | English text |
 
 ## Tools (for modders only)
 
-Playing the mod doesn't need any of these. They are for changing it. All tools need only Python 3; `generate_art.py` also needs Pillow (`pip install pillow`).
+Playing the mod doesn't need any of these. They are for changing it. All tools need only Python 3; `generate_art.py` also needs Pillow and numpy (`pip install pillow numpy`).
 
 - `python3 tools/validate.py` parses every file and cross-checks all references: slots and categories, tech unlocks, tech layout, localisation, sprites and textures. Run it after any change.
 - `python3 tools/generate_art.py` redraws all icons, the research tab, the equipment pictures, the designer blueprint and `thumbnail.png`. It writes `interface/goys40k_astartes.gfx` and the designer `.gui`. Run it after adding a module or a tech, and add a glyph for it in `MODULE_GLYPHS` / `TECH_GLYPHS`.
+- `python3 tools/build_imperial_cult.py` writes the Imperial Cult window from the `MISSIONS` / `DECISIONS` tables at its top: the scripted GUI, the window layout, scripted triggers, effects and localisation, and the English text. Edit the tables and re-run it to change a mission or decision. Its art (window, icons, spirits, news picture, flag) comes from `tools/cult_art.py`, which `generate_art.py` runs.
 - `python3 tools/build_techtree_gui.py [game folder or .gui file]` re-adds the Astartes tab to a different `countrytechtreeview.gui` (see above).
 
 ## Official-artwork build (personal use)
@@ -174,6 +204,7 @@ Playing the mod doesn't need any of these. They are for changing it. All tools n
 The repository ships its own generated art, so it can stay public. `tools/build_official_art.py` makes a **personal** build that replaces it with official Warhammer 40,000 artwork from the [Warhammer 40k Fandom wiki](https://warhammer40k.fandom.com):
 
 - module, technology, equipment, special-project and research-tab icons, unit counters, and the launcher thumbnail;
+- the Imperial Cult window: banner, mission and decision pictures, national spirits, the news event and the Imperium flag;
 - equipment-designer loadout views. For wargear, the centre panel shows the fitted armour (Mk VI–X plates, Gravis, Terminator, Scout) and side panels show each fitted weapon and piece of wargear. For the Dreadnought, the centre shows the pattern (Castraferrum, Ironclad, Redemptor) and side panels show its arms, plating, pilot, carapace and systems.
 
 ```bash
@@ -192,4 +223,4 @@ It downloads the images into `art_cache/`, writes the mod to `build/goys40k/` an
 
 ## Status
 
-The mod has not been loaded in the game yet. All files pass `tools/validate.py`. The syntax was checked against the vanilla 1.19.4 game files: NSB tank chassis and modules, special projects, the research GUI and the equipment designer documentation. If something looks off in-game, check `Documents/Paradox Interactive/Hearts of Iron IV/logs/error.log` for lines mentioning `astartes`.
+The mod has not been loaded in the game yet. All files pass `tools/validate.py`. The syntax was checked against the vanilla 1.19.4 game files: NSB tank chassis and modules, special projects, the research GUI and the equipment designer documentation. If something looks off in-game, check `Documents/Paradox Interactive/Hearts of Iron IV/logs/error.log` for lines mentioning `astartes` or `goys40k`.

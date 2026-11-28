@@ -1,0 +1,18 @@
+# Goys40K - country leader traits of the Imperial Cult.
+
+leader_traits = {
+	# Decision "Proclaim [leader] the Emperor's Chosen".
+	goys40k_emperors_chosen = {
+		random = no
+		stability_factor = 0.05
+		political_power_factor = 0.10
+	}
+
+	# Declaring the Imperium of Mankind (replaces the trait above).
+	goys40k_master_of_mankind = {
+		random = no
+		stability_factor = 0.10
+		war_support_factor = 0.05
+		political_power_factor = 0.20
+	}
+}

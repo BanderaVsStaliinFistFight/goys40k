@@ -27,6 +27,7 @@ import sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cult_art  # noqa: E402
 import designer_layout  # noqa: E402
 import sp_icons  # noqa: E402
 import unit_icons  # noqa: E402
@@ -520,6 +521,149 @@ def g_aquila(p, fill=None):
     p.poly([(64, 16), (69, 19), (63, 20)], fill=fill)
 
 
+
+# ---- Imperial Cult ----------------------------------------------------------
+
+PARCHMENT = (236, 220, 176, 255)
+CRIMSON_G = (150, 24, 28, 255)
+IVORY = (240, 232, 210, 255)
+
+
+def g_book(p):
+    p.poly([(50, 12), (14, 6), (6, 46), (48, 52)], fill=PARCHMENT)
+    p.poly([(50, 12), (86, 6), (94, 46), (52, 52)], fill=PARCHMENT)
+    p.ln([(50, 12), (50, 52)])
+    for i in range(5):
+        y = 14 + i * 6.5
+        p.ln([(16 - i * 1.2, y - 2), (45, y + 3)], width=0.9)
+        p.ln([(55, y + 3), (84 + i * 1.2, y - 2)], width=0.9)
+    p.poly([(47, 52), (53, 52), (55, 60), (50, 56), (45, 60)], fill=CRIMSON_G)
+
+
+def g_preacher(p):
+    p.ln([(24, 4), (24, 60)], width=2.4)                       # staff
+    p.poly([(24, 2), (16, 8), (24, 12), (32, 8)])              # staff head
+    p.poly([(50, 16), (32, 60), (68, 60)])                     # robe
+    p.poly([(43, 16), (50, 6), (57, 16), (54, 24), (46, 24)])  # hood
+    p.ln([(56, 26), (72, 12)], width=2.4)                      # raised arm
+    p.rect(66, 2, 84, 12, fill=PARCHMENT)                      # book
+    p.ln([(75, 2), (75, 12)], width=0.8)
+    p.ln([(44, 28), (28, 36)], width=2.4)
+
+
+def g_fleur(p):
+    p.poly([(50, 1), (58, 13), (56, 30), (50, 38), (44, 30), (42, 13)])
+    p.poly([(44, 31), (30, 30), (21, 21), (23, 11), (31, 14), (36, 24), (44, 27)])
+    p.poly([(56, 31), (70, 30), (79, 21), (77, 11), (69, 14), (64, 24), (56, 27)])
+    p.rect(34, 33, 66, 40, fill=CRIMSON_G)
+    p.poly([(45, 40), (50, 58), (55, 40)])
+    p.poly([(41, 40), (30, 52), (36, 55), (46, 42)])
+    p.poly([(59, 40), (70, 52), (64, 55), (54, 42)])
+
+
+def g_throne(p):
+    p.poly([(30, 46), (30, 12), (36, 3), (42, 10), (50, 0), (58, 10), (64, 3), (70, 12), (70, 46)])
+    p.ellipse(41, 12, 59, 30, fill=(255, 236, 170, 255))
+    p.rect(22, 32, 78, 42)
+    p.rect(16, 46, 84, 52)
+    p.rect(10, 52, 90, 58)
+
+
+def g_banner(p):
+    p.ln([(20, 1), (20, 60)], width=2.6)
+    p.ln([(14, 5), (82, 5)], width=2.2)
+    p.ellipse(16, 0, 24, 6)
+    p.poly([(24, 7), (78, 7), (78, 42), (51, 54), (24, 42)], fill=CRIMSON_G)
+    p.ellipse(40, 14, 62, 36)
+    p.poly([(51, 18), (55, 25), (51, 32), (47, 25)], fill=(255, 236, 170, 255))
+
+
+def g_laurel(p):
+    import math as _m
+    for side in (-1, 1):
+        for i in range(8):
+            a = _m.radians(250 - i * 21) if side < 0 else _m.radians(-70 + i * 21)
+            cx, cy = 50 + 28 * _m.cos(a), 32 - 25 * _m.sin(a)
+            t = a + (_m.pi / 2 if side < 0 else -_m.pi / 2)
+            dx, dy = 7 * _m.cos(t), -7 * _m.sin(t)
+            nx, ny = -dy * 0.45, dx * 0.45
+            p.poly([(cx - dx, cy - dy), (cx + nx, cy + ny), (cx + dx, cy + dy), (cx - nx, cy - ny)])
+    p.ln([(42, 58), (50, 52), (58, 58)], width=1.6)
+    p.poly([(50, 18), (56, 30), (50, 42), (44, 30)], fill=(255, 236, 170, 255))
+
+
+def g_scroll(p):
+    p.rect(22, 12, 66, 52, fill=PARCHMENT)
+    p.rect(18, 6, 70, 13, r=3)
+    p.rect(18, 51, 70, 58, r=3)
+    for i in range(5):
+        p.ln([(28, 19 + i * 6.5), (60, 19 + i * 6.5)], width=0.9)
+    p.poly([(92, 2), (62, 46), (60, 50), (64, 47), (96, 6)], fill=IVORY)
+
+
+def g_inquisition(p):
+    p.rect(40, 2, 60, 58)
+    p.rect(28, 2, 72, 11)
+    p.rect(28, 49, 72, 58)
+    p.ellipse(37, 17, 63, 39, fill=IVORY)
+    p.ellipse(42, 23, 48, 29, fill=(20, 16, 14, 255))
+    p.ellipse(52, 23, 58, 29, fill=(20, 16, 14, 255))
+    p.rect(44, 36, 56, 45, fill=IVORY)
+    p.ln([(48, 37), (48, 45)], width=0.8)
+    p.ln([(52, 37), (52, 45)], width=0.8)
+
+
+def g_globe(p):
+    p.ellipse(22, 2, 78, 58, fill=(60, 90, 150, 255))
+    p.ellipse(36, 2, 64, 58, fill=NOFILL)
+    p.ln([(50, 2), (50, 58)])
+    for y in (16, 30, 44):
+        p.ln([(24 + abs(30 - y) * 0.35, y), (76 - abs(30 - y) * 0.35, y)], width=1.2)
+    p.poly([(34, 22), (44, 18), (48, 26), (40, 34), (32, 30)], fill=(120, 170, 90, 255))
+    p.poly([(56, 34), (68, 30), (70, 42), (60, 48)], fill=(120, 170, 90, 255))
+
+
+def g_cathedral(p):
+    p.rect(30, 26, 70, 58)
+    p.poly([(30, 26), (50, 12), (70, 26)])
+    p.rect(12, 18, 26, 58)
+    p.poly([(12, 18), (19, 1), (26, 18)])
+    p.rect(74, 18, 88, 58)
+    p.poly([(74, 18), (81, 1), (88, 18)])
+    p.ellipse(43, 28, 57, 42, fill=(255, 214, 110, 255))
+    p.rect(45, 46, 55, 58, fill=(30, 20, 16, 255))
+    for x in (16, 78):
+        p.rect(x, 28, x + 6, 38, fill=(255, 214, 110, 255))
+
+
+def g_flame(p):
+    p.poly([(50, 0), (61, 16), (70, 10), (76, 32), (68, 56), (32, 56), (24, 34), (31, 14), (40, 22)],
+           fill=(236, 110, 30, 255))
+    p.poly([(50, 18), (59, 32), (57, 52), (43, 52), (41, 34)], fill=(255, 222, 100, 255))
+
+
+def g_coins(p):
+    for i, y in enumerate((44, 36, 28, 20)):
+        p.rect(20, y, 58, y + 8)
+        p.ellipse(20, y - 4, 58, y + 4)
+    p.ellipse(56, 26, 90, 58)
+    p.poly([(73, 32), (79, 42), (73, 52), (67, 42)], fill=(255, 236, 170, 255))
+
+
+def g_mitre(p):
+    p.poly([(32, 58), (32, 26), (50, 2), (68, 26), (68, 58)])
+    p.ln([(50, 6), (50, 58)], line=CRIMSON_G, width=3)
+    p.ln([(32, 42), (68, 42)], line=CRIMSON_G, width=3)
+    p.ln([(50, 12), (50, 24)], line=(255, 236, 170, 255), width=1.6)
+    p.ln([(45, 17), (55, 17)], line=(255, 236, 170, 255), width=1.6)
+
+
+CULT_GLYPHS = {
+    "book": g_book, "preacher": g_preacher, "fleur": g_fleur, "throne": g_throne,
+    "banner": g_banner, "laurel": g_laurel, "scroll": g_scroll, "inquisition": g_inquisition,
+    "globe": g_globe, "cathedral": g_cathedral, "flame": g_flame, "coins": g_coins, "mitre": g_mitre,
+}
+
 GLYPHS = {
     "bolter": g_bolter,
     "storm_bolter": g_storm_bolter,
@@ -569,6 +713,7 @@ GLYPHS = {
     "rhino": g_rhino,
     "land_raider": g_land_raider,
     "bike": g_bike,
+    **CULT_GLYPHS,
 }
 
 ULTRA_BLUE_ = (60, 100, 190, 255)
@@ -1179,6 +1324,8 @@ def main():
     # Special project icons (161x98).  The game looks up GFX_<project id>.
     projects = top_level_keys_root(read("common/special_projects/projects/goys40k_astartes_projects.txt"))
     for proj in projects:
+        if proj in cult_art.PROJECTS:
+            continue  # drawn with the Imperial Cult art below
         if proj in PROJECT_GLYPHS:
             img = glyph_icon((161, 98), PROJECT_GLYPHS[proj], "", bg=(16, 22, 36, 255), fill=ULTRA_BLUE_, pad=0.08)
         elif proj in PROJECT_ART:
@@ -1230,11 +1377,14 @@ def main():
         sprite(name, glyph_sprite((60, 36), glyph), f"designer/icon_{key}")
         callout[key] = name
 
+    # Imperial Cult window, national spirits, news picture, flags.
+    n_cult = cult_art.build(ROOT, cult_pictures())
+
     write_thumbnail()
     write_dreadnought_designer(sprite)
     write_gfx(sprites)
     write_designer_gui(parts, callout)
-    print(f"Wrote {len(sprites)} sprites.")
+    print(f"Wrote {len(sprites)} sprites + {n_cult} Imperial Cult sprites.")
 
 
 def top_level_keys_root(text):
@@ -1338,6 +1488,58 @@ def write_dreadnought_designer(sprite):
     path = os.path.join(ROOT, "interface", "equipmentdesigner", "tanks", "goys40k_astartes_dreadnought.gui")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(gui)
+
+
+
+# --------------------------------------------------------------------------
+# Imperial Cult window (tools/cult_art.py draws the chrome)
+# --------------------------------------------------------------------------
+
+CULT_ART = {  # purpose -> glyph
+    "m_a1": "book", "m_a2": "preacher", "m_a3": "fleur", "m_a4": "throne",
+    "m_b1": "helmet", "m_b2": "codex", "m_b3": "drop_pod", "m_b4": "banner",
+    "m_c1": "laurel", "m_c2": "scroll", "m_c3": "inquisition", "m_c4": "globe",
+    "d_found": "aquila", "d_shrines": "cathedral", "d_proclaim": "laurel", "d_missionaries": "preacher",
+    "d_bless": "crux", "d_tithe": "coins", "d_ecclesiarchy": "mitre", "d_triumph": "banner",
+    "d_purge": "flame", "declare": "aquila", "idea_cult": "book", "idea_sororitas": "fleur",
+    "idea_imperium": "aquila", "project": "throne",
+}
+
+
+def glyph_picture(glyph, w=300, h=180, line=(44, 28, 8, 255), fill=GOLD, width=1.3):
+    """A glyph on a transparent background."""
+    def paint(d, W, H):
+        GLYPHS[glyph](Pen(d, (0, 0, W, H), line, fill, width=width))
+    img = render((w, h), paint)
+    return img.crop(img.getchannel("A").getbbox() or (0, 0, w, h))
+
+
+def cult_pictures():
+    pics = {k: (glyph_picture(g), "contain") for k, g in CULT_ART.items()}
+
+    def scene(w, h, eagles):
+        img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        for (x, y, ew, eh, alpha) in eagles:
+            e = glyph_picture("aquila", ew, eh)
+            if alpha < 1:
+                e.putalpha(e.getchannel("A").point(lambda v: int(v * alpha)))
+            img.alpha_composite(e, (x, y))
+        return img
+
+    pics["banner"] = (scene(876, 112, [(20, 8, 160, 96, 0.9), (696, 8, 160, 96, 0.9),
+                                       (338, 2, 200, 108, 0.18)]), "cover")
+    pics["category"] = (scene(254, 56, [(8, 4, 70, 42, 1.0), (100, 0, 150, 56, 0.12)]), "cover")
+    rays = Image.new("RGBA", (397, 153), (0, 0, 0, 0))
+    d = ImageDraw.Draw(rays)
+    for i in range(24):
+        a = math.radians(i * 15)
+        d.polygon([(198, 76), (198 + 400 * math.cos(a), 76 + 400 * math.sin(a)),
+                   (198 + 400 * math.cos(a + 0.12), 76 + 400 * math.sin(a + 0.12))],
+                  fill=(255, 200, 90, 40))
+    rays.alpha_composite(glyph_picture("aquila", 250, 140), (73, 8))
+    pics["news"] = (rays, "cover")
+    pics["flag_emblem"] = (glyph_picture("aquila", line=(10, 8, 6, 255), fill=(24, 20, 18, 255)), "contain")
+    return pics
 
 
 def write_thumbnail():

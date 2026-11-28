@@ -1,0 +1,23 @@
+# Goys40K - Imperial Cult events.
+
+add_namespace = goys40k_cult
+
+# The Imperium of Mankind is proclaimed (sent to every country; FROM is the
+# country that declared it).
+news_event = {
+	id = goys40k_cult.1
+	title = goys40k_cult.1.t
+	desc = goys40k_cult.1.d
+	picture = GFX_news_event_goys40k_imperium
+	is_triggered_only = yes
+
+	option = {
+		name = goys40k_cult.1.a
+		trigger = { tag = FROM }
+	}
+
+	option = {
+		name = goys40k_cult.1.b
+		trigger = { NOT = { tag = FROM } }
+	}
+}

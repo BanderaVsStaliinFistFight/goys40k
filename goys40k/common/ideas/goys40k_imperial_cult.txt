@@ -1,0 +1,36 @@
+# Goys40K - national spirits of the Imperial Cult.
+
+ideas = {
+	country = {
+		# Mission "The Adepta Sororitas".
+		goys40k_adepta_sororitas = {
+			picture = goys40k_adepta_sororitas
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				war_support_factor = 0.05
+				army_morale_factor = 0.05
+				conscription = 0.005
+			}
+		}
+
+		# Declaring the Imperium of Mankind.
+		goys40k_imperium_of_mankind = {
+			picture = goys40k_imperium_of_mankind
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = 0.10
+				war_support_factor = 0.10
+				political_power_gain = 0.5
+				conscription_factor = 0.10
+				army_org_factor = 0.05
+				justify_war_goal_time = -0.25
+			}
+		}
+	}
+}
