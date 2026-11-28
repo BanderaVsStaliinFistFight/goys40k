@@ -1,0 +1,9 @@
+			### GOYS40K BEGIN astartes_folder_tab ###
+			buttonType = {
+				name = "astartes_folder_tab"
+				position = { x = @TAB_X@ y = 0 }
+				quadTextureSprite = "GFX_astartes_folder_tab"
+				frame = 1
+				clicksound = ui_research_tab_infantry
+			}
+			### GOYS40K END astartes_folder_tab ###

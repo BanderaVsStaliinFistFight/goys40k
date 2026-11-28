@@ -1,0 +1,12 @@
+# Goys40K - research category and research tab for the Adeptus Astartes.
+# These lists are merged with the vanilla 00_technology.txt definitions.
+
+technology_categories = {
+	cat_astartes
+}
+
+technology_folders = {
+	astartes_folder = {
+		ledger = army
+	}
+}

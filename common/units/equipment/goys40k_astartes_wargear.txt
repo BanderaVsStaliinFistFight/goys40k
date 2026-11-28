@@ -1,0 +1,223 @@
+###############################################################################
+# Goys40K - Adeptus Astartes wargear
+#
+# The "Astartes Wargear" is a designable equipment type that uses the
+# No Step Back equipment designer (the tank designer screen).  Players pick
+# armour, primary weapon, melee weapon, sidearm, backpack and up to four
+# pieces of extra wargear; each module changes the stats of the design.
+#
+# Module slots are listed in the order the designer lays them out:
+#   0-1  top row, left       (primary weapon, melee weapon)
+#   2-4  bottom row          (armour, backpack, sidearm)
+#   5-8  top row, right      (wargear 1-4)
+# The designer supports at most nine slots.
+###############################################################################
+
+equipments = {
+
+	astartes_wargear = {
+		year = 1936
+
+		is_archetype = yes
+		is_buildable = no
+		picture = archetype_astartes_wargear
+
+		# "armor" makes the game open this equipment in the land equipment
+		# (tank) designer.  The sub-unit itself is an infantry-type battalion.
+		type = armor
+		group_by = archetype
+		interface_category = interface_category_armor
+		priority = 1500
+
+		module_slots = {
+			astartes_primary_weapon_slot = {
+				required = yes
+				allowed_module_categories = {
+					astartes_bolt_weapon
+					astartes_special_weapon
+					astartes_heavy_weapon
+				}
+			}
+			astartes_melee_weapon_slot = {
+				required = yes
+				allowed_module_categories = {
+					astartes_melee_weapon
+				}
+			}
+			astartes_armour_slot = {
+				required = yes
+				allowed_module_categories = {
+					astartes_power_armour
+					astartes_terminator_armour
+					astartes_scout_armour
+				}
+			}
+			astartes_backpack_slot = {
+				required = yes
+				allowed_module_categories = {
+					astartes_power_pack
+					astartes_jump_pack
+				}
+			}
+			astartes_sidearm_slot = {
+				required = no
+				allowed_module_categories = {
+					astartes_sidearm
+				}
+			}
+			astartes_wargear_slot_1 = {
+				required = no
+				allowed_module_categories = {
+					astartes_grenades
+					astartes_battle_gear
+					astartes_shield
+					astartes_bolt_ammunition
+				}
+			}
+			astartes_wargear_slot_2 = {
+				required = no
+				allowed_module_categories = {
+					astartes_grenades
+					astartes_battle_gear
+					astartes_shield
+					astartes_bolt_ammunition
+				}
+			}
+			astartes_wargear_slot_3 = {
+				required = no
+				allowed_module_categories = {
+					astartes_grenades
+					astartes_battle_gear
+					astartes_shield
+					astartes_bolt_ammunition
+				}
+			}
+			astartes_wargear_slot_4 = {
+				required = no
+				allowed_module_categories = {
+					astartes_grenades
+					astartes_battle_gear
+					astartes_shield
+					astartes_bolt_ammunition
+				}
+			}
+		}
+
+		# Only one of each piece of wargear, one shield and one special ammo type.
+		module_count_limit = {
+			category = astartes_shield
+			count < 2
+		}
+		module_count_limit = {
+			category = astartes_bolt_ammunition
+			count < 2
+		}
+		module_count_limit = {
+			module = astartes_frag_grenades
+			count < 2
+		}
+		module_count_limit = {
+			module = astartes_krak_grenades
+			count < 2
+		}
+		module_count_limit = {
+			module = astartes_auspex
+			count < 2
+		}
+		module_count_limit = {
+			module = astartes_vox_caster
+			count < 2
+		}
+		module_count_limit = {
+			module = astartes_purity_seals
+			count < 2
+		}
+		module_count_limit = {
+			module = astartes_narthecium
+			count < 2
+		}
+		module_count_limit = {
+			module = astartes_servo_arm
+			count < 2
+		}
+		module_count_limit = {
+			module = astartes_teleport_homer
+			count < 2
+		}
+
+		default_modules = {
+			astartes_primary_weapon_slot = astartes_boltgun
+			astartes_melee_weapon_slot = astartes_combat_knife
+			astartes_armour_slot = astartes_mk6_corvus_armour
+			astartes_backpack_slot = astartes_standard_power_pack
+			astartes_sidearm_slot = astartes_bolt_pistol
+			astartes_wargear_slot_1 = astartes_frag_grenades
+			astartes_wargear_slot_2 = empty
+			astartes_wargear_slot_3 = empty
+			astartes_wargear_slot_4 = empty
+		}
+
+		# Base stats of the bare gene-forged warrior; modules add the rest.
+		reliability = 0.85
+		maximum_speed = 5
+		defense = 12
+		breakthrough = 6
+		hardness = 0.05
+		armor_value = 0
+		soft_attack = 0
+		hard_attack = 0
+		ap_attack = 0
+		air_attack = 0
+		fuel_consumption = 0
+
+		lend_lease_cost = 2
+		build_cost_ic = 1.0
+		resources = {
+			steel = 1
+		}
+	}
+
+	# Crusade-pattern wargear (Gene-Seed Implantation)
+	astartes_wargear_1 = {
+		abbreviation = "aw1"
+		year = 1936
+		archetype = astartes_wargear
+		priority = 1500
+		visual_level = 0
+		module_slots = inherit
+	}
+
+	# Codex-pattern wargear (The Codex Astartes)
+	astartes_wargear_2 = {
+		abbreviation = "aw2"
+		year = 1938
+		archetype = astartes_wargear
+		parent = astartes_wargear_1
+		priority = 1500
+		visual_level = 1
+		module_slots = inherit
+
+		reliability = 0.9
+		maximum_speed = 5.5
+		defense = 16
+		breakthrough = 9
+		build_cost_ic = 1.2
+	}
+
+	# Primaris-pattern wargear (The Primaris Project)
+	astartes_wargear_3 = {
+		abbreviation = "aw3"
+		year = 1944
+		archetype = astartes_wargear
+		parent = astartes_wargear_2
+		priority = 1500
+		visual_level = 2
+		module_slots = inherit
+
+		reliability = 0.95
+		maximum_speed = 6
+		defense = 22
+		breakthrough = 13
+		build_cost_ic = 1.5
+	}
+}

@@ -1,0 +1,574 @@
+###############################################################################
+# Goys40K - Adeptus Astartes technology tree
+#
+# All techs live in the "astartes_folder" research tab.  The tree has a
+# single root (astartes_gene_seed) at grid position 0,0; the folder GUI has
+# one gridbox named "astartes_gene_seed_tree" that anchors the whole tree.
+#
+# Grid layout (x = column, y = row; 1 unit = 70px):
+#   x=0  Power armour            x=3  Ranged weapons     x=6  Close combat
+#   x=9  Chapter organisation    x=12 Scouts & support
+#   y=0 1936, y=2 1938, y=4 1940, y=6 1942, y=8 1944
+###############################################################################
+
+technologies = {
+
+	@astartes_1936 = 0
+	@astartes_1938 = 2
+	@astartes_1940 = 4
+	@astartes_1942 = 6
+	@astartes_1944 = 8
+
+	@astartes_col_armour = 0
+	@astartes_col_ranged = 3
+	@astartes_col_melee = 6
+	@astartes_col_chapter = 9
+	@astartes_col_support = 12
+
+	###########################################################################
+	# ROOT
+	###########################################################################
+
+	astartes_gene_seed = {
+		enable_subunits = {
+			space_marine
+		}
+
+		enable_equipments = {
+			astartes_wargear_1
+		}
+
+		enable_equipment_modules = {
+			astartes_boltgun
+			astartes_combat_knife
+			astartes_bolt_pistol
+			astartes_mk6_corvus_armour
+			astartes_standard_power_pack
+			astartes_frag_grenades
+		}
+
+		path = {
+			leads_to_tech = astartes_mk7_aquila
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = astartes_bolt_patterns
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = astartes_chain_weapons
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = astartes_codex_astartes
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = astartes_scout_company
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 1936
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_armour y = @astartes_1936 }
+		}
+
+		categories = {
+			cat_astartes
+		}
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	###########################################################################
+	# POWER ARMOUR
+	###########################################################################
+
+	astartes_mk7_aquila = {
+		enable_equipment_modules = {
+			astartes_mk7_aquila_armour
+			astartes_purity_seals
+		}
+
+		path = {
+			leads_to_tech = astartes_tactical_dreadnought
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1938
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_armour y = @astartes_1938 }
+		}
+
+		categories = {
+			cat_astartes
+		}
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	astartes_tactical_dreadnought = {
+		enable_equipment_modules = {
+			astartes_terminator_armour
+			astartes_storm_bolter
+			astartes_teleport_homer
+		}
+
+		path = {
+			leads_to_tech = astartes_mk8_errant
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.75
+		start_year = 1940
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_armour y = @astartes_1940 }
+		}
+
+		categories = {
+			cat_astartes
+		}
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	astartes_mk8_errant = {
+		enable_equipment_modules = {
+			astartes_mk8_errant_armour
+		}
+
+		path = {
+			leads_to_tech = astartes_primaris_project
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 1942
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_armour y = @astartes_1942 }
+		}
+
+		categories = {
+			cat_astartes
+		}
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	astartes_primaris_project = {
+		enable_equipments = {
+			astartes_wargear_3
+		}
+
+		enable_equipment_modules = {
+			astartes_mk10_tacticus_armour
+			astartes_gravis_armour
+			astartes_bolt_rifle
+		}
+
+		space_marine = {
+			soft_attack = 0.1
+			hard_attack = 0.1
+			max_organisation = 10
+		}
+
+		research_cost = 2.5
+		start_year = 1944
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_armour y = @astartes_1944 }
+		}
+
+		categories = {
+			cat_astartes
+		}
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	###########################################################################
+	# RANGED WEAPONS
+	###########################################################################
+
+	astartes_bolt_patterns = {
+		enable_equipment_modules = {
+			astartes_boltgun_2
+			astartes_heavy_bolter
+			astartes_kraken_rounds
+			astartes_vengeance_rounds
+		}
+
+		path = {
+			leads_to_tech = astartes_promethium_and_melta
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1938
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_ranged y = @astartes_1938 }
+		}
+
+		categories = {
+			cat_astartes
+		}
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	astartes_promethium_and_melta = {
+		enable_equipment_modules = {
+			astartes_flamer
+			astartes_hand_flamer
+			astartes_meltagun
+			astartes_multi_melta
+			astartes_inferno_pistol
+			astartes_krak_grenades
+		}
+
+		path = {
+			leads_to_tech = astartes_plasma_weaponry
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.75
+		start_year = 1940
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_ranged y = @astartes_1940 }
+		}
+
+		categories = {
+			cat_astartes
+		}
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	astartes_plasma_weaponry = {
+		enable_equipment_modules = {
+			astartes_plasma_gun
+			astartes_plasma_pistol
+			astartes_hellfire_rounds
+		}
+
+		path = {
+			leads_to_tech = astartes_heavy_ordnance
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 1942
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_ranged y = @astartes_1942 }
+		}
+
+		categories = {
+			cat_astartes
+		}
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	astartes_heavy_ordnance = {
+		enable_equipment_modules = {
+			astartes_missile_launcher
+			astartes_lascannon
+			astartes_assault_cannon
+		}
+
+		research_cost = 2.5
+		start_year = 1944
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_ranged y = @astartes_1944 }
+		}
+
+		categories = {
+			cat_astartes
+		}
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	###########################################################################
+	# CLOSE COMBAT
+	###########################################################################
+
+	astartes_chain_weapons = {
+		enable_equipment_modules = {
+			astartes_chainsword
+		}
+
+		path = {
+			leads_to_tech = astartes_power_weapons
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1938
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_melee y = @astartes_1938 }
+		}
+
+		categories = {
+			cat_astartes
+		}
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	astartes_power_weapons = {
+		enable_equipment_modules = {
+			astartes_power_sword
+			astartes_power_fist
+			astartes_storm_shield
+		}
+
+		path = {
+			leads_to_tech = astartes_relic_weapons
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.75
+		start_year = 1940
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_melee y = @astartes_1940 }
+		}
+
+		categories = {
+			cat_astartes
+		}
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	astartes_relic_weapons = {
+		enable_equipment_modules = {
+			astartes_thunder_hammer
+			astartes_lightning_claws
+		}
+
+		research_cost = 2
+		start_year = 1942
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_melee y = @astartes_1942 }
+		}
+
+		categories = {
+			cat_astartes
+		}
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	###########################################################################
+	# CHAPTER ORGANISATION
+	###########################################################################
+
+	astartes_codex_astartes = {
+		enable_equipments = {
+			astartes_wargear_2
+		}
+
+		enable_equipment_modules = {
+			astartes_vox_caster
+		}
+
+		space_marine = {
+			max_organisation = 10
+			defense = 0.05
+			breakthrough = 0.05
+		}
+
+		path = {
+			leads_to_tech = astartes_jump_packs
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = astartes_apothecarion
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1938
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_chapter y = @astartes_1938 }
+		}
+
+		categories = {
+			cat_astartes
+		}
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	astartes_jump_packs = {
+		enable_equipment_modules = {
+			astartes_jump_pack
+		}
+
+		path = {
+			leads_to_tech = astartes_drop_pod_assault
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.75
+		start_year = 1940
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_chapter y = @astartes_1940 }
+		}
+
+		categories = {
+			cat_astartes
+		}
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	astartes_drop_pod_assault = {
+		space_marine = {
+			breakthrough = 0.1
+			soft_attack = 0.05
+		}
+
+		research_cost = 2
+		start_year = 1942
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_chapter y = @astartes_1942 }
+		}
+
+		categories = {
+			cat_astartes
+		}
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	###########################################################################
+	# SCOUTS & SUPPORT
+	###########################################################################
+
+	astartes_scout_company = {
+		enable_equipment_modules = {
+			astartes_scout_armour
+			astartes_sniper_rifle
+			astartes_auspex
+		}
+
+		research_cost = 1.5
+		start_year = 1938
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_support y = @astartes_1938 }
+		}
+
+		categories = {
+			cat_astartes
+		}
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	astartes_apothecarion = {
+		enable_equipment_modules = {
+			astartes_narthecium
+		}
+
+		space_marine = {
+			casualty_trickleback = 0.15
+			experience_loss_factor = -0.25
+		}
+
+		path = {
+			leads_to_tech = astartes_armorium
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.75
+		start_year = 1940
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_support y = @astartes_1940 }
+		}
+
+		categories = {
+			cat_astartes
+		}
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	astartes_armorium = {
+		enable_equipment_modules = {
+			astartes_servo_arm
+		}
+
+		space_marine = {
+			reliability_factor = 0.1
+		}
+
+		research_cost = 2
+		start_year = 1942
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_support y = @astartes_1942 }
+		}
+
+		categories = {
+			cat_astartes
+		}
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+}

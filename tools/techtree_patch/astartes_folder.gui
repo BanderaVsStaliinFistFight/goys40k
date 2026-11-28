@@ -1,0 +1,179 @@
+		### GOYS40K BEGIN astartes_folder ###
+		# Adeptus Astartes research tab (added by tools/build_techtree_gui.py).
+		# Tech grid: one root tech, astartes_gene_seed, anchored by the gridbox
+		# "astartes_gene_seed_tree".  1 grid unit = 70px.
+		containerWindowType = {
+			name = "astartes_folder"
+			position = { x=0 y=47 }
+			size = { width = 100%% height = 100%% }
+			margin = { top = 13 left = 13 bottom = 24 right = 25}
+			drag_scroll = { left middle }
+			verticalScrollbar = "right_vertical_slider"
+			horizontalScrollbar = "bottom_horizontal_slider"
+			scroll_wheel_factor = 40
+
+			background = {
+				name = "Background"
+				quadTextureSprite ="GFX_tiled_window_2b_border"
+			}
+
+			containerWindowType = {
+				name = "techtree_stripes"
+				position = { x= 0 y= 0 }
+				size = {
+					width = 1300 height = 820
+					min = { width = 100%% height = 100%% }
+				}
+				clipping = no
+
+				background = {
+					name = "Background"
+					quadTextureSprite ="GFX_techtree_stripes"
+				}
+
+				iconType = {
+					name = "astartes_techtree_watermark"
+					spriteType = "GFX_astartes_techtree_watermark"
+					position = { x=402 y=264 }
+					alwaystransparent = yes
+				}
+
+				instantTextBoxType = {
+					name = "astartes_subtitle_armour"
+					position = { x = 150 y = 62 }
+					textureFile = ""
+					font = "hoi_33"
+					borderSize = {x = 0 y = 4}
+					text = "ASTARTES_TITLE_ARMOUR"
+					maxWidth = 204
+					maxHeight = 32
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+
+				instantTextBoxType = {
+					name = "astartes_subtitle_ranged"
+					position = { x = 360 y = 62 }
+					textureFile = ""
+					font = "hoi_33"
+					borderSize = {x = 0 y = 4}
+					text = "ASTARTES_TITLE_RANGED"
+					maxWidth = 204
+					maxHeight = 32
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+
+				instantTextBoxType = {
+					name = "astartes_subtitle_melee"
+					position = { x = 570 y = 62 }
+					textureFile = ""
+					font = "hoi_33"
+					borderSize = {x = 0 y = 4}
+					text = "ASTARTES_TITLE_MELEE"
+					maxWidth = 204
+					maxHeight = 32
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+
+				instantTextBoxType = {
+					name = "astartes_subtitle_chapter"
+					position = { x = 780 y = 62 }
+					textureFile = ""
+					font = "hoi_33"
+					borderSize = {x = 0 y = 4}
+					text = "ASTARTES_TITLE_CHAPTER"
+					maxWidth = 204
+					maxHeight = 32
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+
+				instantTextBoxType = {
+					name = "astartes_subtitle_support"
+					position = { x = 990 y = 62 }
+					textureFile = ""
+					font = "hoi_33"
+					borderSize = {x = 0 y = 4}
+					text = "ASTARTES_TITLE_SUPPORT"
+					maxWidth = 204
+					maxHeight = 32
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+
+				instantTextBoxType = {
+					name = "astartes_year_1936"
+					position = { x = 24 y = 128 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = {x = 0 y = 4}
+					text = "1936"
+					maxWidth = 110
+					maxHeight = 32
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+
+				instantTextBoxType = {
+					name = "astartes_year_1938"
+					position = { x = 24 y = 268 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = {x = 0 y = 4}
+					text = "1938"
+					maxWidth = 110
+					maxHeight = 32
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+
+				instantTextBoxType = {
+					name = "astartes_year_1940"
+					position = { x = 24 y = 408 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = {x = 0 y = 4}
+					text = "1940"
+					maxWidth = 110
+					maxHeight = 32
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+
+				instantTextBoxType = {
+					name = "astartes_year_1942"
+					position = { x = 24 y = 548 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = {x = 0 y = 4}
+					text = "1942"
+					maxWidth = 110
+					maxHeight = 32
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+
+				instantTextBoxType = {
+					name = "astartes_year_1944"
+					position = { x = 24 y = 688 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = {x = 0 y = 4}
+					text = "1944"
+					maxWidth = 110
+					maxHeight = 32
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+			}
+
+			gridboxtype = {
+				name = "astartes_gene_seed_tree"
+				position = { x = 150 y = 110 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+		}
+		### GOYS40K END astartes_folder ###
