@@ -293,7 +293,7 @@ def declare_button():
     return img
 
 
-def row_bg(w=952, h=38):
+def row_bg(w=952, h=34):
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     g = vgrad(w, h, (34, 28, 30, 230), (18, 14, 16, 230))
     m = rounded_mask(w, h, 4)
@@ -450,7 +450,7 @@ def build(mod_root, pictures):
         sprite(f"GFX_goys40k_cult_m_{m}", framed(pictures[f"m_{m}"], 64, 64, r=8, border=(20, 14, 10, 255),
                                                  width=1), f"mission_{m}", effect=BUTTON)
     for dname in DECISIONS:
-        sprite(f"GFX_goys40k_cult_d_{dname}", framed(pictures[f"d_{dname}"], 34, 34, r=5, width=1),
+        sprite(f"GFX_goys40k_cult_d_{dname}", framed(pictures[f"d_{dname}"], 30, 30, r=4, width=1),
                f"decision_{dname}")
     sprite("GFX_goys40k_cult_declare_icon", framed(pictures["declare"], 48, 48, r=6, border=GOLD_LIGHT),
            "declare_icon")

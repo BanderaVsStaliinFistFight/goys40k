@@ -244,6 +244,11 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	spriteType = {
+		name = "GFX_goys40k_cult_d_palace"
+		textureFile = "gfx/interface/goys40k/imperial_cult/decision_palace.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
 		name = "GFX_goys40k_cult_declare_icon"
 		textureFile = "gfx/interface/goys40k/imperial_cult/declare_icon.dds"
 		legacy_lazy_load = no

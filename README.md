@@ -37,6 +37,7 @@ A Hearts of Iron IV mod that adds **Space Marines**. Install it like any other m
     | Celebrate an Imperial Triumph | Angels of Death | +10 Devotion, war support and stability (every year) |
     | Purge the Heretics | The Holy Inquisition | +12 Devotion, +5% stability, −5k manpower (every 180 days) |
     | Raise the Banner of the Imperium | The Imperial Truth | Creates the *Imperium of Mankind* faction |
+    | Raise the Imperial Palace | The Imperial Truth | Builds the Imperial Palace in your capital (200 PP, once) |
   - **Chapter tab**: choose the Chapter your Space Marines descend from (50 PP, permanent; needs Gene-Seed Implantation). Each adds a national spirit, and your Space Marine divisions are named after the Chapter's companies (*"2nd Battle Company of the Ultramarines"*):
     | Chapter | Bonuses |
     |---|---|
@@ -67,6 +68,16 @@ A Hearts of Iron IV mod that adds **Space Marines**. Install it like any other m
   | The Warlord Pattern | Warlord Titan | Reaver Titan, 3 Mechanicus breakthroughs |
 
   The **Imperial Knight** battalion is a lance of six Knights (Paladin, Errant, Crusader, Castellan); the **Titan** battalion is a single Warhound, Reaver or Warlord (combat width 4, a year to train). Their techs are two new columns in the Adeptus Astartes research tab.
+- **Buildings** (their construction-menu icons reuse base-game icons):
+  | Building | How you get it | Effect |
+  |---|---|---|
+  | Cathedral of the God-Emperor | Decision **Raise a Cathedral in [state]** (Imperial Cult category, 25 PP, 60 days); one per state | +0.5% stability each, more compliance in the state, +0.05 Devotion per month each (at most +1) |
+  | Gene-Seed Vault | Gene-Seed Implantation; one per state | +6 Space Marine battalions: Space Marine infantry (foot, Rhino-borne, bikes) now count as **special forces**, so their number is capped, and each vault raises the cap |
+  | Bastion-Fortress | Armorium; provincial, up to 5 levels | Every level is worth two bunker levels; the Imperial Fists build it 50% faster |
+  | Void Shield Generator | Pact of Mars (2 levels), Warhound Titan (3 levels) | Three times the air defence of a base-game anti-air building per level, can't be bombed |
+  | The Imperial Palace | Window decision **Raise the Imperial Palace** (after *The Imperial Truth*, 200 PP); built in your capital | +1 daily political power, +10% stability, +5% war support and research speed, +1 Devotion per month; needed for *Ten Thousand Years* |
+
+  The special forces cap is the base game's and is shared with marines, paratroopers and mountaineers.
 - **Five Space Marine battalions**, each with its own unit counter (a picture icon and a NATO symbol with a gold Astartes bar, for the division designer and the map):
   | Battalion | Needs | Role |
   |---|---|---|
@@ -224,7 +235,7 @@ Everything the game loads is inside `goys40k/`; `tools/` is only for modders.
 | `common/special_projects/projects/goys40k_mechanicus_projects.txt` | The five Forge World special projects |
 | `common/special_projects/projects/goys40k_astartes_projects.txt` | The five Adeptus Astartes special projects |
 | `common/special_projects/specialization/goys40k_specializations.txt` | The Adeptus Astartes specialization |
-| `common/buildings/goys40k_buildings.txt` | The Fortress-Monastery facility |
+| `common/buildings/goys40k_buildings.txt` | Fortress-Monastery and Forge World facilities; Cathedral, Gene-Seed Vault, Bastion-Fortress, Void Shield Generator, Imperial Palace |
 | `common/decisions/` | Request Techmarines / a Magos from Mars; the Imperial Cult category; Demand Fealty; debug mode (generated) |
 | `common/scripted_guis/`, `interface/goys40k_imperial_cult.gui`, `common/scripted_triggers/`, `common/scripted_effects/`, `common/scripted_localisation/`, `localisation/english/goys40k_imperial_cult_l_english.yml` | Generated: the Imperial Cult window, missions and decisions |
 | `common/ideas/`, `common/country_leader/`, `common/dynamic_modifiers/`, `common/on_actions/`, `events/`, `common/wargoals/` | Imperial Cult national spirits, leader traits, the Devotion modifier, monthly growth, the declaration news event, fealty events, the Imperial Crusade war goal |

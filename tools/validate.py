@@ -27,7 +27,7 @@ VANILLA_SPRITES = {
 VANILLA_TEXT_ICONS = {"trigger_yes", "trigger_no", "pol_power", "stability_texticon",
                       "army_experience", "manpower_texticon"}
 VANILLA_CATEGORY_ICONS = {"generic_industry", "generic_propaganda", "generic_political_actions"}
-VANILLA_DECISION_ICONS = {"generic_research", "generic_political_discourse"}
+VANILLA_DECISION_ICONS = {"generic_research", "generic_political_discourse", "generic_construction"}
 VANILLA_FONTS = {"hoi_16mbs", "hoi_18mbs", "hoi_20b", "hoi_36header"}
 VANILLA_TEXTURE_PREFIXES = ("gfx/interface/counters/",)
 VANILLA_SPECIALIZATIONS = {"specialization_land", "specialization_naval", "specialization_air",
@@ -575,6 +575,7 @@ def main():
     folders = {k for k, _, _ in first(tags, "technology_folders", [])}
     tech_cats = set(values(first(tags, "technology_categories", [])))
     unlocked_modules, unlocked_eq, unlocked_units = {}, set(), set()
+    enabled_buildings = set()
     children = {}
     positions = {}
     for name, body in techs.items():
@@ -611,6 +612,8 @@ def main():
             x = float(consts.get(x, x))
             y = float(consts.get(y, y))
             positions[name] = (x, y)
+        for eb in get(body, "enable_building"):
+            enabled_buildings.add(first(eb, "building"))
         for unit in units:
             if any(k == unit for k, _, _ in body):
                 pass  # unit stat bonuses are allowed
@@ -662,13 +665,27 @@ def main():
                       if spec in values(first(body, "specialization", []))]
         if len(facilities) != 1:
             err(f"specialization {spec}: needs exactly one facility building, found {facilities}")
+    building_text = "".join(open(p, encoding="utf-8").read() for p in
+                            glob.glob(os.path.join(ROOT, "common", "**", "*.txt"), recursive=True))
+    for b in enabled_buildings:
+        if b not in buildings:
+            err(f"enable_building: unknown building {b}")
     for b, body in buildings.items():
+        # every mod building is either unlocked by a tech, or built by script (is_buildable = no),
+        # or a facility
+        if first(body, "is_buildable") == "no":
+            if not re.search(rf"type = {b}\b", building_text):
+                err(f"building {b}: is_buildable = no but nothing builds it")
+        elif b not in enabled_buildings and not values(first(body, "specialization", [])):
+            err(f"building {b}: not unlocked by any technology")
         sp_loc += [b, b + "_plural", b + "_desc"]
         for spec in values(first(body, "specialization", [])):
             if spec not in known_specs:
                 err(f"building {b}: unknown specialization {spec}")
-        if "facility" not in values(first(body, "tags", [])):
+        if values(first(body, "specialization", [])) and "facility" not in values(first(body, "tags", [])):
             err(f"building {b}: special project facilities need tags = {{ facility }}")
+        if not first(body, "icon_frame"):
+            err(f"building {b}: no icon_frame")
     decisions = {}
     for f in glob.glob(os.path.join(ROOT, "common/decisions/*.txt")):
         for cat, _, body in load(os.path.relpath(f, ROOT)):

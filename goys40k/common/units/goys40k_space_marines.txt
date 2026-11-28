@@ -12,6 +12,7 @@ sub_units = {
 
 	space_marine = {
 		abbreviation = "ASM"
+		special_forces = yes # capped; Gene-Seed Vaults raise the cap
 		sprite = infantry
 		map_icon_category = infantry
 
@@ -86,6 +87,7 @@ sub_units = {
 	###########################################################################
 	space_marine_mechanized = {
 		abbreviation = "ASR"
+		special_forces = yes # capped; Gene-Seed Vaults raise the cap
 		sprite = mechanized
 		map_icon_category = infantry
 
@@ -156,6 +158,7 @@ sub_units = {
 	###########################################################################
 	space_marine_bikers = {
 		abbreviation = "ASB"
+		special_forces = yes # capped; Gene-Seed Vaults raise the cap
 		sprite = motorized
 		map_icon_category = infantry
 

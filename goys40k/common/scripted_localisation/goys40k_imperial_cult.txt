@@ -1038,7 +1038,7 @@ defined_text = {
 defined_text = {
 	name = goys40k_m_d4_r3
 	text = {
-		trigger = { num_of_controlled_states > 39 }
+		trigger = { any_owned_state = { goys40k_imperial_palace > 0 } }
 		localization_key = goys40k_m_d4_r3_yes
 	}
 	text = {
@@ -1049,11 +1049,22 @@ defined_text = {
 defined_text = {
 	name = goys40k_m_d4_r4
 	text = {
-		trigger = { num_of_factories > 119 }
+		trigger = { num_of_controlled_states > 39 }
 		localization_key = goys40k_m_d4_r4_yes
 	}
 	text = {
 		localization_key = goys40k_m_d4_r4_no
+	}
+}
+
+defined_text = {
+	name = goys40k_m_d4_r5
+	text = {
+		trigger = { num_of_factories > 119 }
+		localization_key = goys40k_m_d4_r5_yes
+	}
+	text = {
+		localization_key = goys40k_m_d4_r5_no
 	}
 }
 
@@ -1643,6 +1654,69 @@ defined_text = {
 	}
 	text = {
 		localization_key = goys40k_d_banner_r3_no
+	}
+}
+
+defined_text = {
+	name = goys40k_d_palace_state
+	text = {
+		trigger = { has_country_flag = goys40k_d_palace_taken }
+		localization_key = goys40k_cult_d_taken
+	}
+	text = {
+		trigger = { goys40k_d_palace_ready = yes }
+		localization_key = goys40k_cult_d_ready
+	}
+	text = {
+		trigger = { NOT = { has_country_flag = goys40k_m_d1_done } }
+		localization_key = goys40k_d_palace_locked
+	}
+	text = {
+		localization_key = goys40k_cult_d_unmet
+	}
+}
+
+defined_text = {
+	name = goys40k_d_palace_r0
+	text = {
+		trigger = { has_country_flag = goys40k_imperial_cult_founded }
+		localization_key = goys40k_d_palace_r0_yes
+	}
+	text = {
+		localization_key = goys40k_d_palace_r0_no
+	}
+}
+
+defined_text = {
+	name = goys40k_d_palace_r1
+	text = {
+		trigger = { has_country_flag = goys40k_m_d1_done }
+		localization_key = goys40k_d_palace_r1_yes
+	}
+	text = {
+		localization_key = goys40k_d_palace_r1_no
+	}
+}
+
+defined_text = {
+	name = goys40k_d_palace_r2
+	text = {
+		trigger = { NOT = { any_owned_state = { goys40k_imperial_palace > 0 } } }
+		localization_key = goys40k_d_palace_r2_yes
+	}
+	text = {
+		localization_key = goys40k_d_palace_r2_no
+	}
+}
+
+defined_text = {
+	name = goys40k_d_palace_r3
+	text = {
+		trigger = { has_political_power > 199.99 }
+		localization_key = goys40k_d_palace_r3_yes
+	}
+	text = {
+		localization_key = goys40k_d_palace_r3_no
 	}
 }
 

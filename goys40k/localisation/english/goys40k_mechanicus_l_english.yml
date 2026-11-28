@@ -77,3 +77,6 @@
  sp_mechanicus_reward_option_young_princeps:0 "Choose a Young Princeps"
  goys40k_request_magos:0 "Request a Magos from Mars"
  goys40k_request_magos_desc:0 "Ask the Fabricator General for a Magos to lead research in our Forge Worlds. Recruits a scientist skilled in §YAdeptus Mechanicus§! special projects."
+ goys40k_void_shield:0 "Void Shield Generator"
+ goys40k_void_shield_plural:0 "Void Shield Generators"
+ goys40k_void_shield_desc:0 "Overlapping void shields over a whole region: each level gives §Ythree times§! the air defence of an anti-air battery, and the generator itself can't be damaged by bombing."

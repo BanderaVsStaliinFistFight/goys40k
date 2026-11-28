@@ -1656,6 +1656,7 @@ CULT_ART = {  # purpose -> glyph
     "d_purge": "flame", "declare": "aquila", "idea_cult": "book", "idea_sororitas": "fleur",
     "idea_imperium": "aquila", "project": "throne",
     "m_d1": "book", "m_d2": "banner", "m_d3": "laurel", "m_d4": "throne", "d_banner": "banner",
+    "d_palace": "cathedral",
     "role_chapter_master": "helmet", "role_chaplain": "skull", "role_librarian": "book",
     "role_techmarine": "cog", "role_apothecary": "narthecium",
     "idea_eternal": "throne", "idea_command": "helmet", "fealty": "laurel",

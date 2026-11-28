@@ -241,6 +241,7 @@ goys40k_m_d4_open = {
 }
 goys40k_m_d4_met = {
 	check_variable = { goys40k_devotion > 99.99 }
+	any_owned_state = { goys40k_imperial_palace > 0 }
 	num_of_controlled_states > 39
 	num_of_factories > 119
 }
@@ -301,6 +302,13 @@ goys40k_d_purge_ready = {
 goys40k_d_banner_ready = {
 	is_in_faction = no
 	OR = { has_country_flag = goys40k_debug AND = { has_country_flag = goys40k_imperial_cult_founded has_country_flag = goys40k_m_d1_done has_political_power > 49.99 } }
+}
+
+# Raise the Imperial Palace
+goys40k_d_palace_ready = {
+	NOT = { any_owned_state = { goys40k_imperial_palace > 0 } }
+	NOT = { has_country_flag = goys40k_d_palace_taken }
+	OR = { has_country_flag = goys40k_debug AND = { has_country_flag = goys40k_imperial_cult_founded has_country_flag = goys40k_m_d1_done has_political_power > 199.99 } }
 }
 
 # Declare the Imperium of Mankind

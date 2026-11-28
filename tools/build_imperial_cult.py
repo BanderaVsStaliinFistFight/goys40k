@@ -257,7 +257,8 @@ MISSIONS = [
          desc="The Imperium of Mankind is not a state. It is an age, and it will endure for ten "
               "thousand years.",
          prereqs=["d3", "b4"],
-         reqs=[dev(100), states(40), factories(120)],
+         reqs=[dev(100), ("any_owned_state = { goys40k_imperial_palace > 0 }", "Raised §Y$goys40k_imperial_palace$§!"),
+               states(40), factories(120)],
          reward=["swap_ideas = { remove_idea = goys40k_imperium_of_mankind add_idea = goys40k_imperium_eternal }",
                  "army_experience = 100"],
          reward_text=["Replaces §Y$goys40k_imperium_of_mankind$§! with §Y$goys40k_imperium_eternal$§!",
@@ -382,6 +383,17 @@ DECISIONS = [
          done=("is_faction_leader = yes", "§GLeader of a faction§!"),
          effect=["create_faction = GOYS40K_IMPERIUM_FACTION"],
          effect_text=["Creates the faction §YImperium of Mankind§!, led by [ROOT.GetNameDef]"]),
+    dict(id="palace", name="Raise the Imperial Palace",
+         desc="Raise a palace worthy of the Master of Mankind in our capital, the heart of the Imperium.",
+         requires=["d1"], reqs=[("NOT = { any_owned_state = { goys40k_imperial_palace > 0 } }",
+                                 "The Imperial Palace has not been raised yet")],
+         debug_keep=["NOT = { any_owned_state = { goys40k_imperial_palace > 0 } }"],
+         cost=200, cooldown=None, once=True,
+         effect=["capital_scope = { add_building_construction = { type = goys40k_imperial_palace level = 1 "
+                 "instant_build = yes } }", growth(1)],
+         effect_text=["Builds §Y$goys40k_imperial_palace$§! in our capital: §G+1§! £pol_power Political Power "
+                      "per day, §G+10%§! Stability, §G+5%§! War Support, §G+5%§! Research Speed",
+                      growth_text(1)]),
 ]
 
 DECLARE = dict(
@@ -456,9 +468,11 @@ CHAPTERS = [
          colours=((230, 180, 20), (20, 20, 20)), glyph="imperial_fists",
          desc="Masters of siegecraft who defended the Imperial Palace against the Warmaster.",
          short="Entrenchment, defence, construction",
-         modifier={"dig_in_speed_factor": 0.25, "max_dig_in": 2, "production_speed_buildings_factor": 0.05},
+         modifier={"dig_in_speed_factor": 0.25, "max_dig_in": 2, "production_speed_buildings_factor": 0.05,
+                   "production_speed_goys40k_bastion_factor": 0.50},
          equipment={"astartes_wargear": {"defense": 0.05}},
          text=["§G+25%§! Entrenchment Speed", "§G+2§! Max Entrenchment", "§G+5%§! Construction Speed",
+               "§G+50%§! Bastion-Fortress construction speed",
                "Astartes Wargear: §G+5%§! Defense"]),
     dict(id="white_scars", name="White Scars", primarch="Jaghatai Khan",
          colours=((235, 235, 230), (170, 20, 24)), glyph="white_scars",
@@ -603,7 +617,9 @@ EXTRA_LOC = {
     "goys40k_cult_devotion_tt":
         "§YDevotion§! measures how fervently [ROOT.GetNameDef] worships the God-Emperor and our "
         "leader as his chosen.\\n\\nIt grows by §Y[?goys40k_devotion_growth|1]§! every month "
-        "(§R-2§! while Stability is below 30%), and is raised by decisions and missions.\\n\\n"
+        "(§R-2§! while Stability is below 30%), and is raised by decisions and missions.\\n"
+        "§YCathedrals§!: §Y[?goys40k_cathedrals|0]§! (§G+0.05§! Devotion per month each, at most §G+1§!; "
+        "build them with the decision §YRaise a Cathedral§!).\\n\\n"
         "The §Y$goys40k_imperial_cult_modifier$§! national modifier grows with it, up to "
         "§G+15%§! Stability, §G+15%§! War Support and §G+2%§! Recruitable Population at 100.",
     "goys40k_cult_status": "[goys40k_cult_status_state]",
@@ -701,6 +717,25 @@ EXTRA_LOC = {
     "goys40k_imperium_eternal_desc":
         "From Holy Terra to the furthest frontier, all of Mankind serves the Emperor. The Imperium "
         "will endure for ten thousand years.",
+
+    # buildings of the cult
+    "goys40k_cathedral": "Cathedral of the God-Emperor",
+    "goys40k_cathedral_plural": "Cathedrals of the God-Emperor",
+    "goys40k_cathedral_desc":
+        "A towering cathedral of the Imperial Creed. Raises compliance and Stability, and every Cathedral "
+        "adds §G+0.05§! Devotion per month (at most §G+1§! from all Cathedrals). Built with the decision "
+        "§YRaise a Cathedral§!.",
+    "goys40k_imperial_palace": "The Imperial Palace",
+    "goys40k_imperial_palace_plural": "Imperial Palaces",
+    "goys40k_imperial_palace_desc":
+        "The seat of the Master of Mankind: §G+1§! daily Political Power, §G+10%§! Stability, §G+5%§! War "
+        "Support and Research Speed, and more building slots in its state.",
+    "goys40k_raise_cathedral": "Raise a Cathedral in [FROM.GetName]",
+    "goys40k_raise_cathedral_desc":
+        "Consecrate ground in [FROM.GetName] for a Cathedral of the God-Emperor. Building it takes 60 days.",
+    "goys40k_raise_cathedral_tt":
+        "In 60 days, builds a §YCathedral of the God-Emperor§! in [FROM.GetName]: §G+0.5%§! Stability, more "
+        "compliance in the state and §G+0.05§! Devotion per month",
 
     # debug mode
     "goys40k_debug_category": "Goys40K Debug",
@@ -859,6 +894,16 @@ def build_effects():
            "\t\tlimit = { has_stability < 0.3 }",
            "\t\tsubtract_from_variable = { goys40k_devotion = 2 }",
            "\t}",
+           "\t# Cathedrals: +0.05 each, at most +1",
+           "\tset_variable = { goys40k_cathedrals = 0 }",
+           "\tevery_owned_state = {",
+           "\t\tlimit = { goys40k_cathedral > 0 }",
+           "\t\tROOT = { add_to_variable = { goys40k_cathedrals = 1 } }",
+           "\t}",
+           "\tset_temp_variable = { goys40k_cathedral_devotion = goys40k_cathedrals }",
+           "\tmultiply_temp_variable = { goys40k_cathedral_devotion = 0.05 }",
+           "\tclamp_temp_variable = { var = goys40k_cathedral_devotion max = 1 }",
+           "\tadd_to_variable = { goys40k_devotion = goys40k_cathedral_devotion }",
            "\tif = {",
            "\t\tlimit = { goys40k_role_chaplain_held = yes }",
            "\t\tadd_to_variable = { goys40k_devotion = 0.25 }",
@@ -1372,7 +1417,7 @@ PANEL_Y, PANEL_H = 226, 404
 COL_X = [28, 270, 512, 754]     # left edge of each mission column
 ROW_Y = [30, 122, 214, 306]     # top of each mission row (inside the panel)
 CELL = 72                       # mission frame size; the icon button is 64x64
-ROW_H = 40                      # decision row pitch
+ROW_H = 36                      # decision row pitch
 FOOT_Y = 630                    # top of the declaration footer
 CARD_W, CARD_H = 230, 192       # Chapter cards
 CMD_W, CMD_H, CMD_ROW = 820, 630, 90   # Chapter Command window
@@ -1530,13 +1575,13 @@ def build_gui():
         i, y = d["id"], 4 + n * ROW_H
         g.icon(f"goys40k_d_{i}_row", "GFX_goys40k_cult_row_bg", 24, y)
         g.icon(f"goys40k_d_{i}_icon", f"GFX_goys40k_cult_d_{i}", 28, y + 2, pdx_tooltip=f"goys40k_d_{i}_tt")
-        g.text(f"goys40k_d_{i}_name", 70, y + 2, 380, 20, f"goys40k_d_{i}", font="hoi_18mbs",
+        g.text(f"goys40k_d_{i}_name", 66, y + 0, 380, 18, f"goys40k_d_{i}", font="hoi_18mbs",
                pdx_tooltip=f"goys40k_d_{i}_tt")
-        g.text(f"goys40k_d_{i}_info", 70, y + 20, 380, 16, f"goys40k_d_{i}_info",
+        g.text(f"goys40k_d_{i}_info", 66, y + 17, 380, 16, f"goys40k_d_{i}_info",
                pdx_tooltip=f"goys40k_d_{i}_tt")
-        g.text(f"goys40k_d_{i}_state", 470, y + 10, 370, 18, f"goys40k_d_{i}_state_text",
+        g.text(f"goys40k_d_{i}_state", 470, y + 8, 370, 18, f"goys40k_d_{i}_state_text",
                pdx_tooltip=f"goys40k_d_{i}_tt")
-        g.button(f"goys40k_d_{i}_enact", "GFX_button_123x34", WIN_W - 24 - 127, y + 2, quad=True,
+        g.button(f"goys40k_d_{i}_enact", "GFX_button_123x34", WIN_W - 24 - 127, y + 0, quad=True,
                  buttonText="goys40k_cult_enact", buttonFont="hoi_16mbs", pdx_tooltip=f"goys40k_d_{i}_tt",
                  clicksound="click_default")
     g.close()

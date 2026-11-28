@@ -356,6 +356,9 @@ scripted_gui = {
 			goys40k_d_banner_enact_click = {
 				if = { limit = { goys40k_d_banner_ready = yes } goys40k_d_banner_enact = yes }
 			}
+			goys40k_d_palace_enact_click = {
+				if = { limit = { goys40k_d_palace_ready = yes } goys40k_d_palace_enact = yes }
+			}
 		}
 
 		triggers = {
@@ -388,6 +391,9 @@ scripted_gui = {
 			}
 			goys40k_d_banner_enact_click_enabled = {
 				goys40k_d_banner_ready = yes
+			}
+			goys40k_d_palace_enact_click_enabled = {
+				goys40k_d_palace_ready = yes
 			}
 		}
 

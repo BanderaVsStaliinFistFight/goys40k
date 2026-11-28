@@ -106,6 +106,11 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
+		enable_building = {
+			building = goys40k_gene_seed_vault
+			level = 1
+		}
+
 		research_cost = 2
 		start_year = 1936
 		folder = {
@@ -629,6 +634,11 @@ technologies = {
 			reliability_factor = 0.1
 		}
 
+		enable_building = {
+			building = goys40k_bastion
+			level = 5
+		}
+
 		research_cost = 2
 		start_year = 1942
 		folder = {
@@ -1030,6 +1040,11 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
+		enable_building = {
+			building = goys40k_void_shield
+			level = 2
+		}
+
 		research_cost = 1.5
 		start_year = 1938
 		folder = {
@@ -1170,6 +1185,11 @@ technologies = {
 		path = {
 			leads_to_tech = mechanicus_reaver_titan
 			research_cost_coeff = 1
+		}
+
+		enable_building = {
+			building = goys40k_void_shield
+			level = 3
 		}
 
 		research_cost = 2.5

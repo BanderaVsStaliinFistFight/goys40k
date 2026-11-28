@@ -394,6 +394,7 @@ CULT_ART = {
     "m_d3": ("imperial_commander", C(0.1, 0.05, 0.9, 0.6)),
     "m_d4": ("golden_throne", C(0.25, 0.0, 0.75, 1.0)),
     "d_banner": ("if_banner", C(0.1, 0.0, 0.9, 0.5)),
+    "d_palace": ("imperial_palace", C(0.35, 0.15, 0.65, 0.85)),
     "idea_eternal": ("golden_throne", C(0.35, 0.1, 0.65, 0.9)),
     "fealty": ("imperial_commander", C(0.0, 0.05, 1.0, 0.7)),
     # Chapters

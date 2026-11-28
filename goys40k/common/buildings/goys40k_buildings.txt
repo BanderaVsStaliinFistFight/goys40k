@@ -1,8 +1,17 @@
-# Goys40K - special project facilities:
-#   astartes_facility       Fortress-Monastery (Adeptus Astartes)
-#   mechanicus_forge_world  Forge World (Adeptus Mechanicus: Knights and Titans)
-# Like the base game facilities each is limited to one special project
-# facility (of any kind) per state.
+# Goys40K - buildings
+#
+# Special project facilities (one special project facility of any kind per
+# state, like the base game ones):
+#   astartes_facility        Fortress-Monastery (Adeptus Astartes)
+#   mechanicus_forge_world   Forge World (Adeptus Mechanicus: Knights and Titans)
+#
+# Other buildings (their construction-menu icons reuse base game icon frames:
+# custom ones would need a modified copy of the game's building icon strip):
+#   goys40k_cathedral        Cathedral of the God-Emperor (decision "Raise a Cathedral")
+#   goys40k_gene_seed_vault  Gene-Seed Vault: +6 special forces (Space Marine) battalions
+#   goys40k_bastion          Bastion-Fortress: a stronger bunker
+#   goys40k_void_shield      Void Shield Generator: triple-strength anti-air
+#   goys40k_imperial_palace  The Imperial Palace (Imperial Cult decision, capital)
 
 buildings = {
 	astartes_facility = {
@@ -60,6 +69,112 @@ buildings = {
 			province_max = 1
 			state_max = 1
 			group_by = special_project_facility
+		}
+	}
+
+	# Built only by the decision "Raise a Cathedral" (Imperial Cult category);
+	# every Cathedral also adds Devotion each month (goys40k_cult_monthly).
+	goys40k_cathedral = {
+		base_cost = 4000
+		icon_frame = 22 # landmark icon
+		value = 1
+		is_buildable = no
+		only_display_if_exists = yes
+		show_on_map = 0
+		damage_factor = 0.5
+		show_modifier = yes
+		level_cap = {
+			state_max = 1
+		}
+		state_modifiers = {
+			compliance_growth = 0.05
+			resistance_target = -0.10
+		}
+		country_modifiers = {
+			modifiers = {
+				stability_factor = 0.005
+			}
+		}
+	}
+
+	# Space Marine infantry battalions are special forces: each vault raises
+	# the special forces cap by six battalions.
+	goys40k_gene_seed_vault = {
+		base_cost = 6000
+		icon_frame = 19 # special project facility icon
+		value = 1
+		show_on_map = 0
+		damage_factor = 0.5
+		disabled_in_dmz = yes
+		show_modifier = yes
+		infrastructure_construction_effect = yes
+		level_cap = {
+			state_max = 1
+		}
+		country_modifiers = {
+			modifiers = {
+				special_forces_cap_flat = 6
+			}
+		}
+	}
+
+	# Worth two levels of bunker per level.
+	goys40k_bastion = {
+		base_cost = 1500
+		per_level_extra_cost = 1500
+		icon_frame = 7 # bunker icon
+		land_fort = 2
+		value = 1
+		show_on_map = 0
+		disabled_in_dmz = yes
+		infrastructure_construction_effect = yes
+		level_cap = {
+			province_max = 5
+		}
+	}
+
+	# Three times the air defence of the base game anti-air building, and it
+	# can't be damaged by bombing.
+	goys40k_void_shield = {
+		base_cost = 6000
+		icon_frame = 9 # anti-air icon
+		anti_air = yes
+		air_defence = 3
+		damage_factor = 0
+		value = 1
+		show_on_map = 0
+		disabled_in_dmz = yes
+		infrastructure_construction_effect = yes
+		level_cap = {
+			state_max = 3
+		}
+	}
+
+	# Built only by the Imperial Cult decision "Raise the Imperial Palace", in
+	# the capital of the Imperium of Mankind.
+	goys40k_imperial_palace = {
+		base_cost = 20000
+		icon_frame = 22 # landmark icon
+		value = 5
+		is_buildable = no
+		only_display_if_exists = yes
+		show_on_map = 0
+		damage_factor = 0
+		show_modifier = yes
+		level_cap = {
+			state_max = 1
+		}
+		state_modifiers = {
+			local_building_slots_factor = 0.25
+			compliance_growth = 0.10
+		}
+		country_modifiers = {
+			modifiers = {
+				political_power_gain = 1
+				stability_factor = 0.10
+				war_support_factor = 0.05
+				research_speed_factor = 0.05
+			}
 		}
 	}
 }

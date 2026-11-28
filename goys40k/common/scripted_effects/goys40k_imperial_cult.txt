@@ -25,6 +25,16 @@ goys40k_cult_monthly = {
 		limit = { has_stability < 0.3 }
 		subtract_from_variable = { goys40k_devotion = 2 }
 	}
+	# Cathedrals: +0.05 each, at most +1
+	set_variable = { goys40k_cathedrals = 0 }
+	every_owned_state = {
+		limit = { goys40k_cathedral > 0 }
+		ROOT = { add_to_variable = { goys40k_cathedrals = 1 } }
+	}
+	set_temp_variable = { goys40k_cathedral_devotion = goys40k_cathedrals }
+	multiply_temp_variable = { goys40k_cathedral_devotion = 0.05 }
+	clamp_temp_variable = { var = goys40k_cathedral_devotion max = 1 }
+	add_to_variable = { goys40k_devotion = goys40k_cathedral_devotion }
 	if = {
 		limit = { goys40k_role_chaplain_held = yes }
 		add_to_variable = { goys40k_devotion = 0.25 }
@@ -263,6 +273,15 @@ goys40k_d_purge_enact = {
 goys40k_d_banner_enact = {
 	add_political_power = -50
 	create_faction = GOYS40K_IMPERIUM_FACTION
+	goys40k_cult_refresh = yes
+}
+
+# Decision: Raise the Imperial Palace
+goys40k_d_palace_enact = {
+	add_political_power = -200
+	set_country_flag = goys40k_d_palace_taken
+	capital_scope = { add_building_construction = { type = goys40k_imperial_palace level = 1 instant_build = yes } }
+	add_to_variable = { goys40k_devotion_growth = 1 }
 	goys40k_cult_refresh = yes
 }
 
