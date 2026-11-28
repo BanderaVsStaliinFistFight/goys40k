@@ -21,7 +21,7 @@
 				name = "techtree_stripes"
 				position = { x= 0 y= 0 }
 				size = {
-					width = 1300 height = 820
+					width = 1900 height = 820
 					min = { width = 100%% height = 100%% }
 				}
 				clipping = no
@@ -34,7 +34,7 @@
 				iconType = {
 					name = "astartes_techtree_watermark"
 					spriteType = "GFX_astartes_techtree_watermark"
-					position = { x=402 y=264 }
+					position = { x=690 y=264 }
 					alwaystransparent = yes
 				}
 
@@ -97,6 +97,43 @@
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
 					text = "ASTARTES_TITLE_SUPPORT"
+					maxWidth = 204
+					maxHeight = 32
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+
+				instantTextBoxType = {
+					name = "astartes_subtitle_dreadnoughts"
+					position = { x = 1200 y = 62 }
+					textureFile = ""
+					font = "hoi_33"
+					borderSize = {x = 0 y = 4}
+					text = "ASTARTES_TITLE_DREADNOUGHTS"
+					maxWidth = 204
+					maxHeight = 32
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "astartes_subtitle_vehicles"
+					position = { x = 1410 y = 62 }
+					textureFile = ""
+					font = "hoi_33"
+					borderSize = {x = 0 y = 4}
+					text = "ASTARTES_TITLE_VEHICLES"
+					maxWidth = 204
+					maxHeight = 32
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "astartes_subtitle_bikes"
+					position = { x = 1620 y = 62 }
+					textureFile = ""
+					font = "hoi_33"
+					borderSize = {x = 0 y = 4}
+					text = "ASTARTES_TITLE_BIKES"
 					maxWidth = 204
 					maxHeight = 32
 					format = left

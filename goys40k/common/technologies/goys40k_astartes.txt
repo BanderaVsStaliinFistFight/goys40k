@@ -10,6 +10,7 @@
 # Grid layout (x = column, y = row; 1 unit = 70px):
 #   x=0  Power armour            x=3  Ranged weapons     x=6  Close combat
 #   x=9  Chapter organisation    x=12 Scouts & support
+#   x=15 Dreadnoughts            x=18 Armoured vehicles  x=21 Bikes
 #   y=0 1936, y=2 1938, y=4 1940, y=6 1942, y=8 1944
 ###############################################################################
 
@@ -26,6 +27,9 @@ technologies = {
 	@astartes_col_melee = 6
 	@astartes_col_chapter = 9
 	@astartes_col_support = 12
+	@astartes_col_dreadnought = 15
+	@astartes_col_vehicles = 18
+	@astartes_col_bikes = 21
 
 	###########################################################################
 	# ROOT
@@ -76,6 +80,18 @@ technologies = {
 		}
 		path = {
 			leads_to_tech = astartes_scout_company
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = astartes_dreadnoughts
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = astartes_rhino_chassis
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = astartes_bike_squadrons
 			research_cost_coeff = 1
 		}
 
@@ -581,6 +597,337 @@ technologies = {
 		folder = {
 			name = astartes_folder
 			position = { x = @astartes_col_support y = @astartes_1942 }
+		}
+
+		categories = {
+			cat_astartes
+		}
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	###########################################################################
+	# DREADNOUGHTS
+	###########################################################################
+
+	astartes_dreadnoughts = {
+		enable_subunits = {
+			astartes_dreadnought_battalion
+		}
+		enable_equipments = {
+			astartes_dreadnought_1
+		}
+		enable_equipment_modules = {
+			astartes_dread_assault_cannon
+			astartes_dread_ccw_storm_bolter
+			astartes_dread_adamantium_plating
+			astartes_dread_pilot_battle_brother
+			astartes_dread_smoke_launchers
+			astartes_dread_searchlight
+		}
+
+		path = {
+			leads_to_tech = astartes_dreadnought_armoury
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.75
+		start_year = 1938
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_dreadnought y = @astartes_1938 }
+		}
+
+		categories = {
+			cat_astartes
+		}
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	astartes_dreadnought_armoury = {
+		enable_equipment_modules = {
+			astartes_dread_twin_lascannon
+			astartes_dread_multi_melta
+			astartes_dread_missile_launcher
+			astartes_dread_ccw_heavy_flamer
+			astartes_dread_hunter_killer_missile
+			astartes_dread_pilot_venerable
+			astartes_dread_machine_spirit
+		}
+
+		path = {
+			leads_to_tech = astartes_ironclad_dreadnought
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.75
+		start_year = 1940
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_dreadnought y = @astartes_1940 }
+		}
+
+		categories = {
+			cat_astartes
+		}
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	astartes_ironclad_dreadnought = {
+		enable_equipments = {
+			astartes_dreadnought_2
+		}
+		enable_equipment_modules = {
+			astartes_dread_ironclad_plating
+			astartes_dread_seismic_hammer
+			astartes_dread_chainfist
+			astartes_dread_heavy_plasma_cannon
+			astartes_dread_ironclad_assault_launchers
+			astartes_dread_extra_armour
+		}
+
+		astartes_dreadnought_battalion = {
+			max_organisation = 5
+		}
+
+		path = {
+			leads_to_tech = astartes_redemptor_dreadnought
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 1942
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_dreadnought y = @astartes_1942 }
+		}
+
+		categories = {
+			cat_astartes
+		}
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	astartes_redemptor_dreadnought = {
+		enable_equipments = {
+			astartes_dreadnought_3
+		}
+		enable_equipment_modules = {
+			astartes_dread_macro_plasma_incinerator
+			astartes_dread_heavy_onslaught_gatling
+			astartes_dread_redemptor_fist
+		}
+
+		research_cost = 2.5
+		start_year = 1944
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_dreadnought y = @astartes_1944 }
+		}
+
+		categories = {
+			cat_astartes
+		}
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	###########################################################################
+	# ARMOURED VEHICLES
+	###########################################################################
+
+	astartes_rhino_chassis = {
+		enable_subunits = {
+			space_marine_mechanized
+		}
+		enable_equipments = {
+			astartes_rhino_1
+		}
+
+		path = {
+			leads_to_tech = astartes_razorback
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1938
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_vehicles y = @astartes_1938 }
+		}
+
+		categories = {
+			cat_astartes
+		}
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	astartes_razorback = {
+		enable_equipments = {
+			astartes_rhino_2
+		}
+
+		path = {
+			leads_to_tech = astartes_land_raider_pattern
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.75
+		start_year = 1940
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_vehicles y = @astartes_1940 }
+		}
+
+		categories = {
+			cat_astartes
+		}
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	astartes_land_raider_pattern = {
+		enable_subunits = {
+			astartes_land_raider_battalion
+		}
+		enable_equipments = {
+			astartes_land_raider_1
+		}
+
+		path = {
+			leads_to_tech = astartes_land_raider_crusader
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.25
+		start_year = 1942
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_vehicles y = @astartes_1942 }
+		}
+
+		categories = {
+			cat_astartes
+		}
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	astartes_land_raider_crusader = {
+		enable_equipments = {
+			astartes_land_raider_2
+		}
+
+		research_cost = 2.5
+		start_year = 1944
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_vehicles y = @astartes_1944 }
+		}
+
+		categories = {
+			cat_astartes
+		}
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	###########################################################################
+	# BIKES
+	###########################################################################
+
+	astartes_bike_squadrons = {
+		enable_subunits = {
+			space_marine_bikers
+		}
+		enable_equipments = {
+			astartes_bike_1
+		}
+
+		path = {
+			leads_to_tech = astartes_attack_bikes
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1938
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_bikes y = @astartes_1938 }
+		}
+
+		categories = {
+			cat_astartes
+		}
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	astartes_attack_bikes = {
+		enable_equipments = {
+			astartes_bike_2
+		}
+
+		path = {
+			leads_to_tech = astartes_outriders
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.75
+		start_year = 1940
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_bikes y = @astartes_1940 }
+		}
+
+		categories = {
+			cat_astartes
+		}
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	astartes_outriders = {
+		enable_equipments = {
+			astartes_bike_3
+		}
+
+		space_marine_bikers = {
+			breakthrough = 0.05
+			max_organisation = 5
+		}
+
+		research_cost = 2.25
+		start_year = 1944
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_bikes y = @astartes_1944 }
 		}
 
 		categories = {

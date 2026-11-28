@@ -1,0 +1,163 @@
+###############################################################################
+# Goys40K - Astartes Dreadnought
+#
+# A designable walker for the equipment designer: two arm weapons, plating,
+# the entombed pilot, a carapace mount and two auxiliary systems.  Used by
+# the Dreadnought battalion (12 Dreadnoughts).
+#
+# Slot order = designer layout: 0-1 top row left, 2-4 bottom row, 5-6 top
+# row right.
+###############################################################################
+
+equipments = {
+
+	astartes_dreadnought = {
+		year = 1938
+
+		is_archetype = yes
+		is_buildable = no
+		picture = archetype_astartes_dreadnought
+
+		type = armor
+		group_by = archetype
+		interface_category = interface_category_armor
+		priority = 1500
+
+		module_slots = {
+			astartes_dread_left_arm_slot = {
+				required = yes
+				allowed_module_categories = {
+					astartes_dread_ranged_arm
+				}
+			}
+			astartes_dread_right_arm_slot = {
+				required = yes
+				allowed_module_categories = {
+					astartes_dread_melee_arm
+					astartes_dread_ranged_arm
+				}
+			}
+			astartes_dread_plating_slot = {
+				required = yes
+				allowed_module_categories = {
+					astartes_dread_plating
+				}
+			}
+			astartes_dread_pilot_slot = {
+				required = yes
+				allowed_module_categories = {
+					astartes_dread_pilot
+				}
+			}
+			astartes_dread_carapace_slot = {
+				required = no
+				allowed_module_categories = {
+					astartes_dread_carapace
+				}
+			}
+			astartes_dread_system_slot_1 = {
+				required = no
+				allowed_module_categories = {
+					astartes_dread_systems
+				}
+			}
+			astartes_dread_system_slot_2 = {
+				required = no
+				allowed_module_categories = {
+					astartes_dread_systems
+				}
+			}
+		}
+
+		module_count_limit = {
+			module = astartes_dread_smoke_launchers
+			count < 2
+		}
+		module_count_limit = {
+			module = astartes_dread_searchlight
+			count < 2
+		}
+		module_count_limit = {
+			module = astartes_dread_extra_armour
+			count < 2
+		}
+		module_count_limit = {
+			module = astartes_dread_machine_spirit
+			count < 2
+		}
+
+		default_modules = {
+			astartes_dread_left_arm_slot = astartes_dread_assault_cannon
+			astartes_dread_right_arm_slot = astartes_dread_ccw_storm_bolter
+			astartes_dread_plating_slot = astartes_dread_adamantium_plating
+			astartes_dread_pilot_slot = astartes_dread_pilot_battle_brother
+			astartes_dread_carapace_slot = empty
+			astartes_dread_system_slot_1 = empty
+			astartes_dread_system_slot_2 = empty
+		}
+
+		reliability = 0.8
+		maximum_speed = 4
+		defense = 15
+		breakthrough = 15
+		hardness = 0.9
+		armor_value = 50
+		soft_attack = 0
+		hard_attack = 0
+		ap_attack = 0
+		air_attack = 0
+		fuel_consumption = 0.5
+
+		lend_lease_cost = 10
+		build_cost_ic = 6
+		resources = {
+			steel = 2
+			chromium = 1
+		}
+	}
+
+	# Mk V Castraferrum pattern
+	astartes_dreadnought_1 = {
+		abbreviation = "dr1"
+		year = 1938
+		archetype = astartes_dreadnought
+		priority = 1500
+		visual_level = 0
+		module_slots = inherit
+	}
+
+	# Ironclad pattern - heavier armour, slower
+	astartes_dreadnought_2 = {
+		abbreviation = "dr2"
+		year = 1942
+		archetype = astartes_dreadnought
+		parent = astartes_dreadnought_1
+		priority = 1500
+		visual_level = 1
+		module_slots = inherit
+
+		maximum_speed = 3.5
+		defense = 20
+		breakthrough = 20
+		armor_value = 70
+		build_cost_ic = 7.5
+	}
+
+	# Redemptor pattern (Primaris)
+	astartes_dreadnought_3 = {
+		abbreviation = "dr3"
+		year = 1944
+		archetype = astartes_dreadnought
+		parent = astartes_dreadnought_2
+		priority = 1500
+		visual_level = 2
+		module_slots = inherit
+
+		reliability = 0.85
+		maximum_speed = 5
+		defense = 25
+		breakthrough = 30
+		armor_value = 75
+		build_cost_ic = 9
+	}
+}

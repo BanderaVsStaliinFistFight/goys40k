@@ -2,6 +2,116 @@
 
 spriteTypes = {
 	spriteType = {
+		name = "GFX_EMI_astartes_dread_assault_cannon"
+		textureFile = "gfx/interface/goys40k/modules/astartes_dread_assault_cannon.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_EMI_astartes_dread_twin_lascannon"
+		textureFile = "gfx/interface/goys40k/modules/astartes_dread_twin_lascannon.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_EMI_astartes_dread_multi_melta"
+		textureFile = "gfx/interface/goys40k/modules/astartes_dread_multi_melta.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_EMI_astartes_dread_missile_launcher"
+		textureFile = "gfx/interface/goys40k/modules/astartes_dread_missile_launcher.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_EMI_astartes_dread_heavy_plasma_cannon"
+		textureFile = "gfx/interface/goys40k/modules/astartes_dread_heavy_plasma_cannon.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_EMI_astartes_dread_macro_plasma_incinerator"
+		textureFile = "gfx/interface/goys40k/modules/astartes_dread_macro_plasma_incinerator.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_EMI_astartes_dread_heavy_onslaught_gatling"
+		textureFile = "gfx/interface/goys40k/modules/astartes_dread_heavy_onslaught_gatling.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_EMI_astartes_dread_ccw_storm_bolter"
+		textureFile = "gfx/interface/goys40k/modules/astartes_dread_ccw_storm_bolter.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_EMI_astartes_dread_ccw_heavy_flamer"
+		textureFile = "gfx/interface/goys40k/modules/astartes_dread_ccw_heavy_flamer.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_EMI_astartes_dread_seismic_hammer"
+		textureFile = "gfx/interface/goys40k/modules/astartes_dread_seismic_hammer.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_EMI_astartes_dread_chainfist"
+		textureFile = "gfx/interface/goys40k/modules/astartes_dread_chainfist.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_EMI_astartes_dread_redemptor_fist"
+		textureFile = "gfx/interface/goys40k/modules/astartes_dread_redemptor_fist.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_EMI_astartes_dread_adamantium_plating"
+		textureFile = "gfx/interface/goys40k/modules/astartes_dread_adamantium_plating.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_EMI_astartes_dread_ironclad_plating"
+		textureFile = "gfx/interface/goys40k/modules/astartes_dread_ironclad_plating.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_EMI_astartes_dread_pilot_battle_brother"
+		textureFile = "gfx/interface/goys40k/modules/astartes_dread_pilot_battle_brother.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_EMI_astartes_dread_pilot_venerable"
+		textureFile = "gfx/interface/goys40k/modules/astartes_dread_pilot_venerable.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_EMI_astartes_dread_hunter_killer_missile"
+		textureFile = "gfx/interface/goys40k/modules/astartes_dread_hunter_killer_missile.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_EMI_astartes_dread_ironclad_assault_launchers"
+		textureFile = "gfx/interface/goys40k/modules/astartes_dread_ironclad_assault_launchers.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_EMI_astartes_dread_smoke_launchers"
+		textureFile = "gfx/interface/goys40k/modules/astartes_dread_smoke_launchers.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_EMI_astartes_dread_searchlight"
+		textureFile = "gfx/interface/goys40k/modules/astartes_dread_searchlight.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_EMI_astartes_dread_extra_armour"
+		textureFile = "gfx/interface/goys40k/modules/astartes_dread_extra_armour.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_EMI_astartes_dread_machine_spirit"
+		textureFile = "gfx/interface/goys40k/modules/astartes_dread_machine_spirit.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
 		name = "GFX_EMI_astartes_boltgun"
 		textureFile = "gfx/interface/goys40k/modules/astartes_boltgun.dds"
 		legacy_lazy_load = no
@@ -312,6 +422,61 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	spriteType = {
+		name = "GFX_astartes_dreadnoughts_medium"
+		textureFile = "gfx/interface/goys40k/technologies/astartes_dreadnoughts.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_armoury_medium"
+		textureFile = "gfx/interface/goys40k/technologies/astartes_dreadnought_armoury.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_ironclad_dreadnought_medium"
+		textureFile = "gfx/interface/goys40k/technologies/astartes_ironclad_dreadnought.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_redemptor_dreadnought_medium"
+		textureFile = "gfx/interface/goys40k/technologies/astartes_redemptor_dreadnought.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_rhino_chassis_medium"
+		textureFile = "gfx/interface/goys40k/technologies/astartes_rhino_chassis.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_razorback_medium"
+		textureFile = "gfx/interface/goys40k/technologies/astartes_razorback.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_land_raider_pattern_medium"
+		textureFile = "gfx/interface/goys40k/technologies/astartes_land_raider_pattern.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_land_raider_crusader_medium"
+		textureFile = "gfx/interface/goys40k/technologies/astartes_land_raider_crusader.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_bike_squadrons_medium"
+		textureFile = "gfx/interface/goys40k/technologies/astartes_bike_squadrons.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_attack_bikes_medium"
+		textureFile = "gfx/interface/goys40k/technologies/astartes_attack_bikes.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_outriders_medium"
+		textureFile = "gfx/interface/goys40k/technologies/astartes_outriders.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
 		name = "GFX_archetype_astartes_wargear_medium"
 		textureFile = "gfx/interface/goys40k/equipment/archetype_astartes_wargear.dds"
 		legacy_lazy_load = no
@@ -329,6 +494,136 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_astartes_wargear_3_medium"
 		textureFile = "gfx/interface/goys40k/equipment/astartes_wargear_3.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_archetype_astartes_dreadnought_medium"
+		textureFile = "gfx/interface/goys40k/equipment/archetype_astartes_dreadnought.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_1_medium"
+		textureFile = "gfx/interface/goys40k/equipment/astartes_dreadnought_1.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_2_medium"
+		textureFile = "gfx/interface/goys40k/equipment/astartes_dreadnought_2.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_3_medium"
+		textureFile = "gfx/interface/goys40k/equipment/astartes_dreadnought_3.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_archetype_astartes_rhino_medium"
+		textureFile = "gfx/interface/goys40k/equipment/archetype_astartes_rhino.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_rhino_1_medium"
+		textureFile = "gfx/interface/goys40k/equipment/astartes_rhino_1.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_rhino_2_medium"
+		textureFile = "gfx/interface/goys40k/equipment/astartes_rhino_2.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_archetype_astartes_land_raider_medium"
+		textureFile = "gfx/interface/goys40k/equipment/archetype_astartes_land_raider.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_land_raider_1_medium"
+		textureFile = "gfx/interface/goys40k/equipment/astartes_land_raider_1.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_land_raider_2_medium"
+		textureFile = "gfx/interface/goys40k/equipment/astartes_land_raider_2.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_archetype_astartes_bike_medium"
+		textureFile = "gfx/interface/goys40k/equipment/archetype_astartes_bike.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_bike_1_medium"
+		textureFile = "gfx/interface/goys40k/equipment/astartes_bike_1.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_bike_2_medium"
+		textureFile = "gfx/interface/goys40k/equipment/astartes_bike_2.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_bike_3_medium"
+		textureFile = "gfx/interface/goys40k/equipment/astartes_bike_3.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_unit_space_marine_icon_medium"
+		textureFile = "gfx/interface/goys40k/units/space_marine.dds"
+		noOfFrames = 2
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_unit_space_marine_icon_medium_white"
+		textureFile = "gfx/interface/goys40k/units/space_marine_small.dds"
+		noOfFrames = 2
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_unit_space_marine_mechanized_icon_medium"
+		textureFile = "gfx/interface/goys40k/units/space_marine_mechanized.dds"
+		noOfFrames = 2
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_unit_space_marine_mechanized_icon_medium_white"
+		textureFile = "gfx/interface/goys40k/units/space_marine_mechanized_small.dds"
+		noOfFrames = 2
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_unit_space_marine_bikers_icon_medium"
+		textureFile = "gfx/interface/goys40k/units/space_marine_bikers.dds"
+		noOfFrames = 2
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_unit_space_marine_bikers_icon_medium_white"
+		textureFile = "gfx/interface/goys40k/units/space_marine_bikers_small.dds"
+		noOfFrames = 2
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_unit_astartes_dreadnought_battalion_icon_medium"
+		textureFile = "gfx/interface/goys40k/units/astartes_dreadnought_battalion.dds"
+		noOfFrames = 2
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_unit_astartes_dreadnought_battalion_icon_medium_white"
+		textureFile = "gfx/interface/goys40k/units/astartes_dreadnought_battalion_small.dds"
+		noOfFrames = 2
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_unit_astartes_land_raider_battalion_icon_medium"
+		textureFile = "gfx/interface/goys40k/units/astartes_land_raider_battalion.dds"
+		noOfFrames = 2
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_unit_astartes_land_raider_battalion_icon_medium_white"
+		textureFile = "gfx/interface/goys40k/units/astartes_land_raider_battalion_small.dds"
+		noOfFrames = 2
 		legacy_lazy_load = no
 	}
 	spriteType = {
@@ -502,8 +797,150 @@ spriteTypes = {
 		textureFile = "gfx/interface/goys40k/designer/icon_shield_icon.dds"
 		legacy_lazy_load = no
 	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_ld_base"
+		textureFile = "gfx/interface/goys40k/designer_dreadnought/astartes_dreadnought_ld_base.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_ld_astartes_dread_assault_cannon_158x112"
+		textureFile = "gfx/interface/goys40k/designer_dreadnought/astartes_dreadnought_ld_astartes_dread_assault_cannon_158x112.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_ld_astartes_dread_heavy_onslaught_gatling_158x112"
+		textureFile = "gfx/interface/goys40k/designer_dreadnought/astartes_dreadnought_ld_astartes_dread_heavy_onslaught_gatling_158x112.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_ld_astartes_dread_heavy_plasma_cannon_158x112"
+		textureFile = "gfx/interface/goys40k/designer_dreadnought/astartes_dreadnought_ld_astartes_dread_heavy_plasma_cannon_158x112.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_ld_astartes_dread_macro_plasma_incinerator_158x112"
+		textureFile = "gfx/interface/goys40k/designer_dreadnought/astartes_dreadnought_ld_astartes_dread_macro_plasma_incinerator_158x112.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_ld_astartes_dread_missile_launcher_158x112"
+		textureFile = "gfx/interface/goys40k/designer_dreadnought/astartes_dreadnought_ld_astartes_dread_missile_launcher_158x112.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_ld_astartes_dread_multi_melta_158x112"
+		textureFile = "gfx/interface/goys40k/designer_dreadnought/astartes_dreadnought_ld_astartes_dread_multi_melta_158x112.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_ld_astartes_dread_twin_lascannon_158x112"
+		textureFile = "gfx/interface/goys40k/designer_dreadnought/astartes_dreadnought_ld_astartes_dread_twin_lascannon_158x112.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_ld_hl_171x125"
+		textureFile = "gfx/interface/goys40k/designer_dreadnought/astartes_dreadnought_ld_hl_171x125.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_ld_astartes_dread_ccw_heavy_flamer_158x112"
+		textureFile = "gfx/interface/goys40k/designer_dreadnought/astartes_dreadnought_ld_astartes_dread_ccw_heavy_flamer_158x112.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_ld_astartes_dread_ccw_storm_bolter_158x112"
+		textureFile = "gfx/interface/goys40k/designer_dreadnought/astartes_dreadnought_ld_astartes_dread_ccw_storm_bolter_158x112.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_ld_astartes_dread_chainfist_158x112"
+		textureFile = "gfx/interface/goys40k/designer_dreadnought/astartes_dreadnought_ld_astartes_dread_chainfist_158x112.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_ld_astartes_dread_redemptor_fist_158x112"
+		textureFile = "gfx/interface/goys40k/designer_dreadnought/astartes_dreadnought_ld_astartes_dread_redemptor_fist_158x112.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_ld_astartes_dread_seismic_hammer_158x112"
+		textureFile = "gfx/interface/goys40k/designer_dreadnought/astartes_dreadnought_ld_astartes_dread_seismic_hammer_158x112.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_ld_astartes_dread_adamantium_plating_158x52"
+		textureFile = "gfx/interface/goys40k/designer_dreadnought/astartes_dreadnought_ld_astartes_dread_adamantium_plating_158x52.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_ld_astartes_dread_ironclad_plating_158x52"
+		textureFile = "gfx/interface/goys40k/designer_dreadnought/astartes_dreadnought_ld_astartes_dread_ironclad_plating_158x52.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_ld_hl_171x65"
+		textureFile = "gfx/interface/goys40k/designer_dreadnought/astartes_dreadnought_ld_hl_171x65.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_ld_astartes_dread_pilot_battle_brother_158x52"
+		textureFile = "gfx/interface/goys40k/designer_dreadnought/astartes_dreadnought_ld_astartes_dread_pilot_battle_brother_158x52.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_ld_astartes_dread_pilot_venerable_158x52"
+		textureFile = "gfx/interface/goys40k/designer_dreadnought/astartes_dreadnought_ld_astartes_dread_pilot_venerable_158x52.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_ld_astartes_dread_hunter_killer_missile_158x52"
+		textureFile = "gfx/interface/goys40k/designer_dreadnought/astartes_dreadnought_ld_astartes_dread_hunter_killer_missile_158x52.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_ld_astartes_dread_ironclad_assault_launchers_158x52"
+		textureFile = "gfx/interface/goys40k/designer_dreadnought/astartes_dreadnought_ld_astartes_dread_ironclad_assault_launchers_158x52.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_ld_astartes_dread_extra_armour_74x48"
+		textureFile = "gfx/interface/goys40k/designer_dreadnought/astartes_dreadnought_ld_astartes_dread_extra_armour_74x48.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_ld_astartes_dread_machine_spirit_74x48"
+		textureFile = "gfx/interface/goys40k/designer_dreadnought/astartes_dreadnought_ld_astartes_dread_machine_spirit_74x48.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_ld_astartes_dread_searchlight_74x48"
+		textureFile = "gfx/interface/goys40k/designer_dreadnought/astartes_dreadnought_ld_astartes_dread_searchlight_74x48.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_ld_astartes_dread_smoke_launchers_74x48"
+		textureFile = "gfx/interface/goys40k/designer_dreadnought/astartes_dreadnought_ld_astartes_dread_smoke_launchers_74x48.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_ld_hl_87x61"
+		textureFile = "gfx/interface/goys40k/designer_dreadnought/astartes_dreadnought_ld_hl_87x61.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_1_ld_chassis"
+		textureFile = "gfx/interface/goys40k/designer_dreadnought/astartes_dreadnought_1_ld_chassis.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_2_ld_chassis"
+		textureFile = "gfx/interface/goys40k/designer_dreadnought/astartes_dreadnought_2_ld_chassis.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_astartes_dreadnought_3_ld_chassis"
+		textureFile = "gfx/interface/goys40k/designer_dreadnought/astartes_dreadnought_3_ld_chassis.dds"
+		legacy_lazy_load = no
+	}
 
-	### Sub-unit icons (base game textures)
-	spriteType = { name = "GFX_unit_space_marine_icon_medium" textureFile = "gfx/interface/counters/divisions_large/unit_paratroop_icon.dds" noOfFrames = 2 }
-	spriteType = { name = "GFX_unit_space_marine_icon_medium_white" textureFile = "gfx/interface/counters/divisions_small/onmap_unit_paratroop_icon.dds" noOfFrames = 2 }
 }

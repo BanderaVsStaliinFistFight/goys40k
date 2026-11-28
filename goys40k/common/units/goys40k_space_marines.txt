@@ -80,4 +80,289 @@ sub_units = {
 			astartes_wargear = 100
 		}
 	}
+
+	###########################################################################
+	# Rhino-borne Space Marines (mechanized)
+	###########################################################################
+	space_marine_mechanized = {
+		abbreviation = "ASR"
+		sprite = mechanized
+		map_icon_category = infantry
+
+		priority = 660
+		ai_priority = 50
+		active = no
+
+		type = {
+			mechanized
+		}
+
+		group = mobile
+
+		categories = {
+			category_front_line
+			category_all_infantry
+			category_army
+			category_vehicle_infantry
+			category_mobile_and_mobile_combat_sup
+		}
+
+		combat_width = 2
+
+		max_strength = 42
+		max_organisation = 80
+		default_morale = 0.5
+		manpower = 100
+
+		training_time = 200
+		suppression = 2.5
+		weight = 1
+		supply_consumption = 0.18
+
+		essential = {
+			astartes_wargear
+			astartes_rhino
+		}
+		transport = astartes_rhino
+
+		need = {
+			astartes_wargear = 100
+			astartes_rhino = 10
+		}
+
+		forest = {
+			attack = -0.05
+		}
+		jungle = {
+			attack = -0.1
+		}
+		marsh = {
+			attack = -0.05
+		}
+		urban = {
+			attack = 0.05
+		}
+		river = {
+			attack = -0.1
+			movement = -0.1
+		}
+		amphibious = {
+			attack = -0.2
+		}
+	}
+
+	###########################################################################
+	# Space Marine Bike Squadron (motorized)
+	###########################################################################
+	space_marine_bikers = {
+		abbreviation = "ASB"
+		sprite = motorized
+		map_icon_category = infantry
+
+		priority = 655
+		ai_priority = 50
+		active = no
+
+		type = {
+			motorized
+		}
+
+		group = mobile
+
+		categories = {
+			category_front_line
+			category_all_infantry
+			category_army
+			category_vehicle_infantry
+			category_mobile_and_mobile_combat_sup
+		}
+
+		combat_width = 2
+
+		max_strength = 30
+		max_organisation = 70
+		default_morale = 0.5
+		manpower = 60
+
+		training_time = 200
+		suppression = 3
+		weight = 0.8
+		supply_consumption = 0.14
+
+		breakthrough = 0.1
+
+		transport = astartes_bike
+
+		need = {
+			astartes_wargear = 60
+			astartes_bike = 60
+		}
+
+		forest = {
+			attack = -0.1
+			movement = -0.3
+		}
+		jungle = {
+			attack = -0.15
+			movement = -0.4
+		}
+		marsh = {
+			attack = -0.1
+			movement = -0.3
+		}
+		mountain = {
+			movement = -0.2
+		}
+		river = {
+			attack = -0.1
+			movement = -0.1
+		}
+		amphibious = {
+			attack = -0.2
+		}
+	}
+
+	###########################################################################
+	# Dreadnought battalion (12 Dreadnoughts)
+	###########################################################################
+	astartes_dreadnought_battalion = {
+		abbreviation = "DRD"
+		sprite = "medium_armor"
+		map_icon_category = armored
+
+		priority = 2400
+		ai_priority = 50
+		active = no
+
+		type = {
+			armor
+		}
+
+		group = armor
+
+		categories = {
+			category_tanks
+			category_front_line
+			category_all_armor
+			category_army
+		}
+
+		combat_width = 2
+
+		max_strength = 4
+		max_organisation = 25
+		default_morale = 0.5
+		manpower = 40
+
+		training_time = 180
+		suppression = 2
+		weight = 1.2
+		supply_consumption = 0.25
+
+		need = {
+			astartes_dreadnought = 12
+		}
+
+		# Walkers cope with rough ground better than tanks.
+		forest = {
+			attack = -0.1
+		}
+		mountain = {
+			attack = -0.1
+		}
+		jungle = {
+			attack = -0.2
+			movement = -0.2
+		}
+		marsh = {
+			attack = -0.2
+			movement = -0.2
+		}
+		river = {
+			attack = -0.2
+			movement = -0.2
+		}
+		amphibious = {
+			attack = -0.5
+		}
+		fort = {
+			attack = 0.1
+		}
+	}
+
+	###########################################################################
+	# Land Raider battalion (20 Land Raiders)
+	###########################################################################
+	astartes_land_raider_battalion = {
+		abbreviation = "ALR"
+		sprite = heavy_armor
+		map_icon_category = armored
+
+		priority = 2510
+		ai_priority = 50
+		active = no
+
+		type = {
+			armor
+		}
+
+		group = armor
+
+		categories = {
+			category_tanks
+			category_front_line
+			category_all_armor
+			category_army
+		}
+
+		combat_width = 2
+
+		max_strength = 3
+		max_organisation = 15
+		default_morale = 0.5
+		manpower = 100
+
+		training_time = 180
+		suppression = 2.5
+		weight = 1.5
+		supply_consumption = 0.35
+
+		breakthrough = 0.15
+
+		need = {
+			astartes_land_raider = 20
+		}
+
+		forest = {
+			attack = -0.3
+			movement = -0.3
+		}
+		hills = {
+			attack = -0.15
+		}
+		mountain = {
+			attack = -0.25
+		}
+		jungle = {
+			attack = -0.5
+			movement = -0.4
+		}
+		marsh = {
+			attack = -0.3
+			movement = -0.2
+		}
+		urban = {
+			attack = -0.3
+		}
+		river = {
+			attack = -0.3
+			movement = -0.3
+		}
+		amphibious = {
+			attack = -0.7
+		}
+		fort = {
+			attack = 0.15
+		}
+	}
 }

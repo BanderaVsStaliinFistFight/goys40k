@@ -152,14 +152,14 @@ def main():
     check_launcher_files()
 
     # ---- modules ---------------------------------------------------------
-    mod_file = "common/units/equipment/modules/goys40k_astartes_modules.txt"
     modules = {}
-    for k, _, v in first(load(mod_file), "equipment_modules", []):
-        if k == "limit":
-            continue
-        if k in modules:
-            err(f"duplicate module {k}")
-        modules[k] = v
+    for mod_file in sorted(glob.glob(os.path.join(ROOT, "common/units/equipment/modules/goys40k_*.txt"))):
+        for k, _, v in first(load(os.path.relpath(mod_file, ROOT)), "equipment_modules", []):
+            if k == "limit":
+                continue
+            if k in modules:
+                err(f"duplicate module {k}")
+            modules[k] = v
     categories = {}
     for name, body in modules.items():
         cat = first(body, "category")
@@ -175,43 +175,57 @@ def main():
                     err(f"module {name}: forbids unknown category {c}")
 
     # ---- equipment -------------------------------------------------------
-    eq_file = "common/units/equipment/goys40k_astartes_wargear.txt"
-    equipment = dict((k, v) for k, _, v in first(load(eq_file), "equipments", []))
-    arch = equipment.get("astartes_wargear")
-    slots = {}
-    if not arch:
-        err("archetype astartes_wargear missing")
-    else:
+    equipment = {}
+    for eq_file in sorted(glob.glob(os.path.join(ROOT, "common/units/equipment/goys40k_*.txt"))):
+        for k, _, v in first(load(os.path.relpath(eq_file, ROOT)), "equipments", []):
+            if k in equipment:
+                err(f"duplicate equipment {k}")
+            equipment[k] = v
+    archetypes = {k for k, v in equipment.items() if first(v, "is_archetype") == "yes"}
+    designable = {}  # archetype -> {slot: [categories]}
+    for a in sorted(archetypes):
+        arch = equipment[a]
+        if not get(arch, "module_slots"):
+            continue
+        slots = {}
         for slot, _, body in first(arch, "module_slots", []):
             slots[slot] = [c for c in values(first(body, "allowed_module_categories", []))]
             for c in slots[slot]:
                 if c not in categories:
-                    err(f"slot {slot}: category {c} has no modules")
+                    err(f"{a} slot {slot}: category {c} has no modules")
         if len(slots) > 9:
-            err(f"{len(slots)} module slots; the land designer lays out at most 9")
-        used = {c for cs in slots.values() for c in cs}
-        for c in categories:
-            if c not in used:
-                err(f"module category {c} is not allowed in any slot")
+            err(f"{a}: {len(slots)} module slots; the land designer lays out at most 9")
+        designable[a] = slots
         for slot, _, mod in first(arch, "default_modules", []):
             if slot not in slots:
-                err(f"default_modules: unknown slot {slot}")
+                err(f"{a} default_modules: unknown slot {slot}")
             elif mod != "empty":
                 if mod not in modules:
-                    err(f"default_modules: unknown module {mod}")
+                    err(f"{a} default_modules: unknown module {mod}")
                 elif first(modules[mod], "category") not in slots[slot]:
-                    err(f"default_modules: {mod} not allowed in {slot}")
+                    err(f"{a} default_modules: {mod} not allowed in {slot}")
+        for slot in slots:
+            if slot not in {k for k, _, _ in first(arch, "default_modules", [])}:
+                err(f"{a} default_modules: slot {slot} has no default")
         for lim in get(arch, "module_count_limit"):
             m, c = first(lim, "module"), first(lim, "category")
             if m and m not in modules:
-                err(f"module_count_limit: unknown module {m}")
+                err(f"{a} module_count_limit: unknown module {m}")
             if c and c not in categories:
-                err(f"module_count_limit: unknown category {c}")
+                err(f"{a} module_count_limit: unknown category {c}")
+    all_slots = {s_: cs for slots in designable.values() for s_, cs in slots.items()}
+    if len(all_slots) != sum(len(v) for v in designable.values()):
+        err("module slot names must be unique across equipment types")
+    used = {c for cs in all_slots.values() for c in cs}
+    for c in categories:
+        if c not in used:
+            err(f"module category {c} is not allowed in any slot")
+    slots = all_slots
     for name, body in equipment.items():
-        if name == "astartes_wargear":
+        if name in archetypes:
             continue
-        if first(body, "archetype") != "astartes_wargear":
-            err(f"{name}: wrong archetype")
+        if first(body, "archetype") not in archetypes:
+            err(f"{name}: unknown archetype {first(body, 'archetype')}")
         p = first(body, "parent")
         if p and p not in equipment:
             err(f"{name}: unknown parent {p}")
@@ -220,9 +234,16 @@ def main():
     units = dict((k, v) for k, _, v in first(load("common/units/goys40k_space_marines.txt"),
                                              "sub_units", []))
     for name, body in units.items():
-        for k, _, v in first(body, "need", []):
-            if k not in equipment:
-                err(f"unit {name}: needs unknown equipment {k}")
+        need = [k for k, _, _ in first(body, "need", [])]
+        for k in need:
+            if k not in archetypes:
+                err(f"unit {name}: needs unknown equipment archetype {k}")
+        t = first(body, "transport")
+        if t and t not in need:
+            err(f"unit {name}: transport {t} is not in need")
+        for e in values(first(body, "essential", [])):
+            if e not in need:
+                err(f"unit {name}: essential {e} is not in need")
 
     # ---- technologies ----------------------------------------------------
     tech_file = "common/technologies/goys40k_astartes.txt"
@@ -278,7 +299,7 @@ def main():
         elif len(unlocked_modules[m]) > 1:
             err(f"module {m} unlocked by several techs: {unlocked_modules[m]}")
     for e in equipment:
-        if e != "astartes_wargear" and e not in unlocked_eq:
+        if e not in archetypes and e not in unlocked_eq:
             err(f"equipment {e} is never unlocked")
     for u in units:
         if u not in unlocked_units:
@@ -384,8 +405,7 @@ def main():
         need += [u, u + "_desc"]
     for e in equipment:
         need += [e, e + "_desc"]
-        if e != "astartes_wargear":
-            need.append(e + "_short")
+        need.append(e + "_short")
     need += sorted(folders) + [f + "_desc" for f in folders] + sorted(tech_cats) + sp_loc
     snippet = open(os.path.join(REPO, "tools", "techtree_patch", "astartes_folder.gui"),
                    encoding="utf-8").read()
@@ -412,15 +432,16 @@ def main():
         if f"GFX_{t}_medium" not in sprites:
             err(f"tech {t} has no GFX_{t}_medium icon")
     for e in equipment:
-        key = "GFX_archetype_astartes_wargear_medium" if e == "astartes_wargear" else f"GFX_{e}_medium"
+        key = f"GFX_{first(equipment[e], 'picture')}_medium" if e in archetypes else f"GFX_{e}_medium"
         if key not in sprites:
             err(f"equipment {e} has no picture sprite {key}")
     for proj in projects:
         if f"GFX_{proj}" not in sprites:
             err(f"special project {proj} has no GFX_{proj} icon")
     for u in units:
-        if f"GFX_unit_{u}_icon_medium" not in sprites:
-            err(f"sub-unit {u} has no icon sprite")
+        for suffix in ("_icon_medium", "_icon_medium_white"):
+            if f"GFX_unit_{u}{suffix}" not in sprites:
+                err(f"sub-unit {u} has no GFX_unit_{u}{suffix} sprite")
     gui_files = glob.glob(os.path.join(ROOT, "interface", "**", "*.gui"), recursive=True)
     gui_files.append(os.path.join(REPO, "tools", "techtree_patch", "astartes_folder.gui"))
     gui_files.append(os.path.join(REPO, "tools", "techtree_patch", "astartes_folder_tab.gui"))
@@ -445,20 +466,27 @@ def main():
                 err(f"{rel}: unknown sprite {r}")
 
     # ---- equipment designer layout --------------------------------------
-    dgui = os.path.join(ROOT, "interface", "equipmentdesigner", "tanks", "goys40k_astartes_wargear.gui")
-    text = open(dgui, encoding="utf-8").read()
-    if 'name = "equipment_designer_astartes_wargear"' not in text:
-        err("designer window must be named equipment_designer_astartes_wargear")
-    names = set(re.findall(r'name = "([^"]+)"', text))
-    for s in slots:
-        if s not in names:
-            err(f"designer GUI has no window for slot {s}")
-        if f"{s}@highlight" not in names:
-            err(f"designer GUI has no highlight for slot {s}")
-    for c, mods in categories.items():
-        # a window per category, or (official-art build) a window per module
-        if c not in names and not all(m in names for m in mods):
-            err(f"designer GUI has no window for category {c} or its modules")
+    for a, aslots in sorted(designable.items()):
+        dgui = os.path.join(ROOT, "interface", "equipmentdesigner", "tanks", f"goys40k_{a}.gui")
+        if not os.path.isfile(dgui):
+            err(f"designer GUI for {a} missing: {os.path.relpath(dgui, ROOT)}")
+            continue
+        text = open(dgui, encoding="utf-8").read()
+        names = set(re.findall(r'name = "([^"]+)"', text))
+        variants = [e for e in equipment if first(equipment[e], "archetype") == a]
+        if f"equipment_designer_{a}" not in names and \
+                not all(f"equipment_designer_{v}" in names for v in variants):
+            err(f"{a}: designer window equipment_designer_{a} (or one per variant) missing")
+        cats = {c for cs in aslots.values() for c in cs}
+        for s_ in aslots:
+            if s_ not in names:
+                err(f"{a} designer GUI has no window for slot {s_}")
+            if f"{s_}@highlight" not in names:
+                err(f"{a} designer GUI has no highlight for slot {s_}")
+        for c in cats:
+            # a window per category, or a window per module
+            if c not in names and not all(m in names for m in categories[c]):
+                err(f"{a} designer GUI has no window for category {c} or its modules")
 
     # ---- every script file parses --------------------------------------
     for p in glob.glob(os.path.join(ROOT, "common", "**", "*.txt"), recursive=True):

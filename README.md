@@ -3,7 +3,16 @@
 A Hearts of Iron IV mod that adds **Space Marines**. Install it like any other mod; there's nothing to run.
 
 - **Project Astartes (special project)**: with Götterdämmerung, the Space Marines are created through a land Special Project. Completing it unlocks the battalion and Crusade-pattern wargear, and grants the root technology of the Adeptus Astartes research tab. A follow-up project, **The Primaris Project**, grants the Primaris technology (Mk X armour, bolt rifle, Primaris-pattern wargear). Both projects have their own trial events with choices.
-- **Space Marines battalion** (`space_marine`): an elite infantry battalion of 100 gene-forged warriors. It uses very little manpower but needs expensive wargear, trains slowly and eats a lot of supply. It can be dropped by air ("drop pods"), and it gets terrain bonuses everywhere.
+- **Five Space Marine battalions**, each with its own unit counter (a picture icon and a NATO symbol with a gold Astartes bar, for the division designer and the map):
+  | Battalion | Needs | Role |
+  |---|---|---|
+  | Space Marines | 100 Astartes Wargear | Elite line infantry, air-droppable ("drop pods"), terrain bonuses everywhere |
+  | Rhino-borne Space Marines | 100 Wargear + 10 Rhinos/Razorbacks | Mechanized: fast, armoured transport |
+  | Space Marine Bike Squadron | 60 Wargear + 60 Bikes | Motorized: the fastest formation, extra breakthrough |
+  | Dreadnoughts | 12 Astartes Dreadnoughts | Armoured walkers, designed in the equipment designer |
+  | Land Raiders | 20 Land Raiders | Super-heavy armour |
+
+  All of them use very little manpower but need expensive equipment, and they train slowly.
 - **Customisable wargear in the equipment designer**: "Astartes Wargear" is a designable equipment type that opens in the No Step Back designer. You choose:
   | Slot | Options |
   |---|---|
@@ -15,15 +24,25 @@ A Hearts of Iron IV mod that adds **Space Marines**. Install it like any other m
   | Wargear ×4 (optional) | Frag/Krak Grenades, Auspex, Vox-Caster, Purity Seals, Narthecium, Servo-Arm, Teleport Homer, Storm Shield, Kraken/Vengeance/Hellfire bolts |
 
   Every module changes the design's stats and cost. Some combinations are blocked: jump packs can't be used with heavy weapons or Terminator armour, and storm shields can't be used with heavy weapons. You can fit only one shield and one type of special ammunition. The blueprint in the designer changes with your choices: the body changes with the armour, and the primary weapon, backpack, sidearm and shield are drawn on the figure.
-- **Adeptus Astartes research tab**: 18 technologies in their own research folder.
+- **Designable Dreadnoughts**: the "Astartes Dreadnought" comes in three patterns: Castraferrum (1938), Ironclad (1942) and Redemptor (1944). It has its own slots in the designer:
+  | Slot | Options |
+  |---|---|
+  | Left arm | Assault Cannon, Twin Lascannon, Multi-Melta, Twin Missile Launcher, Heavy Plasma Cannon, Macro Plasma Incinerator, Heavy Onslaught Gatling Cannon |
+  | Right arm | Close Combat Weapon & Storm Bolter / Heavy Flamer, Seismic Hammer, Chainfist, Redemptor Fist, or any left-arm weapon |
+  | Plating | Adamantium, Ironclad Assault Plating |
+  | Pilot | Entombed Battle-Brother, Venerable Ancient |
+  | Carapace (optional) | Hunter-Killer Missile, Ironclad Assault Launchers |
+  | Systems ×2 (optional) | Smoke Launchers, Searchlight, Extra Armour, Rites of the Machine Spirit |
+- **Vehicles**: Rhino and Razorback transports, Land Raider and Land Raider Crusader, and Bike, Attack Bike and Outrider bikes.
+- **Adeptus Astartes research tab**: 29 technologies in their own research folder.
 
   ```
-        Power Armour  │ Ranged               │ Close Combat   │ Chapter             │ Scouts & Specialists
+        Power Armour  │ Ranged               │ Close Combat   │ Chapter          │ Scouts & Specialists │ Dreadnoughts        │ Armoured Vehicles │ Bikes
   1936  Gene-Seed Implantation (root: unlocks the battalion and Crusade wargear) *
-  1938  Mk VII Aquila │ Bolt Weapon Patterns │ Chain Weapons  │ Codex Astartes      │ 10th Company
-  1940  Terminator    │ Promethium & Melta   │ Power Weapons  │ Jump Packs          │ Apothecarion
-  1942  Mk VIII       │ Plasma Weaponry      │ Relic Weapons  │ Drop Pod Assault    │ Armorium
-  1944  Primaris *    │ Heavy Ordnance       │                │                     │
+  1938  Mk VII Aquila │ Bolt Weapon Patterns │ Chain Weapons  │ Codex Astartes   │ 10th Company         │ Dreadnoughts        │ Rhino Chassis     │ Bike Squadrons
+  1940  Terminator    │ Promethium & Melta   │ Power Weapons  │ Jump Packs       │ Apothecarion         │ Dreadnought Armoury │ Razorback         │ Attack Bikes
+  1942  Mk VIII       │ Plasma Weaponry      │ Relic Weapons  │ Drop Pod Assault │ Armorium             │ Ironclad            │ Land Raider       │
+  1944  Primaris *    │ Heavy Ordnance       │                │                  │                      │ Redemptor           │ LR Crusader       │ Outriders
   ```
   \* Special-project techs. With Götterdämmerung they come from **Project Astartes** and **The Primaris Project**. Without the DLC they are researched like any other tech.
 
@@ -115,15 +134,18 @@ Everything the game loads is inside `goys40k/`; `tools/` is only for modders.
 | Path (inside `goys40k/`) | What it is |
 |---|---|
 | `descriptor.mod` | Mod descriptor (the launcher also needs `../goys40k.mod`) |
-| `common/units/goys40k_space_marines.txt` | Space Marine battalion |
+| `common/units/goys40k_space_marines.txt` | The five Space Marine battalions |
+| `common/units/equipment/goys40k_astartes_dreadnought.txt` | Designable Dreadnought: slots, defaults, three patterns |
+| `common/units/equipment/modules/goys40k_astartes_dreadnought_modules.txt` | The 22 Dreadnought modules |
+| `common/units/equipment/goys40k_astartes_vehicles.txt` | Rhino/Razorback, Land Raider, bikes |
 | `common/units/equipment/goys40k_astartes_wargear.txt` | Designable wargear: slots, defaults, limits, the three patterns |
 | `common/units/equipment/modules/goys40k_astartes_modules.txt` | All 44 wargear modules and their stats |
-| `common/technologies/goys40k_astartes.txt` | The 18 technologies |
+| `common/technologies/goys40k_astartes.txt` | The 29 technologies |
 | `common/special_projects/projects/goys40k_astartes_projects.txt` | Project Astartes and The Primaris Project |
 | `common/technology_tags/goys40k_technology_tags.txt` | Research folder and category |
 | `interface/goys40k_astartes_techtree.gui` | Research item templates for the new tab |
 | `interface/countrytechtreeview.gui` | Vanilla research screen + Astartes tab |
-| `interface/equipmentdesigner/tanks/goys40k_astartes_wargear.gui` | Generated: equipment designer blueprint layout |
+| `interface/equipmentdesigner/tanks/goys40k_astartes_*.gui` | Generated: equipment designer layouts (wargear, Dreadnought) |
 | `interface/goys40k_astartes.gfx`, `gfx/interface/goys40k/` | Generated: sprites and textures |
 | `localisation/english/goys40k_astartes_l_english.yml` | English text |
 
@@ -139,8 +161,8 @@ Playing the mod doesn't need any of these. They are for changing it. All tools n
 
 The repository ships its own generated art, so it can stay public. `tools/build_official_art.py` makes a **personal** build that replaces it with official Warhammer 40,000 artwork from the [Warhammer 40k Fandom wiki](https://warhammer40k.fandom.com):
 
-- module, technology, equipment, special-project and research-tab icons, and the launcher thumbnail;
-- a new equipment-designer view: the centre panel shows the fitted armour (Mk VI–X plates, Gravis, Terminator, Scout), and side panels show the artwork of the fitted primary weapon, melee weapon, sidearm, backpack and the four wargear slots.
+- module, technology, equipment, special-project and research-tab icons, unit counters, and the launcher thumbnail;
+- equipment-designer loadout views. For wargear, the centre panel shows the fitted armour (Mk VI–X plates, Gravis, Terminator, Scout) and side panels show each fitted weapon and piece of wargear. For the Dreadnought, the centre shows the pattern (Castraferrum, Ironclad, Redemptor) and side panels show its arms, plating, pilot, carapace and systems.
 
 ```bash
 pip install pillow numpy

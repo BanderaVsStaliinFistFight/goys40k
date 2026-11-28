@@ -17,6 +17,7 @@ Requires Pillow.  All art is drawn procedurally, nothing is copied from the
 base game.
 """
 
+import glob
 import math
 import os
 import re
@@ -24,6 +25,10 @@ import struct
 import sys
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import designer_layout  # noqa: E402
+import unit_icons  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.join(REPO, "goys40k")  # the mod folder players install
@@ -457,6 +462,50 @@ def g_drop_pod(p):
     p.poly([(40, 46), (50, 59), (60, 46)], fill=flame, line=(255, 210, 90, 255))
 
 
+def g_dreadnought(p):
+    p.rect(30, 6, 70, 30, r=4)                       # sarcophagus / hull
+    p.rect(42, 10, 58, 20, fill=(60, 60, 66, 255))   # sarcophagus plate
+    p.rect(14, 12, 30, 26, r=3)                      # left shoulder
+    p.rect(70, 12, 86, 26, r=3)                      # right shoulder
+    p.rect(4, 26, 22, 36)                            # left arm weapon
+    p.rect(2, 28, 8, 34)
+    p.rect(78, 26, 94, 40, r=3)                      # right fist
+    p.poly([(36, 30), (64, 30), (60, 40), (40, 40)])  # pelvis
+    p.rect(34, 40, 44, 56)                           # legs
+    p.rect(56, 40, 66, 56)
+    p.rect(30, 54, 46, 59)
+    p.rect(54, 54, 70, 59)
+
+
+def g_rhino(p):
+    p.poly([(8, 40), (14, 22), (30, 18), (82, 18), (90, 26), (92, 40)])
+    p.rect(30, 12, 48, 18)                            # cupola
+    p.rect(40, 8, 52, 12, fill=(60, 60, 66, 255))     # storm bolter
+    p.rect(6, 40, 94, 52, r=5)                        # tracks
+    for x in (16, 32, 48, 64, 80):
+        p.ellipse(x - 5, 41, x + 5, 51)
+
+
+def g_land_raider(p):
+    p.poly([(4, 46), (12, 16), (88, 16), (96, 46)])   # rhomboid hull
+    p.rect(34, 8, 66, 18)                             # top hull
+    p.rect(20, 24, 34, 36, fill=(60, 60, 66, 255))    # sponson
+    p.rect(8, 28, 20, 32)                             # lascannon barrels
+    p.rect(66, 24, 80, 36, fill=(60, 60, 66, 255))
+    p.rect(80, 28, 92, 32)
+    p.rect(8, 44, 92, 54, r=4)                        # tracks
+
+
+def g_bike(p):
+    p.ellipse(6, 30, 30, 54)                          # rear wheel
+    p.ellipse(70, 30, 94, 54)                         # front wheel
+    p.poly([(18, 34), (40, 22), (70, 22), (84, 36), (60, 40), (30, 42)])
+    p.rect(44, 14, 58, 22)                            # seat / pilot
+    p.rect(72, 18, 90, 24, fill=(60, 60, 66, 255))    # twin boltguns
+    p.ellipse(13, 37, 23, 47, fill=(60, 60, 66, 255))
+    p.ellipse(77, 37, 87, 47, fill=(60, 60, 66, 255))
+
+
 def g_aquila(p, fill=None):
     fill = fill or p.fill
     p.poly([(47, 26), (4, 6), (12, 16), (2, 20), (12, 26), (4, 32), (16, 36), (6, 42),
@@ -515,7 +564,13 @@ GLYPHS = {
     "codex": g_codex,
     "drop_pod": g_drop_pod,
     "aquila": g_aquila,
+    "dreadnought": g_dreadnought,
+    "rhino": g_rhino,
+    "land_raider": g_land_raider,
+    "bike": g_bike,
 }
+
+ULTRA_BLUE_ = (60, 100, 190, 255)
 
 # module -> (glyph, label)
 MODULE_GLYPHS = {
@@ -563,6 +618,28 @@ MODULE_GLYPHS = {
     "astartes_kraken_rounds": ("kraken", ""),
     "astartes_vengeance_rounds": ("vengeance", ""),
     "astartes_hellfire_rounds": ("hellfire", ""),
+    "astartes_dread_assault_cannon": ("assault_cannon", ""),
+    "astartes_dread_twin_lascannon": ("lascannon", "II"),
+    "astartes_dread_multi_melta": ("multi_melta", ""),
+    "astartes_dread_missile_launcher": ("missile", "II"),
+    "astartes_dread_heavy_plasma_cannon": ("plasma", "H"),
+    "astartes_dread_macro_plasma_incinerator": ("plasma", "M"),
+    "astartes_dread_heavy_onslaught_gatling": ("assault_cannon", "G"),
+    "astartes_dread_ccw_storm_bolter": ("power_fist", "SB"),
+    "astartes_dread_ccw_heavy_flamer": ("power_fist", "HF"),
+    "astartes_dread_seismic_hammer": ("thunder_hammer", ""),
+    "astartes_dread_chainfist": ("chainsword", "F"),
+    "astartes_dread_redemptor_fist": ("power_fist", "R"),
+    "astartes_dread_adamantium_plating": ("shield", ""),
+    "astartes_dread_ironclad_plating": ("shield", "IC"),
+    "astartes_dread_pilot_battle_brother": ("helmet", ""),
+    "astartes_dread_pilot_venerable": ("crux", "V"),
+    "astartes_dread_hunter_killer_missile": ("missile", "HK"),
+    "astartes_dread_ironclad_assault_launchers": ("frag", "IC"),
+    "astartes_dread_smoke_launchers": ("frag", "S"),
+    "astartes_dread_searchlight": ("auspex", ""),
+    "astartes_dread_extra_armour": ("shield", "+"),
+    "astartes_dread_machine_spirit": ("servo", ""),
 }
 
 # tech -> (glyph, label)
@@ -585,6 +662,44 @@ TECH_GLYPHS = {
     "astartes_scout_company": ("scout", ""),
     "astartes_apothecarion": ("narthecium", ""),
     "astartes_armorium": ("servo", ""),
+    "astartes_dreadnoughts": ("dreadnought", ""),
+    "astartes_dreadnought_armoury": ("assault_cannon", ""),
+    "astartes_ironclad_dreadnought": ("dreadnought", "IC"),
+    "astartes_redemptor_dreadnought": ("dreadnought", "R"),
+    "astartes_rhino_chassis": ("rhino", ""),
+    "astartes_razorback": ("rhino", "RB"),
+    "astartes_land_raider_pattern": ("land_raider", ""),
+    "astartes_land_raider_crusader": ("land_raider", "C"),
+    "astartes_bike_squadrons": ("bike", ""),
+    "astartes_attack_bikes": ("bike", "AB"),
+    "astartes_outriders": ("bike", "P"),
+}
+
+# equipment picture sprite -> (glyph, label, armour colour); 120x64
+EQUIPMENT_GLYPHS = {
+    "GFX_archetype_astartes_dreadnought_medium": ("dreadnought", "", ULTRA_BLUE_),
+    "GFX_astartes_dreadnought_1_medium": ("dreadnought", "V", ULTRA_BLUE_),
+    "GFX_astartes_dreadnought_2_medium": ("dreadnought", "IC", ULTRA_BLUE_),
+    "GFX_astartes_dreadnought_3_medium": ("dreadnought", "R", ULTRA_BLUE_),
+    "GFX_archetype_astartes_rhino_medium": ("rhino", "", ULTRA_BLUE_),
+    "GFX_astartes_rhino_1_medium": ("rhino", "", ULTRA_BLUE_),
+    "GFX_astartes_rhino_2_medium": ("rhino", "RB", ULTRA_BLUE_),
+    "GFX_archetype_astartes_land_raider_medium": ("land_raider", "", ULTRA_BLUE_),
+    "GFX_astartes_land_raider_1_medium": ("land_raider", "", ULTRA_BLUE_),
+    "GFX_astartes_land_raider_2_medium": ("land_raider", "C", ULTRA_BLUE_),
+    "GFX_archetype_astartes_bike_medium": ("bike", "", ULTRA_BLUE_),
+    "GFX_astartes_bike_1_medium": ("bike", "", ULTRA_BLUE_),
+    "GFX_astartes_bike_2_medium": ("bike", "AB", ULTRA_BLUE_),
+    "GFX_astartes_bike_3_medium": ("bike", "P", ULTRA_BLUE_),
+}
+
+# unit -> glyph for the pictorial counter frame
+UNIT_GLYPHS = {
+    "space_marine": "helmet",
+    "space_marine_mechanized": "rhino",
+    "space_marine_bikers": "bike",
+    "astartes_dreadnought_battalion": "dreadnought",
+    "astartes_land_raider_battalion": "land_raider",
 }
 
 GUNMETAL = (34, 38, 46, 255)
@@ -627,7 +742,7 @@ def glyph_icon(size, glyph, label="", bg=GUNMETAL, border=GOLD, line=(225, 230, 
     px, py = int(W * pad), int(H * pad)
     GLYPHS[glyph](Pen(ImageDraw.Draw(layer), (px, py, W - px, H - py), line, fill, width=1.6))
     base.alpha_composite(layer)
-    draw_label(ImageDraw.Draw(base), label, W - int(W * 0.08), H - int(H * 0.1), int(H * 0.30))
+    draw_label(ImageDraw.Draw(base), label, W - int(W * 0.08), H - int(H * 0.1), int(min(H, W * 0.6) * 0.30))
     return base.resize((w, h), Image.Resampling.LANCZOS)
 
 
@@ -1016,8 +1131,9 @@ def main():
         tex = save_dds(img, f"{GFX_DIR}/{rel}.dds")
         sprites.append((name, tex, frames))
 
-    modules = top_level_keys(read("common/units/equipment/modules/goys40k_astartes_modules.txt"),
-                             "equipment_modules")
+    module_files = sorted(glob.glob(os.path.join(ROOT, "common/units/equipment/modules/goys40k_*.txt")))
+    modules = [m for f in module_files
+               for m in top_level_keys(read(os.path.relpath(f, ROOT)), "equipment_modules")]
     techs = [t for t in top_level_keys(read("common/technologies/goys40k_astartes.txt"),
                                        "technologies") if not t.startswith("@")]
     missing = [m for m in modules if m not in MODULE_GLYPHS] + \
@@ -1048,6 +1164,16 @@ def main():
     sprite("GFX_astartes_wargear_3_medium",
            marine_bust((120, 64), (24, 44, 110, 255), GOLD_LIGHT, lens=(90, 220, 255, 255)),
            "equipment/astartes_wargear_3")
+
+    for name, (glyph, label, colour) in EQUIPMENT_GLYPHS.items():
+        sprite(name, glyph_icon((120, 64), glyph, label, bg=(28, 34, 52, 255), fill=colour, pad=0.08),
+               "equipment/" + name[4:-7])
+
+    # Unit counters (division designer and map).
+    for unit, glyph in UNIT_GLYPHS.items():
+        medium, small = unit_icons.counters(unit, unit_picture(glyph))
+        sprite(f"GFX_unit_{unit}_icon_medium", medium, f"units/{unit}", frames=2)
+        sprite(f"GFX_unit_{unit}_icon_medium_white", small, f"units/{unit}_small", frames=2)
 
     # Special project icons (161x98).  The game looks up GFX_<project id>.
     projects = top_level_keys_root(read("common/special_projects/projects/goys40k_astartes_projects.txt"))
@@ -1089,6 +1215,7 @@ def main():
         callout[key] = name
 
     write_thumbnail()
+    write_dreadnought_designer(sprite)
     write_gfx(sprites)
     write_designer_gui(parts, callout)
     print(f"Wrote {len(sprites)} sprites.")
@@ -1140,6 +1267,56 @@ def project_icon(armour, trim, lens, backdrop):
     return img
 
 
+def unit_picture(glyph):
+    """Light-coloured glyph on transparent background for unit counters."""
+    W_, H_ = 76 * SS, 42 * SS
+    img = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
+    GLYPHS[glyph](Pen(ImageDraw.Draw(img), (2 * SS, 2 * SS, W_ - 2 * SS, H_ - 2 * SS),
+                      (20, 24, 32, 255), (200, 210, 230, 255), width=1.6))
+    return img.resize((76, 42), Image.Resampling.LANCZOS)
+
+
+def write_dreadnought_designer(sprite):
+    """Panel-style designer for the Dreadnought (module icons in slot panels)."""
+    eq = read("common/units/equipment/goys40k_astartes_dreadnought.txt")
+    mods = read("common/units/equipment/modules/goys40k_astartes_dreadnought_modules.txt")
+    slot_cats = designer_layout.read_slots(eq, "astartes_dreadnought")
+    module_cat = designer_layout.read_module_categories(mods)
+    variants = ["astartes_dreadnought_1", "astartes_dreadnought_2", "astartes_dreadnought_3"]
+    labels = {"astartes_dreadnought_1": "V", "astartes_dreadnought_2": "IC", "astartes_dreadnought_3": "R"}
+
+    def module_img(m, w, h):
+        glyph, label = MODULE_GLYPHS[m]
+        return glyph_icon((w, h), glyph, label, bg=(14, 18, 28, 230), pad=0.1)
+
+    def chassis_img(v, w, h):
+        return glyph_icon((w, h), "dreadnought", labels[v], bg=(14, 18, 28, 200), fill=ULTRA_BLUE_, pad=0.06)
+
+    def frames(panels):
+        base = Image.new("RGBA", (designer_layout.W, designer_layout.H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(base)
+        for x0, y0, x1, y1 in panels.values():
+            d.rounded_rectangle([x0, y0, x1, y1], radius=5, fill=(8, 11, 18, 150),
+                                outline=(170, 136, 60, 200), width=1)
+
+        def hl(w, h):
+            g = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+            ImageDraw.Draw(g).rounded_rectangle([1, 1, w - 2, h - 2], radius=6,
+                                                outline=(255, 214, 110, 255), width=3)
+            return Image.alpha_composite(g.filter(ImageFilter.GaussianBlur(2)), g)
+        return base, hl
+
+    def spr(name, img):
+        sprite(name, img, "designer_dreadnought/" + name[4:].lower())
+        return name
+
+    gui = designer_layout.build("astartes_dreadnought", variants, slot_cats, module_cat,
+                                module_img, chassis_img, frames, spr)
+    path = os.path.join(ROOT, "interface", "equipmentdesigner", "tanks", "goys40k_astartes_dreadnought.gui")
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(gui)
+
+
 def write_thumbnail():
     """Launcher thumbnail (thumbnail.png in the mod root)."""
     size = 256
@@ -1174,14 +1351,6 @@ def write_gfx(sprites):
         out.append("\t\tlegacy_lazy_load = no")
         out.append("\t}")
     out.append("")
-    # Sub-unit icons reuse the base game's paratrooper counters (drop-pod troops).
-    out.append("\t### Sub-unit icons (base game textures)")
-    out.append('\tspriteType = { name = "GFX_unit_space_marine_icon_medium" '
-               'textureFile = "gfx/interface/counters/divisions_large/unit_paratroop_icon.dds" '
-               'noOfFrames = 2 }')
-    out.append('\tspriteType = { name = "GFX_unit_space_marine_icon_medium_white" '
-               'textureFile = "gfx/interface/counters/divisions_small/onmap_unit_paratroop_icon.dds" '
-               'noOfFrames = 2 }')
     out.append("}")
     path = os.path.join(ROOT, "interface", "goys40k_astartes.gfx")
     os.makedirs(os.path.dirname(path), exist_ok=True)

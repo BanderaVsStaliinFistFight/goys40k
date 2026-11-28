@@ -33,6 +33,10 @@ import zipfile
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import designer_layout  # noqa: E402
+import unit_icons  # noqa: E402
+
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MOD_SRC = os.path.join(REPO, "goys40k")
 CACHE = os.path.join(REPO, "art_cache")
@@ -96,6 +100,30 @@ ART_SOURCES = {
     "tactical_battle": "UM Tactical Squad.png",
     "legion_tactical": "Laertes Tactical Squad.jpg",
     "aquila_gold": "AquilaBlack.jpg",
+    # Dreadnoughts
+    "dread_mk5_plate": "MarkVDreadnought001.png",
+    "dread_mk5_painting": "MarkVUltramarinesDreadnought.jpg",
+    "dread_ironclad": "IroncladDreadnought03.jpg",
+    "dread_redemptor": "RedemptorDreadnought2.png",
+    "dread_venerable": "Avenging Sons Mk IV Venerable Dreadnought.png",
+    "plasma_cannon": "Mk XII 'Comet' Pattern Novamarines.jpg",
+    "onslaught_gatling": "HeavyOnslaughtGatlingCannon.jpg",
+    "dread_power_fist": "ContemptorPowerfist00.png",
+    "heavy_flamer": "Heavy Flamer.jpg",
+    "chainfist": "DA Chainfist.jpg",
+    "hunter_killer": "Hunterkillers1.jpg",
+    "grenade_launchers": "GrenadeLaunchersRogueTrader.png",
+    "searchlight": "Searchlight.jpg",
+    "dread_exploded": "Exploded View Ancient Dreadnought.jpg",
+    # Vehicles
+    "rhino_painting": "RhinoUltramarinesStrikeForce.png",
+    "razorback": "AoF MK VI Razorback.jpg",
+    "land_raider_painting": "Land Raider2.png",
+    "land_raider_crusader": "LandRaiderCrusader00.png",
+    "land_raider_plate": "LandRaiderPhobos0000.png",
+    "bike_painting": "SpaceMarineBiker.jpg",
+    "attack_bike": "AttackBike05.png",
+    "raider_bike_schematic": "RaiderPatternCombatBikeSchematic.png",
 }
 
 # art spec: (source key, options).  Options:
@@ -148,6 +176,29 @@ MODULE_ART = {
     "astartes_kraken_rounds": ("bolter_ammo", dict(W, crop=(0.0, 0.0, 0.27, 1.0))),
     "astartes_vengeance_rounds": ("bolter_ammo", dict(W, crop=(0.24, 0.0, 0.51, 1.0))),
     "astartes_hellfire_rounds": ("bolter_ammo", dict(W, crop=(0.49, 0.0, 0.76, 1.0))),
+    # Dreadnought
+    "astartes_dread_assault_cannon": ("onslaught_gatling", dict(W, tol=200)),
+    "astartes_dread_twin_lascannon": ("lascannon", W),
+    "astartes_dread_multi_melta": ("multi_melta", W),
+    "astartes_dread_missile_launcher": ("missile_launcher", W),
+    "astartes_dread_heavy_plasma_cannon": ("plasma_cannon", W),
+    "astartes_dread_macro_plasma_incinerator": ("plasma_gun", dict(W, crop=(0.0, 0.19, 1.0, 0.66))),
+    "astartes_dread_heavy_onslaught_gatling": ("onslaught_gatling", dict(W, tol=200, crop=(0.3, 0.0, 1.0, 1.0))),
+    "astartes_dread_ccw_storm_bolter": ("dread_power_fist", W),
+    "astartes_dread_ccw_heavy_flamer": ("heavy_flamer", dict(fit="cover")),
+    "astartes_dread_seismic_hammer": ("dread_ironclad", W),
+    "astartes_dread_chainfist": ("chainfist", W),
+    "astartes_dread_redemptor_fist": ("dread_power_fist", dict(W, crop=(0.0, 0.3, 1.0, 1.0))),
+    "astartes_dread_adamantium_plating": ("dread_exploded", dict(fit="cover", crop=(0.0, 0.08, 0.55, 1.0))),
+    "astartes_dread_ironclad_plating": ("dread_ironclad", dict(W, crop=(0.25, 0.0, 0.8, 0.55))),
+    "astartes_dread_pilot_battle_brother": ("dread_mk5_plate", dict(W, crop=(0.33, 0.06, 0.67, 0.62))),
+    "astartes_dread_pilot_venerable": ("dread_venerable", W),
+    "astartes_dread_hunter_killer_missile": ("hunter_killer", W),
+    "astartes_dread_ironclad_assault_launchers": ("grenade_launchers", dict(fit="cover", crop=(0.0, 0.0, 0.5, 0.5))),
+    "astartes_dread_smoke_launchers": ("grenade_launchers", dict(fit="cover", crop=(0.5, 0.5, 1.0, 1.0))),
+    "astartes_dread_searchlight": ("searchlight", dict(fit="cover")),
+    "astartes_dread_extra_armour": ("dread_exploded", dict(fit="cover", crop=(0.55, 0.08, 1.0, 1.0))),
+    "astartes_dread_machine_spirit": ("techmarine", W),
 }
 
 TECH_ART = {
@@ -169,6 +220,31 @@ TECH_ART = {
     "astartes_scout_company": ("scout", dict(W, crop=(0.0, 0.0, 1.0, 0.55))),
     "astartes_apothecarion": ("narthecium", dict(fit="cover")),
     "astartes_armorium": ("techmarine", dict(W, crop=(0.0, 0.0, 1.0, 0.6))),
+    "astartes_dreadnoughts": ("dread_mk5_plate", W),
+    "astartes_dreadnought_armoury": ("dread_power_fist", W),
+    "astartes_ironclad_dreadnought": ("dread_ironclad", W),
+    "astartes_redemptor_dreadnought": ("dread_redemptor", dict(fit="cover", crop=(0.1, 0.05, 0.9, 0.75))),
+    "astartes_rhino_chassis": ("rhino_painting", dict(fit="cover", crop=(0.3, 0.15, 0.95, 0.9))),
+    "astartes_razorback": ("razorback", W),
+    "astartes_land_raider_pattern": ("land_raider_painting", dict(fit="cover", crop=(0.2, 0.1, 0.9, 0.9))),
+    "astartes_land_raider_crusader": ("land_raider_crusader", dict(fit="cover", crop=(0.15, 0.2, 0.85, 0.9))),
+    "astartes_bike_squadrons": ("bike_painting", dict(fit="cover", crop=(0.15, 0.1, 0.85, 0.9))),
+    "astartes_attack_bikes": ("attack_bike", dict(fit="cover", crop=(0.1, 0.0, 0.8, 1.0))),
+    "astartes_outriders": ("raider_bike_schematic", dict(bg="white", tol=200, fit="contain")),
+}
+
+UNIT_ART = {  # unit -> (key, opts): transparent picture for the unit counters
+    "space_marine": ("mk7", dict(W, crop=(0.0, 0.0, 1.0, 0.55))),
+    "space_marine_mechanized": ("razorback", W),
+    "space_marine_bikers": ("raider_bike_schematic", dict(bg="white", tol=200)),
+    "astartes_dreadnought_battalion": ("dread_mk5_plate", W),
+    "astartes_land_raider_battalion": ("land_raider_plate", W),
+}
+
+CHASSIS_ART = {  # Dreadnought variant -> picture in the designer's centre panel
+    "astartes_dreadnought_1": ("dread_mk5_plate", W),
+    "astartes_dreadnought_2": ("dread_ironclad", W),
+    "astartes_dreadnought_3": ("dread_redemptor", dict(fit="cover", crop=(0.05, 0.0, 0.95, 1.0))),
 }
 
 EQUIPMENT_ART = {  # sprite -> (key, opts), 120x64
@@ -176,6 +252,20 @@ EQUIPMENT_ART = {  # sprite -> (key, opts), 120x64
     "GFX_astartes_wargear_1_medium": ("legion_tactical", dict(fit="cover", crop=(0.0, 0.08, 1.0, 0.55))),
     "GFX_astartes_wargear_2_medium": ("tactical_battle", dict(fit="cover", crop=(0.05, 0.05, 0.95, 0.5))),
     "GFX_astartes_wargear_3_medium": ("gravis", dict(fit="cover", crop=(0.25, 0.05, 0.9, 0.45))),
+    "GFX_archetype_astartes_dreadnought_medium": ("dread_mk5_painting", dict(fit="cover", crop=(0.0, 0.2, 1.0, 0.75))),
+    "GFX_astartes_dreadnought_1_medium": ("dread_mk5_painting", dict(fit="cover", crop=(0.0, 0.2, 1.0, 0.75))),
+    "GFX_astartes_dreadnought_2_medium": ("dread_ironclad", W),
+    "GFX_astartes_dreadnought_3_medium": ("dread_redemptor", dict(fit="cover", crop=(0.0, 0.15, 1.0, 0.65))),
+    "GFX_archetype_astartes_rhino_medium": ("rhino_painting", dict(fit="cover", crop=(0.0, 0.2, 1.0, 0.85))),
+    "GFX_astartes_rhino_1_medium": ("rhino_painting", dict(fit="cover", crop=(0.0, 0.2, 1.0, 0.85))),
+    "GFX_astartes_rhino_2_medium": ("razorback", W),
+    "GFX_archetype_astartes_land_raider_medium": ("land_raider_painting", dict(fit="cover", crop=(0.0, 0.15, 1.0, 0.85))),
+    "GFX_astartes_land_raider_1_medium": ("land_raider_painting", dict(fit="cover", crop=(0.0, 0.15, 1.0, 0.85))),
+    "GFX_astartes_land_raider_2_medium": ("land_raider_crusader", dict(fit="cover", crop=(0.0, 0.2, 1.0, 0.85))),
+    "GFX_archetype_astartes_bike_medium": ("bike_painting", dict(fit="cover", crop=(0.0, 0.15, 1.0, 0.85))),
+    "GFX_astartes_bike_1_medium": ("bike_painting", dict(fit="cover", crop=(0.0, 0.15, 1.0, 0.85))),
+    "GFX_astartes_bike_2_medium": ("attack_bike", dict(fit="cover")),
+    "GFX_astartes_bike_3_medium": ("raider_bike_schematic", dict(bg="white", tol=200, fit="contain")),
 }
 
 PROJECT_ART = {  # sprite -> (key, opts), 161x98
@@ -185,31 +275,6 @@ PROJECT_ART = {  # sprite -> (key, opts), 161x98
 
 GOLD = (214, 170, 72, 255)
 PLATE_BG = (22, 26, 34, 255)
-
-# ---- equipment designer loadout layout (508 x 248 preview area) ------------
-PANELS = {
-    "primary": (4, 4, 168, 84),
-    "melee": (4, 88, 168, 166),
-    "sidearm": (4, 170, 168, 244),
-    "armour": (172, 4, 336, 244),
-    "backpack": (340, 4, 504, 84),
-    "wg1": (340, 88, 420, 164),
-    "wg2": (424, 88, 504, 164),
-    "wg3": (340, 168, 420, 244),
-    "wg4": (424, 168, 504, 244),
-}
-SLOT_PANELS = {
-    "astartes_primary_weapon_slot": ["primary"],
-    "astartes_melee_weapon_slot": ["melee"],
-    "astartes_sidearm_slot": ["sidearm"],
-    "astartes_armour_slot": ["armour"],
-    "astartes_backpack_slot": ["backpack"],
-    "astartes_wargear_slot_1": ["wg1"],
-    "astartes_wargear_slot_2": ["wg2"],
-    "astartes_wargear_slot_3": ["wg3"],
-    "astartes_wargear_slot_4": ["wg4"],
-}
-
 
 # --------------------------------------------------------------------------
 
@@ -387,6 +452,12 @@ def build_textures(tex):
     for sprite, (key, opts) in PROJECT_ART.items():
         out(sprite, framed(art(key, opts), 161, 98, opts.get("fit", "contain"), radius=6))
 
+    # Unit counters: official art for the pictorial frame, NATO symbol frame.
+    for unit, (key, opts) in UNIT_ART.items():
+        medium, small = unit_icons.counters(unit, art(key, opts))
+        out(f"GFX_unit_{unit}_icon_medium", medium)
+        out(f"GFX_unit_{unit}_icon_medium_white", small)
+
     # Research tab: the Imperial Aquila, two frames (selected / normal).
     eagle = art("aquila_gold", dict(bg="black", crop=(0.15, 0.1, 0.85, 0.9)))
     frames = Image.new("RGBA", (182, 61), (0, 0, 0, 0))
@@ -422,103 +493,61 @@ def build_thumbnail():
     img.convert("RGB").save(os.path.join(MOD_OUT, "thumbnail.png"))
 
 
-def build_designer():
-    """Loadout view: one panel per slot showing the fitted module's artwork."""
-    import re
-    mods_txt = open(os.path.join(MOD_SRC, "common", "units", "equipment", "goys40k_astartes_wargear.txt"),
-                    encoding="utf-8").read()
-    module_file = open(os.path.join(MOD_SRC, "common", "units", "equipment", "modules",
-                                    "goys40k_astartes_modules.txt"), encoding="utf-8").read()
-    module_cat = dict(re.findall(r"\n\t(astartes_\w+) = \{\s*\n\t\tabbreviation = \"\w+\"\s*\n\t\tcategory = (\w+)",
-                                 module_file))
-    slot_cats = {}
-    for m in re.finditer(r"\t\t\t(astartes_\w+_slot(?:_\d)?) = \{\s*required = \w+\s*allowed_module_categories = \{([^}]*)\}",
-                         mods_txt):
-        slot_cats[m.group(1)] = m.group(2).split()
-    if set(slot_cats) != set(SLOT_PANELS):
-        sys.exit(f"designer: slot mismatch {sorted(slot_cats)}")
+def build_designers():
+    """Loadout views (shared layouts in designer_layout.py) with the fitted modules' artwork."""
+    sprites = []
+    eq_dir = os.path.join(MOD_SRC, "common", "units", "equipment")
+    module_cat = {}
+    for f in sorted(os.listdir(os.path.join(eq_dir, "modules"))):
+        if f.startswith("goys40k_"):
+            module_cat.update(designer_layout.read_module_categories(
+                open(os.path.join(eq_dir, "modules", f), encoding="utf-8").read()))
+    eagle = art("aquila_gold", dict(bg="black", crop=(0.15, 0.1, 0.85, 0.9)))
 
-    sprites = []  # (name, rel texture)
-    gfx_dir = "gfx/interface/goys40k/designer_art"
+    def frames(panels):
+        base = Image.new("RGBA", (designer_layout.W, designer_layout.H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(base)
+        for x0, y0, x1, y1 in panels.values():
+            d.rounded_rectangle([x0, y0, x1, y1], radius=5, fill=(8, 11, 18, 165),
+                                outline=(170, 136, 60, 200), width=1)
+        wm = np.asarray(fit(eagle, 150, 80)).astype(np.float32)
+        wm[..., 3] *= 0.18
+        base.alpha_composite(Image.fromarray(wm.astype(np.uint8)), (179, 84))
+
+        def hl(w, h):
+            g = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+            ImageDraw.Draw(g).rounded_rectangle([1, 1, w - 2, h - 2], radius=6,
+                                                outline=(255, 214, 110, 255), width=3)
+            return Image.alpha_composite(g.filter(ImageFilter.GaussianBlur(2)), g)
+        return base, hl
+
+    def panel_art(key, opts, w, h):
+        img = fit(art(key, opts), w, h, opts.get("fit", "contain"), pad=0)
+        if opts.get("fit") == "cover":
+            mask = Image.new("L", (w, h), 0)
+            ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], radius=4, fill=255)
+            img.putalpha(ImageChopsMultiply(img.getchannel("A"), mask))
+        return img
 
     def sprite(name, img):
-        rel = f"{gfx_dir}/{name[4:].lower()}.dds"
+        rel = f"gfx/interface/goys40k/designer_art/{name[4:].lower()}.dds"
         save_dds(img, os.path.join(MOD_OUT, rel))
         sprites.append((name, rel))
         return name
 
-    # Base overlay: dark panels with gold frames.
-    base = Image.new("RGBA", (508, 248), (0, 0, 0, 0))
-    d = ImageDraw.Draw(base)
-    for x0, y0, x1, y1 in PANELS.values():
-        d.rounded_rectangle([x0, y0, x1, y1], radius=5, fill=(8, 11, 18, 165),
-                            outline=(170, 136, 60, 200), width=1)
-    eagle = art("aquila_gold", dict(bg="black", crop=(0.15, 0.1, 0.85, 0.9)))
-    wm = np.asarray(fit(eagle, 150, 80)).astype(np.float32)
-    wm[..., 3] *= 0.18
-    ax0, ay0, ax1, ay1 = PANELS["armour"]
-    base.alpha_composite(Image.fromarray(wm.astype(np.uint8)), (ax0 + 7, ay0 + 80))
-    base_sprite = sprite("GFX_astartes_ld_base", base)
-
-    # Highlight frames, one per panel size.
-    hl = {}
-    for pname, (x0, y0, x1, y1) in PANELS.items():
-        w, h = x1 - x0 + 7, y1 - y0 + 7
-        key = (w, h)
-        if key not in hl:
-            g = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-            gd = ImageDraw.Draw(g)
-            gd.rounded_rectangle([1, 1, w - 2, h - 2], radius=6, outline=(255, 214, 110, 255), width=3)
-            g = Image.alpha_composite(g.filter(ImageFilter.GaussianBlur(2)), g)
-            hl[key] = sprite(f"GFX_astartes_ld_hl_{w}x{h}", g)
-
-    # Module artwork, one sprite per (module, panel size).
-    art_sprites = {}
-
-    def module_sprite(module, pname):
-        x0, y0, x1, y1 = PANELS[pname]
-        w, h = x1 - x0 - 6, y1 - y0 - 6
-        k = (module, w, h)
-        if k not in art_sprites:
-            key, opts = MODULE_ART[module]
-            img = fit(art(key, opts), w, h, opts.get("fit", "contain"), pad=0)
-            if opts.get("fit") == "cover":
-                mask = Image.new("L", (w, h), 0)
-                ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], radius=4, fill=255)
-                img.putalpha(ImageChopsMultiply(img.getchannel("A"), mask))
-            art_sprites[k] = sprite(f"GFX_astartes_ld_{module[9:]}_{w}x{h}", img)
-        return art_sprites[k], (x0 + 3, y0 + 3)
-
-    def icon(name, spr, pos, t):
-        return [f"{t}iconType = {{", f'{t}\tname = "{name}"', f'{t}\tspriteType = "{spr}"',
-                f"{t}\tposition = {{ x={pos[0]} y={pos[1]} }}", f"{t}\talwaystransparent = yes", f"{t}}}"]
-
-    def window(name, body, t):
-        return ([f"{t}containerWindowType = {{", f'{t}\tname = "{name}"', f"{t}\tposition = {{ x=0 y=0 }}",
-                 f"{t}\tsize = {{ width=100% height=100% }}"] + body + [f"{t}}}"])
-
-    lines = ["# Generated by tools/build_official_art.py (personal build).", "",
-             "guiTypes = {", "\tcontainerWindowType = {",
-             '\t\tname = "equipment_designer_astartes_wargear"',
-             "\t\tposition = { x=0 y=0 }", "\t\tsize = { width=508 height=248 }", ""]
-    lines += icon("equipment_image_overlay", base_sprite, (0, 0), "\t\t")
-    lines += ["", "\t\tcontainerWindowType = {", '\t\t\tname = "module_slots"',
-              "\t\t\tposition = { x=0 y=0 }", "\t\t\tsize = { width=100% height=100% }", ""]
-    for slot, panels in SLOT_PANELS.items():
-        pname = panels[0]
-        x0, y0, x1, y1 = PANELS[pname]
-        body = []
-        modules = [m for m, c in module_cat.items() if c in slot_cats[slot]]
-        for m in modules:
-            spr, pos = module_sprite(m, pname)
-            body += window(m, icon("loadout", spr, pos, "\t\t\t\t\t"), "\t\t\t\t")
-        hspr = hl[(x1 - x0 + 7, y1 - y0 + 7)]
-        body += window(f"{slot}@highlight", icon("highlight", hspr, (x0 - 3, y0 - 3), "\t\t\t\t\t"), "\t\t\t\t")
-        lines += window(slot, body, "\t\t\t") + [""]
-    lines += ["\t\t}", "\t}", "}"]
-    gui = os.path.join(MOD_OUT, "interface", "equipmentdesigner", "tanks", "goys40k_astartes_wargear.gui")
-    with open(gui, "w", encoding="utf-8", newline="\n") as f:
-        f.write("\n".join(lines) + "\n")
+    for archetype, eq_file, variants in (
+            ("astartes_wargear", "goys40k_astartes_wargear.txt", []),
+            ("astartes_dreadnought", "goys40k_astartes_dreadnought.txt", list(CHASSIS_ART))):
+        slot_cats = designer_layout.read_slots(open(os.path.join(eq_dir, eq_file), encoding="utf-8").read(),
+                                               archetype)
+        gui = designer_layout.build(
+            archetype, variants, slot_cats, module_cat,
+            lambda m, w, h: panel_art(*MODULE_ART[m], w, h),
+            lambda v, w, h: panel_art(*CHASSIS_ART[v], w, h),
+            frames, sprite)
+        with open(os.path.join(MOD_OUT, "interface", "equipmentdesigner", "tanks", f"goys40k_{archetype}.gui"),
+                  "w", encoding="utf-8", newline="\n") as f:
+            f.write(gui)
 
     gfx = ["# Generated by tools/build_official_art.py (personal build).", "", "spriteTypes = {"]
     for name, rel in sprites:
@@ -528,11 +557,14 @@ def build_designer():
     with open(os.path.join(MOD_OUT, "interface", "goys40k_astartes_designer_art.gfx"), "w",
               encoding="utf-8", newline="\n") as f:
         f.write("\n".join(gfx) + "\n")
-    # The generated blueprint parts are no longer used in this build.
-    shutil.rmtree(os.path.join(MOD_OUT, "gfx", "interface", "goys40k", "designer"), ignore_errors=True)
+    # The generated designer art of the public build is not used here.
+    import re
+    for d in ("designer", "designer_dreadnought"):
+        shutil.rmtree(os.path.join(MOD_OUT, "gfx", "interface", "goys40k", d), ignore_errors=True)
     gfx_main = os.path.join(MOD_OUT, "interface", "goys40k_astartes.gfx")
     text = open(gfx_main, encoding="utf-8").read()
-    text = re.sub(r'\tspriteType = \{\n\t\tname = "GFX_astartes_bp_[^"]+"\n[^}]*\}\n', "", text)
+    text = re.sub(r'\tspriteType = \{\n\t\tname = "(GFX_astartes_bp_|GFX_astartes_dreadnought_ld_|GFX_astartes_dreadnought_\d_ld_)[^"]*"\n[^}]*\}\n',
+                  "", text)
     with open(gfx_main, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
 
@@ -558,8 +590,8 @@ def main():
     print("Rendering textures...")
     build_textures(tex)
     build_thumbnail()
-    print("Building equipment designer loadout view...")
-    build_designer()
+    print("Building equipment designer loadout views...")
+    build_designers()
     write_credits()
     zpath = os.path.join(BUILD, "Goys40K-install.zip")
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
