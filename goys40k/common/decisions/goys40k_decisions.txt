@@ -1,0 +1,33 @@
+# Goys40K - Adeptus Astartes decisions.
+
+goys40k_astartes_decisions = {
+
+	# Recruit a scientist skilled in the Adeptus Astartes specialization, to
+	# staff a Fortress-Monastery.
+	goys40k_request_techmarines = {
+		icon = generic_research
+
+		allowed = {
+			has_dlc = "Gotterdammerung"
+		}
+
+		cost = 50
+		days_re_enable = 180
+
+		complete_effect = {
+			generate_scientist_character = {
+				skills = {
+					specialization_astartes = 2
+				}
+			}
+			add_breakthrough_progress = {
+				specialization = specialization_astartes
+				value = 0.25
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

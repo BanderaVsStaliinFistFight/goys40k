@@ -35,6 +35,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import designer_layout  # noqa: E402
+import sp_icons  # noqa: E402
 import unit_icons  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -269,8 +270,11 @@ EQUIPMENT_ART = {  # sprite -> (key, opts), 120x64
 }
 
 PROJECT_ART = {  # sprite -> (key, opts), 161x98
-    "GFX_sp_land_adeptus_astartes": ("gene_seed", dict(fit="cover", crop=(0.0, 0.05, 1.0, 0.65))),
-    "GFX_sp_land_primaris_project": ("gravis", dict(fit="cover", crop=(0.1, 0.0, 0.95, 0.6))),
+    "GFX_sp_astartes_project_astartes": ("gene_seed", dict(fit="cover", crop=(0.0, 0.05, 1.0, 0.65))),
+    "GFX_sp_astartes_primaris_project": ("gravis", dict(fit="cover", crop=(0.1, 0.0, 0.95, 0.6))),
+    "GFX_sp_astartes_dreadnought_sarcophagus": ("dread_mk5_painting", dict(fit="cover", crop=(0.0, 0.15, 1.0, 0.7))),
+    "GFX_sp_astartes_tactical_dreadnought": ("assault_terminator", dict(fit="cover", crop=(0.1, 0.05, 0.9, 0.6))),
+    "GFX_sp_astartes_land_raider_stc": ("land_raider_painting", dict(fit="cover", crop=(0.0, 0.1, 1.0, 0.8))),
 }
 
 GOLD = (214, 170, 72, 255)
@@ -359,7 +363,14 @@ def art(key, opts, max_side=900):
     if max(img.size) > max_side:
         s = max_side / max(img.size)
         img = img.resize((int(img.width * s), int(img.height * s)), Image.Resampling.LANCZOS)
-    if opts.get("bg"):
+    if opts.get("bg") == "luma":
+        # alpha from brightness: keeps bright artwork (e.g. a gold emblem)
+        # and drops a dark, textured background
+        a = np.asarray(img).astype(np.float32)
+        lum = a[..., :3].max(axis=2)
+        a[..., 3] = np.clip((lum - 70.0) * 2.2, 0, 255) * (a[..., 3] / 255.0)
+        img = Image.fromarray(a.astype(np.uint8), "RGBA")
+    elif opts.get("bg"):
         img = remove_background(img, opts["bg"], opts.get("tol", 228))
         bbox = img.getchannel("A").point(lambda v: 255 if v > 10 else 0).getbbox()
         if bbox:
@@ -458,8 +469,15 @@ def build_textures(tex):
         out(f"GFX_unit_{unit}_icon_medium", medium)
         out(f"GFX_unit_{unit}_icon_medium_white", small)
 
+    # Adeptus Astartes specialization sprites from the Imperial Aquila.
+    sp_icon, sp_pins, sp_tag = sp_icons.specialization_sprites(
+        art("aquila_gold", dict(bg="luma", crop=(0.15, 0.1, 0.85, 0.9))))
+    out("GFX_specialization_astartes", sp_icon)
+    out("GFX_mapicon_facility_specialization_astartes", sp_pins)
+    out("GFX_technology_specialization_astartes", sp_tag)
+
     # Research tab: the Imperial Aquila, two frames (selected / normal).
-    eagle = art("aquila_gold", dict(bg="black", crop=(0.15, 0.1, 0.85, 0.9)))
+    eagle = art("aquila_gold", dict(bg="luma", crop=(0.15, 0.1, 0.85, 0.9)))
     frames = Image.new("RGBA", (182, 61), (0, 0, 0, 0))
     for i, (inset, bright) in enumerate(((2, 1.0), (5, 0.75))):
         f = Image.new("RGBA", (91, 61), (0, 0, 0, 0))
@@ -484,7 +502,7 @@ def build_thumbnail():
     size = 256
     img = framed(art("tactical_battle", dict(fit="cover", crop=(0.0, 0.0, 1.0, 0.7))), size, size,
                  "cover", radius=0, border=(0, 0, 0, 0))
-    eagle = art("aquila_gold", dict(bg="black", crop=(0.15, 0.1, 0.85, 0.9)))
+    eagle = art("aquila_gold", dict(bg="luma", crop=(0.15, 0.1, 0.85, 0.9)))
     d = ImageDraw.Draw(img)
     d.rectangle([0, 204, size, size], fill=(8, 8, 12, 230))
     img.alpha_composite(fit(eagle, 70, 34), (93, 206))
@@ -502,7 +520,7 @@ def build_designers():
         if f.startswith("goys40k_"):
             module_cat.update(designer_layout.read_module_categories(
                 open(os.path.join(eq_dir, "modules", f), encoding="utf-8").read()))
-    eagle = art("aquila_gold", dict(bg="black", crop=(0.15, 0.1, 0.85, 0.9)))
+    eagle = art("aquila_gold", dict(bg="luma", crop=(0.15, 0.1, 0.85, 0.9)))
 
     def frames(panels):
         base = Image.new("RGBA", (designer_layout.W, designer_layout.H), (0, 0, 0, 0))

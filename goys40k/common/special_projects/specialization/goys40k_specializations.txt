@@ -1,0 +1,14 @@
+# Goys40K - Adeptus Astartes special project specialization.
+#
+# Every specialization needs exactly one facility building with
+# "specialization = { ... }" (see common/buildings/goys40k_buildings.txt).
+# Sprites used by the game by naming convention (interface/goys40k_astartes.gfx):
+#   GFX_specialization_astartes                     76x76 icon
+#   GFX_mapicon_facility_specialization_astartes    3 frames of 30x30, map pin
+#   GFX_technology_specialization_astartes          20x20 tag on technologies
+
+specialization_astartes = {
+	icon = GFX_specialization_astartes
+	color = { 40 80 200 }
+	program_background = GFX_sp_facility_card_bg
+}

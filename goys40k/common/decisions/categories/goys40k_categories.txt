@@ -1,0 +1,9 @@
+# Goys40K - decision category for the Adeptus Astartes.
+
+goys40k_astartes_decisions = {
+	icon = generic_research
+	allowed = {
+		has_dlc = "Gotterdammerung"
+	}
+	priority = 50
+}

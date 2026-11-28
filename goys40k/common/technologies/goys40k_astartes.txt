@@ -1,9 +1,11 @@
 ###############################################################################
 # Goys40K - Adeptus Astartes technology tree
 #
-# All techs live in the "astartes_folder" research tab.  Gene-Seed
-# Implantation and The Primaris Project are special-project techs (see
-# common/special_projects/projects/goys40k_astartes_projects.txt).  The tree has a
+# All techs live in the "astartes_folder" research tab.  Five of them are
+# special-project techs (Gene-Seed Implantation, Dreadnoughts, Tactical
+# Dreadnought Armour, Land Raider, The Primaris Project), see
+# common/special_projects/projects/goys40k_astartes_projects.txt.  Every tech
+# gives breakthrough progress to the Adeptus Astartes specialization.  The tree has a
 # single root (astartes_gene_seed) at grid position 0,0; the folder GUI has
 # one gridbox named "astartes_gene_seed_tree" that anchors the whole tree.
 #
@@ -36,12 +38,12 @@ technologies = {
 	###########################################################################
 
 	astartes_gene_seed = {
-		# With Gotterdammerung this tech comes from the special project sp_land_adeptus_astartes
+		# With Gotterdammerung this tech comes from the special project sp_astartes_project_astartes
 		# (its output grants it).  Without the DLC it is researched normally.
 		allow = {
 			OR = {
 				NOT = { has_dlc = "Gotterdammerung" }
-				ROOT = { is_special_project_completed = sp:sp_land_adeptus_astartes }
+				ROOT = { is_special_project_completed = sp:sp_astartes_project_astartes }
 			}
 		}
 
@@ -105,6 +107,7 @@ technologies = {
 		categories = {
 			cat_astartes
 		}
+		special_project_specialization = { specialization_astartes }
 
 		ai_will_do = {
 			factor = 0.5
@@ -136,6 +139,7 @@ technologies = {
 		categories = {
 			cat_astartes
 		}
+		special_project_specialization = { specialization_astartes }
 
 		ai_will_do = {
 			factor = 0.5
@@ -143,6 +147,15 @@ technologies = {
 	}
 
 	astartes_tactical_dreadnought = {
+		# With Gotterdammerung this tech comes from the special project sp_astartes_tactical_dreadnought
+		# (its output grants it).  Without the DLC it is researched normally.
+		allow = {
+			OR = {
+				NOT = { has_dlc = "Gotterdammerung" }
+				ROOT = { is_special_project_completed = sp:sp_astartes_tactical_dreadnought }
+			}
+		}
+
 		enable_equipment_modules = {
 			astartes_terminator_armour
 			astartes_storm_bolter
@@ -164,6 +177,7 @@ technologies = {
 		categories = {
 			cat_astartes
 		}
+		special_project_specialization = { specialization_astartes }
 
 		ai_will_do = {
 			factor = 0.5
@@ -190,6 +204,7 @@ technologies = {
 		categories = {
 			cat_astartes
 		}
+		special_project_specialization = { specialization_astartes }
 
 		ai_will_do = {
 			factor = 0.5
@@ -197,12 +212,12 @@ technologies = {
 	}
 
 	astartes_primaris_project = {
-		# With Gotterdammerung this tech comes from the special project sp_land_primaris_project
+		# With Gotterdammerung this tech comes from the special project sp_astartes_primaris_project
 		# (its output grants it).  Without the DLC it is researched normally.
 		allow = {
 			OR = {
 				NOT = { has_dlc = "Gotterdammerung" }
-				ROOT = { is_special_project_completed = sp:sp_land_primaris_project }
+				ROOT = { is_special_project_completed = sp:sp_astartes_primaris_project }
 			}
 		}
 
@@ -232,6 +247,7 @@ technologies = {
 		categories = {
 			cat_astartes
 		}
+		special_project_specialization = { specialization_astartes }
 
 		ai_will_do = {
 			factor = 0.5
@@ -265,6 +281,7 @@ technologies = {
 		categories = {
 			cat_astartes
 		}
+		special_project_specialization = { specialization_astartes }
 
 		ai_will_do = {
 			factor = 0.5
@@ -296,6 +313,7 @@ technologies = {
 		categories = {
 			cat_astartes
 		}
+		special_project_specialization = { specialization_astartes }
 
 		ai_will_do = {
 			factor = 0.5
@@ -324,6 +342,7 @@ technologies = {
 		categories = {
 			cat_astartes
 		}
+		special_project_specialization = { specialization_astartes }
 
 		ai_will_do = {
 			factor = 0.5
@@ -347,6 +366,7 @@ technologies = {
 		categories = {
 			cat_astartes
 		}
+		special_project_specialization = { specialization_astartes }
 
 		ai_will_do = {
 			factor = 0.5
@@ -377,6 +397,7 @@ technologies = {
 		categories = {
 			cat_astartes
 		}
+		special_project_specialization = { specialization_astartes }
 
 		ai_will_do = {
 			factor = 0.5
@@ -405,6 +426,7 @@ technologies = {
 		categories = {
 			cat_astartes
 		}
+		special_project_specialization = { specialization_astartes }
 
 		ai_will_do = {
 			factor = 0.5
@@ -427,6 +449,7 @@ technologies = {
 		categories = {
 			cat_astartes
 		}
+		special_project_specialization = { specialization_astartes }
 
 		ai_will_do = {
 			factor = 0.5
@@ -471,6 +494,7 @@ technologies = {
 		categories = {
 			cat_astartes
 		}
+		special_project_specialization = { specialization_astartes }
 
 		ai_will_do = {
 			factor = 0.5
@@ -497,6 +521,7 @@ technologies = {
 		categories = {
 			cat_astartes
 		}
+		special_project_specialization = { specialization_astartes }
 
 		ai_will_do = {
 			factor = 0.5
@@ -519,6 +544,7 @@ technologies = {
 		categories = {
 			cat_astartes
 		}
+		special_project_specialization = { specialization_astartes }
 
 		ai_will_do = {
 			factor = 0.5
@@ -546,6 +572,7 @@ technologies = {
 		categories = {
 			cat_astartes
 		}
+		special_project_specialization = { specialization_astartes }
 
 		ai_will_do = {
 			factor = 0.5
@@ -577,6 +604,7 @@ technologies = {
 		categories = {
 			cat_astartes
 		}
+		special_project_specialization = { specialization_astartes }
 
 		ai_will_do = {
 			factor = 0.5
@@ -602,6 +630,7 @@ technologies = {
 		categories = {
 			cat_astartes
 		}
+		special_project_specialization = { specialization_astartes }
 
 		ai_will_do = {
 			factor = 0.5
@@ -613,6 +642,15 @@ technologies = {
 	###########################################################################
 
 	astartes_dreadnoughts = {
+		# With Gotterdammerung this tech comes from the special project sp_astartes_dreadnought_sarcophagus
+		# (its output grants it).  Without the DLC it is researched normally.
+		allow = {
+			OR = {
+				NOT = { has_dlc = "Gotterdammerung" }
+				ROOT = { is_special_project_completed = sp:sp_astartes_dreadnought_sarcophagus }
+			}
+		}
+
 		enable_subunits = {
 			astartes_dreadnought_battalion
 		}
@@ -643,6 +681,7 @@ technologies = {
 		categories = {
 			cat_astartes
 		}
+		special_project_specialization = { specialization_astartes }
 
 		ai_will_do = {
 			factor = 0.5
@@ -675,6 +714,7 @@ technologies = {
 		categories = {
 			cat_astartes
 		}
+		special_project_specialization = { specialization_astartes }
 
 		ai_will_do = {
 			factor = 0.5
@@ -713,6 +753,7 @@ technologies = {
 		categories = {
 			cat_astartes
 		}
+		special_project_specialization = { specialization_astartes }
 
 		ai_will_do = {
 			factor = 0.5
@@ -739,6 +780,7 @@ technologies = {
 		categories = {
 			cat_astartes
 		}
+		special_project_specialization = { specialization_astartes }
 
 		ai_will_do = {
 			factor = 0.5
@@ -772,6 +814,7 @@ technologies = {
 		categories = {
 			cat_astartes
 		}
+		special_project_specialization = { specialization_astartes }
 
 		ai_will_do = {
 			factor = 0.5
@@ -798,6 +841,7 @@ technologies = {
 		categories = {
 			cat_astartes
 		}
+		special_project_specialization = { specialization_astartes }
 
 		ai_will_do = {
 			factor = 0.5
@@ -805,6 +849,15 @@ technologies = {
 	}
 
 	astartes_land_raider_pattern = {
+		# With Gotterdammerung this tech comes from the special project sp_astartes_land_raider_stc
+		# (its output grants it).  Without the DLC it is researched normally.
+		allow = {
+			OR = {
+				NOT = { has_dlc = "Gotterdammerung" }
+				ROOT = { is_special_project_completed = sp:sp_astartes_land_raider_stc }
+			}
+		}
+
 		enable_subunits = {
 			astartes_land_raider_battalion
 		}
@@ -827,6 +880,7 @@ technologies = {
 		categories = {
 			cat_astartes
 		}
+		special_project_specialization = { specialization_astartes }
 
 		ai_will_do = {
 			factor = 0.5
@@ -848,6 +902,7 @@ technologies = {
 		categories = {
 			cat_astartes
 		}
+		special_project_specialization = { specialization_astartes }
 
 		ai_will_do = {
 			factor = 0.5
@@ -881,6 +936,7 @@ technologies = {
 		categories = {
 			cat_astartes
 		}
+		special_project_specialization = { specialization_astartes }
 
 		ai_will_do = {
 			factor = 0.5
@@ -907,6 +963,7 @@ technologies = {
 		categories = {
 			cat_astartes
 		}
+		special_project_specialization = { specialization_astartes }
 
 		ai_will_do = {
 			factor = 0.5
@@ -933,6 +990,7 @@ technologies = {
 		categories = {
 			cat_astartes
 		}
+		special_project_specialization = { specialization_astartes }
 
 		ai_will_do = {
 			factor = 0.5

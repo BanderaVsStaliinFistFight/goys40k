@@ -627,13 +627,44 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	spriteType = {
-		name = "GFX_sp_land_adeptus_astartes"
-		textureFile = "gfx/interface/goys40k/special_projects/sp_land_adeptus_astartes.dds"
+		name = "GFX_sp_astartes_project_astartes"
+		textureFile = "gfx/interface/goys40k/special_projects/sp_astartes_project_astartes.dds"
 		legacy_lazy_load = no
 	}
 	spriteType = {
-		name = "GFX_sp_land_primaris_project"
-		textureFile = "gfx/interface/goys40k/special_projects/sp_land_primaris_project.dds"
+		name = "GFX_sp_astartes_dreadnought_sarcophagus"
+		textureFile = "gfx/interface/goys40k/special_projects/sp_astartes_dreadnought_sarcophagus.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_sp_astartes_tactical_dreadnought"
+		textureFile = "gfx/interface/goys40k/special_projects/sp_astartes_tactical_dreadnought.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_sp_astartes_land_raider_stc"
+		textureFile = "gfx/interface/goys40k/special_projects/sp_astartes_land_raider_stc.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_sp_astartes_primaris_project"
+		textureFile = "gfx/interface/goys40k/special_projects/sp_astartes_primaris_project.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_specialization_astartes"
+		textureFile = "gfx/interface/goys40k/special_projects/specialization_astartes.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_mapicon_facility_specialization_astartes"
+		textureFile = "gfx/interface/goys40k/special_projects/mapicon_facility_specialization_astartes.dds"
+		noOfFrames = 3
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_technology_specialization_astartes"
+		textureFile = "gfx/interface/goys40k/special_projects/technology_specialization_astartes.dds"
 		legacy_lazy_load = no
 	}
 	spriteType = {

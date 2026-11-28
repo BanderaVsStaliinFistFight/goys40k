@@ -327,10 +327,46 @@ def main():
     sp_file = "common/special_projects/projects/goys40k_astartes_projects.txt"
     projects = {k: v for k, _, v in load(sp_file) if k}
     sp_loc = []
+    mod_specs = {}
+    for f in glob.glob(os.path.join(ROOT, "common/special_projects/specialization/*.txt")):
+        mod_specs.update({k: v for k, _, v in load(os.path.relpath(f, ROOT)) if k})
+    known_specs = VANILLA_SPECIALIZATIONS | set(mod_specs)
+    buildings = {}
+    for f in glob.glob(os.path.join(ROOT, "common/buildings/*.txt")):
+        buildings.update({k: v for k, _, v in first(load(os.path.relpath(f, ROOT)), "buildings", [])})
+    for spec in mod_specs:
+        sp_loc += [spec, spec + "_short", spec + "_speed_factor"]
+        facilities = [b for b, body in buildings.items()
+                      if spec in values(first(body, "specialization", []))]
+        if len(facilities) != 1:
+            err(f"specialization {spec}: needs exactly one facility building, found {facilities}")
+    for b, body in buildings.items():
+        sp_loc += [b, b + "_plural", b + "_desc"]
+        for spec in values(first(body, "specialization", [])):
+            if spec not in known_specs:
+                err(f"building {b}: unknown specialization {spec}")
+        if "facility" not in values(first(body, "tags", [])):
+            err(f"building {b}: special project facilities need tags = {{ facility }}")
+    decisions = {}
+    for f in glob.glob(os.path.join(ROOT, "common/decisions/*.txt")):
+        for cat, _, body in load(os.path.relpath(f, ROOT)):
+            for d, _, _ in body:
+                decisions[d] = cat
+    cats = set()
+    for f in glob.glob(os.path.join(ROOT, "common/decisions/categories/*.txt")):
+        cats |= {k for k, _, _ in load(os.path.relpath(f, ROOT)) if k}
+    for d, cat in decisions.items():
+        if cat not in cats:
+            err(f"decision {d}: unknown category {cat}")
+        sp_loc += [d, d + "_desc"]
+    sp_loc += sorted(cats)
     for name, body in projects.items():
         sp_loc += [name, name + "_desc"]
-        if first(body, "specialization") not in VANILLA_SPECIALIZATIONS:
-            err(f"project {name}: unknown specialization")
+        if first(body, "specialization") not in known_specs:
+            err(f"project {name}: unknown specialization {first(body, 'specialization')}")
+        for k, _, _ in first(body, "breakthrough_cost", []):
+            if k not in known_specs:
+                err(f"project {name}: breakthrough cost in unknown specialization {k}")
         for p in values(first(body, "special_project_parent", [])):
             if p not in projects:
                 err(f"project {name}: unknown parent project {p}")
@@ -365,6 +401,10 @@ def main():
                     for k, _, _ in st:
                         if k != "popup" and k not in techs:
                             err(f"project {name}: set_technology unknown tech {k}")
+    for t, body in techs.items():
+        for spec in values(first(body, "special_project_specialization", [])):
+            if spec not in known_specs:
+                err(f"tech {t}: unknown special_project_specialization {spec}")
     tech_text = open(os.path.join(ROOT, tech_file), encoding="utf-8").read()
     for ref in re.findall(r"sp:(\w+)", tech_text):
         if ref not in projects:
@@ -438,6 +478,14 @@ def main():
     for proj in projects:
         if f"GFX_{proj}" not in sprites:
             err(f"special project {proj} has no GFX_{proj} icon")
+    for spec in mod_specs:
+        for key in (f"GFX_{spec}", f"GFX_mapicon_facility_{spec}", f"GFX_technology_{spec}"):
+            if key not in sprites:
+                err(f"specialization {spec} has no {key} sprite")
+    for b, body in buildings.items():
+        icon = first(body, "special_icon")
+        if icon and icon not in sprites:
+            err(f"building {b}: unknown special_icon {icon}")
     for u in units:
         for suffix in ("_icon_medium", "_icon_medium_white"):
             if f"GFX_unit_{u}{suffix}" not in sprites:

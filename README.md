@@ -2,7 +2,16 @@
 
 A Hearts of Iron IV mod that adds **Space Marines**. Install it like any other mod; there's nothing to run.
 
-- **Project Astartes (special project)**: with Götterdämmerung, the Space Marines are created through a land Special Project. Completing it unlocks the battalion and Crusade-pattern wargear, and grants the root technology of the Adeptus Astartes research tab. A follow-up project, **The Primaris Project**, grants the Primaris technology (Mk X armour, bolt rifle, Primaris-pattern wargear). Both projects have their own trial events with choices.
+- **Adeptus Astartes special research (Götterdämmerung)**: a new special-project specialization with its own facility, the **Fortress-Monastery** (one special project facility per state, like the vanilla ones). It shows the Imperial Aquila on the map and in the special projects screen. Five projects run there, with prototype trial events (four of them have their own choice events):
+  | Project | Grants | Needs |
+  |---|---|---|
+  | Project Astartes | Gene-Seed Implantation: Space Marines, Crusade wargear | Infantry Equipment I, 2 land breakthroughs |
+  | The Dreadnought Sarcophagus | Dreadnoughts tech and battalion | Project Astartes, 1 Astartes breakthrough |
+  | Tactical Dreadnought Armour | Terminator armour, storm bolter, teleport homer | Mk VII Aquila Armour, 2 Astartes breakthroughs |
+  | The Land Raider STC | Land Raider tech and battalion | Razorback, 2 Astartes breakthroughs |
+  | The Primaris Project | Primaris wargear, Mk X armour, bolt rifle | Mk VIII Errant Armour, 3 Astartes breakthroughs |
+
+  Astartes breakthroughs come from researching any Adeptus Astartes technology (all of them are tagged with the specialization) and from basic research in a Fortress-Monastery. The **Request Techmarines from Mars** decision (50 political power, every 180 days) recruits a scientist with Adeptus Astartes skill to run it.
 - **Five Space Marine battalions**, each with its own unit counter (a picture icon and a NATO symbol with a gold Astartes bar, for the division designer and the map):
   | Battalion | Needs | Role |
   |---|---|---|
@@ -39,12 +48,12 @@ A Hearts of Iron IV mod that adds **Space Marines**. Install it like any other m
   ```
         Power Armour  │ Ranged               │ Close Combat   │ Chapter          │ Scouts & Specialists │ Dreadnoughts        │ Armoured Vehicles │ Bikes
   1936  Gene-Seed Implantation (root: unlocks the battalion and Crusade wargear) *
-  1938  Mk VII Aquila │ Bolt Weapon Patterns │ Chain Weapons  │ Codex Astartes   │ 10th Company         │ Dreadnoughts        │ Rhino Chassis     │ Bike Squadrons
-  1940  Terminator    │ Promethium & Melta   │ Power Weapons  │ Jump Packs       │ Apothecarion         │ Dreadnought Armoury │ Razorback         │ Attack Bikes
-  1942  Mk VIII       │ Plasma Weaponry      │ Relic Weapons  │ Drop Pod Assault │ Armorium             │ Ironclad            │ Land Raider       │
+  1938  Mk VII Aquila │ Bolt Weapon Patterns │ Chain Weapons  │ Codex Astartes   │ 10th Company         │ Dreadnoughts *      │ Rhino Chassis     │ Bike Squadrons
+  1940  Terminator *  │ Promethium & Melta   │ Power Weapons  │ Jump Packs       │ Apothecarion         │ Dreadnought Armoury │ Razorback         │ Attack Bikes
+  1942  Mk VIII       │ Plasma Weaponry      │ Relic Weapons  │ Drop Pod Assault │ Armorium             │ Ironclad            │ Land Raider *     │
   1944  Primaris *    │ Heavy Ordnance       │                │                  │                      │ Redemptor           │ LR Crusader       │ Outriders
   ```
-  \* Special-project techs. With Götterdämmerung they come from **Project Astartes** and **The Primaris Project**. Without the DLC they are researched like any other tech.
+  \* Special-project techs (also Dreadnoughts, Terminator armour and Land Raider). With Götterdämmerung they come from the Adeptus Astartes special projects. Without the DLC they are researched like any other tech.
 
   Most techs unlock wargear modules. Gene-Seed, Codex Astartes and Primaris also unlock the three wargear patterns (base designs). Codex, Drop Pod Assault, Apothecarion, Armorium and Primaris also give stat bonuses to the Space Marine battalion.
 
@@ -87,7 +96,7 @@ Documents/Paradox Interactive/Hearts of Iron IV/mod/
 
 DLC:
 - **No Step Back** is needed for the equipment designer. Without it, you can still build Space Marines, but only the three default designs.
-- **Götterdämmerung** adds the special projects. Without it, Gene-Seed Implantation and The Primaris Project are normal research.
+- **Götterdämmerung** adds the Fortress-Monastery and the special projects. Without it, the five special-project techs are normal research.
 
 ### The launcher doesn't list the mod at all?
 
@@ -110,7 +119,7 @@ The launcher lists a mod from its `.mod` file, but can only enable it if `path=`
 
 ## How to play
 
-1. **With Götterdämmerung:** build a land research facility, assign a scientist and start **Project Astartes** in the Special Projects screen. It needs Infantry Equipment I and 2 land breakthrough points. When it finishes you get the Space Marines battalion, Crusade wargear and Gene-Seed Implantation.
+1. **With Götterdämmerung:** build a **Fortress-Monastery** (the Adeptus Astartes facility). Take the **Request Techmarines from Mars** decision to get a scientist for it, and start **Project Astartes** in the Special Projects screen. It needs Infantry Equipment I and 2 land breakthrough points. When it finishes you get the Space Marines battalion, Crusade wargear and Gene-Seed Implantation. The other Astartes projects then unlock in the same facility.
    **Without it:** open the **Adeptus Astartes** research tab and research **Gene-Seed Implantation**.
    Then continue down the Adeptus Astartes tab for better armour, weapons and battalion bonuses.
 2. Open the production screen. Under the armour/tank equipment, create a new design using the **Astartes Wargear** pattern and fit armour, weapons and wargear. This uses army experience like tank design does.
@@ -141,7 +150,10 @@ Everything the game loads is inside `goys40k/`; `tools/` is only for modders.
 | `common/units/equipment/goys40k_astartes_wargear.txt` | Designable wargear: slots, defaults, limits, the three patterns |
 | `common/units/equipment/modules/goys40k_astartes_modules.txt` | All 44 wargear modules and their stats |
 | `common/technologies/goys40k_astartes.txt` | The 29 technologies |
-| `common/special_projects/projects/goys40k_astartes_projects.txt` | Project Astartes and The Primaris Project |
+| `common/special_projects/projects/goys40k_astartes_projects.txt` | The five Adeptus Astartes special projects |
+| `common/special_projects/specialization/goys40k_specializations.txt` | The Adeptus Astartes specialization |
+| `common/buildings/goys40k_buildings.txt` | The Fortress-Monastery facility |
+| `common/decisions/` | Request Techmarines from Mars |
 | `common/technology_tags/goys40k_technology_tags.txt` | Research folder and category |
 | `interface/goys40k_astartes_techtree.gui` | Research item templates for the new tab |
 | `interface/countrytechtreeview.gui` | Vanilla research screen + Astartes tab |

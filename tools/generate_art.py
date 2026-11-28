@@ -28,6 +28,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import designer_layout  # noqa: E402
+import sp_icons  # noqa: E402
 import unit_icons  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -1178,9 +1179,24 @@ def main():
     # Special project icons (161x98).  The game looks up GFX_<project id>.
     projects = top_level_keys_root(read("common/special_projects/projects/goys40k_astartes_projects.txt"))
     for proj in projects:
-        if proj not in PROJECT_ART:
+        if proj in PROJECT_GLYPHS:
+            img = glyph_icon((161, 98), PROJECT_GLYPHS[proj], "", bg=(16, 22, 36, 255), fill=ULTRA_BLUE_, pad=0.08)
+        elif proj in PROJECT_ART:
+            img = project_icon(*PROJECT_ART[proj])
+        else:
             sys.exit(f"No project art defined for {proj}")
-        sprite(f"GFX_{proj}", project_icon(*PROJECT_ART[proj]), f"special_projects/{proj}")
+        sprite(f"GFX_{proj}", img, f"special_projects/{proj}")
+
+    # Adeptus Astartes specialization: icon, facility map pin, technology tag.
+    W_, H_ = 76 * SS, 60 * SS
+    emblem = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
+    g_aquila(Pen(ImageDraw.Draw(emblem), (0, 0, W_, H_), (60, 45, 10, 255), GOLD, width=0.8), fill=GOLD)
+    emblem = emblem.resize((76, 60), Image.Resampling.LANCZOS)
+    icon, pins, tag = sp_icons.specialization_sprites(emblem)
+    sprite("GFX_specialization_astartes", icon, "special_projects/specialization_astartes")
+    sprite("GFX_mapicon_facility_specialization_astartes", pins,
+           "special_projects/mapicon_facility_specialization_astartes", frames=3)
+    sprite("GFX_technology_specialization_astartes", tag, "special_projects/technology_specialization_astartes")
 
     # Research tab and folder background.
     sprite("GFX_astartes_folder_tab", folder_tab(), "techtree/astartes_folder_tab", frames=2)
@@ -1239,8 +1255,15 @@ def top_level_keys_root(text):
 
 # project id -> (armour colour, trim colour, lens colour, backdrop glyph)
 PROJECT_ART = {
-    "sp_land_adeptus_astartes": (ULTRA_BLUE, GOLD, (255, 50, 40, 255), "helix"),
-    "sp_land_primaris_project": ((24, 44, 110, 255), GOLD_LIGHT, (90, 220, 255, 255), "aquila"),
+    "sp_astartes_project_astartes": (ULTRA_BLUE, GOLD, (255, 50, 40, 255), "helix"),
+    "sp_astartes_primaris_project": ((24, 44, 110, 255), GOLD_LIGHT, (90, 220, 255, 255), "aquila"),
+}
+
+# projects drawn as a large glyph on a plate instead of a Space Marine bust
+PROJECT_GLYPHS = {
+    "sp_astartes_dreadnought_sarcophagus": "dreadnought",
+    "sp_astartes_tactical_dreadnought": "crux",
+    "sp_astartes_land_raider_stc": "land_raider",
 }
 
 
