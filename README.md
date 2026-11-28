@@ -70,6 +70,15 @@ DLC:
 - **No Step Back** is needed for the equipment designer. Without it, you can still build Space Marines, but only the three default designs.
 - **Götterdämmerung** adds the special projects. Without it, Gene-Seed Implantation and The Primaris Project are normal research.
 
+### The launcher doesn't list the mod at all?
+
+The launcher only looks for `.mod` files directly inside the game's `mod` folder. Check:
+
+- **No extra folder from unzipping.** Windows "Extract All…" puts files in a new folder named after the ZIP, for example `mod\Goys40K-install\goys40k.mod`. The launcher can't see that. Move `goys40k.mod` and `goys40k` up so they sit directly in `mod\`.
+- **The right Documents folder.** If OneDrive manages your Documents, the game uses `C:\Users\<you>\OneDrive\Documents\Paradox Interactive\Hearts of Iron IV\mod`. The right folder is the one that also contains `save games`, `logs` and `settings.txt`.
+- **Not in the Steam game folder.** `steamapps\common\Hearts of Iron IV` is the wrong place.
+- **Restart the launcher completely** (close it from the system tray too). Then, in your playset, click **Add more mods**; new local mods appear in that list, not automatically in the playset.
+
 ### Can't enable the mod in a playset?
 
 The launcher lists a mod from its `.mod` file, but can only enable it if `path=` points at a real folder. Check:
