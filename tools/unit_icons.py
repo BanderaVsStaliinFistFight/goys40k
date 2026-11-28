@@ -18,6 +18,8 @@ UNIT_KINDS = {
     "space_marine_bikers": "motorized",
     "astartes_dreadnought_battalion": "walker",
     "astartes_land_raider_battalion": "armor",
+    "imperial_knight_battalion": "walker",
+    "titan_battalion": "walker",
 }
 
 

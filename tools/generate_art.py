@@ -658,10 +658,127 @@ def g_mitre(p):
     p.ln([(45, 17), (55, 17)], line=(255, 236, 170, 255), width=1.6)
 
 
+
+# ---- Adeptus Mechanicus and Chapters ----------------------------------------
+
+DARK_G = (24, 20, 18, 255)
+
+
+def g_knight(p):
+    p.ellipse(25, 15, 41, 29)
+    p.ellipse(59, 15, 75, 29)
+    p.poly([(36, 20), (64, 20), (60, 37), (40, 37)])
+    p.poly([(39, 6), (61, 6), (66, 20), (34, 20)])
+    p.rect(44, 11, 56, 16, fill=DARK_G)
+    p.poly([(42, 37), (49, 37), (47, 48), (43, 59), (35, 59), (40, 48)])
+    p.poly([(51, 37), (58, 37), (60, 48), (65, 59), (57, 59), (53, 48)])
+    p.rect(14, 23, 29, 32)
+    p.rect(2, 25, 16, 30, fill=(60, 60, 66, 255))
+    p.rect(71, 23, 81, 32)
+    p.poly([(80, 21), (96, 8), (99, 13), (84, 28)], fill=(200, 200, 210, 255))
+
+
+def g_titan(p):
+    p.rect(29, 3, 37, 12, fill=(60, 60, 66, 255))
+    p.rect(63, 3, 71, 12, fill=(60, 60, 66, 255))
+    p.rect(30, 11, 70, 30)
+    p.poly([(41, 7), (59, 7), (62, 17), (38, 17)])
+    p.rect(45, 11, 55, 15, fill=DARK_G)
+    p.rect(12, 14, 29, 25)
+    p.rect(5, 24, 17, 45, fill=(60, 60, 66, 255))
+    p.rect(71, 14, 88, 25)
+    p.rect(83, 24, 95, 45, fill=(60, 60, 66, 255))
+    p.rect(38, 30, 62, 36)
+    p.poly([(38, 36), (47, 36), (45, 59), (31, 59)])
+    p.poly([(53, 36), (62, 36), (69, 59), (55, 59)])
+
+
+def g_cog(p):
+    import math as _m
+    cx, cy = 50, 30
+    for k in range(12):
+        a = _m.radians(k * 30)
+        pts = []
+        for da, r in ((-0.13, 21), (-0.09, 28), (0.09, 28), (0.13, 21)):
+            pts.append((cx + r * _m.cos(a + da * 2.2), cy + r * _m.sin(a + da * 2.2)))
+        p.poly(pts)
+    p.ellipse(cx - 23, cy - 23, cx + 23, cy + 23)
+    p.ellipse(cx - 15, cy - 15, cx + 15, cy + 15, fill=DARK_G)
+    p.ellipse(cx - 9, cy - 11, cx + 9, cy + 5, fill=IVORY)
+    p.rect(cx - 5, cy + 3, cx + 5, cy + 9, fill=IVORY)
+    p.ellipse(cx - 6, cy - 6, cx - 1, cy - 1, fill=DARK_G)
+    p.ellipse(cx + 1, cy - 6, cx + 6, cy - 1, fill=DARK_G)
+
+
+def g_skull(p):
+    p.ellipse(30, 2, 70, 40, fill=IVORY)
+    p.poly([(36, 30), (64, 30), (60, 50), (40, 50)], fill=IVORY)
+    p.ellipse(36, 16, 48, 30, fill=DARK_G)
+    p.ellipse(52, 16, 64, 30, fill=DARK_G)
+    p.poly([(50, 31), (46, 38), (54, 38)], fill=DARK_G)
+    for x in (43, 47, 51, 55):
+        p.ln([(x, 42), (x, 50)], width=0.8)
+
+
+def g_ultramarines(p):
+    p.arc(30, 12, 70, 54, 0, 180, width=9)
+    p.ln([(34.5, 8), (34.5, 33)], width=9)
+    p.ln([(65.5, 8), (65.5, 33)], width=9)
+    p.rect(20, 4, 42, 10)
+    p.rect(58, 4, 80, 10)
+
+
+def g_blood_angels(p):
+    for side in (-1, 1):
+        pts = [(50 + side * 6, 26), (50 + side * 46, 8), (50 + side * 40, 16), (50 + side * 48, 18),
+               (50 + side * 38, 24), (50 + side * 44, 28), (50 + side * 30, 32), (50 + side * 10, 34)]
+        p.poly(pts)
+    p.poly([(50, 4), (60, 34), (40, 34)], fill=CRIMSON_G)
+    p.ellipse(39, 26, 61, 50, fill=CRIMSON_G)
+
+
+def g_space_wolves(p):
+    p.poly([(28, 4), (40, 20), (60, 20), (72, 4), (76, 28), (66, 42), (56, 58), (44, 58), (34, 42), (24, 28)])
+    p.poly([(42, 28), (47, 32), (41, 33)], fill=DARK_G)
+    p.poly([(58, 28), (53, 32), (59, 33)], fill=DARK_G)
+    p.poly([(46, 50), (54, 50), (50, 56)], fill=DARK_G)
+
+
+def g_dark_angels(p):
+    for side in (-1, 1):
+        p.poly([(50 + side * 4, 20), (50 + side * 44, 4), (50 + side * 38, 12), (50 + side * 46, 14),
+                (50 + side * 34, 22), (50 + side * 8, 28)])
+    p.poly([(46, 8), (54, 8), (54, 48), (50, 59), (46, 48)], fill=(220, 220, 228, 255))
+    p.rect(36, 24, 64, 29)
+    p.ellipse(46, 2, 54, 10)
+
+
+def g_white_scars(p):
+    p.poly([(60, 1), (30, 33), (47, 33), (36, 59), (71, 23), (54, 23), (68, 1)])
+
+
+def g_raven_guard(p):
+    for side in (-1, 1):
+        p.poly([(50 + side * 6, 18), (50 + side * 46, 10), (50 + side * 40, 22), (50 + side * 44, 26),
+                (50 + side * 30, 32), (50 + side * 34, 38), (50 + side * 14, 38)])
+    p.ellipse(42, 14, 58, 46)
+    p.ellipse(44, 4, 56, 16)
+    p.poly([(50, 8), (40, 12), (50, 14)])
+    p.poly([(44, 44), (50, 58), (56, 44)])
+
+
+MECH_GLYPHS = {
+    "knight": g_knight, "titan": g_titan, "cog": g_cog, "skull": g_skull,
+    "ultramarines": g_ultramarines, "blood_angels": g_blood_angels, "space_wolves": g_space_wolves,
+    "dark_angels": g_dark_angels, "imperial_fists": g_power_fist, "white_scars": g_white_scars,
+    "raven_guard": g_raven_guard,
+}
+
 CULT_GLYPHS = {
     "book": g_book, "preacher": g_preacher, "fleur": g_fleur, "throne": g_throne,
     "banner": g_banner, "laurel": g_laurel, "scroll": g_scroll, "inquisition": g_inquisition,
     "globe": g_globe, "cathedral": g_cathedral, "flame": g_flame, "coins": g_coins, "mitre": g_mitre,
+    **MECH_GLYPHS,
 }
 
 GLYPHS = {
@@ -717,6 +834,7 @@ GLYPHS = {
 }
 
 ULTRA_BLUE_ = (60, 100, 190, 255)
+MECH_RED = (150, 40, 34, 255)
 
 # module -> (glyph, label)
 MODULE_GLYPHS = {
@@ -790,6 +908,13 @@ MODULE_GLYPHS = {
 
 # tech -> (glyph, label)
 TECH_GLYPHS = {
+    "mechanicus_pact_of_mars": ("cog", ""),
+    "mechanicus_questoris_knights": ("knight", ""),
+    "mechanicus_knight_patterns": ("knight", "II"),
+    "mechanicus_dominus_knights": ("knight", "D"),
+    "mechanicus_warhound_titan": ("titan", "W"),
+    "mechanicus_reaver_titan": ("titan", "R"),
+    "mechanicus_warlord_titan": ("titan", "WL"),
     "astartes_gene_seed": ("aquila", ""),
     "astartes_mk7_aquila": ("helmet", "VII"),
     "astartes_tactical_dreadnought": ("crux", ""),
@@ -837,6 +962,15 @@ EQUIPMENT_GLYPHS = {
     "GFX_astartes_bike_1_medium": ("bike", "", ULTRA_BLUE_),
     "GFX_astartes_bike_2_medium": ("bike", "AB", ULTRA_BLUE_),
     "GFX_astartes_bike_3_medium": ("bike", "P", ULTRA_BLUE_),
+    "GFX_archetype_mechanicus_knight_medium": ("knight", "", MECH_RED),
+    "GFX_mechanicus_knight_1_medium": ("knight", "P", MECH_RED),
+    "GFX_mechanicus_knight_2_medium": ("knight", "E", MECH_RED),
+    "GFX_mechanicus_knight_3_medium": ("knight", "C", MECH_RED),
+    "GFX_mechanicus_knight_4_medium": ("knight", "CA", MECH_RED),
+    "GFX_archetype_mechanicus_titan_medium": ("titan", "", MECH_RED),
+    "GFX_mechanicus_titan_1_medium": ("titan", "W", MECH_RED),
+    "GFX_mechanicus_titan_2_medium": ("titan", "R", MECH_RED),
+    "GFX_mechanicus_titan_3_medium": ("titan", "WL", MECH_RED),
 }
 
 # unit -> glyph for the pictorial counter frame
@@ -846,6 +980,8 @@ UNIT_GLYPHS = {
     "space_marine_bikers": "bike",
     "astartes_dreadnought_battalion": "dreadnought",
     "astartes_land_raider_battalion": "land_raider",
+    "imperial_knight_battalion": "knight",
+    "titan_battalion": "titan",
 }
 
 GUNMETAL = (34, 38, 46, 255)
@@ -1322,12 +1458,15 @@ def main():
         sprite(f"GFX_unit_{unit}_icon_medium_white", small, f"units/{unit}_small", frames=2)
 
     # Special project icons (161x98).  The game looks up GFX_<project id>.
-    projects = top_level_keys_root(read("common/special_projects/projects/goys40k_astartes_projects.txt"))
+    projects = [p for f in sorted(glob.glob(os.path.join(ROOT, "common/special_projects/projects/goys40k_*.txt")))
+                for p in top_level_keys_root(read(os.path.relpath(f, ROOT)))]
     for proj in projects:
         if proj in cult_art.PROJECTS:
             continue  # drawn with the Imperial Cult art below
         if proj in PROJECT_GLYPHS:
-            img = glyph_icon((161, 98), PROJECT_GLYPHS[proj], "", bg=(16, 22, 36, 255), fill=ULTRA_BLUE_, pad=0.08)
+            mech = proj.startswith("sp_mechanicus")
+            img = glyph_icon((161, 98), PROJECT_GLYPHS[proj], "", bg=(36, 18, 16, 255) if mech else (16, 22, 36, 255),
+                             fill=MECH_RED if mech else ULTRA_BLUE_, pad=0.08)
         elif proj in PROJECT_ART:
             img = project_icon(*PROJECT_ART[proj])
         else:
@@ -1344,6 +1483,14 @@ def main():
     sprite("GFX_mapicon_facility_specialization_astartes", pins,
            "special_projects/mapicon_facility_specialization_astartes", frames=3)
     sprite("GFX_technology_specialization_astartes", tag, "special_projects/technology_specialization_astartes")
+
+    # Adeptus Mechanicus specialization: the cog-skull of the Machine God.
+    emblem = glyph_picture("cog", 304, 240, line=(40, 10, 8, 255), fill=(190, 50, 40, 255), width=0.8)
+    icon, pins, tag = sp_icons.specialization_sprites(emblem)
+    sprite("GFX_specialization_mechanicus", icon, "special_projects/specialization_mechanicus")
+    sprite("GFX_mapicon_facility_specialization_mechanicus", pins,
+           "special_projects/mapicon_facility_specialization_mechanicus", frames=3)
+    sprite("GFX_technology_specialization_mechanicus", tag, "special_projects/technology_specialization_mechanicus")
 
     # Research tab and folder background.
     sprite("GFX_astartes_folder_tab", folder_tab(), "techtree/astartes_folder_tab", frames=2)
@@ -1411,6 +1558,11 @@ PROJECT_ART = {
 
 # projects drawn as a large glyph on a plate instead of a Space Marine bust
 PROJECT_GLYPHS = {
+    "sp_mechanicus_questor_imperialis": "knight",
+    "sp_mechanicus_dominus_pattern": "knight",
+    "sp_mechanicus_legio_titanicus": "titan",
+    "sp_mechanicus_reaver_pattern": "titan",
+    "sp_mechanicus_warlord_pattern": "titan",
     "sp_astartes_dreadnought_sarcophagus": "dreadnought",
     "sp_astartes_tactical_dreadnought": "crux",
     "sp_astartes_land_raider_stc": "land_raider",
@@ -1503,6 +1655,16 @@ CULT_ART = {  # purpose -> glyph
     "d_bless": "crux", "d_tithe": "coins", "d_ecclesiarchy": "mitre", "d_triumph": "banner",
     "d_purge": "flame", "declare": "aquila", "idea_cult": "book", "idea_sororitas": "fleur",
     "idea_imperium": "aquila", "project": "throne",
+    "m_d1": "book", "m_d2": "banner", "m_d3": "laurel", "m_d4": "throne", "d_banner": "banner",
+    "role_chapter_master": "helmet", "role_chaplain": "skull", "role_librarian": "book",
+    "role_techmarine": "cog", "role_apothecary": "narthecium",
+    "idea_eternal": "throne", "idea_command": "helmet", "fealty": "laurel",
+}
+# High Lords of Terra: (robe colour, emblem glyph) of the procedural portraits
+HIGH_LORD_ART = {
+    "ecclesiarch": ((150, 24, 28), "mitre"), "administratum": ((90, 84, 70), "scroll"),
+    "fabricator": ((130, 30, 24), "cog"), "militant": ((60, 70, 60), "laurel"),
+    "inquisitor": ((40, 36, 44), "inquisition"),
 }
 
 
@@ -1514,8 +1676,45 @@ def glyph_picture(glyph, w=300, h=180, line=(44, 28, 8, 255), fill=GOLD, width=1
     return img.crop(img.getchannel("A").getbbox() or (0, 0, w, h))
 
 
+def chapter_emblem(primary, trim, glyph, size=256):
+    """Chapter symbol in the trim colour on a roundel of the Chapter colour."""
+    def paint(d, W, H):
+        d.ellipse([0, 0, W - 1, H - 1], fill=(12, 10, 10, 255))
+        d.ellipse([W * 0.04, H * 0.04, W * 0.96, H * 0.96], fill=tuple(trim) + (255,))
+        d.ellipse([W * 0.09, H * 0.09, W * 0.91, H * 0.91], fill=tuple(primary) + (255,))
+        GLYPHS[glyph](Pen(d, (W * 0.16, H * 0.2, W * 0.84, H * 0.8), (12, 10, 10, 255), tuple(trim) + (255,),
+                          width=1.0))
+    return render((size, size), paint)
+
+
+def lord_portrait(robe, glyph, w=312, h=420):
+    """A hooded High Lord of Terra: robe, shadowed face, emblem on the chest."""
+    def paint(d, W, H):
+        top = tuple(int(c * 0.5) for c in robe) + (255,)
+        for y in range(H):
+            t = y / H
+            d.line([(0, y), (W, y)], fill=tuple(int(a * (1 - t) + 10 * t) for a in top[:3]) + (255,))
+        d.ellipse([W * 0.1, -H * 0.1, W * 0.9, H * 0.55], fill=(255, 210, 120, 40))
+        d.polygon([(W * 0.08, H), (W * 0.2, H * 0.55), (W * 0.36, H * 0.46), (W * 0.64, H * 0.46),
+                   (W * 0.8, H * 0.55), (W * 0.92, H)], fill=tuple(robe) + (255,))
+        d.polygon([(W * 0.3, H * 0.52), (W * 0.38, H * 0.14), (W * 0.5, H * 0.06), (W * 0.62, H * 0.14),
+                   (W * 0.7, H * 0.52)], fill=tuple(int(c * 0.75) for c in robe) + (255,))
+        d.ellipse([W * 0.4, H * 0.2, W * 0.6, H * 0.42], fill=(30, 24, 22, 255))
+        d.ellipse([W * 0.44, H * 0.26, W * 0.49, H * 0.3], fill=(255, 200, 90, 255))
+        d.ellipse([W * 0.51, H * 0.26, W * 0.56, H * 0.3], fill=(255, 200, 90, 255))
+        d.line([(W * 0.5, H * 0.5), (W * 0.5, H)], fill=GOLD, width=int(W * 0.02))
+        GLYPHS[glyph](Pen(d, (W * 0.3, H * 0.58, W * 0.7, H * 0.82), (40, 26, 8, 255), GOLD, width=1.0))
+    return render((w, h), paint)
+
+
 def cult_pictures():
+    import build_imperial_cult as spec
     pics = {k: (glyph_picture(g), "contain") for k, g in CULT_ART.items()}
+    for c in spec.CHAPTERS:
+        pics[f"ch_{c['id']}"] = (chapter_emblem(*c["colours"], c["glyph"]), "contain")
+    for h in spec.HIGH_LORDS:
+        robe, glyph = HIGH_LORD_ART[h["id"]]
+        pics[f"hl_{h['id']}"] = (lord_portrait(robe, glyph), "cover")
 
     def scene(w, h, eagles):
         img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
@@ -1526,9 +1725,16 @@ def cult_pictures():
             img.alpha_composite(e, (x, y))
         return img
 
-    pics["banner"] = (scene(876, 112, [(20, 8, 160, 96, 0.9), (696, 8, 160, 96, 0.9),
-                                       (338, 2, 200, 108, 0.18)]), "cover")
-    pics["category"] = (scene(254, 56, [(8, 4, 70, 42, 1.0), (100, 0, 150, 56, 0.12)]), "cover")
+    pics["banner"] = (scene(976, 112, [(20, 8, 160, 96, 0.9), (796, 8, 160, 96, 0.9),
+                                       (388, 2, 200, 108, 0.18)]), "cover")
+    pics["category"] = (scene(254, 72, [(8, 6, 80, 48, 1.0), (100, 4, 150, 60, 0.12)]), "cover")
+    helmets = Image.new("RGBA", (796, 90), (0, 0, 0, 0))
+    for x, alpha in ((24, 0.9), (692, 0.9), (330, 0.15)):
+        e = glyph_picture("helmet", 150 if alpha > 0.5 else 136, 84)
+        if alpha < 1:
+            e.putalpha(e.getchannel("A").point(lambda v: int(v * alpha)))
+        helmets.alpha_composite(e, (x, 3))
+    pics["command_banner"] = (helmets, "cover")
     rays = Image.new("RGBA", (397, 153), (0, 0, 0, 0))
     d = ImageDraw.Draw(rays)
     for i in range(24):

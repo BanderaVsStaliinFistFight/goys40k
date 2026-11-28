@@ -1,0 +1,24 @@
+# Goys40K - war goals.
+
+wargoal_types = {
+	# Given when a nation refuses the Imperium's demand of fealty: like the
+	# focus puppet war goal, it makes the target cheaper to puppet.
+	goys40k_imperial_crusade = {
+		allowed = {
+			always = no
+		}
+
+		puppet = {
+			always = yes
+		}
+
+		generate_base_cost = 200
+		generate_per_state_cost = 50
+
+		puppet_cost = -50
+
+		expire = 730
+
+		threat = 2
+	}
+}

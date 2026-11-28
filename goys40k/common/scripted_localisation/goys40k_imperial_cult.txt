@@ -37,7 +37,7 @@ defined_text = {
 		localization_key = goys40k_cult_category_imperium
 	}
 	text = {
-		trigger = { OR = { goys40k_m_a1_ready = yes goys40k_m_a2_ready = yes goys40k_m_a3_ready = yes goys40k_m_a4_ready = yes goys40k_m_b1_ready = yes goys40k_m_b2_ready = yes goys40k_m_b3_ready = yes goys40k_m_b4_ready = yes goys40k_m_c1_ready = yes goys40k_m_c2_ready = yes goys40k_m_c3_ready = yes goys40k_m_c4_ready = yes } }
+		trigger = { OR = { goys40k_m_a1_ready = yes goys40k_m_a2_ready = yes goys40k_m_a3_ready = yes goys40k_m_a4_ready = yes goys40k_m_b1_ready = yes goys40k_m_b2_ready = yes goys40k_m_b3_ready = yes goys40k_m_b4_ready = yes goys40k_m_c1_ready = yes goys40k_m_c2_ready = yes goys40k_m_c3_ready = yes goys40k_m_c4_ready = yes goys40k_m_d1_ready = yes goys40k_m_d2_ready = yes goys40k_m_d3_ready = yes goys40k_m_d4_ready = yes } }
 		localization_key = goys40k_cult_category_ready
 	}
 	text = {
@@ -817,6 +817,247 @@ defined_text = {
 }
 
 defined_text = {
+	name = goys40k_m_d1_state
+	text = {
+		trigger = { has_country_flag = goys40k_m_d1_done }
+		localization_key = goys40k_cult_m_done
+	}
+	text = {
+		trigger = { goys40k_m_d1_ready = yes }
+		localization_key = goys40k_cult_m_ready
+	}
+	text = {
+		trigger = { goys40k_m_d1_open = yes }
+		localization_key = goys40k_cult_m_open
+	}
+	text = {
+		localization_key = goys40k_cult_m_locked_needs
+	}
+}
+
+defined_text = {
+	name = goys40k_m_d1_r0
+	text = {
+		trigger = { has_country_flag = goys40k_imperial_cult_founded }
+		localization_key = goys40k_m_d1_r0_yes
+	}
+	text = {
+		localization_key = goys40k_m_d1_r0_no
+	}
+}
+
+defined_text = {
+	name = goys40k_m_d1_r1
+	text = {
+		trigger = { has_country_flag = goys40k_imperium_declared }
+		localization_key = goys40k_m_d1_r1_yes
+	}
+	text = {
+		localization_key = goys40k_m_d1_r1_no
+	}
+}
+
+defined_text = {
+	name = goys40k_m_d1_r2
+	text = {
+		trigger = { check_variable = { goys40k_devotion > 89.99 } }
+		localization_key = goys40k_m_d1_r2_yes
+	}
+	text = {
+		localization_key = goys40k_m_d1_r2_no
+	}
+}
+
+defined_text = {
+	name = goys40k_m_d1_r3
+	text = {
+		trigger = { has_stability > 0.599 }
+		localization_key = goys40k_m_d1_r3_yes
+	}
+	text = {
+		localization_key = goys40k_m_d1_r3_no
+	}
+}
+
+defined_text = {
+	name = goys40k_m_d2_state
+	text = {
+		trigger = { has_country_flag = goys40k_m_d2_done }
+		localization_key = goys40k_cult_m_done
+	}
+	text = {
+		trigger = { goys40k_m_d2_ready = yes }
+		localization_key = goys40k_cult_m_ready
+	}
+	text = {
+		trigger = { goys40k_m_d2_open = yes }
+		localization_key = goys40k_cult_m_open
+	}
+	text = {
+		localization_key = goys40k_m_d2_locked
+	}
+}
+
+defined_text = {
+	name = goys40k_m_d2_r0
+	text = {
+		trigger = { has_country_flag = goys40k_m_d1_done }
+		localization_key = goys40k_m_d2_r0_yes
+	}
+	text = {
+		localization_key = goys40k_m_d2_r0_no
+	}
+}
+
+defined_text = {
+	name = goys40k_m_d2_r1
+	text = {
+		trigger = { is_faction_leader = yes }
+		localization_key = goys40k_m_d2_r1_yes
+	}
+	text = {
+		localization_key = goys40k_m_d2_r1_no
+	}
+}
+
+defined_text = {
+	name = goys40k_m_d2_r2
+	text = {
+		trigger = { num_faction_members > 2 }
+		localization_key = goys40k_m_d2_r2_yes
+	}
+	text = {
+		localization_key = goys40k_m_d2_r2_no
+	}
+}
+
+defined_text = {
+	name = goys40k_m_d3_state
+	text = {
+		trigger = { has_country_flag = goys40k_m_d3_done }
+		localization_key = goys40k_cult_m_done
+	}
+	text = {
+		trigger = { goys40k_m_d3_ready = yes }
+		localization_key = goys40k_cult_m_ready
+	}
+	text = {
+		trigger = { goys40k_m_d3_open = yes }
+		localization_key = goys40k_cult_m_open
+	}
+	text = {
+		localization_key = goys40k_m_d3_locked
+	}
+}
+
+defined_text = {
+	name = goys40k_m_d3_r0
+	text = {
+		trigger = { has_country_flag = goys40k_m_d2_done }
+		localization_key = goys40k_m_d3_r0_yes
+	}
+	text = {
+		localization_key = goys40k_m_d3_r0_no
+	}
+}
+
+defined_text = {
+	name = goys40k_m_d3_r1
+	text = {
+		trigger = { num_subjects > 1 }
+		localization_key = goys40k_m_d3_r1_yes
+	}
+	text = {
+		localization_key = goys40k_m_d3_r1_no
+	}
+}
+
+defined_text = {
+	name = goys40k_m_d3_r2
+	text = {
+		trigger = { check_variable = { goys40k_devotion > 94.99 } }
+		localization_key = goys40k_m_d3_r2_yes
+	}
+	text = {
+		localization_key = goys40k_m_d3_r2_no
+	}
+}
+
+defined_text = {
+	name = goys40k_m_d4_state
+	text = {
+		trigger = { has_country_flag = goys40k_m_d4_done }
+		localization_key = goys40k_cult_m_done
+	}
+	text = {
+		trigger = { goys40k_m_d4_ready = yes }
+		localization_key = goys40k_cult_m_ready
+	}
+	text = {
+		trigger = { goys40k_m_d4_open = yes }
+		localization_key = goys40k_cult_m_open
+	}
+	text = {
+		localization_key = goys40k_m_d4_locked
+	}
+}
+
+defined_text = {
+	name = goys40k_m_d4_r0
+	text = {
+		trigger = { has_country_flag = goys40k_m_d3_done }
+		localization_key = goys40k_m_d4_r0_yes
+	}
+	text = {
+		localization_key = goys40k_m_d4_r0_no
+	}
+}
+
+defined_text = {
+	name = goys40k_m_d4_r1
+	text = {
+		trigger = { has_country_flag = goys40k_m_b4_done }
+		localization_key = goys40k_m_d4_r1_yes
+	}
+	text = {
+		localization_key = goys40k_m_d4_r1_no
+	}
+}
+
+defined_text = {
+	name = goys40k_m_d4_r2
+	text = {
+		trigger = { check_variable = { goys40k_devotion > 99.99 } }
+		localization_key = goys40k_m_d4_r2_yes
+	}
+	text = {
+		localization_key = goys40k_m_d4_r2_no
+	}
+}
+
+defined_text = {
+	name = goys40k_m_d4_r3
+	text = {
+		trigger = { num_of_controlled_states > 39 }
+		localization_key = goys40k_m_d4_r3_yes
+	}
+	text = {
+		localization_key = goys40k_m_d4_r3_no
+	}
+}
+
+defined_text = {
+	name = goys40k_m_d4_r4
+	text = {
+		trigger = { num_of_factories > 119 }
+		localization_key = goys40k_m_d4_r4_yes
+	}
+	text = {
+		localization_key = goys40k_m_d4_r4_no
+	}
+}
+
+defined_text = {
 	name = goys40k_d_found_state
 	text = {
 		trigger = { has_country_flag = goys40k_d_found_taken }
@@ -1343,6 +1584,69 @@ defined_text = {
 }
 
 defined_text = {
+	name = goys40k_d_banner_state
+	text = {
+		trigger = { is_faction_leader = yes }
+		localization_key = goys40k_d_banner_done
+	}
+	text = {
+		trigger = { goys40k_d_banner_ready = yes }
+		localization_key = goys40k_cult_d_ready
+	}
+	text = {
+		trigger = { NOT = { has_country_flag = goys40k_m_d1_done } }
+		localization_key = goys40k_d_banner_locked
+	}
+	text = {
+		localization_key = goys40k_cult_d_unmet
+	}
+}
+
+defined_text = {
+	name = goys40k_d_banner_r0
+	text = {
+		trigger = { has_country_flag = goys40k_imperial_cult_founded }
+		localization_key = goys40k_d_banner_r0_yes
+	}
+	text = {
+		localization_key = goys40k_d_banner_r0_no
+	}
+}
+
+defined_text = {
+	name = goys40k_d_banner_r1
+	text = {
+		trigger = { has_country_flag = goys40k_m_d1_done }
+		localization_key = goys40k_d_banner_r1_yes
+	}
+	text = {
+		localization_key = goys40k_d_banner_r1_no
+	}
+}
+
+defined_text = {
+	name = goys40k_d_banner_r2
+	text = {
+		trigger = { is_in_faction = no }
+		localization_key = goys40k_d_banner_r2_yes
+	}
+	text = {
+		localization_key = goys40k_d_banner_r2_no
+	}
+}
+
+defined_text = {
+	name = goys40k_d_banner_r3
+	text = {
+		trigger = { has_political_power > 49.99 }
+		localization_key = goys40k_d_banner_r3_yes
+	}
+	text = {
+		localization_key = goys40k_d_banner_r3_no
+	}
+}
+
+defined_text = {
 	name = goys40k_declare_r0
 	text = {
 		trigger = { has_country_flag = goys40k_imperial_cult_founded }
@@ -1780,6 +2084,126 @@ defined_text = {
 }
 
 defined_text = {
+	name = goys40k_m_d1_frame_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_d1_done }
+		localization_key = goys40k_spr_mframe_done
+	}
+	text = {
+		trigger = { goys40k_m_d1_ready = yes }
+		localization_key = goys40k_spr_mframe_ready
+	}
+	text = {
+		trigger = { goys40k_m_d1_open = yes }
+		localization_key = goys40k_spr_mframe_open
+	}
+	text = {
+		localization_key = goys40k_spr_mframe_locked
+	}
+}
+
+defined_text = {
+	name = goys40k_m_d1_tick_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_d1_done }
+		localization_key = goys40k_spr_tick
+	}
+	text = {
+		localization_key = goys40k_spr_blank
+	}
+}
+
+defined_text = {
+	name = goys40k_m_d2_frame_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_d2_done }
+		localization_key = goys40k_spr_mframe_done
+	}
+	text = {
+		trigger = { goys40k_m_d2_ready = yes }
+		localization_key = goys40k_spr_mframe_ready
+	}
+	text = {
+		trigger = { goys40k_m_d2_open = yes }
+		localization_key = goys40k_spr_mframe_open
+	}
+	text = {
+		localization_key = goys40k_spr_mframe_locked
+	}
+}
+
+defined_text = {
+	name = goys40k_m_d2_tick_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_d2_done }
+		localization_key = goys40k_spr_tick
+	}
+	text = {
+		localization_key = goys40k_spr_blank
+	}
+}
+
+defined_text = {
+	name = goys40k_m_d3_frame_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_d3_done }
+		localization_key = goys40k_spr_mframe_done
+	}
+	text = {
+		trigger = { goys40k_m_d3_ready = yes }
+		localization_key = goys40k_spr_mframe_ready
+	}
+	text = {
+		trigger = { goys40k_m_d3_open = yes }
+		localization_key = goys40k_spr_mframe_open
+	}
+	text = {
+		localization_key = goys40k_spr_mframe_locked
+	}
+}
+
+defined_text = {
+	name = goys40k_m_d3_tick_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_d3_done }
+		localization_key = goys40k_spr_tick
+	}
+	text = {
+		localization_key = goys40k_spr_blank
+	}
+}
+
+defined_text = {
+	name = goys40k_m_d4_frame_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_d4_done }
+		localization_key = goys40k_spr_mframe_done
+	}
+	text = {
+		trigger = { goys40k_m_d4_ready = yes }
+		localization_key = goys40k_spr_mframe_ready
+	}
+	text = {
+		trigger = { goys40k_m_d4_open = yes }
+		localization_key = goys40k_spr_mframe_open
+	}
+	text = {
+		localization_key = goys40k_spr_mframe_locked
+	}
+}
+
+defined_text = {
+	name = goys40k_m_d4_tick_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_d4_done }
+		localization_key = goys40k_spr_tick
+	}
+	text = {
+		localization_key = goys40k_spr_blank
+	}
+}
+
+defined_text = {
 	name = goys40k_link_a1_a2_sprite
 	text = {
 		trigger = { has_country_flag = goys40k_m_a1_done }
@@ -1879,9 +2303,42 @@ defined_text = {
 }
 
 defined_text = {
+	name = goys40k_link_d1_d2_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_d1_done }
+		localization_key = goys40k_spr_link_on
+	}
+	text = {
+		localization_key = goys40k_spr_link_off
+	}
+}
+
+defined_text = {
+	name = goys40k_link_d2_d3_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_d2_done }
+		localization_key = goys40k_spr_link_on
+	}
+	text = {
+		localization_key = goys40k_spr_link_off
+	}
+}
+
+defined_text = {
+	name = goys40k_link_d3_d4_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_d3_done }
+		localization_key = goys40k_spr_link_on
+	}
+	text = {
+		localization_key = goys40k_spr_link_off
+	}
+}
+
+defined_text = {
 	name = goys40k_cult_tab_missions_sprite
 	text = {
-		trigger = { NOT = { has_country_flag = goys40k_cult_tab_decisions } }
+		trigger = { NOT = { OR = { has_country_flag = goys40k_cult_tab_decisions has_country_flag = goys40k_cult_tab_chapters } } }
 		localization_key = goys40k_spr_tab_on
 	}
 	text = {
@@ -1897,6 +2354,867 @@ defined_text = {
 	}
 	text = {
 		localization_key = goys40k_spr_tab_off
+	}
+}
+
+defined_text = {
+	name = goys40k_cult_tab_chapters_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_cult_tab_chapters NOT = { has_country_flag = goys40k_cult_tab_decisions } }
+		localization_key = goys40k_spr_tab_on
+	}
+	text = {
+		localization_key = goys40k_spr_tab_off
+	}
+}
+
+defined_text = {
+	name = goys40k_chapter_name
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_ultramarines }
+		localization_key = goys40k_ch_ultramarines
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_blood_angels }
+		localization_key = goys40k_ch_blood_angels
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_space_wolves }
+		localization_key = goys40k_ch_space_wolves
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_dark_angels }
+		localization_key = goys40k_ch_dark_angels
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_imperial_fists }
+		localization_key = goys40k_ch_imperial_fists
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_white_scars }
+		localization_key = goys40k_ch_white_scars
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_raven_guard }
+		localization_key = goys40k_ch_raven_guard
+	}
+	text = {
+		localization_key = goys40k_cult_empty
+	}
+}
+
+defined_text = {
+	name = goys40k_chapter_status
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_chosen }
+		localization_key = goys40k_chapter_status_chosen
+	}
+	text = {
+		localization_key = goys40k_chapter_status_none
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_ultramarines_card_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_ultramarines }
+		localization_key = goys40k_spr_card_chosen
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_chosen }
+		localization_key = goys40k_spr_card_dim
+	}
+	text = {
+		localization_key = goys40k_spr_card
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_ultramarines_state
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_ultramarines }
+		localization_key = goys40k_chapter_chosen_text
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_chosen }
+		localization_key = goys40k_chapter_other_text
+	}
+	text = {
+		trigger = { goys40k_ch_ultramarines_ready = yes }
+		localization_key = goys40k_chapter_ready_text
+	}
+	text = {
+		localization_key = goys40k_chapter_unmet_text
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_ultramarines_r0
+	text = {
+		trigger = { has_tech = astartes_gene_seed }
+		localization_key = goys40k_ch_ultramarines_r0_yes
+	}
+	text = {
+		localization_key = goys40k_ch_ultramarines_r0_no
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_ultramarines_r1
+	text = {
+		trigger = { NOT = { has_country_flag = goys40k_chapter_chosen } }
+		localization_key = goys40k_ch_ultramarines_r1_yes
+	}
+	text = {
+		localization_key = goys40k_ch_ultramarines_r1_no
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_ultramarines_r2
+	text = {
+		trigger = { has_political_power > 49.99 }
+		localization_key = goys40k_ch_ultramarines_r2_yes
+	}
+	text = {
+		localization_key = goys40k_ch_ultramarines_r2_no
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_blood_angels_card_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_blood_angels }
+		localization_key = goys40k_spr_card_chosen
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_chosen }
+		localization_key = goys40k_spr_card_dim
+	}
+	text = {
+		localization_key = goys40k_spr_card
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_blood_angels_state
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_blood_angels }
+		localization_key = goys40k_chapter_chosen_text
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_chosen }
+		localization_key = goys40k_chapter_other_text
+	}
+	text = {
+		trigger = { goys40k_ch_blood_angels_ready = yes }
+		localization_key = goys40k_chapter_ready_text
+	}
+	text = {
+		localization_key = goys40k_chapter_unmet_text
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_blood_angels_r0
+	text = {
+		trigger = { has_tech = astartes_gene_seed }
+		localization_key = goys40k_ch_blood_angels_r0_yes
+	}
+	text = {
+		localization_key = goys40k_ch_blood_angels_r0_no
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_blood_angels_r1
+	text = {
+		trigger = { NOT = { has_country_flag = goys40k_chapter_chosen } }
+		localization_key = goys40k_ch_blood_angels_r1_yes
+	}
+	text = {
+		localization_key = goys40k_ch_blood_angels_r1_no
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_blood_angels_r2
+	text = {
+		trigger = { has_political_power > 49.99 }
+		localization_key = goys40k_ch_blood_angels_r2_yes
+	}
+	text = {
+		localization_key = goys40k_ch_blood_angels_r2_no
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_space_wolves_card_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_space_wolves }
+		localization_key = goys40k_spr_card_chosen
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_chosen }
+		localization_key = goys40k_spr_card_dim
+	}
+	text = {
+		localization_key = goys40k_spr_card
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_space_wolves_state
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_space_wolves }
+		localization_key = goys40k_chapter_chosen_text
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_chosen }
+		localization_key = goys40k_chapter_other_text
+	}
+	text = {
+		trigger = { goys40k_ch_space_wolves_ready = yes }
+		localization_key = goys40k_chapter_ready_text
+	}
+	text = {
+		localization_key = goys40k_chapter_unmet_text
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_space_wolves_r0
+	text = {
+		trigger = { has_tech = astartes_gene_seed }
+		localization_key = goys40k_ch_space_wolves_r0_yes
+	}
+	text = {
+		localization_key = goys40k_ch_space_wolves_r0_no
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_space_wolves_r1
+	text = {
+		trigger = { NOT = { has_country_flag = goys40k_chapter_chosen } }
+		localization_key = goys40k_ch_space_wolves_r1_yes
+	}
+	text = {
+		localization_key = goys40k_ch_space_wolves_r1_no
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_space_wolves_r2
+	text = {
+		trigger = { has_political_power > 49.99 }
+		localization_key = goys40k_ch_space_wolves_r2_yes
+	}
+	text = {
+		localization_key = goys40k_ch_space_wolves_r2_no
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_dark_angels_card_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_dark_angels }
+		localization_key = goys40k_spr_card_chosen
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_chosen }
+		localization_key = goys40k_spr_card_dim
+	}
+	text = {
+		localization_key = goys40k_spr_card
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_dark_angels_state
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_dark_angels }
+		localization_key = goys40k_chapter_chosen_text
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_chosen }
+		localization_key = goys40k_chapter_other_text
+	}
+	text = {
+		trigger = { goys40k_ch_dark_angels_ready = yes }
+		localization_key = goys40k_chapter_ready_text
+	}
+	text = {
+		localization_key = goys40k_chapter_unmet_text
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_dark_angels_r0
+	text = {
+		trigger = { has_tech = astartes_gene_seed }
+		localization_key = goys40k_ch_dark_angels_r0_yes
+	}
+	text = {
+		localization_key = goys40k_ch_dark_angels_r0_no
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_dark_angels_r1
+	text = {
+		trigger = { NOT = { has_country_flag = goys40k_chapter_chosen } }
+		localization_key = goys40k_ch_dark_angels_r1_yes
+	}
+	text = {
+		localization_key = goys40k_ch_dark_angels_r1_no
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_dark_angels_r2
+	text = {
+		trigger = { has_political_power > 49.99 }
+		localization_key = goys40k_ch_dark_angels_r2_yes
+	}
+	text = {
+		localization_key = goys40k_ch_dark_angels_r2_no
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_imperial_fists_card_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_imperial_fists }
+		localization_key = goys40k_spr_card_chosen
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_chosen }
+		localization_key = goys40k_spr_card_dim
+	}
+	text = {
+		localization_key = goys40k_spr_card
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_imperial_fists_state
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_imperial_fists }
+		localization_key = goys40k_chapter_chosen_text
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_chosen }
+		localization_key = goys40k_chapter_other_text
+	}
+	text = {
+		trigger = { goys40k_ch_imperial_fists_ready = yes }
+		localization_key = goys40k_chapter_ready_text
+	}
+	text = {
+		localization_key = goys40k_chapter_unmet_text
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_imperial_fists_r0
+	text = {
+		trigger = { has_tech = astartes_gene_seed }
+		localization_key = goys40k_ch_imperial_fists_r0_yes
+	}
+	text = {
+		localization_key = goys40k_ch_imperial_fists_r0_no
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_imperial_fists_r1
+	text = {
+		trigger = { NOT = { has_country_flag = goys40k_chapter_chosen } }
+		localization_key = goys40k_ch_imperial_fists_r1_yes
+	}
+	text = {
+		localization_key = goys40k_ch_imperial_fists_r1_no
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_imperial_fists_r2
+	text = {
+		trigger = { has_political_power > 49.99 }
+		localization_key = goys40k_ch_imperial_fists_r2_yes
+	}
+	text = {
+		localization_key = goys40k_ch_imperial_fists_r2_no
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_white_scars_card_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_white_scars }
+		localization_key = goys40k_spr_card_chosen
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_chosen }
+		localization_key = goys40k_spr_card_dim
+	}
+	text = {
+		localization_key = goys40k_spr_card
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_white_scars_state
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_white_scars }
+		localization_key = goys40k_chapter_chosen_text
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_chosen }
+		localization_key = goys40k_chapter_other_text
+	}
+	text = {
+		trigger = { goys40k_ch_white_scars_ready = yes }
+		localization_key = goys40k_chapter_ready_text
+	}
+	text = {
+		localization_key = goys40k_chapter_unmet_text
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_white_scars_r0
+	text = {
+		trigger = { has_tech = astartes_gene_seed }
+		localization_key = goys40k_ch_white_scars_r0_yes
+	}
+	text = {
+		localization_key = goys40k_ch_white_scars_r0_no
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_white_scars_r1
+	text = {
+		trigger = { NOT = { has_country_flag = goys40k_chapter_chosen } }
+		localization_key = goys40k_ch_white_scars_r1_yes
+	}
+	text = {
+		localization_key = goys40k_ch_white_scars_r1_no
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_white_scars_r2
+	text = {
+		trigger = { has_political_power > 49.99 }
+		localization_key = goys40k_ch_white_scars_r2_yes
+	}
+	text = {
+		localization_key = goys40k_ch_white_scars_r2_no
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_raven_guard_card_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_raven_guard }
+		localization_key = goys40k_spr_card_chosen
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_chosen }
+		localization_key = goys40k_spr_card_dim
+	}
+	text = {
+		localization_key = goys40k_spr_card
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_raven_guard_state
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_raven_guard }
+		localization_key = goys40k_chapter_chosen_text
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_chosen }
+		localization_key = goys40k_chapter_other_text
+	}
+	text = {
+		trigger = { goys40k_ch_raven_guard_ready = yes }
+		localization_key = goys40k_chapter_ready_text
+	}
+	text = {
+		localization_key = goys40k_chapter_unmet_text
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_raven_guard_r0
+	text = {
+		trigger = { has_tech = astartes_gene_seed }
+		localization_key = goys40k_ch_raven_guard_r0_yes
+	}
+	text = {
+		localization_key = goys40k_ch_raven_guard_r0_no
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_raven_guard_r1
+	text = {
+		trigger = { NOT = { has_country_flag = goys40k_chapter_chosen } }
+		localization_key = goys40k_ch_raven_guard_r1_yes
+	}
+	text = {
+		localization_key = goys40k_ch_raven_guard_r1_no
+	}
+}
+
+defined_text = {
+	name = goys40k_ch_raven_guard_r2
+	text = {
+		trigger = { has_political_power > 49.99 }
+		localization_key = goys40k_ch_raven_guard_r2_yes
+	}
+	text = {
+		localization_key = goys40k_ch_raven_guard_r2_no
+	}
+}
+
+defined_text = {
+	name = goys40k_role_chapter_master_status
+	text = {
+		trigger = { NOT = { goys40k_command_unlocked = yes } }
+		localization_key = goys40k_command_locked
+	}
+	text = {
+		trigger = { goys40k_role_chapter_master_held = yes }
+		localization_key = goys40k_role_chapter_master_held
+	}
+	text = {
+		trigger = { goys40k_role_chapter_master_can_promote = yes }
+		localization_key = goys40k_role_chapter_master_vacant_ok
+	}
+	text = {
+		localization_key = goys40k_role_chapter_master_vacant_none
+	}
+}
+
+defined_text = {
+	name = goys40k_role_chapter_master_frame_sprite
+	text = {
+		trigger = { goys40k_role_chapter_master_held = yes }
+		localization_key = goys40k_spr_mframe_done
+	}
+	text = {
+		trigger = { goys40k_role_chapter_master_can_promote = yes }
+		localization_key = goys40k_spr_mframe_ready
+	}
+	text = {
+		localization_key = goys40k_spr_mframe_open
+	}
+}
+
+defined_text = {
+	name = goys40k_role_chapter_master_r0
+	text = {
+		trigger = { has_tech = astartes_gene_seed }
+		localization_key = goys40k_role_chapter_master_r0_yes
+	}
+	text = {
+		localization_key = goys40k_role_chapter_master_r0_no
+	}
+}
+
+defined_text = {
+	name = goys40k_role_chapter_master_r1
+	text = {
+		trigger = { NOT = { goys40k_role_chapter_master_held = yes } }
+		localization_key = goys40k_role_chapter_master_r1_yes
+	}
+	text = {
+		localization_key = goys40k_role_chapter_master_r1_no
+	}
+}
+
+defined_text = {
+	name = goys40k_role_chapter_master_r2
+	text = {
+		trigger = { any_army_leader = { goys40k_role_chapter_master_candidate = yes } }
+		localization_key = goys40k_role_chapter_master_r2_yes
+	}
+	text = {
+		localization_key = goys40k_role_chapter_master_r2_no
+	}
+}
+
+defined_text = {
+	name = goys40k_role_chaplain_status
+	text = {
+		trigger = { NOT = { goys40k_command_unlocked = yes } }
+		localization_key = goys40k_command_locked
+	}
+	text = {
+		trigger = { goys40k_role_chaplain_held = yes }
+		localization_key = goys40k_role_chaplain_held
+	}
+	text = {
+		trigger = { goys40k_role_chaplain_can_promote = yes }
+		localization_key = goys40k_role_chaplain_vacant_ok
+	}
+	text = {
+		localization_key = goys40k_role_chaplain_vacant_none
+	}
+}
+
+defined_text = {
+	name = goys40k_role_chaplain_frame_sprite
+	text = {
+		trigger = { goys40k_role_chaplain_held = yes }
+		localization_key = goys40k_spr_mframe_done
+	}
+	text = {
+		trigger = { goys40k_role_chaplain_can_promote = yes }
+		localization_key = goys40k_spr_mframe_ready
+	}
+	text = {
+		localization_key = goys40k_spr_mframe_open
+	}
+}
+
+defined_text = {
+	name = goys40k_role_chaplain_r0
+	text = {
+		trigger = { has_tech = astartes_gene_seed }
+		localization_key = goys40k_role_chaplain_r0_yes
+	}
+	text = {
+		localization_key = goys40k_role_chaplain_r0_no
+	}
+}
+
+defined_text = {
+	name = goys40k_role_chaplain_r1
+	text = {
+		trigger = { NOT = { goys40k_role_chaplain_held = yes } }
+		localization_key = goys40k_role_chaplain_r1_yes
+	}
+	text = {
+		localization_key = goys40k_role_chaplain_r1_no
+	}
+}
+
+defined_text = {
+	name = goys40k_role_chaplain_r2
+	text = {
+		trigger = { any_army_leader = { goys40k_role_chaplain_candidate = yes } }
+		localization_key = goys40k_role_chaplain_r2_yes
+	}
+	text = {
+		localization_key = goys40k_role_chaplain_r2_no
+	}
+}
+
+defined_text = {
+	name = goys40k_role_librarian_status
+	text = {
+		trigger = { NOT = { goys40k_command_unlocked = yes } }
+		localization_key = goys40k_command_locked
+	}
+	text = {
+		trigger = { goys40k_role_librarian_held = yes }
+		localization_key = goys40k_role_librarian_held
+	}
+	text = {
+		trigger = { goys40k_role_librarian_can_promote = yes }
+		localization_key = goys40k_role_librarian_vacant_ok
+	}
+	text = {
+		localization_key = goys40k_role_librarian_vacant_none
+	}
+}
+
+defined_text = {
+	name = goys40k_role_librarian_frame_sprite
+	text = {
+		trigger = { goys40k_role_librarian_held = yes }
+		localization_key = goys40k_spr_mframe_done
+	}
+	text = {
+		trigger = { goys40k_role_librarian_can_promote = yes }
+		localization_key = goys40k_spr_mframe_ready
+	}
+	text = {
+		localization_key = goys40k_spr_mframe_open
+	}
+}
+
+defined_text = {
+	name = goys40k_role_librarian_r0
+	text = {
+		trigger = { has_tech = astartes_gene_seed }
+		localization_key = goys40k_role_librarian_r0_yes
+	}
+	text = {
+		localization_key = goys40k_role_librarian_r0_no
+	}
+}
+
+defined_text = {
+	name = goys40k_role_librarian_r1
+	text = {
+		trigger = { NOT = { goys40k_role_librarian_held = yes } }
+		localization_key = goys40k_role_librarian_r1_yes
+	}
+	text = {
+		localization_key = goys40k_role_librarian_r1_no
+	}
+}
+
+defined_text = {
+	name = goys40k_role_librarian_r2
+	text = {
+		trigger = { any_army_leader = { goys40k_role_librarian_candidate = yes } }
+		localization_key = goys40k_role_librarian_r2_yes
+	}
+	text = {
+		localization_key = goys40k_role_librarian_r2_no
+	}
+}
+
+defined_text = {
+	name = goys40k_role_techmarine_status
+	text = {
+		trigger = { NOT = { goys40k_command_unlocked = yes } }
+		localization_key = goys40k_command_locked
+	}
+	text = {
+		trigger = { goys40k_role_techmarine_held = yes }
+		localization_key = goys40k_role_techmarine_held
+	}
+	text = {
+		trigger = { goys40k_role_techmarine_can_promote = yes }
+		localization_key = goys40k_role_techmarine_vacant_ok
+	}
+	text = {
+		localization_key = goys40k_role_techmarine_vacant_none
+	}
+}
+
+defined_text = {
+	name = goys40k_role_techmarine_frame_sprite
+	text = {
+		trigger = { goys40k_role_techmarine_held = yes }
+		localization_key = goys40k_spr_mframe_done
+	}
+	text = {
+		trigger = { goys40k_role_techmarine_can_promote = yes }
+		localization_key = goys40k_spr_mframe_ready
+	}
+	text = {
+		localization_key = goys40k_spr_mframe_open
+	}
+}
+
+defined_text = {
+	name = goys40k_role_techmarine_r0
+	text = {
+		trigger = { has_tech = astartes_gene_seed }
+		localization_key = goys40k_role_techmarine_r0_yes
+	}
+	text = {
+		localization_key = goys40k_role_techmarine_r0_no
+	}
+}
+
+defined_text = {
+	name = goys40k_role_techmarine_r1
+	text = {
+		trigger = { NOT = { goys40k_role_techmarine_held = yes } }
+		localization_key = goys40k_role_techmarine_r1_yes
+	}
+	text = {
+		localization_key = goys40k_role_techmarine_r1_no
+	}
+}
+
+defined_text = {
+	name = goys40k_role_techmarine_r2
+	text = {
+		trigger = { any_army_leader = { goys40k_role_techmarine_candidate = yes } }
+		localization_key = goys40k_role_techmarine_r2_yes
+	}
+	text = {
+		localization_key = goys40k_role_techmarine_r2_no
+	}
+}
+
+defined_text = {
+	name = goys40k_role_apothecary_status
+	text = {
+		trigger = { NOT = { goys40k_command_unlocked = yes } }
+		localization_key = goys40k_command_locked
+	}
+	text = {
+		trigger = { goys40k_role_apothecary_held = yes }
+		localization_key = goys40k_role_apothecary_held
+	}
+	text = {
+		trigger = { goys40k_role_apothecary_can_promote = yes }
+		localization_key = goys40k_role_apothecary_vacant_ok
+	}
+	text = {
+		localization_key = goys40k_role_apothecary_vacant_none
+	}
+}
+
+defined_text = {
+	name = goys40k_role_apothecary_frame_sprite
+	text = {
+		trigger = { goys40k_role_apothecary_held = yes }
+		localization_key = goys40k_spr_mframe_done
+	}
+	text = {
+		trigger = { goys40k_role_apothecary_can_promote = yes }
+		localization_key = goys40k_spr_mframe_ready
+	}
+	text = {
+		localization_key = goys40k_spr_mframe_open
+	}
+}
+
+defined_text = {
+	name = goys40k_role_apothecary_r0
+	text = {
+		trigger = { has_tech = astartes_gene_seed }
+		localization_key = goys40k_role_apothecary_r0_yes
+	}
+	text = {
+		localization_key = goys40k_role_apothecary_r0_no
+	}
+}
+
+defined_text = {
+	name = goys40k_role_apothecary_r1
+	text = {
+		trigger = { NOT = { goys40k_role_apothecary_held = yes } }
+		localization_key = goys40k_role_apothecary_r1_yes
+	}
+	text = {
+		localization_key = goys40k_role_apothecary_r1_no
+	}
+}
+
+defined_text = {
+	name = goys40k_role_apothecary_r2
+	text = {
+		trigger = { any_army_leader = { goys40k_role_apothecary_candidate = yes } }
+		localization_key = goys40k_role_apothecary_r2_yes
+	}
+	text = {
+		localization_key = goys40k_role_apothecary_r2_no
 	}
 }
 

@@ -27,7 +27,7 @@ VANILLA_SPRITES = {
 VANILLA_TEXT_ICONS = {"trigger_yes", "trigger_no", "pol_power", "stability_texticon",
                       "army_experience", "manpower_texticon"}
 VANILLA_CATEGORY_ICONS = {"generic_industry", "generic_propaganda", "generic_political_actions"}
-VANILLA_DECISION_ICONS = {"generic_research"}
+VANILLA_DECISION_ICONS = {"generic_research", "generic_political_discourse"}
 VANILLA_FONTS = {"hoi_16mbs", "hoi_18mbs", "hoi_20b", "hoi_36header"}
 VANILLA_TEXTURE_PREFIXES = ("gfx/interface/counters/",)
 VANILLA_SPECIALIZATIONS = {"specialization_land", "specialization_naval", "specialization_air",
@@ -403,6 +403,68 @@ def check_imperial_cult(loc, sprites):
                 err(f"cosmetic tag {tag}: flag gfx/flags/{sub}{tag}.tga missing")
     for f in glob.glob(os.path.join(ROOT, "common/on_actions/*.txt")):
         check_calls(first(load(os.path.relpath(f, ROOT)), "on_actions", []), os.path.relpath(f, ROOT), "effect")
+
+    # general (unit leader) traits: localisation and the 23x33 trait icon
+    leader_traits = set()
+    for f in glob.glob(os.path.join(ROOT, "common/unit_leader/*.txt")):
+        for trait, _, body in first(load(os.path.relpath(f, ROOT)), "leader_traits", []):
+            leader_traits.add(trait)
+            if trait not in loc:
+                err(f"general trait {trait}: missing localisation")
+            if f"GFX_trait_{trait}" not in sprites:
+                err(f"general trait {trait}: no GFX_trait_{trait} icon")
+    for ref in set(re.findall(r"(?:add_unit_leader_trait|remove_unit_leader_trait|has_trait) = (\w+)", all_script)):
+        if ref not in leader_traits:
+            err(f"unknown general trait {ref}")
+
+    # characters (advisors): name, portraits, advisor traits
+    country_traits = set()
+    for f in glob.glob(os.path.join(ROOT, "common/country_leader/*.txt")):
+        country_traits |= {k for k, _, _ in first(load(os.path.relpath(f, ROOT)), "leader_traits", [])}
+    characters = set()
+    for f in glob.glob(os.path.join(ROOT, "common/characters/*.txt")):
+        for ch, _, body in first(load(os.path.relpath(f, ROOT)), "characters", []):
+            characters.add(ch)
+            if first(body, "name") not in loc:
+                err(f"character {ch}: missing localisation {first(body, 'name')}")
+            for kind, _, sizes in first(body, "portraits", []):
+                for size, _, sprite in sizes:
+                    if sprite not in sprites:
+                        err(f"character {ch}: unknown {kind} {size} portrait {sprite}")
+            for adv in get(body, "advisor"):
+                for t in values(first(adv, "traits", [])):
+                    if t not in country_traits:
+                        err(f"character {ch}: unknown advisor trait {t}")
+                    elif t not in loc:
+                        err(f"advisor trait {t}: missing localisation")
+    for ref in set(re.findall(r"recruit_character = (\w+)", all_script)):
+        if ref not in characters:
+            err(f"recruit_character: unknown character {ref}")
+
+    # division name lists, war goals, decisions with targets
+    unit_names = set()
+    for f in glob.glob(os.path.join(ROOT, "common/units/*.txt")):
+        unit_names |= {k for k, _, _ in first(load(os.path.relpath(f, ROOT)), "sub_units", [])}
+    for f in glob.glob(os.path.join(ROOT, "common/units/names_divisions/*.txt")):
+        for group, _, body in load(os.path.relpath(f, ROOT)):
+            if first(body, "name") not in loc:
+                err(f"division names {group}: missing localisation {first(body, 'name')}")
+            if not values(first(body, "for_countries", [])):
+                err(f"division names {group}: for_countries is empty")
+            for u in values(first(body, "division_types", [])):
+                if u not in unit_names:
+                    err(f"division names {group}: unknown division type {u}")
+    wargoals = set()
+    for f in glob.glob(os.path.join(ROOT, "common/wargoals/*.txt")):
+        for wg, _, _ in first(load(os.path.relpath(f, ROOT)), "wargoal_types", []):
+            wargoals.add(wg)
+            for key in (wg, wg + "_desc", wg + "_short_desc"):
+                if key not in loc:
+                    err(f"war goal {wg}: missing localisation {key}")
+    events_script = "".join(open(p, encoding="utf-8").read() for p in glob.glob(os.path.join(ROOT, "events", "*.txt")))
+    for ref in set(re.findall(r"create_wargoal = \{[^}]*type = (\w+)", all_script + events_script)):
+        if ref not in wargoals and ref.startswith("goys40k_"):
+            err(f"create_wargoal: unknown war goal {ref}")
     return len(elements)
 
 
@@ -489,8 +551,9 @@ def main():
             err(f"{name}: unknown parent {p}")
 
     # ---- sub-unit --------------------------------------------------------
-    units = dict((k, v) for k, _, v in first(load("common/units/goys40k_space_marines.txt"),
-                                             "sub_units", []))
+    units = {}
+    for f in sorted(glob.glob(os.path.join(ROOT, "common/units/goys40k_*.txt"))):
+        units.update((k, v) for k, _, v in first(load(os.path.relpath(f, ROOT)), "sub_units", []))
     for name, body in units.items():
         need = [k for k, _, _ in first(body, "need", [])]
         for k in need:
@@ -582,8 +645,9 @@ def main():
                 err(f"techs {a} {pa} and {b} {pb} overlap in the research tab")
 
     # ---- special projects ------------------------------------------------
-    sp_file = "common/special_projects/projects/goys40k_astartes_projects.txt"
-    projects = {k: v for k, _, v in load(sp_file) if k}
+    projects = {}
+    for f in sorted(glob.glob(os.path.join(ROOT, "common/special_projects/projects/goys40k_*.txt"))):
+        projects.update({k: v for k, _, v in load(os.path.relpath(f, ROOT)) if k})
     sp_loc = []
     mod_specs = {}
     for f in glob.glob(os.path.join(ROOT, "common/special_projects/specialization/*.txt")):

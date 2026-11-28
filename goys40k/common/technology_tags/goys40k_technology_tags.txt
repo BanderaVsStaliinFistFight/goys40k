@@ -1,8 +1,10 @@
-# Goys40K - research category and research tab for the Adeptus Astartes.
+# Goys40K - research categories and research tab for the Adeptus Astartes
+# (and the Adeptus Mechanicus columns in it).
 # These lists are merged with the vanilla 00_technology.txt definitions.
 
 technology_categories = {
 	cat_astartes
+	cat_mechanicus
 }
 
 technology_folders = {

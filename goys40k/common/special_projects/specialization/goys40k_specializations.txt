@@ -12,3 +12,12 @@ specialization_astartes = {
 	color = { 40 80 200 }
 	program_background = GFX_sp_facility_card_bg
 }
+
+# Adeptus Mechanicus: Imperial Knights and Titans (facility: Forge World,
+# common/buildings/goys40k_buildings.txt; projects:
+# common/special_projects/projects/goys40k_mechanicus_projects.txt).
+specialization_mechanicus = {
+	icon = GFX_specialization_mechanicus
+	color = { 170 40 30 }
+	program_background = GFX_sp_facility_card_bg
+}

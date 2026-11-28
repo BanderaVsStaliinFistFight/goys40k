@@ -202,6 +202,68 @@ goys40k_m_c4_ready = {
 	goys40k_m_c4_met = yes
 }
 
+# The Imperial Truth
+goys40k_m_d1_open = {
+	has_country_flag = goys40k_imperial_cult_founded
+	has_country_flag = goys40k_imperium_declared
+}
+goys40k_m_d1_met = {
+	check_variable = { goys40k_devotion > 89.99 }
+	has_stability > 0.599
+}
+goys40k_m_d1_ready = {
+	NOT = { has_country_flag = goys40k_m_d1_done }
+	goys40k_m_d1_open = yes
+	goys40k_m_d1_met = yes
+}
+
+# The Banner of the Aquila
+goys40k_m_d2_open = {
+	has_country_flag = goys40k_imperial_cult_founded
+	has_country_flag = goys40k_m_d1_done
+}
+goys40k_m_d2_met = {
+	is_faction_leader = yes
+	num_faction_members > 2
+}
+goys40k_m_d2_ready = {
+	NOT = { has_country_flag = goys40k_m_d2_done }
+	goys40k_m_d2_open = yes
+	goys40k_m_d2_met = yes
+}
+
+# Vassals of Terra
+goys40k_m_d3_open = {
+	has_country_flag = goys40k_imperial_cult_founded
+	has_country_flag = goys40k_m_d2_done
+}
+goys40k_m_d3_met = {
+	num_subjects > 1
+	check_variable = { goys40k_devotion > 94.99 }
+}
+goys40k_m_d3_ready = {
+	NOT = { has_country_flag = goys40k_m_d3_done }
+	goys40k_m_d3_open = yes
+	goys40k_m_d3_met = yes
+}
+
+# Ten Thousand Years
+goys40k_m_d4_open = {
+	has_country_flag = goys40k_imperial_cult_founded
+	has_country_flag = goys40k_m_d3_done
+	has_country_flag = goys40k_m_b4_done
+}
+goys40k_m_d4_met = {
+	check_variable = { goys40k_devotion > 99.99 }
+	num_of_controlled_states > 39
+	num_of_factories > 119
+}
+goys40k_m_d4_ready = {
+	NOT = { has_country_flag = goys40k_m_d4_done }
+	goys40k_m_d4_open = yes
+	goys40k_m_d4_met = yes
+}
+
 # Found the Imperial Cult
 goys40k_d_found_ready = {
 	NOT = { has_country_flag = goys40k_imperial_cult_founded }
@@ -273,6 +335,14 @@ goys40k_d_purge_ready = {
 	NOT = { has_country_flag = goys40k_d_purge_cd }
 }
 
+# Raise the Banner of the Imperium
+goys40k_d_banner_ready = {
+	has_country_flag = goys40k_imperial_cult_founded
+	has_country_flag = goys40k_m_d1_done
+	is_in_faction = no
+	has_political_power > 49.99
+}
+
 # Declare the Imperium of Mankind
 goys40k_declare_ready = {
 	has_country_flag = goys40k_imperial_cult_founded
@@ -283,3 +353,121 @@ goys40k_declare_ready = {
 	check_variable = { goys40k_cult_months > 23.99 }
 	has_political_power > 149.99
 }
+
+# ---- Chapter tab ----------------------------------------------------------
+goys40k_command_unlocked = {
+	has_tech = astartes_gene_seed
+}
+
+goys40k_ch_ultramarines_ready = {
+	has_tech = astartes_gene_seed
+	NOT = { has_country_flag = goys40k_chapter_chosen }
+	has_political_power > 49.99
+}
+goys40k_ch_blood_angels_ready = {
+	has_tech = astartes_gene_seed
+	NOT = { has_country_flag = goys40k_chapter_chosen }
+	has_political_power > 49.99
+}
+goys40k_ch_space_wolves_ready = {
+	has_tech = astartes_gene_seed
+	NOT = { has_country_flag = goys40k_chapter_chosen }
+	has_political_power > 49.99
+}
+goys40k_ch_dark_angels_ready = {
+	has_tech = astartes_gene_seed
+	NOT = { has_country_flag = goys40k_chapter_chosen }
+	has_political_power > 49.99
+}
+goys40k_ch_imperial_fists_ready = {
+	has_tech = astartes_gene_seed
+	NOT = { has_country_flag = goys40k_chapter_chosen }
+	has_political_power > 49.99
+}
+goys40k_ch_white_scars_ready = {
+	has_tech = astartes_gene_seed
+	NOT = { has_country_flag = goys40k_chapter_chosen }
+	has_political_power > 49.99
+}
+goys40k_ch_raven_guard_ready = {
+	has_tech = astartes_gene_seed
+	NOT = { has_country_flag = goys40k_chapter_chosen }
+	has_political_power > 49.99
+}
+
+# ---- Chapter Command --------------------------------------------------------
+# Chapter Master
+goys40k_role_chapter_master_held = {
+	any_army_leader = { has_trait = goys40k_role_chapter_master }
+}
+# character scope
+goys40k_role_chapter_master_candidate = {
+	NOT = { has_character_flag = goys40k_role_holder }
+	skill > 3
+}
+goys40k_role_chapter_master_can_promote = {
+	goys40k_command_unlocked = yes
+	NOT = { goys40k_role_chapter_master_held = yes }
+	any_army_leader = { goys40k_role_chapter_master_candidate = yes }
+}
+
+# Reclusiarch
+goys40k_role_chaplain_held = {
+	any_army_leader = { has_trait = goys40k_role_chaplain }
+}
+# character scope
+goys40k_role_chaplain_candidate = {
+	NOT = { has_character_flag = goys40k_role_holder }
+	attack_skill_level > 2
+}
+goys40k_role_chaplain_can_promote = {
+	goys40k_command_unlocked = yes
+	NOT = { goys40k_role_chaplain_held = yes }
+	any_army_leader = { goys40k_role_chaplain_candidate = yes }
+}
+
+# Chief Librarian
+goys40k_role_librarian_held = {
+	any_army_leader = { has_trait = goys40k_role_librarian }
+}
+# character scope
+goys40k_role_librarian_candidate = {
+	NOT = { has_character_flag = goys40k_role_holder }
+	planning_skill_level > 2
+}
+goys40k_role_librarian_can_promote = {
+	goys40k_command_unlocked = yes
+	NOT = { goys40k_role_librarian_held = yes }
+	any_army_leader = { goys40k_role_librarian_candidate = yes }
+}
+
+# Master of the Forge
+goys40k_role_techmarine_held = {
+	any_army_leader = { has_trait = goys40k_role_techmarine }
+}
+# character scope
+goys40k_role_techmarine_candidate = {
+	NOT = { has_character_flag = goys40k_role_holder }
+	logistics_skill_level > 2
+}
+goys40k_role_techmarine_can_promote = {
+	goys40k_command_unlocked = yes
+	NOT = { goys40k_role_techmarine_held = yes }
+	any_army_leader = { goys40k_role_techmarine_candidate = yes }
+}
+
+# Chief Apothecary
+goys40k_role_apothecary_held = {
+	any_army_leader = { has_trait = goys40k_role_apothecary }
+}
+# character scope
+goys40k_role_apothecary_candidate = {
+	NOT = { has_character_flag = goys40k_role_holder }
+	defense_skill_level > 2
+}
+goys40k_role_apothecary_can_promote = {
+	goys40k_command_unlocked = yes
+	NOT = { goys40k_role_apothecary_held = yes }
+	any_army_leader = { goys40k_role_apothecary_candidate = yes }
+}
+

@@ -247,7 +247,7 @@
 
  ### DECISIONS ###
  goys40k_astartes_decisions:0 "Adeptus Astartes"
- goys40k_astartes_decisions_desc:0 "Recruit the Techmarines and Apothecaries who run the Chapter's Fortress-Monasteries."
+ goys40k_astartes_decisions_desc:0 "Recruit the Techmarines who run the Chapter's Fortress-Monasteries and the Magi who run the Forge Worlds."
  goys40k_request_techmarines:0 "Request Techmarines from Mars"
  goys40k_request_techmarines_desc:0 "Petition the Adeptus Mechanicus for a Techmarine to lead research in our Fortress-Monasteries. Recruits a scientist skilled in §YAdeptus Astartes§! special projects."
 

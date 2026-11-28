@@ -1,4 +1,4 @@
-# Goys40K - monthly Devotion growth of the Imperial Cult.
+# Goys40K - monthly Devotion growth of the Imperial Cult and Chapter Command upkeep.
 
 on_actions = {
 	on_monthly = {
@@ -6,6 +6,11 @@ on_actions = {
 			if = {
 				limit = { has_country_flag = goys40k_imperial_cult_founded }
 				goys40k_cult_monthly = yes
+			}
+			# Chapter Command: offices fall vacant when their general dies or leaves.
+			if = {
+				limit = { has_country_flag = goys40k_command_active }
+				goys40k_command_refresh = yes
 			}
 		}
 	}

@@ -151,6 +151,33 @@ ART_SOURCES = {
     "chaplain_halo": "UM Chaplain Iron Halo.jpg",
     "wolves_crusade": "Great Crusade Wolves.jpg",
     "da_crusade": "Dark Angels - Great Crusade.jpg",
+    # Age of the Imperium, Chapter Command, High Lords
+    "imperial_commander": "RT-Reporting To The Imperial Commander.jpg",
+    "if_banner": "Company Banner of the Imperial Fists 3rd Company.png",
+    "chapter_master": "Chapter Master.jpg",
+    "librarian": "UM Librarian.png",
+    "apothecary": "Primaris Apothecary.jpg",
+    "fabricator_general": "Fabricator-General of Mars.png",
+    "karamazov": "Karamazov on the Throne of Judgement.jpg",
+    "lord_militant": "Lord Militant General Hector Dravere.jpg",
+    "scribe": "Scribe.jpg",
+    # Chapter symbols
+    "ch_ultramarines": "Ultramarines Symbol.png",
+    "ch_blood_angels": "Blood Angels Legion Icon.png",
+    "ch_space_wolves": "Space-wolves-pad.png",
+    "ch_dark_angels": "Dark Angels Chapter Icon.png",
+    "ch_imperial_fists": "Imperial Fists Icon.png",
+    "ch_white_scars": "White Scars Lightning Icon.png",
+    "ch_raven_guard": "Raven Guard Badge.png",
+    # Adeptus Mechanicus
+    "mars_icon": "Mars Forge World.png",
+    "knight_paladin": "Knight Paladin.png",
+    "knight_errant": "Knight Errant.jpg",
+    "knight_crusader": "Knight Crusader.jpg",
+    "knight_castellan": "Knight Castellan Updated.jpg",
+    "titan_warhound": "Warhound Scout Titan.jpg",
+    "titan_reaver": "Imperial Reaver Titan.jpg",
+    "titan_warlord": "Legio Honorum Warlord Titan.png",
 }
 
 # art spec: (source key, options).  Options:
@@ -258,6 +285,13 @@ TECH_ART = {
     "astartes_bike_squadrons": ("bike_painting", dict(fit="cover", crop=(0.15, 0.1, 0.85, 0.9))),
     "astartes_attack_bikes": ("attack_bike", dict(fit="cover", crop=(0.1, 0.0, 0.8, 1.0))),
     "astartes_outriders": ("raider_bike_schematic", dict(bg="white", tol=200, fit="contain")),
+    "mechanicus_pact_of_mars": ("mars_icon", dict(bg="ink", tint=(214, 60, 44), crop=(0.05, 0.0, 0.95, 0.7))),
+    "mechanicus_questoris_knights": ("knight_paladin", dict(fit="cover", crop=(0.25, 0.05, 0.75, 0.75))),
+    "mechanicus_knight_patterns": ("knight_crusader", dict(fit="cover", crop=(0.3, 0.05, 0.75, 0.8))),
+    "mechanicus_dominus_knights": ("knight_castellan", W),
+    "mechanicus_warhound_titan": ("titan_warhound", W),
+    "mechanicus_reaver_titan": ("titan_reaver", W),
+    "mechanicus_warlord_titan": ("titan_warlord", W),
 }
 
 UNIT_ART = {  # unit -> (key, opts): transparent picture for the unit counters
@@ -266,6 +300,8 @@ UNIT_ART = {  # unit -> (key, opts): transparent picture for the unit counters
     "space_marine_bikers": ("raider_bike_schematic", dict(bg="white", tol=200)),
     "astartes_dreadnought_battalion": ("dread_mk5_plate", W),
     "astartes_land_raider_battalion": ("land_raider_plate", W),
+    "imperial_knight_battalion": ("knight_castellan", W),
+    "titan_battalion": ("titan_reaver", W),
 }
 
 CHASSIS_ART = {  # Dreadnought variant -> picture in the designer's centre panel
@@ -293,6 +329,15 @@ EQUIPMENT_ART = {  # sprite -> (key, opts), 120x64
     "GFX_astartes_bike_1_medium": ("bike_painting", dict(fit="cover", crop=(0.0, 0.15, 1.0, 0.85))),
     "GFX_astartes_bike_2_medium": ("attack_bike", dict(fit="cover")),
     "GFX_astartes_bike_3_medium": ("raider_bike_schematic", dict(bg="white", tol=200, fit="contain")),
+    "GFX_archetype_mechanicus_knight_medium": ("knight_paladin", dict(fit="cover", crop=(0.0, 0.1, 1.0, 0.75))),
+    "GFX_mechanicus_knight_1_medium": ("knight_paladin", dict(fit="cover", crop=(0.0, 0.1, 1.0, 0.75))),
+    "GFX_mechanicus_knight_2_medium": ("knight_errant", dict(fit="cover", crop=(0.0, 0.1, 1.0, 0.5))),
+    "GFX_mechanicus_knight_3_medium": ("knight_crusader", dict(fit="cover")),
+    "GFX_mechanicus_knight_4_medium": ("knight_castellan", W),
+    "GFX_archetype_mechanicus_titan_medium": ("titan_warhound", W),
+    "GFX_mechanicus_titan_1_medium": ("titan_warhound", W),
+    "GFX_mechanicus_titan_2_medium": ("titan_reaver", W),
+    "GFX_mechanicus_titan_3_medium": ("titan_warlord", W),
 }
 
 PROJECT_ART = {  # sprite -> (key, opts), 161x98
@@ -301,6 +346,11 @@ PROJECT_ART = {  # sprite -> (key, opts), 161x98
     "GFX_sp_astartes_dreadnought_sarcophagus": ("dread_mk5_painting", dict(fit="cover", crop=(0.0, 0.15, 1.0, 0.7))),
     "GFX_sp_astartes_tactical_dreadnought": ("assault_terminator", dict(fit="cover", crop=(0.1, 0.05, 0.9, 0.6))),
     "GFX_sp_astartes_land_raider_stc": ("land_raider_painting", dict(fit="cover", crop=(0.0, 0.1, 1.0, 0.8))),
+    "GFX_sp_mechanicus_questor_imperialis": ("knight_paladin", dict(fit="cover", crop=(0.0, 0.05, 1.0, 0.7))),
+    "GFX_sp_mechanicus_dominus_pattern": ("knight_castellan", W),
+    "GFX_sp_mechanicus_legio_titanicus": ("titan_warhound", W),
+    "GFX_sp_mechanicus_reaver_pattern": ("titan_reaver", W),
+    "GFX_sp_mechanicus_warlord_pattern": ("titan_warlord", W),
 }
 
 # Imperial Cult window pictures: purpose (see tools/cult_art.py) -> (key, opts).
@@ -338,6 +388,36 @@ CULT_ART = {
     "news": ("emperor_crusade", C(0.0, 0.05, 1.0, 0.62)),
     "project": ("cathedral", dict(fit="cover")),
     "flag_emblem": ("adeptus_terra_icon", dict(bg="ink", tint=(12, 10, 8))),
+    # Age of the Imperium
+    "m_d1": ("imperial_palace", C(0.3, 0.2, 0.7, 0.8)),
+    "m_d2": ("if_banner", dict(bg="white")),
+    "m_d3": ("imperial_commander", C(0.1, 0.05, 0.9, 0.6)),
+    "m_d4": ("golden_throne", C(0.25, 0.0, 0.75, 1.0)),
+    "d_banner": ("if_banner", C(0.1, 0.0, 0.9, 0.5)),
+    "idea_eternal": ("golden_throne", C(0.35, 0.1, 0.65, 0.9)),
+    "fealty": ("imperial_commander", C(0.0, 0.05, 1.0, 0.7)),
+    # Chapters
+    "ch_ultramarines": ("ch_ultramarines", C(0.18, 0.0, 0.82, 1.0)),
+    "ch_blood_angels": ("ch_blood_angels", dict(bg="white")),
+    "ch_space_wolves": ("ch_space_wolves", dict(bg="white")),
+    "ch_dark_angels": ("ch_dark_angels", dict(fit="contain")),
+    "ch_imperial_fists": ("ch_imperial_fists", dict(fit="contain")),
+    "ch_white_scars": ("ch_white_scars", dict(bg="white")),
+    "ch_raven_guard": ("ch_raven_guard", dict(bg="white")),
+    # Chapter Command
+    "command_banner": ("tactical_battle", C(0.0, 0.2, 1.0, 0.55)),
+    "idea_command": ("chapter_master", C(0.25, 0.02, 0.75, 0.4)),
+    "role_chapter_master": ("chapter_master", C(0.2, 0.0, 0.8, 0.5)),
+    "role_chaplain": ("chaplain_halo", C(0.15, 0.05, 0.85, 0.85)),
+    "role_librarian": ("librarian", C(0.2, 0.05, 0.8, 0.5)),
+    "role_techmarine": ("techmarine", C(0.0, 0.0, 1.0, 0.6)),
+    "role_apothecary": ("apothecary", dict(bg="white", crop=(0.15, 0.0, 0.85, 0.65))),
+    # High Lords of Terra (portraits: cover, the face is taken from the upper middle)
+    "hl_ecclesiarch": ("cardinal", C(0.2, 0.05, 0.8, 0.75)),
+    "hl_administratum": ("scribe", C(0.1, 0.0, 0.9, 0.8)),
+    "hl_fabricator": ("fabricator_general", C(0.05, 0.0, 0.95, 0.8)),
+    "hl_militant": ("lord_militant", C(0.1, 0.05, 0.9, 0.85)),
+    "hl_inquisitor": ("karamazov", C(0.15, 0.0, 0.85, 0.7)),
 }
 
 GOLD = (214, 170, 72, 255)
@@ -550,6 +630,13 @@ def build_textures(tex):
     out("GFX_specialization_astartes", sp_icon)
     out("GFX_mapicon_facility_specialization_astartes", sp_pins)
     out("GFX_technology_specialization_astartes", sp_tag)
+
+    # Adeptus Mechanicus specialization sprites from the cog-skull of Mars.
+    sp_icon, sp_pins, sp_tag = sp_icons.specialization_sprites(
+        art("mars_icon", dict(bg="ink", tint=(214, 60, 44), crop=(0.05, 0.0, 0.95, 0.7))))
+    out("GFX_specialization_mechanicus", sp_icon)
+    out("GFX_mapicon_facility_specialization_mechanicus", sp_pins)
+    out("GFX_technology_specialization_mechanicus", sp_tag)
 
     # Research tab: the Imperial Aquila, two frames (selected / normal).
     eagle = art("aquila_gold", dict(bg="luma", crop=(0.15, 0.1, 0.85, 0.9)))

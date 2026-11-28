@@ -14,6 +14,7 @@ build(mod_root, pictures) writes the textures and interface/goys40k_imperial_cul
 import math
 import os
 import struct
+import sys
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -27,12 +28,18 @@ CRIMSON_DARK = (52, 8, 12, 255)
 IRON = (52, 54, 60, 255)
 INK = (14, 12, 16, 255)
 
-MISSIONS = ["a1", "a2", "a3", "a4", "b1", "b2", "b3", "b4", "c1", "c2", "c3", "c4"]
-DECISIONS = ["found", "shrines", "proclaim", "missionaries", "bless", "tithe", "ecclesiarchy",
-             "triumph", "purge"]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_imperial_cult as spec  # noqa: E402  (the missions, decisions, Chapters... lists)
+
+MISSIONS = [m["id"] for m in spec.MISSIONS]
+DECISIONS = [d["id"] for d in spec.DECISIONS]
+CHAPTERS = [c["id"] for c in spec.CHAPTERS]
+ROLES = [r["id"] for r in spec.ROLES]
+HIGH_LORDS = [h["id"] for h in spec.HIGH_LORDS]
 PURPOSES = ([f"m_{m}" for m in MISSIONS] + [f"d_{d}" for d in DECISIONS] +
-            ["declare", "idea_cult", "idea_sororitas", "idea_imperium", "banner", "category",
-             "news", "project", "flag_emblem"])
+            [f"ch_{c}" for c in CHAPTERS] + [f"role_{r}" for r in ROLES] + [f"hl_{h}" for h in HIGH_LORDS] +
+            ["declare", "idea_cult", "idea_sororitas", "idea_imperium", "idea_eternal", "idea_command",
+             "banner", "category", "command_banner", "news", "fealty", "project", "flag_emblem"])
 
 # the special project drawn here (generate_art.py skips it)
 PROJECTS = ["sp_astartes_lectitio_divinitatus"]
@@ -205,7 +212,7 @@ def link(on):
     return img
 
 
-def separator(w=852):
+def separator(w=952):
     a = np.zeros((4, w, 4), np.float32)
     x = np.linspace(-1, 1, w)
     fade = np.clip((1 - np.abs(x)) * 4, 0, 1)
@@ -286,7 +293,7 @@ def declare_button():
     return img
 
 
-def row_bg(w=852, h=38):
+def row_bg(w=952, h=38):
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     g = vgrad(w, h, (34, 28, 30, 230), (18, 14, 16, 230))
     m = rounded_mask(w, h, 4)
@@ -294,11 +301,50 @@ def row_bg(w=852, h=38):
     return rim(img, 4, (110, 86, 40, 255), 1, inner=None)
 
 
+def command_button():
+    return plate_button(180, 32, (64, 66, 74, 255), (28, 28, 34, 255), GOLD, (255, 220, 140, 70))
+
+
+def chapter_card(state, w=230, h=192):
+    """Chapter tab card: normal, chosen (gold glow) or dim (another Chapter was chosen)."""
+    top, bottom, border = {"card": ((40, 34, 36, 235), (18, 14, 16, 235), (130, 104, 50, 255)),
+                           "card_chosen": ((90, 60, 20, 240), (30, 18, 10, 240), GOLD_LIGHT),
+                           "card_dim": ((22, 20, 22, 235), (12, 10, 12, 235), (70, 66, 60, 255))}[state]
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    img.paste(vgrad(w, h, top, bottom), (0, 0), rounded_mask(w, h, 8))
+    img = rim(img, 8, border, 2)
+    if state == "card_chosen":
+        g = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        ImageDraw.Draw(g).rounded_rectangle([2, 2, w - 3, h - 3], radius=8, outline=(255, 220, 120, 255), width=3)
+        img = Image.alpha_composite(img, g.filter(ImageFilter.GaussianBlur(2)))
+    return img
+
+
+def trait_icon(pic, w=23, h=33):
+    """General trait icon (the game's trait icons are 23 x 33)."""
+    return framed(pic, w, h, r=3, width=1, pad=1)
+
+
+def portrait(pic, w, h):
+    """Leader-style portrait: the picture fills the frame."""
+    img, mode = pic
+    base = Image.new("RGBA", (w, h), (16, 12, 12, 255))
+    base.alpha_composite(fit(img, w, h, "cover" if mode == "cover" else "contain"))
+    return base
+
+
+def advisor_portrait(pic, w=65, h=67):
+    """Advisor (small) portrait: the upper middle of the large portrait."""
+    large = portrait(pic, 156, 210)
+    face = large.crop((18, 0, 138, 124))
+    return rim(face.resize((w, h), Image.Resampling.LANCZOS), 3, GOLD_DARK, 1, inner=None)
+
+
 # --------------------------------------------------------------------------
 # pictures
 # --------------------------------------------------------------------------
 
-def banner(pic, w=876, h=112):
+def banner(pic, w=976, h=112):
     img, mode = pic
     base = vgrad(w, h, (70, 12, 16, 255), (20, 6, 8, 255))
     base.alpha_composite(fit(img, w, h, mode, pad=0 if mode == "cover" else 4))
@@ -312,7 +358,7 @@ def banner(pic, w=876, h=112):
     return rim(clip(base, rounded_mask(w, h, 6)), 6, GOLD, 2)
 
 
-def category_banner(pic, w=254, h=56):
+def category_banner(pic, w=254, h=72):
     img, mode = pic
     base = vgrad(w, h, (70, 12, 16, 255), (20, 6, 8, 255))
     base.alpha_composite(fit(img, w, h, mode, pad=0 if mode == "cover" else 3))
@@ -413,6 +459,34 @@ def build(mod_root, pictures):
                       ("idea_imperium", "GFX_idea_goys40k_imperium_of_mankind")):
         sprite(name, framed(pictures[key], 64, 64, r=8), name[4:].lower())
     sprite("GFX_news_event_goys40k_imperium", news(pictures["news"]), "news_imperium")
+    sprite("GFX_idea_goys40k_imperium_eternal", framed(pictures["idea_eternal"], 64, 64, r=8),
+           "idea_goys40k_imperium_eternal")
+    sprite("GFX_report_event_goys40k_fealty", news(pictures["fealty"], 210, 176), "report_fealty")
+
+    # Chapter tab
+    for state in ("card", "card_chosen", "card_dim"):
+        sprite(f"GFX_goys40k_chapter_{state}", chapter_card(state), f"chapter_{state}")
+    for c in CHAPTERS:
+        sprite(f"GFX_goys40k_chapter_{c}", framed(pictures[f"ch_{c}"], 64, 64, r=8, pad=3), f"chapter_{c}")
+        sprite(f"GFX_idea_goys40k_chapter_{c}", framed(pictures[f"ch_{c}"], 64, 64, r=8, pad=3),
+               f"idea_goys40k_chapter_{c}")
+
+    # Chapter Command window and the general traits of its offices
+    sprite("GFX_goys40k_cult_command_button", command_button(), "command_button", kind="textSpriteType",
+           effect=BUTTON)
+    sprite("GFX_goys40k_command_banner", banner(pictures["command_banner"], 796, 90), "command_banner")
+    sprite("GFX_goys40k_command_row_bg", row_bg(772, 84), "command_row_bg")
+    sprite("GFX_idea_goys40k_chapter_command", framed(pictures["idea_command"], 64, 64, r=8),
+           "idea_goys40k_chapter_command")
+    for r in ROLES:
+        sprite(f"GFX_goys40k_role_{r}", framed(pictures[f"role_{r}"], 64, 64, r=8), f"role_{r}")
+        sprite(f"GFX_trait_goys40k_role_{r}", trait_icon(pictures[f"role_{r}"]), f"trait_role_{r}")
+
+    # High Lords of Terra (advisors)
+    for h in HIGH_LORDS:
+        sprite(f"GFX_portrait_goys40k_hl_{h}", portrait(pictures[f"hl_{h}"], 156, 210), f"portrait_hl_{h}")
+        sprite(f"GFX_idea_goys40k_hl_{h}", advisor_portrait(pictures[f"hl_{h}"]), f"advisor_hl_{h}")
+
     sprite("GFX_sp_astartes_lectitio_divinitatus",
            framed(pictures["project"], 161, 98, r=6, bg_inner=(40, 26, 24, 255)), "sp_lectitio_divinitatus")
 

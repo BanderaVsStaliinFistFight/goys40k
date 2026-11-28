@@ -13,7 +13,9 @@
 #   x=0  Power armour            x=3  Ranged weapons     x=6  Close combat
 #   x=9  Chapter organisation    x=12 Scouts & support
 #   x=15 Dreadnoughts            x=18 Armoured vehicles  x=21 Bikes
-#   y=0 1936, y=2 1938, y=4 1940, y=6 1942, y=8 1944
+#   x=24 Imperial Knights        x=27 Titans  (Adeptus Mechanicus, special projects
+#        in common/special_projects/projects/goys40k_mechanicus_projects.txt)
+#   y=0 1936, y=2 1938, y=4 1940, y=6 1942, y=8 1944, y=10 1946
 ###############################################################################
 
 technologies = {
@@ -23,6 +25,7 @@ technologies = {
 	@astartes_1940 = 4
 	@astartes_1942 = 6
 	@astartes_1944 = 8
+	@astartes_1946 = 10
 
 	@astartes_col_armour = 0
 	@astartes_col_ranged = 3
@@ -32,6 +35,8 @@ technologies = {
 	@astartes_col_dreadnought = 15
 	@astartes_col_vehicles = 18
 	@astartes_col_bikes = 21
+	@astartes_col_knights = 24
+	@astartes_col_titans = 27
 
 	###########################################################################
 	# ROOT
@@ -94,6 +99,10 @@ technologies = {
 		}
 		path = {
 			leads_to_tech = astartes_bike_squadrons
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = mechanicus_pact_of_mars
 			research_cost_coeff = 1
 		}
 
@@ -994,6 +1003,257 @@ technologies = {
 
 		ai_will_do = {
 			factor = 0.5
+		}
+	}
+
+	###########################################################################
+	# ADEPTUS MECHANICUS: IMPERIAL KNIGHTS AND TITANS
+	###########################################################################
+
+	# Hub of the Mechanicus columns; the Forge World projects need it.
+	mechanicus_pact_of_mars = {
+		# Rites of maintenance from the Tech-priests of Mars.
+		astartes_dreadnought_battalion = {
+			defense = 0.05
+		}
+		astartes_land_raider_battalion = {
+			defense = 0.05
+		}
+
+		path = {
+			leads_to_tech = mechanicus_questoris_knights
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = mechanicus_warhound_titan
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1938
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_knights y = @astartes_1938 }
+		}
+
+		categories = {
+			cat_astartes
+			cat_mechanicus
+		}
+		special_project_specialization = { specialization_mechanicus }
+
+		ai_will_do = {
+			factor = 0.3
+		}
+	}
+
+	mechanicus_questoris_knights = {
+		# With Gotterdammerung this tech comes from the special project sp_mechanicus_questor_imperialis.
+		allow = {
+			OR = {
+				NOT = { has_dlc = "Gotterdammerung" }
+				ROOT = { is_special_project_completed = sp:sp_mechanicus_questor_imperialis }
+			}
+		}
+
+		enable_subunits = {
+			imperial_knight_battalion
+		}
+		enable_equipments = {
+			mechanicus_knight_1
+		}
+
+		path = {
+			leads_to_tech = mechanicus_knight_patterns
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 1940
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_knights y = @astartes_1940 }
+		}
+
+		categories = {
+			cat_astartes
+			cat_mechanicus
+		}
+		special_project_specialization = { specialization_mechanicus }
+
+		ai_will_do = {
+			factor = 0.3
+		}
+	}
+
+	mechanicus_knight_patterns = {
+		enable_equipments = {
+			mechanicus_knight_2
+			mechanicus_knight_3
+		}
+
+		imperial_knight_battalion = {
+			max_organisation = 5
+		}
+
+		path = {
+			leads_to_tech = mechanicus_dominus_knights
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 1942
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_knights y = @astartes_1942 }
+		}
+
+		categories = {
+			cat_astartes
+			cat_mechanicus
+		}
+		special_project_specialization = { specialization_mechanicus }
+
+		ai_will_do = {
+			factor = 0.3
+		}
+	}
+
+	mechanicus_dominus_knights = {
+		# With Gotterdammerung this tech comes from the special project sp_mechanicus_dominus_pattern.
+		allow = {
+			OR = {
+				NOT = { has_dlc = "Gotterdammerung" }
+				ROOT = { is_special_project_completed = sp:sp_mechanicus_dominus_pattern }
+			}
+		}
+
+		enable_equipments = {
+			mechanicus_knight_4
+		}
+
+		research_cost = 2.25
+		start_year = 1944
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_knights y = @astartes_1944 }
+		}
+
+		categories = {
+			cat_astartes
+			cat_mechanicus
+		}
+		special_project_specialization = { specialization_mechanicus }
+
+		ai_will_do = {
+			factor = 0.3
+		}
+	}
+
+	mechanicus_warhound_titan = {
+		# With Gotterdammerung this tech comes from the special project sp_mechanicus_legio_titanicus.
+		allow = {
+			OR = {
+				NOT = { has_dlc = "Gotterdammerung" }
+				ROOT = { is_special_project_completed = sp:sp_mechanicus_legio_titanicus }
+			}
+		}
+
+		enable_subunits = {
+			titan_battalion
+		}
+		enable_equipments = {
+			mechanicus_titan_1
+		}
+
+		path = {
+			leads_to_tech = mechanicus_reaver_titan
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		start_year = 1942
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_titans y = @astartes_1942 }
+		}
+
+		categories = {
+			cat_astartes
+			cat_mechanicus
+		}
+		special_project_specialization = { specialization_mechanicus }
+
+		ai_will_do = {
+			factor = 0.3
+		}
+	}
+
+	mechanicus_reaver_titan = {
+		# With Gotterdammerung this tech comes from the special project sp_mechanicus_reaver_pattern.
+		allow = {
+			OR = {
+				NOT = { has_dlc = "Gotterdammerung" }
+				ROOT = { is_special_project_completed = sp:sp_mechanicus_reaver_pattern }
+			}
+		}
+
+		enable_equipments = {
+			mechanicus_titan_2
+		}
+
+		path = {
+			leads_to_tech = mechanicus_warlord_titan
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.75
+		start_year = 1944
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_titans y = @astartes_1944 }
+		}
+
+		categories = {
+			cat_astartes
+			cat_mechanicus
+		}
+		special_project_specialization = { specialization_mechanicus }
+
+		ai_will_do = {
+			factor = 0.3
+		}
+	}
+
+	mechanicus_warlord_titan = {
+		# With Gotterdammerung this tech comes from the special project sp_mechanicus_warlord_pattern.
+		allow = {
+			OR = {
+				NOT = { has_dlc = "Gotterdammerung" }
+				ROOT = { is_special_project_completed = sp:sp_mechanicus_warlord_pattern }
+			}
+		}
+
+		enable_equipments = {
+			mechanicus_titan_3
+		}
+
+		research_cost = 3
+		start_year = 1946
+		folder = {
+			name = astartes_folder
+			position = { x = @astartes_col_titans y = @astartes_1946 }
+		}
+
+		categories = {
+			cat_astartes
+			cat_mechanicus
+		}
+		special_project_specialization = { specialization_mechanicus }
+
+		ai_will_do = {
+			factor = 0.3
 		}
 	}
 }

@@ -32,5 +32,23 @@ ideas = {
 				justify_war_goal_time = -0.25
 			}
 		}
+
+		# Mission "Ten Thousand Years" (replaces the spirit above).
+		goys40k_imperium_eternal = {
+			picture = goys40k_imperium_eternal
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = 0.15
+				war_support_factor = 0.15
+				political_power_gain = 1
+				conscription_factor = 0.15
+				army_org_factor = 0.10
+				industrial_capacity_factory = 0.10
+				justify_war_goal_time = -0.5
+			}
+		}
 	}
 }

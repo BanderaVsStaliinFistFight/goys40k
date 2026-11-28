@@ -23,24 +23,43 @@ scripted_gui = {
 			goys40k_cult_tab_decisions_bg = {
 				image = "[goys40k_cult_tab_decisions_sprite]"
 			}
+			goys40k_cult_tab_chapters_bg = {
+				image = "[goys40k_cult_tab_chapters_sprite]"
+			}
 		}
 
 		effects = {
 			goys40k_cult_close_click = {
 				clr_country_flag = goys40k_cult_gui_open
 			}
+			goys40k_cult_command_click = {
+				set_country_flag = goys40k_command_gui_open
+				clr_country_flag = goys40k_cult_gui_open
+			}
 			goys40k_cult_tab_missions_click = {
 				clr_country_flag = goys40k_cult_tab_decisions
+				clr_country_flag = goys40k_cult_tab_chapters
 			}
 			goys40k_cult_tab_decisions_click = {
 				set_country_flag = goys40k_cult_tab_decisions
+				clr_country_flag = goys40k_cult_tab_chapters
+			}
+			goys40k_cult_tab_chapters_click = {
+				set_country_flag = goys40k_cult_tab_chapters
+				clr_country_flag = goys40k_cult_tab_decisions
+			}
+		}
+
+		triggers = {
+			goys40k_cult_command_click_enabled = {
+				goys40k_command_unlocked = yes
 			}
 		}
 
 		ai_enabled = { always = no }
 	}
 
-	# Missions tab (shown while the Decisions tab is not selected).
+	# Missions tab (shown while no other tab is selected).
 	goys40k_cult_missions_ui = {
 		context_type = player_context
 		window_name = "goys40k_cult_missions_panel"
@@ -50,6 +69,7 @@ scripted_gui = {
 			has_country_flag = goys40k_cult_gui_open
 			goys40k_cult_unlocked = yes
 			NOT = { has_country_flag = goys40k_cult_tab_decisions }
+			NOT = { has_country_flag = goys40k_cult_tab_chapters }
 		}
 
 		properties = {
@@ -79,6 +99,15 @@ scripted_gui = {
 			}
 			goys40k_link_c3_c4 = {
 				image = "[goys40k_link_c3_c4_sprite]"
+			}
+			goys40k_link_d1_d2 = {
+				image = "[goys40k_link_d1_d2_sprite]"
+			}
+			goys40k_link_d2_d3 = {
+				image = "[goys40k_link_d2_d3_sprite]"
+			}
+			goys40k_link_d3_d4 = {
+				image = "[goys40k_link_d3_d4_sprite]"
 			}
 			goys40k_m_a1_frame = {
 				image = "[goys40k_m_a1_frame_sprite]"
@@ -152,6 +181,30 @@ scripted_gui = {
 			goys40k_m_c4_tick = {
 				image = "[goys40k_m_c4_tick_sprite]"
 			}
+			goys40k_m_d1_frame = {
+				image = "[goys40k_m_d1_frame_sprite]"
+			}
+			goys40k_m_d1_tick = {
+				image = "[goys40k_m_d1_tick_sprite]"
+			}
+			goys40k_m_d2_frame = {
+				image = "[goys40k_m_d2_frame_sprite]"
+			}
+			goys40k_m_d2_tick = {
+				image = "[goys40k_m_d2_tick_sprite]"
+			}
+			goys40k_m_d3_frame = {
+				image = "[goys40k_m_d3_frame_sprite]"
+			}
+			goys40k_m_d3_tick = {
+				image = "[goys40k_m_d3_tick_sprite]"
+			}
+			goys40k_m_d4_frame = {
+				image = "[goys40k_m_d4_frame_sprite]"
+			}
+			goys40k_m_d4_tick = {
+				image = "[goys40k_m_d4_tick_sprite]"
+			}
 		}
 
 		effects = {
@@ -190,6 +243,18 @@ scripted_gui = {
 			}
 			goys40k_m_c4_click = {
 				if = { limit = { goys40k_m_c4_ready = yes } goys40k_m_c4_complete = yes }
+			}
+			goys40k_m_d1_click = {
+				if = { limit = { goys40k_m_d1_ready = yes } goys40k_m_d1_complete = yes }
+			}
+			goys40k_m_d2_click = {
+				if = { limit = { goys40k_m_d2_ready = yes } goys40k_m_d2_complete = yes }
+			}
+			goys40k_m_d3_click = {
+				if = { limit = { goys40k_m_d3_ready = yes } goys40k_m_d3_complete = yes }
+			}
+			goys40k_m_d4_click = {
+				if = { limit = { goys40k_m_d4_ready = yes } goys40k_m_d4_complete = yes }
 			}
 		}
 
@@ -230,6 +295,18 @@ scripted_gui = {
 			goys40k_m_c4_click_enabled = {
 				OR = { has_country_flag = goys40k_m_c4_done goys40k_m_c4_ready = yes }
 			}
+			goys40k_m_d1_click_enabled = {
+				OR = { has_country_flag = goys40k_m_d1_done goys40k_m_d1_ready = yes }
+			}
+			goys40k_m_d2_click_enabled = {
+				OR = { has_country_flag = goys40k_m_d2_done goys40k_m_d2_ready = yes }
+			}
+			goys40k_m_d3_click_enabled = {
+				OR = { has_country_flag = goys40k_m_d3_done goys40k_m_d3_ready = yes }
+			}
+			goys40k_m_d4_click_enabled = {
+				OR = { has_country_flag = goys40k_m_d4_done goys40k_m_d4_ready = yes }
+			}
 		}
 
 		ai_enabled = { always = no }
@@ -245,6 +322,7 @@ scripted_gui = {
 			has_country_flag = goys40k_cult_gui_open
 			goys40k_cult_unlocked = yes
 			has_country_flag = goys40k_cult_tab_decisions
+			NOT = { has_country_flag = goys40k_cult_tab_chapters }
 		}
 
 		effects = {
@@ -275,6 +353,9 @@ scripted_gui = {
 			goys40k_d_purge_enact_click = {
 				if = { limit = { goys40k_d_purge_ready = yes } goys40k_d_purge_enact = yes }
 			}
+			goys40k_d_banner_enact_click = {
+				if = { limit = { goys40k_d_banner_ready = yes } goys40k_d_banner_enact = yes }
+			}
 		}
 
 		triggers = {
@@ -304,6 +385,97 @@ scripted_gui = {
 			}
 			goys40k_d_purge_enact_click_enabled = {
 				goys40k_d_purge_ready = yes
+			}
+			goys40k_d_banner_enact_click_enabled = {
+				goys40k_d_banner_ready = yes
+			}
+		}
+
+		ai_enabled = { always = no }
+	}
+
+	# Chapter tab: choose the Chapter of our Space Marines.
+	goys40k_cult_chapters_ui = {
+		context_type = player_context
+		window_name = "goys40k_cult_chapters_panel"
+		parent_scripted_gui = goys40k_cult_window_ui
+
+		visible = {
+			has_country_flag = goys40k_cult_gui_open
+			goys40k_cult_unlocked = yes
+			has_country_flag = goys40k_cult_tab_chapters
+			NOT = { has_country_flag = goys40k_cult_tab_decisions }
+		}
+
+		properties = {
+			goys40k_ch_ultramarines_card = {
+				image = "[goys40k_ch_ultramarines_card_sprite]"
+			}
+			goys40k_ch_blood_angels_card = {
+				image = "[goys40k_ch_blood_angels_card_sprite]"
+			}
+			goys40k_ch_space_wolves_card = {
+				image = "[goys40k_ch_space_wolves_card_sprite]"
+			}
+			goys40k_ch_dark_angels_card = {
+				image = "[goys40k_ch_dark_angels_card_sprite]"
+			}
+			goys40k_ch_imperial_fists_card = {
+				image = "[goys40k_ch_imperial_fists_card_sprite]"
+			}
+			goys40k_ch_white_scars_card = {
+				image = "[goys40k_ch_white_scars_card_sprite]"
+			}
+			goys40k_ch_raven_guard_card = {
+				image = "[goys40k_ch_raven_guard_card_sprite]"
+			}
+		}
+
+		effects = {
+			goys40k_ch_ultramarines_choose_click = {
+				if = { limit = { goys40k_ch_ultramarines_ready = yes } goys40k_ch_ultramarines_choose = yes }
+			}
+			goys40k_ch_blood_angels_choose_click = {
+				if = { limit = { goys40k_ch_blood_angels_ready = yes } goys40k_ch_blood_angels_choose = yes }
+			}
+			goys40k_ch_space_wolves_choose_click = {
+				if = { limit = { goys40k_ch_space_wolves_ready = yes } goys40k_ch_space_wolves_choose = yes }
+			}
+			goys40k_ch_dark_angels_choose_click = {
+				if = { limit = { goys40k_ch_dark_angels_ready = yes } goys40k_ch_dark_angels_choose = yes }
+			}
+			goys40k_ch_imperial_fists_choose_click = {
+				if = { limit = { goys40k_ch_imperial_fists_ready = yes } goys40k_ch_imperial_fists_choose = yes }
+			}
+			goys40k_ch_white_scars_choose_click = {
+				if = { limit = { goys40k_ch_white_scars_ready = yes } goys40k_ch_white_scars_choose = yes }
+			}
+			goys40k_ch_raven_guard_choose_click = {
+				if = { limit = { goys40k_ch_raven_guard_ready = yes } goys40k_ch_raven_guard_choose = yes }
+			}
+		}
+
+		triggers = {
+			goys40k_ch_ultramarines_choose_click_enabled = {
+				goys40k_ch_ultramarines_ready = yes
+			}
+			goys40k_ch_blood_angels_choose_click_enabled = {
+				goys40k_ch_blood_angels_ready = yes
+			}
+			goys40k_ch_space_wolves_choose_click_enabled = {
+				goys40k_ch_space_wolves_ready = yes
+			}
+			goys40k_ch_dark_angels_choose_click_enabled = {
+				goys40k_ch_dark_angels_ready = yes
+			}
+			goys40k_ch_imperial_fists_choose_click_enabled = {
+				goys40k_ch_imperial_fists_ready = yes
+			}
+			goys40k_ch_white_scars_choose_click_enabled = {
+				goys40k_ch_white_scars_ready = yes
+			}
+			goys40k_ch_raven_guard_choose_click_enabled = {
+				goys40k_ch_raven_guard_ready = yes
 			}
 		}
 
@@ -337,7 +509,115 @@ scripted_gui = {
 		ai_enabled = { always = no }
 	}
 
-	# Banner in the Imperial Cult decision category with the button that opens the window.
+	# Chapter Command: appoint existing generals to the great offices of the Chapter.
+	# A separate window (opened from the cult window or the decision category).
+	goys40k_command_ui = {
+		context_type = player_context
+		window_name = "goys40k_command_window"
+
+		visible = {
+			has_country_flag = goys40k_command_gui_open
+			goys40k_command_unlocked = yes
+		}
+
+		properties = {
+			goys40k_role_chapter_master_frame = {
+				image = "[goys40k_role_chapter_master_frame_sprite]"
+			}
+			goys40k_role_chaplain_frame = {
+				image = "[goys40k_role_chaplain_frame_sprite]"
+			}
+			goys40k_role_librarian_frame = {
+				image = "[goys40k_role_librarian_frame_sprite]"
+			}
+			goys40k_role_techmarine_frame = {
+				image = "[goys40k_role_techmarine_frame_sprite]"
+			}
+			goys40k_role_apothecary_frame = {
+				image = "[goys40k_role_apothecary_frame_sprite]"
+			}
+		}
+
+		effects = {
+			goys40k_command_close_click = {
+				clr_country_flag = goys40k_command_gui_open
+			}
+			goys40k_command_back_click = {
+				clr_country_flag = goys40k_command_gui_open
+				set_country_flag = goys40k_cult_gui_open
+			}
+			goys40k_role_chapter_master_promote_click = {
+				if = { limit = { goys40k_role_chapter_master_can_promote = yes } goys40k_role_chapter_master_promote = yes }
+			}
+			goys40k_role_chapter_master_relieve_click = {
+				if = { limit = { goys40k_role_chapter_master_held = yes } goys40k_role_chapter_master_relieve = yes }
+			}
+			goys40k_role_chaplain_promote_click = {
+				if = { limit = { goys40k_role_chaplain_can_promote = yes } goys40k_role_chaplain_promote = yes }
+			}
+			goys40k_role_chaplain_relieve_click = {
+				if = { limit = { goys40k_role_chaplain_held = yes } goys40k_role_chaplain_relieve = yes }
+			}
+			goys40k_role_librarian_promote_click = {
+				if = { limit = { goys40k_role_librarian_can_promote = yes } goys40k_role_librarian_promote = yes }
+			}
+			goys40k_role_librarian_relieve_click = {
+				if = { limit = { goys40k_role_librarian_held = yes } goys40k_role_librarian_relieve = yes }
+			}
+			goys40k_role_techmarine_promote_click = {
+				if = { limit = { goys40k_role_techmarine_can_promote = yes } goys40k_role_techmarine_promote = yes }
+			}
+			goys40k_role_techmarine_relieve_click = {
+				if = { limit = { goys40k_role_techmarine_held = yes } goys40k_role_techmarine_relieve = yes }
+			}
+			goys40k_role_apothecary_promote_click = {
+				if = { limit = { goys40k_role_apothecary_can_promote = yes } goys40k_role_apothecary_promote = yes }
+			}
+			goys40k_role_apothecary_relieve_click = {
+				if = { limit = { goys40k_role_apothecary_held = yes } goys40k_role_apothecary_relieve = yes }
+			}
+		}
+
+		triggers = {
+			goys40k_command_back_click_enabled = {
+				goys40k_cult_unlocked = yes
+			}
+			goys40k_role_chapter_master_promote_click_enabled = {
+				goys40k_role_chapter_master_can_promote = yes
+			}
+			goys40k_role_chapter_master_relieve_click_enabled = {
+				goys40k_role_chapter_master_held = yes
+			}
+			goys40k_role_chaplain_promote_click_enabled = {
+				goys40k_role_chaplain_can_promote = yes
+			}
+			goys40k_role_chaplain_relieve_click_enabled = {
+				goys40k_role_chaplain_held = yes
+			}
+			goys40k_role_librarian_promote_click_enabled = {
+				goys40k_role_librarian_can_promote = yes
+			}
+			goys40k_role_librarian_relieve_click_enabled = {
+				goys40k_role_librarian_held = yes
+			}
+			goys40k_role_techmarine_promote_click_enabled = {
+				goys40k_role_techmarine_can_promote = yes
+			}
+			goys40k_role_techmarine_relieve_click_enabled = {
+				goys40k_role_techmarine_held = yes
+			}
+			goys40k_role_apothecary_promote_click_enabled = {
+				goys40k_role_apothecary_can_promote = yes
+			}
+			goys40k_role_apothecary_relieve_click_enabled = {
+				goys40k_role_apothecary_held = yes
+			}
+		}
+
+		ai_enabled = { always = no }
+	}
+
+	# Banner in the Imperial Cult decision category with the buttons that open the windows.
 	goys40k_cult_category_ui = {
 		context_type = decision_category
 		window_name = "goys40k_cult_category_window"
@@ -345,7 +625,18 @@ scripted_gui = {
 		effects = {
 			goys40k_cult_open_click = {
 				set_country_flag = goys40k_cult_gui_open
-				if = { limit = { NOT = { has_country_flag = goys40k_imperial_cult_founded } } set_country_flag = goys40k_cult_tab_decisions }
+				clr_country_flag = goys40k_command_gui_open
+				if = { limit = { NOT = { has_country_flag = goys40k_imperial_cult_founded } } set_country_flag = goys40k_cult_tab_decisions clr_country_flag = goys40k_cult_tab_chapters }
+			}
+			goys40k_cult_open_command_click = {
+				set_country_flag = goys40k_command_gui_open
+				clr_country_flag = goys40k_cult_gui_open
+			}
+		}
+
+		triggers = {
+			goys40k_cult_open_command_click_enabled = {
+				goys40k_command_unlocked = yes
 			}
 		}
 

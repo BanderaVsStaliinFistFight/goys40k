@@ -1,0 +1,427 @@
+###############################################################################
+# Goys40K - Adeptus Mechanicus special projects (Gotterdammerung)
+#
+# All run in the Adeptus Mechanicus specialization, i.e. in a Forge World
+# (mechanicus_forge_world).  Each grants one technology of the Adeptus
+# Mechanicus columns of the Adeptus Astartes research tab; without the DLC
+# those technologies are researched normally.
+#
+#   sp_mechanicus_questor_imperialis   -> mechanicus_questoris_knights (Knights)
+#     sp_mechanicus_dominus_pattern    -> mechanicus_dominus_knights (Castellan)
+#     sp_mechanicus_legio_titanicus    -> mechanicus_warhound_titan (Titans)
+#       sp_mechanicus_reaver_pattern   -> mechanicus_reaver_titan
+#         sp_mechanicus_warlord_pattern -> mechanicus_warlord_titan
+###############################################################################
+
+
+# The first project costs Land Warfare breakthroughs: Mechanicus ones only come once the Forge World works.
+sp_mechanicus_questor_imperialis = {
+	specialization = specialization_mechanicus
+	# icon: GFX_sp_mechanicus_questor_imperialis
+
+	allowed = {
+		has_dlc = "Gotterdammerung"
+	}
+
+	available = {
+		FROM = {
+			has_tech = mechanicus_pact_of_mars
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_land = 2
+	}
+
+	resource_cost = {
+		resources = {
+			steel = 8
+			tungsten = 4
+		}
+	}
+
+	prototype_time = sp_time.prototype.medium
+
+	complexity = sp_complexity.large
+
+	ai_will_do = {
+		base = 0.3
+		modifier = {
+			factor = 0
+			ROOT = { is_major = no }
+		}
+	}
+
+	project_output = {
+		country_effects = {
+			set_technology = {
+				mechanicus_questoris_knights = 1
+				popup = no
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_scientist_xp_2
+		sp_land_generic_reward_scientist_xp_3
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_major_progress_2
+		sp_land_generic_reward_major_progress_3
+		sp_land_generic_reward_test_failure_1
+		sp_land_generic_reward_test_failure_2
+		sp_land_generic_reward_test_failure_3
+		sp_land_generic_reward_resource_scarcity
+	}
+
+	unique_prototype_rewards = {
+		# The war machine's spirit is old and proud.
+		sp_mechanicus_reward_machine_spirit = {
+			fire_only_once = yes
+
+			threshold = {
+				min = 0
+				max = 80
+			}
+
+			weight = {
+				base = 3
+			}
+
+			option = {
+				token = sp_mechanicus_reward_option_appease_spirit
+				default = yes
+
+				iteration_output = {
+					equipment_bonus = {
+						mechanicus_knight = {
+							reliability = 0.05
+						}
+					}
+					country_effects = {
+						FROM = {
+							add_project_progress_ratio = constant:sp_progress.loss.low
+						}
+					}
+				}
+			}
+
+			option = {
+				token = sp_mechanicus_reward_option_override_spirit
+
+				iteration_output = {
+					country_effects = {
+						FROM = {
+							add_project_progress_ratio = constant:sp_progress.gain.medium
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# Dominus-class Knights: the Castellan.
+sp_mechanicus_dominus_pattern = {
+	specialization = specialization_mechanicus
+	# icon: GFX_sp_mechanicus_dominus_pattern
+
+	special_project_parent = {
+		sp_mechanicus_questor_imperialis
+	}
+
+	allowed = {
+		has_dlc = "Gotterdammerung"
+	}
+
+	available = {
+		FROM = {
+			has_tech = mechanicus_knight_patterns
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_mechanicus = 2
+	}
+
+	resource_cost = {
+		resources = {
+			steel = 10
+			tungsten = 4
+			chromium = 2
+		}
+	}
+
+	prototype_time = sp_time.prototype.long
+
+	complexity = sp_complexity.large
+
+	ai_will_do = {
+		base = 0.3
+		modifier = {
+			factor = 0
+			ROOT = { is_major = no }
+		}
+	}
+
+	project_output = {
+		country_effects = {
+			set_technology = {
+				mechanicus_dominus_knights = 1
+				popup = no
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_scientist_xp_2
+		sp_land_generic_reward_scientist_xp_3
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_major_progress_2
+		sp_land_generic_reward_major_progress_3
+		sp_land_generic_reward_test_failure_1
+		sp_land_generic_reward_test_failure_2
+		sp_land_generic_reward_test_failure_3
+		sp_land_generic_reward_resource_scarcity
+	}
+}
+
+# Found a Titan Legion: the Warhound scout Titan.
+sp_mechanicus_legio_titanicus = {
+	specialization = specialization_mechanicus
+	# icon: GFX_sp_mechanicus_legio_titanicus
+
+	special_project_parent = {
+		sp_mechanicus_questor_imperialis
+	}
+
+	allowed = {
+		has_dlc = "Gotterdammerung"
+	}
+
+	available = {
+		FROM = {
+			has_tech = mechanicus_pact_of_mars
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_mechanicus = 2
+	}
+
+	resource_cost = {
+		resources = {
+			steel = 16
+			tungsten = 6
+			chromium = 4
+		}
+	}
+
+	prototype_time = sp_time.prototype.long
+
+	complexity = sp_complexity.large
+
+	ai_will_do = {
+		base = 0.3
+		modifier = {
+			factor = 0
+			ROOT = { is_major = no }
+		}
+	}
+
+	project_output = {
+		country_effects = {
+			set_technology = {
+				mechanicus_warhound_titan = 1
+				popup = no
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_scientist_xp_2
+		sp_land_generic_reward_scientist_xp_3
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_major_progress_2
+		sp_land_generic_reward_major_progress_3
+		sp_land_generic_reward_test_failure_1
+		sp_land_generic_reward_test_failure_2
+		sp_land_generic_reward_test_failure_3
+		sp_land_generic_reward_resource_scarcity
+	}
+
+	unique_prototype_rewards = {
+		# The first Princeps is wired into the Manifold.
+		sp_mechanicus_reward_manifold = {
+			fire_only_once = yes
+
+			threshold = {
+				min = 20
+				max = 100
+			}
+
+			weight = {
+				base = 3
+			}
+
+			option = {
+				token = sp_mechanicus_reward_option_veteran_princeps
+				default = yes
+
+				iteration_output = {
+					equipment_bonus = {
+						mechanicus_titan = {
+							soft_attack = 0.05
+						}
+					}
+				}
+			}
+
+			option = {
+				token = sp_mechanicus_reward_option_young_princeps
+
+				iteration_output = {
+					country_effects = {
+						FROM = {
+							add_project_progress_ratio = constant:sp_progress.gain.low
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# The Reaver battle Titan.
+sp_mechanicus_reaver_pattern = {
+	specialization = specialization_mechanicus
+	# icon: GFX_sp_mechanicus_reaver_pattern
+
+	special_project_parent = {
+		sp_mechanicus_legio_titanicus
+	}
+
+	allowed = {
+		has_dlc = "Gotterdammerung"
+	}
+
+	available = {
+		FROM = {
+			has_tech = mechanicus_warhound_titan
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_mechanicus = 2
+	}
+
+	resource_cost = {
+		resources = {
+			steel = 20
+			tungsten = 8
+			chromium = 6
+		}
+	}
+
+	prototype_time = sp_time.prototype.long
+
+	complexity = sp_complexity.insane
+
+	ai_will_do = {
+		base = 0.3
+		modifier = {
+			factor = 0
+			ROOT = { is_major = no }
+		}
+	}
+
+	project_output = {
+		country_effects = {
+			set_technology = {
+				mechanicus_reaver_titan = 1
+				popup = no
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_scientist_xp_2
+		sp_land_generic_reward_scientist_xp_3
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_major_progress_2
+		sp_land_generic_reward_major_progress_3
+		sp_land_generic_reward_test_failure_1
+		sp_land_generic_reward_test_failure_2
+		sp_land_generic_reward_test_failure_3
+		sp_land_generic_reward_resource_scarcity
+	}
+}
+
+# The Warlord, god-engine of the Legio.
+sp_mechanicus_warlord_pattern = {
+	specialization = specialization_mechanicus
+	# icon: GFX_sp_mechanicus_warlord_pattern
+
+	special_project_parent = {
+		sp_mechanicus_reaver_pattern
+	}
+
+	allowed = {
+		has_dlc = "Gotterdammerung"
+	}
+
+	available = {
+		FROM = {
+			has_tech = mechanicus_reaver_titan
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_mechanicus = 3
+	}
+
+	resource_cost = {
+		resources = {
+			steel = 24
+			tungsten = 10
+			chromium = 8
+		}
+	}
+
+	prototype_time = sp_time.prototype.very_long
+
+	complexity = sp_complexity.insane
+
+	ai_will_do = {
+		base = 0.3
+		modifier = {
+			factor = 0
+			ROOT = { is_major = no }
+		}
+	}
+
+	project_output = {
+		country_effects = {
+			set_technology = {
+				mechanicus_warlord_titan = 1
+				popup = no
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_scientist_xp_2
+		sp_land_generic_reward_scientist_xp_3
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_major_progress_2
+		sp_land_generic_reward_major_progress_3
+		sp_land_generic_reward_test_failure_1
+		sp_land_generic_reward_test_failure_2
+		sp_land_generic_reward_test_failure_3
+		sp_land_generic_reward_resource_scarcity
+	}
+}

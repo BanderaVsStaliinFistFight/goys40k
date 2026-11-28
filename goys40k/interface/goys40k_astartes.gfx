@@ -477,6 +477,41 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	spriteType = {
+		name = "GFX_mechanicus_pact_of_mars_medium"
+		textureFile = "gfx/interface/goys40k/technologies/mechanicus_pact_of_mars.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_mechanicus_questoris_knights_medium"
+		textureFile = "gfx/interface/goys40k/technologies/mechanicus_questoris_knights.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_mechanicus_knight_patterns_medium"
+		textureFile = "gfx/interface/goys40k/technologies/mechanicus_knight_patterns.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_mechanicus_dominus_knights_medium"
+		textureFile = "gfx/interface/goys40k/technologies/mechanicus_dominus_knights.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_mechanicus_warhound_titan_medium"
+		textureFile = "gfx/interface/goys40k/technologies/mechanicus_warhound_titan.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_mechanicus_reaver_titan_medium"
+		textureFile = "gfx/interface/goys40k/technologies/mechanicus_reaver_titan.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_mechanicus_warlord_titan_medium"
+		textureFile = "gfx/interface/goys40k/technologies/mechanicus_warlord_titan.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
 		name = "GFX_archetype_astartes_wargear_medium"
 		textureFile = "gfx/interface/goys40k/equipment/archetype_astartes_wargear.dds"
 		legacy_lazy_load = no
@@ -567,6 +602,51 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	spriteType = {
+		name = "GFX_archetype_mechanicus_knight_medium"
+		textureFile = "gfx/interface/goys40k/equipment/archetype_mechanicus_knight.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_mechanicus_knight_1_medium"
+		textureFile = "gfx/interface/goys40k/equipment/mechanicus_knight_1.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_mechanicus_knight_2_medium"
+		textureFile = "gfx/interface/goys40k/equipment/mechanicus_knight_2.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_mechanicus_knight_3_medium"
+		textureFile = "gfx/interface/goys40k/equipment/mechanicus_knight_3.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_mechanicus_knight_4_medium"
+		textureFile = "gfx/interface/goys40k/equipment/mechanicus_knight_4.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_archetype_mechanicus_titan_medium"
+		textureFile = "gfx/interface/goys40k/equipment/archetype_mechanicus_titan.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_mechanicus_titan_1_medium"
+		textureFile = "gfx/interface/goys40k/equipment/mechanicus_titan_1.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_mechanicus_titan_2_medium"
+		textureFile = "gfx/interface/goys40k/equipment/mechanicus_titan_2.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_mechanicus_titan_3_medium"
+		textureFile = "gfx/interface/goys40k/equipment/mechanicus_titan_3.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
 		name = "GFX_unit_space_marine_icon_medium"
 		textureFile = "gfx/interface/goys40k/units/space_marine.dds"
 		noOfFrames = 2
@@ -627,6 +707,30 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	spriteType = {
+		name = "GFX_unit_imperial_knight_battalion_icon_medium"
+		textureFile = "gfx/interface/goys40k/units/imperial_knight_battalion.dds"
+		noOfFrames = 2
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_unit_imperial_knight_battalion_icon_medium_white"
+		textureFile = "gfx/interface/goys40k/units/imperial_knight_battalion_small.dds"
+		noOfFrames = 2
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_unit_titan_battalion_icon_medium"
+		textureFile = "gfx/interface/goys40k/units/titan_battalion.dds"
+		noOfFrames = 2
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_unit_titan_battalion_icon_medium_white"
+		textureFile = "gfx/interface/goys40k/units/titan_battalion_small.dds"
+		noOfFrames = 2
+		legacy_lazy_load = no
+	}
+	spriteType = {
 		name = "GFX_sp_astartes_project_astartes"
 		textureFile = "gfx/interface/goys40k/special_projects/sp_astartes_project_astartes.dds"
 		legacy_lazy_load = no
@@ -652,6 +756,31 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	spriteType = {
+		name = "GFX_sp_mechanicus_questor_imperialis"
+		textureFile = "gfx/interface/goys40k/special_projects/sp_mechanicus_questor_imperialis.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_sp_mechanicus_dominus_pattern"
+		textureFile = "gfx/interface/goys40k/special_projects/sp_mechanicus_dominus_pattern.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_sp_mechanicus_legio_titanicus"
+		textureFile = "gfx/interface/goys40k/special_projects/sp_mechanicus_legio_titanicus.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_sp_mechanicus_reaver_pattern"
+		textureFile = "gfx/interface/goys40k/special_projects/sp_mechanicus_reaver_pattern.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_sp_mechanicus_warlord_pattern"
+		textureFile = "gfx/interface/goys40k/special_projects/sp_mechanicus_warlord_pattern.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
 		name = "GFX_specialization_astartes"
 		textureFile = "gfx/interface/goys40k/special_projects/specialization_astartes.dds"
 		legacy_lazy_load = no
@@ -665,6 +794,22 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_technology_specialization_astartes"
 		textureFile = "gfx/interface/goys40k/special_projects/technology_specialization_astartes.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_specialization_mechanicus"
+		textureFile = "gfx/interface/goys40k/special_projects/specialization_mechanicus.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_mapicon_facility_specialization_mechanicus"
+		textureFile = "gfx/interface/goys40k/special_projects/mapicon_facility_specialization_mechanicus.dds"
+		noOfFrames = 3
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_technology_specialization_mechanicus"
+		textureFile = "gfx/interface/goys40k/special_projects/technology_specialization_mechanicus.dds"
 		legacy_lazy_load = no
 	}
 	spriteType = {

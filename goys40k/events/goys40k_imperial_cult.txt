@@ -21,3 +21,64 @@ news_event = {
 		trigger = { NOT = { tag = FROM } }
 	}
 }
+
+# The Imperium demands fealty (sent to the target; FROM is the Imperium).
+country_event = {
+	id = goys40k_cult.2
+	title = goys40k_cult.2.t
+	desc = goys40k_cult.2.d
+	picture = GFX_report_event_goys40k_fealty
+	is_triggered_only = yes
+
+	option = {
+		name = goys40k_cult.2.a
+		ai_chance = {
+			base = 5
+			modifier = {
+				add = 40
+				strength_ratio = { tag = FROM ratio < 0.5 }
+			}
+			modifier = {
+				add = 50
+				strength_ratio = { tag = FROM ratio < 0.25 }
+			}
+		}
+		FROM = { puppet = ROOT }
+		FROM = { country_event = { id = goys40k_cult.3 } }
+	}
+
+	option = {
+		name = goys40k_cult.2.b
+		ai_chance = {
+			base = 50
+		}
+		FROM = { create_wargoal = { type = goys40k_imperial_crusade target = ROOT } }
+		FROM = { country_event = { id = goys40k_cult.4 } }
+	}
+}
+
+# Our demand was accepted (FROM is the new subject).
+country_event = {
+	id = goys40k_cult.3
+	title = goys40k_cult.3.t
+	desc = goys40k_cult.3.d
+	picture = GFX_report_event_goys40k_fealty
+	is_triggered_only = yes
+
+	option = {
+		name = goys40k_cult.3.a
+	}
+}
+
+# Our demand was refused: we got the Imperial Crusade war goal.
+country_event = {
+	id = goys40k_cult.4
+	title = goys40k_cult.4.t
+	desc = goys40k_cult.4.d
+	picture = GFX_report_event_goys40k_fealty
+	is_triggered_only = yes
+
+	option = {
+		name = goys40k_cult.4.a
+	}
+}

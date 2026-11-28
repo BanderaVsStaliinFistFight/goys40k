@@ -30,4 +30,37 @@ goys40k_astartes_decisions = {
 			factor = 0
 		}
 	}
+
+	# Recruit a scientist skilled in the Adeptus Mechanicus specialization, to
+	# staff a Forge World.
+	goys40k_request_magos = {
+		icon = generic_research
+
+		allowed = {
+			has_dlc = "Gotterdammerung"
+		}
+
+		visible = {
+			has_tech = mechanicus_pact_of_mars
+		}
+
+		cost = 50
+		days_re_enable = 180
+
+		complete_effect = {
+			generate_scientist_character = {
+				skills = {
+					specialization_mechanicus = 2
+				}
+			}
+			add_breakthrough_progress = {
+				specialization = specialization_mechanicus
+				value = 0.25
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
 }

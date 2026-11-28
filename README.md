@@ -15,7 +15,7 @@ A Hearts of Iron IV mod that adds **Space Marines**. Install it like any other m
   Astartes breakthroughs come from researching any Adeptus Astartes technology (all of them are tagged with the specialization) and from basic research in a Fortress-Monastery. The **Request Techmarines from Mars** decision (50 political power, every 180 days) recruits a scientist with Adeptus Astartes skill to run it.
 - **The Imperial Cult**: a window of its own, unlocked by the *Lectitio Divinitatus* special project (without Götterdämmerung: by Gene-Seed Implantation). Open it from the **The Imperial Cult** category in the decisions screen. You build a cult of the God-Emperor around your country leader and, after a while, declare the **Imperium of Mankind**.
   - **Devotion** (0–100) grows every month (1 per month at first, more from shrines, missions and the Ecclesiarchy; −2 per month while stability is below 30%). The cult's national modifier grows with it, up to +15% stability, +15% war support and +2% recruitable population at 100.
-  - **Missions tab**: an EU4-style mission tree in three columns. A mission lights up when the missions above it are done and its requirements are met; click it to complete it and get its reward. Hover over a mission to see each requirement with a green tick or a red cross.
+  - **Missions tab**: an EU4-style mission tree in four columns (the fourth opens after the declaration, see below). A mission lights up when the missions above it are done and its requirements are met; click it to complete it and get its reward. Hover over a mission to see each requirement with a green tick or a red cross.
     | The Faith | The Sword | The Throne |
     |---|---|---|
     | The Lectitio Divinitatus | The First Founding | Ave Imperator |
@@ -36,7 +36,37 @@ A Hearts of Iron IV mod that adds **Space Marines**. Install it like any other m
     | Convene the Synod of the Ecclesiarchy | The Adepta Sororitas | +1 Devotion per month, +0.2 daily PP (once) |
     | Celebrate an Imperial Triumph | Angels of Death | +10 Devotion, war support and stability (every year) |
     | Purge the Heretics | The Holy Inquisition | +12 Devotion, +5% stability, −5k manpower (every 180 days) |
-  - **Declare the Imperium of Mankind** (bottom of the window): needs *The God-Emperor Enthroned* and *One Imperium*, 90 Devotion, 24 months since founding and 150 PP. Your country becomes the *Imperium of Mankind* (new name and flag), gets the *Imperium of Mankind* national spirit, and your leader becomes *Master of Mankind*. Every country gets a news event.
+    | Raise the Banner of the Imperium | The Imperial Truth | Creates the *Imperium of Mankind* faction |
+  - **Chapter tab**: choose the Chapter your Space Marines descend from (50 PP, permanent; needs Gene-Seed Implantation). Each adds a national spirit, and your Space Marine divisions are named after the Chapter's companies (*"2nd Battle Company of the Ultramarines"*):
+    | Chapter | Bonuses |
+    |---|---|
+    | Ultramarines | +5% organisation, +10% planning speed, +3% stability, wargear +5% defense |
+    | Blood Angels | +5% attack, +5% breakthrough, wargear +5% soft attack |
+    | Space Wolves | +10% recovery rate, +50% cold acclimatization, wargear +5% breakthrough |
+    | Dark Angels | +5% defense, +10% army experience gain, wargear +5% armor |
+    | Imperial Fists | +25% entrenchment speed, +2 max entrenchment, +5% construction speed, wargear +5% defense |
+    | White Scars | +10% division speed, +5% initiative, bikes +10% speed and soft attack |
+    | Raven Guard | +25% recon, +15% night attack, +5% initiative, wargear +5% breakthrough |
+  - **Declare the Imperium of Mankind** (bottom of the window): needs *The God-Emperor Enthroned* and *One Imperium*, 90 Devotion, 24 months since founding and 150 PP. Your country becomes the *Imperium of Mankind* (new name and flag), gets the *Imperium of Mankind* national spirit, and your leader becomes *Master of Mankind*. Every country gets a news event, and the **High Lords of Terra** become available as political advisors (150 PP each): the Ecclesiarch (stability, war support), the Master of the Administratum (political power), the Fabricator General (factory output, research), the Lord Commander Militant (organisation, conscription) and the Inquisitorial Representative (resistance, counter-subversion).
+  - **Age of the Imperium** (fourth mission column, after the declaration): *The Imperial Truth* → *The Banner of the Aquila* (lead a faction of 3+) → *Vassals of Terra* (2+ subjects) → *Ten Thousand Years* (also needs *The Great Crusade*; 40 states, 120 factories, 100 Devotion), which upgrades the national spirit to *The Imperium Eternal*. *The Imperial Truth* also unlocks **Demand Fealty** in the decisions screen: a weaker neighbour (not a major) must become your subject; if they refuse, you get the *Imperial Crusade* war goal against them.
+- **Chapter Command**: a separate window (button in the cult window and in the decision category, needs Gene-Seed Implantation) with the five great offices of the Chapter. Each office is held by **one of your existing generals**, and a general holds at most one office. **Promote** gives the office to your best qualified general (highest relevant skill, who holds no other office); **Relieve** takes it away. The holder gets the office as a trait (shown on the general), and the nation gets a bonus while the office is held. If the general dies or is dismissed the office falls vacant.
+  | Office | Needs a general with | General gets | Nation gets |
+  |---|---|---|---|
+  | Chapter Master | skill 4+ | +1 attack and defense, +5% organisation | +3% division attack and defense |
+  | Reclusiarch | attack 3+ | +1 attack, +10% recovery rate | +5% war support, +0.25 Devotion per month |
+  | Chief Librarian | planning 3+ | +1 planning, +5% max planning | +10% planning speed |
+  | Master of the Forge | logistics 3+ | +1 logistics, −5% supply use | +3% max factory output |
+  | Chief Apothecary | defense 3+ | +1 defense, +3% defense | −15% experience loss |
+- **Adeptus Mechanicus (Götterdämmerung special research)**: a second new specialization with its own facility, the **Forge World**, and the **Request a Magos from Mars** decision for its scientists. Its projects build Imperial Knights and Titans:
+  | Project | Grants | Needs |
+  |---|---|---|
+  | The Questor Imperialis | Questoris Knights: Imperial Knight battalion, Knight Paladin | Pact of Mars, 2 land breakthroughs |
+  | The Dominus Pattern | Dominus Knights: Knight Castellan | Knight Patterns, 2 Mechanicus breakthroughs |
+  | The Legio Titanicus | Warhound Titan: Titan battalion | Pact of Mars, 2 Mechanicus breakthroughs |
+  | The Reaver Pattern | Reaver Titan | Warhound Titan, 2 Mechanicus breakthroughs |
+  | The Warlord Pattern | Warlord Titan | Reaver Titan, 3 Mechanicus breakthroughs |
+
+  The **Imperial Knight** battalion is a lance of six Knights (Paladin, Errant, Crusader, Castellan); the **Titan** battalion is a single Warhound, Reaver or Warlord (combat width 4, a year to train). Their techs are two new columns in the Adeptus Astartes research tab.
 - **Five Space Marine battalions**, each with its own unit counter (a picture icon and a NATO symbol with a gold Astartes bar, for the division designer and the map):
   | Battalion | Needs | Role |
   |---|---|---|
@@ -68,7 +98,7 @@ A Hearts of Iron IV mod that adds **Space Marines**. Install it like any other m
   | Carapace (optional) | Hunter-Killer Missile, Ironclad Assault Launchers |
   | Systems ×2 (optional) | Smoke Launchers, Searchlight, Extra Armour, Rites of the Machine Spirit |
 - **Vehicles**: Rhino and Razorback transports, Land Raider and Land Raider Crusader, and Bike, Attack Bike and Outrider bikes.
-- **Adeptus Astartes research tab**: 29 technologies in their own research folder.
+- **Adeptus Astartes research tab**: 36 technologies in their own research folder (29 Astartes, 7 Adeptus Mechanicus).
 
   ```
         Power Armour  │ Ranged               │ Close Combat   │ Chapter          │ Scouts & Specialists │ Dreadnoughts        │ Armoured Vehicles │ Bikes
@@ -78,6 +108,8 @@ A Hearts of Iron IV mod that adds **Space Marines**. Install it like any other m
   1942  Mk VIII       │ Plasma Weaponry      │ Relic Weapons  │ Drop Pod Assault │ Armorium             │ Ironclad            │ Land Raider *     │
   1944  Primaris *    │ Heavy Ordnance       │                │                  │                      │ Redemptor           │ LR Crusader       │ Outriders
   ```
+  The Adeptus Mechanicus columns: Pact of Mars (1938) → Questoris Knights \* (1940) → Knight Patterns (1942) → Dominus Knights \* (1944), and Warhound \* (1942) → Reaver \* (1944) → Warlord \* (1946) Titans.
+
   \* Special-project techs (also Dreadnoughts, Terminator armour and Land Raider). With Götterdämmerung they come from the Adeptus Astartes special projects. Without the DLC they are researched like any other tech.
 
   Most techs unlock wargear modules. Gene-Seed, Codex Astartes and Primaris also unlock the three wargear patterns (base designs). Codex, Drop Pod Assault, Apothecarion, Armorium and Primaris also give stat bonuses to the Space Marine battalion.
@@ -149,7 +181,9 @@ The launcher lists a mod from its `.mod` file, but can only enable it if `path=`
    Then continue down the Adeptus Astartes tab for better armour, weapons and battalion bonuses.
 2. Open the production screen. Under the armour/tank equipment, create a new design using the **Astartes Wargear** pattern and fit armour, weapons and wargear. This uses army experience like tank design does.
 3. Add **Space Marines** battalions to a division template and produce your design.
-4. **Imperial Cult:** run the **Lectitio Divinitatus** special project in a Fortress-Monastery (without the DLC, research Gene-Seed Implantation instead). Then open the decisions screen, find **The Imperial Cult**, click **Open the Imperial Cult** and take **Found the Imperial Cult** in the Decisions tab.
+4. **Adeptus Mechanicus:** research Pact of Mars, build a **Forge World** and run its projects for Knights and Titans (without the DLC, research them in the Mechanicus columns).
+5. **Chapter Command:** open it from the cult window or the Imperial Cult decision category and press **Promote** on an office once one of your generals has the skill it needs.
+6. **Imperial Cult:** run the **Lectitio Divinitatus** special project in a Fortress-Monastery (without the DLC, research Gene-Seed Implantation instead). Then open the decisions screen, find **The Imperial Cult**, click **Open the Imperial Cult** and take **Found the Imperial Cult** in the Decisions tab.
 
 ## Research tab compatibility
 
@@ -175,13 +209,16 @@ Everything the game loads is inside `goys40k/`; `tools/` is only for modders.
 | `common/units/equipment/goys40k_astartes_vehicles.txt` | Rhino/Razorback, Land Raider, bikes |
 | `common/units/equipment/goys40k_astartes_wargear.txt` | Designable wargear: slots, defaults, limits, the three patterns |
 | `common/units/equipment/modules/goys40k_astartes_modules.txt` | All 44 wargear modules and their stats |
-| `common/technologies/goys40k_astartes.txt` | The 29 technologies |
+| `common/technologies/goys40k_astartes.txt` | The 36 technologies (Astartes and Mechanicus) |
+| `common/units/goys40k_mechanicus_units.txt`, `common/units/equipment/goys40k_mechanicus.txt` | Imperial Knight and Titan battalions and equipment |
+| `common/special_projects/projects/goys40k_mechanicus_projects.txt` | The five Forge World special projects |
 | `common/special_projects/projects/goys40k_astartes_projects.txt` | The five Adeptus Astartes special projects |
 | `common/special_projects/specialization/goys40k_specializations.txt` | The Adeptus Astartes specialization |
 | `common/buildings/goys40k_buildings.txt` | The Fortress-Monastery facility |
-| `common/decisions/` | Request Techmarines from Mars; the Imperial Cult category |
+| `common/decisions/` | Request Techmarines / a Magos from Mars; the Imperial Cult category; Demand Fealty |
 | `common/scripted_guis/`, `interface/goys40k_imperial_cult.gui`, `common/scripted_triggers/`, `common/scripted_effects/`, `common/scripted_localisation/`, `localisation/english/goys40k_imperial_cult_l_english.yml` | Generated: the Imperial Cult window, missions and decisions |
-| `common/ideas/`, `common/country_leader/`, `common/dynamic_modifiers/`, `common/on_actions/`, `events/` | Imperial Cult national spirits, leader traits, the Devotion modifier, monthly growth, the declaration news event |
+| `common/ideas/`, `common/country_leader/`, `common/dynamic_modifiers/`, `common/on_actions/`, `events/`, `common/wargoals/` | Imperial Cult national spirits, leader traits, the Devotion modifier, monthly growth, the declaration news event, fealty events, the Imperial Crusade war goal |
+| `common/ideas/goys40k_chapters.txt`, `common/units/names_divisions/`, `common/unit_leader/`, `common/characters/` | Generated: Chapter spirits and company names, Chapter Command office traits, the High Lords of Terra |
 | `gfx/flags/GOYS40K_IMPERIUM.tga` (+ `medium/`, `small/`) | Generated: flag of the Imperium of Mankind |
 | `common/technology_tags/goys40k_technology_tags.txt` | Research folder and category |
 | `interface/goys40k_astartes_techtree.gui` | Research item templates for the new tab |
@@ -196,7 +233,7 @@ Playing the mod doesn't need any of these. They are for changing it. All tools n
 
 - `python3 tools/validate.py` parses every file and cross-checks all references: slots and categories, tech unlocks, tech layout, localisation, sprites and textures. Run it after any change.
 - `python3 tools/generate_art.py` redraws all icons, the research tab, the equipment pictures, the designer blueprint and `thumbnail.png`. It writes `interface/goys40k_astartes.gfx` and the designer `.gui`. Run it after adding a module or a tech, and add a glyph for it in `MODULE_GLYPHS` / `TECH_GLYPHS`.
-- `python3 tools/build_imperial_cult.py` writes the Imperial Cult window from the `MISSIONS` / `DECISIONS` tables at its top: the scripted GUI, the window layout, scripted triggers, effects and localisation, and the English text. Edit the tables and re-run it to change a mission or decision. Its art (window, icons, spirits, news picture, flag) comes from `tools/cult_art.py`, which `generate_art.py` runs.
+- `python3 tools/build_imperial_cult.py` writes the Imperial Cult and Chapter Command windows from the `MISSIONS` / `DECISIONS` / `CHAPTERS` / `ROLES` / `HIGH_LORDS` tables at its top (plus the Chapter spirits, company names, office traits and High Lords): the scripted GUI, the window layout, scripted triggers, effects and localisation, and the English text. Edit the tables and re-run it to change a mission or decision. Its art (window, icons, spirits, news picture, flag) comes from `tools/cult_art.py`, which `generate_art.py` runs.
 - `python3 tools/build_techtree_gui.py [game folder or .gui file]` re-adds the Astartes tab to a different `countrytechtreeview.gui` (see above).
 
 ## Official-artwork build (personal use)

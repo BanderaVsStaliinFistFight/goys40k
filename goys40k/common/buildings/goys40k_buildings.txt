@@ -1,6 +1,8 @@
-# Goys40K - Fortress-Monastery: the special project facility of the
-# Adeptus Astartes specialization.  Like the base game facilities it is
-# limited to one special project facility (of any kind) per state.
+# Goys40K - special project facilities:
+#   astartes_facility       Fortress-Monastery (Adeptus Astartes)
+#   mechanicus_forge_world  Forge World (Adeptus Mechanicus: Knights and Titans)
+# Like the base game facilities each is limited to one special project
+# facility (of any kind) per state.
 
 buildings = {
 	astartes_facility = {
@@ -16,6 +18,35 @@ buildings = {
 
 		specialization = { specialization_astartes }
 		special_icon = GFX_specialization_astartes
+		tags = { facility }
+
+		disabled_in_dmz = yes
+		need_supply = yes
+		need_detection = yes
+		detecting_intel_type = army
+		only_display_if_exists = yes
+		infrastructure_construction_effect = yes
+
+		level_cap = {
+			province_max = 1
+			state_max = 1
+			group_by = special_project_facility
+		}
+	}
+
+	mechanicus_forge_world = {
+		base_cost = 10000
+		per_controlled_building_extra_cost = 6000
+		damage_factor = 0 # can't be damaged by strategic bombing, like the base game facilities
+		icon_frame = 19 # building icon strip: shares the land facility icon
+		value = 1
+
+		# No 3D map model; the facility shows on the map with its pin icon.
+		show_on_map = 0
+		spawn_point = special_project_facility_spawn
+
+		specialization = { specialization_mechanicus }
+		special_icon = GFX_specialization_mechanicus
 		tags = { facility }
 
 		disabled_in_dmz = yes
