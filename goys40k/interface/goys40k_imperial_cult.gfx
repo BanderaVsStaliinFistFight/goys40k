@@ -385,6 +385,11 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	spriteType = {
+		name = "GFX_goys40k_command_entry_bg"
+		textureFile = "gfx/interface/goys40k/imperial_cult/command_entry_bg.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
 		name = "GFX_idea_goys40k_chapter_command"
 		textureFile = "gfx/interface/goys40k/imperial_cult/idea_goys40k_chapter_command.dds"
 		legacy_lazy_load = no

@@ -361,10 +361,18 @@ goys40k_role_chapter_master_candidate = {
 	NOT = { has_character_flag = goys40k_role_holder }
 	skill > 3
 }
-goys40k_role_chapter_master_can_promote = {
-	goys40k_command_unlocked = yes
+goys40k_role_chapter_master_has_candidate = {
 	NOT = { goys40k_role_chapter_master_held = yes }
-	OR = { any_army_leader = { goys40k_role_chapter_master_candidate = yes } AND = { has_country_flag = goys40k_debug any_army_leader = { NOT = { has_character_flag = goys40k_role_holder } } } }
+	any_army_leader = { goys40k_role_chapter_master_candidate = yes }
+}
+goys40k_role_chapter_master_selected = {
+	check_variable = { goys40k_cmd_selected = 1 }
+}
+# character scope: this general can take the office now (debug mode: any skill)
+goys40k_role_chapter_master_can_appoint = {
+	owner = { goys40k_command_unlocked = yes NOT = { goys40k_role_chapter_master_held = yes } }
+	NOT = { has_character_flag = goys40k_role_holder }
+	OR = { skill > 3 owner = { has_country_flag = goys40k_debug } }
 }
 
 # Reclusiarch
@@ -376,10 +384,18 @@ goys40k_role_chaplain_candidate = {
 	NOT = { has_character_flag = goys40k_role_holder }
 	attack_skill_level > 2
 }
-goys40k_role_chaplain_can_promote = {
-	goys40k_command_unlocked = yes
+goys40k_role_chaplain_has_candidate = {
 	NOT = { goys40k_role_chaplain_held = yes }
-	OR = { any_army_leader = { goys40k_role_chaplain_candidate = yes } AND = { has_country_flag = goys40k_debug any_army_leader = { NOT = { has_character_flag = goys40k_role_holder } } } }
+	any_army_leader = { goys40k_role_chaplain_candidate = yes }
+}
+goys40k_role_chaplain_selected = {
+	check_variable = { goys40k_cmd_selected = 2 }
+}
+# character scope: this general can take the office now (debug mode: any skill)
+goys40k_role_chaplain_can_appoint = {
+	owner = { goys40k_command_unlocked = yes NOT = { goys40k_role_chaplain_held = yes } }
+	NOT = { has_character_flag = goys40k_role_holder }
+	OR = { attack_skill_level > 2 owner = { has_country_flag = goys40k_debug } }
 }
 
 # Chief Librarian
@@ -391,10 +407,18 @@ goys40k_role_librarian_candidate = {
 	NOT = { has_character_flag = goys40k_role_holder }
 	planning_skill_level > 2
 }
-goys40k_role_librarian_can_promote = {
-	goys40k_command_unlocked = yes
+goys40k_role_librarian_has_candidate = {
 	NOT = { goys40k_role_librarian_held = yes }
-	OR = { any_army_leader = { goys40k_role_librarian_candidate = yes } AND = { has_country_flag = goys40k_debug any_army_leader = { NOT = { has_character_flag = goys40k_role_holder } } } }
+	any_army_leader = { goys40k_role_librarian_candidate = yes }
+}
+goys40k_role_librarian_selected = {
+	check_variable = { goys40k_cmd_selected = 3 }
+}
+# character scope: this general can take the office now (debug mode: any skill)
+goys40k_role_librarian_can_appoint = {
+	owner = { goys40k_command_unlocked = yes NOT = { goys40k_role_librarian_held = yes } }
+	NOT = { has_character_flag = goys40k_role_holder }
+	OR = { planning_skill_level > 2 owner = { has_country_flag = goys40k_debug } }
 }
 
 # Master of the Forge
@@ -406,10 +430,18 @@ goys40k_role_techmarine_candidate = {
 	NOT = { has_character_flag = goys40k_role_holder }
 	logistics_skill_level > 2
 }
-goys40k_role_techmarine_can_promote = {
-	goys40k_command_unlocked = yes
+goys40k_role_techmarine_has_candidate = {
 	NOT = { goys40k_role_techmarine_held = yes }
-	OR = { any_army_leader = { goys40k_role_techmarine_candidate = yes } AND = { has_country_flag = goys40k_debug any_army_leader = { NOT = { has_character_flag = goys40k_role_holder } } } }
+	any_army_leader = { goys40k_role_techmarine_candidate = yes }
+}
+goys40k_role_techmarine_selected = {
+	check_variable = { goys40k_cmd_selected = 4 }
+}
+# character scope: this general can take the office now (debug mode: any skill)
+goys40k_role_techmarine_can_appoint = {
+	owner = { goys40k_command_unlocked = yes NOT = { goys40k_role_techmarine_held = yes } }
+	NOT = { has_character_flag = goys40k_role_holder }
+	OR = { logistics_skill_level > 2 owner = { has_country_flag = goys40k_debug } }
 }
 
 # Chief Apothecary
@@ -421,9 +453,21 @@ goys40k_role_apothecary_candidate = {
 	NOT = { has_character_flag = goys40k_role_holder }
 	defense_skill_level > 2
 }
-goys40k_role_apothecary_can_promote = {
-	goys40k_command_unlocked = yes
+goys40k_role_apothecary_has_candidate = {
 	NOT = { goys40k_role_apothecary_held = yes }
-	OR = { any_army_leader = { goys40k_role_apothecary_candidate = yes } AND = { has_country_flag = goys40k_debug any_army_leader = { NOT = { has_character_flag = goys40k_role_holder } } } }
+	any_army_leader = { goys40k_role_apothecary_candidate = yes }
+}
+goys40k_role_apothecary_selected = {
+	check_variable = { goys40k_cmd_selected = 5 }
+}
+# character scope: this general can take the office now (debug mode: any skill)
+goys40k_role_apothecary_can_appoint = {
+	owner = { goys40k_command_unlocked = yes NOT = { goys40k_role_apothecary_held = yes } }
+	NOT = { has_character_flag = goys40k_role_holder }
+	OR = { defense_skill_level > 2 owner = { has_country_flag = goys40k_debug } }
 }
 
+# character scope: the general can take the office selected in the window
+goys40k_command_can_appoint_selected = {
+	OR = { AND = { owner = { goys40k_role_chapter_master_selected = yes } goys40k_role_chapter_master_can_appoint = yes } AND = { owner = { goys40k_role_chaplain_selected = yes } goys40k_role_chaplain_can_appoint = yes } AND = { owner = { goys40k_role_librarian_selected = yes } goys40k_role_librarian_can_appoint = yes } AND = { owner = { goys40k_role_techmarine_selected = yes } goys40k_role_techmarine_can_appoint = yes } AND = { owner = { goys40k_role_apothecary_selected = yes } goys40k_role_apothecary_can_appoint = yes } }
+}

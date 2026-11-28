@@ -2968,7 +2968,7 @@ defined_text = {
 		localization_key = goys40k_role_chapter_master_held
 	}
 	text = {
-		trigger = { goys40k_role_chapter_master_can_promote = yes }
+		trigger = { goys40k_role_chapter_master_has_candidate = yes }
 		localization_key = goys40k_role_chapter_master_vacant_ok
 	}
 	text = {
@@ -2979,12 +2979,12 @@ defined_text = {
 defined_text = {
 	name = goys40k_role_chapter_master_frame_sprite
 	text = {
-		trigger = { goys40k_role_chapter_master_held = yes }
-		localization_key = goys40k_spr_mframe_done
+		trigger = { goys40k_role_chapter_master_selected = yes }
+		localization_key = goys40k_spr_mframe_ready
 	}
 	text = {
-		trigger = { goys40k_role_chapter_master_can_promote = yes }
-		localization_key = goys40k_spr_mframe_ready
+		trigger = { goys40k_role_chapter_master_held = yes }
+		localization_key = goys40k_spr_mframe_done
 	}
 	text = {
 		localization_key = goys40k_spr_mframe_open
@@ -2992,35 +2992,35 @@ defined_text = {
 }
 
 defined_text = {
-	name = goys40k_role_chapter_master_r0
+	name = goys40k_cmd_gen_chapter_master_r0
 	text = {
-		trigger = { has_tech = astartes_gene_seed }
-		localization_key = goys40k_role_chapter_master_r0_yes
+		trigger = { owner = { NOT = { goys40k_role_chapter_master_held = yes } } }
+		localization_key = goys40k_cmd_gen_chapter_master_r0_yes
 	}
 	text = {
-		localization_key = goys40k_role_chapter_master_r0_no
-	}
-}
-
-defined_text = {
-	name = goys40k_role_chapter_master_r1
-	text = {
-		trigger = { NOT = { goys40k_role_chapter_master_held = yes } }
-		localization_key = goys40k_role_chapter_master_r1_yes
-	}
-	text = {
-		localization_key = goys40k_role_chapter_master_r1_no
+		localization_key = goys40k_cmd_gen_chapter_master_r0_no
 	}
 }
 
 defined_text = {
-	name = goys40k_role_chapter_master_r2
+	name = goys40k_cmd_gen_chapter_master_r1
 	text = {
-		trigger = { any_army_leader = { goys40k_role_chapter_master_candidate = yes } }
-		localization_key = goys40k_role_chapter_master_r2_yes
+		trigger = { NOT = { has_character_flag = goys40k_role_holder } }
+		localization_key = goys40k_cmd_gen_chapter_master_r1_yes
 	}
 	text = {
-		localization_key = goys40k_role_chapter_master_r2_no
+		localization_key = goys40k_cmd_gen_chapter_master_r1_no
+	}
+}
+
+defined_text = {
+	name = goys40k_cmd_gen_chapter_master_r2
+	text = {
+		trigger = { OR = { skill > 3 owner = { has_country_flag = goys40k_debug } } }
+		localization_key = goys40k_cmd_gen_chapter_master_r2_yes
+	}
+	text = {
+		localization_key = goys40k_cmd_gen_chapter_master_r2_no
 	}
 }
 
@@ -3035,7 +3035,7 @@ defined_text = {
 		localization_key = goys40k_role_chaplain_held
 	}
 	text = {
-		trigger = { goys40k_role_chaplain_can_promote = yes }
+		trigger = { goys40k_role_chaplain_has_candidate = yes }
 		localization_key = goys40k_role_chaplain_vacant_ok
 	}
 	text = {
@@ -3046,12 +3046,12 @@ defined_text = {
 defined_text = {
 	name = goys40k_role_chaplain_frame_sprite
 	text = {
-		trigger = { goys40k_role_chaplain_held = yes }
-		localization_key = goys40k_spr_mframe_done
+		trigger = { goys40k_role_chaplain_selected = yes }
+		localization_key = goys40k_spr_mframe_ready
 	}
 	text = {
-		trigger = { goys40k_role_chaplain_can_promote = yes }
-		localization_key = goys40k_spr_mframe_ready
+		trigger = { goys40k_role_chaplain_held = yes }
+		localization_key = goys40k_spr_mframe_done
 	}
 	text = {
 		localization_key = goys40k_spr_mframe_open
@@ -3059,35 +3059,35 @@ defined_text = {
 }
 
 defined_text = {
-	name = goys40k_role_chaplain_r0
+	name = goys40k_cmd_gen_chaplain_r0
 	text = {
-		trigger = { has_tech = astartes_gene_seed }
-		localization_key = goys40k_role_chaplain_r0_yes
+		trigger = { owner = { NOT = { goys40k_role_chaplain_held = yes } } }
+		localization_key = goys40k_cmd_gen_chaplain_r0_yes
 	}
 	text = {
-		localization_key = goys40k_role_chaplain_r0_no
-	}
-}
-
-defined_text = {
-	name = goys40k_role_chaplain_r1
-	text = {
-		trigger = { NOT = { goys40k_role_chaplain_held = yes } }
-		localization_key = goys40k_role_chaplain_r1_yes
-	}
-	text = {
-		localization_key = goys40k_role_chaplain_r1_no
+		localization_key = goys40k_cmd_gen_chaplain_r0_no
 	}
 }
 
 defined_text = {
-	name = goys40k_role_chaplain_r2
+	name = goys40k_cmd_gen_chaplain_r1
 	text = {
-		trigger = { any_army_leader = { goys40k_role_chaplain_candidate = yes } }
-		localization_key = goys40k_role_chaplain_r2_yes
+		trigger = { NOT = { has_character_flag = goys40k_role_holder } }
+		localization_key = goys40k_cmd_gen_chaplain_r1_yes
 	}
 	text = {
-		localization_key = goys40k_role_chaplain_r2_no
+		localization_key = goys40k_cmd_gen_chaplain_r1_no
+	}
+}
+
+defined_text = {
+	name = goys40k_cmd_gen_chaplain_r2
+	text = {
+		trigger = { OR = { attack_skill_level > 2 owner = { has_country_flag = goys40k_debug } } }
+		localization_key = goys40k_cmd_gen_chaplain_r2_yes
+	}
+	text = {
+		localization_key = goys40k_cmd_gen_chaplain_r2_no
 	}
 }
 
@@ -3102,7 +3102,7 @@ defined_text = {
 		localization_key = goys40k_role_librarian_held
 	}
 	text = {
-		trigger = { goys40k_role_librarian_can_promote = yes }
+		trigger = { goys40k_role_librarian_has_candidate = yes }
 		localization_key = goys40k_role_librarian_vacant_ok
 	}
 	text = {
@@ -3113,12 +3113,12 @@ defined_text = {
 defined_text = {
 	name = goys40k_role_librarian_frame_sprite
 	text = {
-		trigger = { goys40k_role_librarian_held = yes }
-		localization_key = goys40k_spr_mframe_done
+		trigger = { goys40k_role_librarian_selected = yes }
+		localization_key = goys40k_spr_mframe_ready
 	}
 	text = {
-		trigger = { goys40k_role_librarian_can_promote = yes }
-		localization_key = goys40k_spr_mframe_ready
+		trigger = { goys40k_role_librarian_held = yes }
+		localization_key = goys40k_spr_mframe_done
 	}
 	text = {
 		localization_key = goys40k_spr_mframe_open
@@ -3126,35 +3126,35 @@ defined_text = {
 }
 
 defined_text = {
-	name = goys40k_role_librarian_r0
+	name = goys40k_cmd_gen_librarian_r0
 	text = {
-		trigger = { has_tech = astartes_gene_seed }
-		localization_key = goys40k_role_librarian_r0_yes
+		trigger = { owner = { NOT = { goys40k_role_librarian_held = yes } } }
+		localization_key = goys40k_cmd_gen_librarian_r0_yes
 	}
 	text = {
-		localization_key = goys40k_role_librarian_r0_no
-	}
-}
-
-defined_text = {
-	name = goys40k_role_librarian_r1
-	text = {
-		trigger = { NOT = { goys40k_role_librarian_held = yes } }
-		localization_key = goys40k_role_librarian_r1_yes
-	}
-	text = {
-		localization_key = goys40k_role_librarian_r1_no
+		localization_key = goys40k_cmd_gen_librarian_r0_no
 	}
 }
 
 defined_text = {
-	name = goys40k_role_librarian_r2
+	name = goys40k_cmd_gen_librarian_r1
 	text = {
-		trigger = { any_army_leader = { goys40k_role_librarian_candidate = yes } }
-		localization_key = goys40k_role_librarian_r2_yes
+		trigger = { NOT = { has_character_flag = goys40k_role_holder } }
+		localization_key = goys40k_cmd_gen_librarian_r1_yes
 	}
 	text = {
-		localization_key = goys40k_role_librarian_r2_no
+		localization_key = goys40k_cmd_gen_librarian_r1_no
+	}
+}
+
+defined_text = {
+	name = goys40k_cmd_gen_librarian_r2
+	text = {
+		trigger = { OR = { planning_skill_level > 2 owner = { has_country_flag = goys40k_debug } } }
+		localization_key = goys40k_cmd_gen_librarian_r2_yes
+	}
+	text = {
+		localization_key = goys40k_cmd_gen_librarian_r2_no
 	}
 }
 
@@ -3169,7 +3169,7 @@ defined_text = {
 		localization_key = goys40k_role_techmarine_held
 	}
 	text = {
-		trigger = { goys40k_role_techmarine_can_promote = yes }
+		trigger = { goys40k_role_techmarine_has_candidate = yes }
 		localization_key = goys40k_role_techmarine_vacant_ok
 	}
 	text = {
@@ -3180,12 +3180,12 @@ defined_text = {
 defined_text = {
 	name = goys40k_role_techmarine_frame_sprite
 	text = {
-		trigger = { goys40k_role_techmarine_held = yes }
-		localization_key = goys40k_spr_mframe_done
+		trigger = { goys40k_role_techmarine_selected = yes }
+		localization_key = goys40k_spr_mframe_ready
 	}
 	text = {
-		trigger = { goys40k_role_techmarine_can_promote = yes }
-		localization_key = goys40k_spr_mframe_ready
+		trigger = { goys40k_role_techmarine_held = yes }
+		localization_key = goys40k_spr_mframe_done
 	}
 	text = {
 		localization_key = goys40k_spr_mframe_open
@@ -3193,35 +3193,35 @@ defined_text = {
 }
 
 defined_text = {
-	name = goys40k_role_techmarine_r0
+	name = goys40k_cmd_gen_techmarine_r0
 	text = {
-		trigger = { has_tech = astartes_gene_seed }
-		localization_key = goys40k_role_techmarine_r0_yes
+		trigger = { owner = { NOT = { goys40k_role_techmarine_held = yes } } }
+		localization_key = goys40k_cmd_gen_techmarine_r0_yes
 	}
 	text = {
-		localization_key = goys40k_role_techmarine_r0_no
-	}
-}
-
-defined_text = {
-	name = goys40k_role_techmarine_r1
-	text = {
-		trigger = { NOT = { goys40k_role_techmarine_held = yes } }
-		localization_key = goys40k_role_techmarine_r1_yes
-	}
-	text = {
-		localization_key = goys40k_role_techmarine_r1_no
+		localization_key = goys40k_cmd_gen_techmarine_r0_no
 	}
 }
 
 defined_text = {
-	name = goys40k_role_techmarine_r2
+	name = goys40k_cmd_gen_techmarine_r1
 	text = {
-		trigger = { any_army_leader = { goys40k_role_techmarine_candidate = yes } }
-		localization_key = goys40k_role_techmarine_r2_yes
+		trigger = { NOT = { has_character_flag = goys40k_role_holder } }
+		localization_key = goys40k_cmd_gen_techmarine_r1_yes
 	}
 	text = {
-		localization_key = goys40k_role_techmarine_r2_no
+		localization_key = goys40k_cmd_gen_techmarine_r1_no
+	}
+}
+
+defined_text = {
+	name = goys40k_cmd_gen_techmarine_r2
+	text = {
+		trigger = { OR = { logistics_skill_level > 2 owner = { has_country_flag = goys40k_debug } } }
+		localization_key = goys40k_cmd_gen_techmarine_r2_yes
+	}
+	text = {
+		localization_key = goys40k_cmd_gen_techmarine_r2_no
 	}
 }
 
@@ -3236,7 +3236,7 @@ defined_text = {
 		localization_key = goys40k_role_apothecary_held
 	}
 	text = {
-		trigger = { goys40k_role_apothecary_can_promote = yes }
+		trigger = { goys40k_role_apothecary_has_candidate = yes }
 		localization_key = goys40k_role_apothecary_vacant_ok
 	}
 	text = {
@@ -3247,12 +3247,12 @@ defined_text = {
 defined_text = {
 	name = goys40k_role_apothecary_frame_sprite
 	text = {
-		trigger = { goys40k_role_apothecary_held = yes }
-		localization_key = goys40k_spr_mframe_done
+		trigger = { goys40k_role_apothecary_selected = yes }
+		localization_key = goys40k_spr_mframe_ready
 	}
 	text = {
-		trigger = { goys40k_role_apothecary_can_promote = yes }
-		localization_key = goys40k_spr_mframe_ready
+		trigger = { goys40k_role_apothecary_held = yes }
+		localization_key = goys40k_spr_mframe_done
 	}
 	text = {
 		localization_key = goys40k_spr_mframe_open
@@ -3260,35 +3260,131 @@ defined_text = {
 }
 
 defined_text = {
-	name = goys40k_role_apothecary_r0
+	name = goys40k_cmd_gen_apothecary_r0
 	text = {
-		trigger = { has_tech = astartes_gene_seed }
-		localization_key = goys40k_role_apothecary_r0_yes
+		trigger = { owner = { NOT = { goys40k_role_apothecary_held = yes } } }
+		localization_key = goys40k_cmd_gen_apothecary_r0_yes
 	}
 	text = {
-		localization_key = goys40k_role_apothecary_r0_no
-	}
-}
-
-defined_text = {
-	name = goys40k_role_apothecary_r1
-	text = {
-		trigger = { NOT = { goys40k_role_apothecary_held = yes } }
-		localization_key = goys40k_role_apothecary_r1_yes
-	}
-	text = {
-		localization_key = goys40k_role_apothecary_r1_no
+		localization_key = goys40k_cmd_gen_apothecary_r0_no
 	}
 }
 
 defined_text = {
-	name = goys40k_role_apothecary_r2
+	name = goys40k_cmd_gen_apothecary_r1
 	text = {
-		trigger = { any_army_leader = { goys40k_role_apothecary_candidate = yes } }
-		localization_key = goys40k_role_apothecary_r2_yes
+		trigger = { NOT = { has_character_flag = goys40k_role_holder } }
+		localization_key = goys40k_cmd_gen_apothecary_r1_yes
 	}
 	text = {
-		localization_key = goys40k_role_apothecary_r2_no
+		localization_key = goys40k_cmd_gen_apothecary_r1_no
+	}
+}
+
+defined_text = {
+	name = goys40k_cmd_gen_apothecary_r2
+	text = {
+		trigger = { OR = { defense_skill_level > 2 owner = { has_country_flag = goys40k_debug } } }
+		localization_key = goys40k_cmd_gen_apothecary_r2_yes
+	}
+	text = {
+		localization_key = goys40k_cmd_gen_apothecary_r2_no
+	}
+}
+
+defined_text = {
+	name = goys40k_cmd_header
+	text = {
+		trigger = { goys40k_role_chapter_master_selected = yes }
+		localization_key = goys40k_cmd_header_chapter_master
+	}
+	text = {
+		trigger = { goys40k_role_chaplain_selected = yes }
+		localization_key = goys40k_cmd_header_chaplain
+	}
+	text = {
+		trigger = { goys40k_role_librarian_selected = yes }
+		localization_key = goys40k_cmd_header_librarian
+	}
+	text = {
+		trigger = { goys40k_role_techmarine_selected = yes }
+		localization_key = goys40k_cmd_header_techmarine
+	}
+	text = {
+		trigger = { goys40k_role_apothecary_selected = yes }
+		localization_key = goys40k_cmd_header_apothecary
+	}
+	text = {
+		localization_key = goys40k_cmd_header_none
+	}
+}
+
+defined_text = {
+	name = goys40k_cmd_gen_office
+	text = {
+		trigger = { has_trait = goys40k_role_chapter_master }
+		localization_key = goys40k_cmd_office_chapter_master
+	}
+	text = {
+		trigger = { has_trait = goys40k_role_chaplain }
+		localization_key = goys40k_cmd_office_chaplain
+	}
+	text = {
+		trigger = { has_trait = goys40k_role_librarian }
+		localization_key = goys40k_cmd_office_librarian
+	}
+	text = {
+		trigger = { has_trait = goys40k_role_techmarine }
+		localization_key = goys40k_cmd_office_techmarine
+	}
+	text = {
+		trigger = { has_trait = goys40k_role_apothecary }
+		localization_key = goys40k_cmd_office_apothecary
+	}
+	text = {
+		localization_key = goys40k_cult_empty
+	}
+}
+
+defined_text = {
+	name = goys40k_cmd_gen_mark
+	text = {
+		trigger = { NOT = { owner = { check_variable = { goys40k_cmd_selected > 0 } } } }
+		localization_key = goys40k_cult_empty
+	}
+	text = {
+		trigger = { goys40k_command_can_appoint_selected = yes }
+		localization_key = goys40k_cmd_mark_yes
+	}
+	text = {
+		localization_key = goys40k_cmd_mark_no
+	}
+}
+
+defined_text = {
+	name = goys40k_cmd_gen_tt_state
+	text = {
+		trigger = { owner = { goys40k_role_chapter_master_selected = yes } }
+		localization_key = goys40k_cmd_gen_tt_chapter_master
+	}
+	text = {
+		trigger = { owner = { goys40k_role_chaplain_selected = yes } }
+		localization_key = goys40k_cmd_gen_tt_chaplain
+	}
+	text = {
+		trigger = { owner = { goys40k_role_librarian_selected = yes } }
+		localization_key = goys40k_cmd_gen_tt_librarian
+	}
+	text = {
+		trigger = { owner = { goys40k_role_techmarine_selected = yes } }
+		localization_key = goys40k_cmd_gen_tt_techmarine
+	}
+	text = {
+		trigger = { owner = { goys40k_role_apothecary_selected = yes } }
+		localization_key = goys40k_cmd_gen_tt_apothecary
+	}
+	text = {
+		localization_key = goys40k_cmd_gen_tt_none
 	}
 }
 

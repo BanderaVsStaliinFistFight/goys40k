@@ -515,8 +515,9 @@ scripted_gui = {
 		ai_enabled = { always = no }
 	}
 
-	# Chapter Command: appoint existing generals to the great offices of the Chapter.
-	# A separate window (opened from the cult window or the decision category).
+	# Chapter Command: appoint our generals to the great offices of the Chapter.
+	# A separate window (opened from the cult window or the decision category): select an
+	# office on the left, then press Appoint next to a general in the list on the right.
 	goys40k_command_ui = {
 		context_type = player_context
 		window_name = "goys40k_command_window"
@@ -524,6 +525,14 @@ scripted_gui = {
 		visible = {
 			has_country_flag = goys40k_command_gui_open
 			goys40k_command_unlocked = yes
+		}
+
+		dynamic_lists = {
+			goys40k_command_generals = {
+				array = ROOT.army_leaders
+				change_scope = yes
+				entry_container = "goys40k_command_general_entry"
+			}
 		}
 
 		properties = {
@@ -552,35 +561,38 @@ scripted_gui = {
 				clr_country_flag = goys40k_command_gui_open
 				set_country_flag = goys40k_cult_gui_open
 			}
-			goys40k_role_chapter_master_promote_click = {
-				if = { limit = { goys40k_role_chapter_master_can_promote = yes } goys40k_role_chapter_master_promote = yes }
+			goys40k_role_chapter_master_select_click = {
+				set_variable = { goys40k_cmd_selected = 1 }
 			}
 			goys40k_role_chapter_master_relieve_click = {
 				if = { limit = { goys40k_role_chapter_master_held = yes } goys40k_role_chapter_master_relieve = yes }
 			}
-			goys40k_role_chaplain_promote_click = {
-				if = { limit = { goys40k_role_chaplain_can_promote = yes } goys40k_role_chaplain_promote = yes }
+			goys40k_role_chaplain_select_click = {
+				set_variable = { goys40k_cmd_selected = 2 }
 			}
 			goys40k_role_chaplain_relieve_click = {
 				if = { limit = { goys40k_role_chaplain_held = yes } goys40k_role_chaplain_relieve = yes }
 			}
-			goys40k_role_librarian_promote_click = {
-				if = { limit = { goys40k_role_librarian_can_promote = yes } goys40k_role_librarian_promote = yes }
+			goys40k_role_librarian_select_click = {
+				set_variable = { goys40k_cmd_selected = 3 }
 			}
 			goys40k_role_librarian_relieve_click = {
 				if = { limit = { goys40k_role_librarian_held = yes } goys40k_role_librarian_relieve = yes }
 			}
-			goys40k_role_techmarine_promote_click = {
-				if = { limit = { goys40k_role_techmarine_can_promote = yes } goys40k_role_techmarine_promote = yes }
+			goys40k_role_techmarine_select_click = {
+				set_variable = { goys40k_cmd_selected = 4 }
 			}
 			goys40k_role_techmarine_relieve_click = {
 				if = { limit = { goys40k_role_techmarine_held = yes } goys40k_role_techmarine_relieve = yes }
 			}
-			goys40k_role_apothecary_promote_click = {
-				if = { limit = { goys40k_role_apothecary_can_promote = yes } goys40k_role_apothecary_promote = yes }
+			goys40k_role_apothecary_select_click = {
+				set_variable = { goys40k_cmd_selected = 5 }
 			}
 			goys40k_role_apothecary_relieve_click = {
 				if = { limit = { goys40k_role_apothecary_held = yes } goys40k_role_apothecary_relieve = yes }
+			}
+			goys40k_cmd_gen_appoint_click = {
+				if = { limit = { goys40k_command_can_appoint_selected = yes } goys40k_command_appoint_selected = yes }
 			}
 		}
 
@@ -588,35 +600,23 @@ scripted_gui = {
 			goys40k_command_back_click_enabled = {
 				goys40k_cult_unlocked = yes
 			}
-			goys40k_role_chapter_master_promote_click_enabled = {
-				goys40k_role_chapter_master_can_promote = yes
-			}
 			goys40k_role_chapter_master_relieve_click_enabled = {
 				goys40k_role_chapter_master_held = yes
-			}
-			goys40k_role_chaplain_promote_click_enabled = {
-				goys40k_role_chaplain_can_promote = yes
 			}
 			goys40k_role_chaplain_relieve_click_enabled = {
 				goys40k_role_chaplain_held = yes
 			}
-			goys40k_role_librarian_promote_click_enabled = {
-				goys40k_role_librarian_can_promote = yes
-			}
 			goys40k_role_librarian_relieve_click_enabled = {
 				goys40k_role_librarian_held = yes
-			}
-			goys40k_role_techmarine_promote_click_enabled = {
-				goys40k_role_techmarine_can_promote = yes
 			}
 			goys40k_role_techmarine_relieve_click_enabled = {
 				goys40k_role_techmarine_held = yes
 			}
-			goys40k_role_apothecary_promote_click_enabled = {
-				goys40k_role_apothecary_can_promote = yes
-			}
 			goys40k_role_apothecary_relieve_click_enabled = {
 				goys40k_role_apothecary_held = yes
+			}
+			goys40k_cmd_gen_appoint_click_enabled = {
+				goys40k_command_can_appoint_selected = yes
 			}
 		}
 

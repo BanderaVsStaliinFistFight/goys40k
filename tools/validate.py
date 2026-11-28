@@ -21,7 +21,7 @@ ROOT = os.environ.get("GOYS40K_MOD_DIR") or os.path.join(REPO, "goys40k")  # mod
 VANILLA_SPRITES = {
     "GFX_technology_unavailable_item_bg", "GFX_technology_medium", "GFX_tech_bonus",
     "GFX_design_team_icon", "GFX_tiled_window_2b_border", "GFX_techtree_stripes",
-    "GFX_closebutton", "GFX_button_123x34", "GFX_button_221x34",
+    "GFX_closebutton", "GFX_button_123x34", "GFX_button_221x34", "GFX_tiled_window_transparent",
 }
 # Text icons (£name -> GFX_name) and decision (category) icons used from the base game.
 VANILLA_TEXT_ICONS = {"trigger_yes", "trigger_no", "pol_power", "stability_texticon",
@@ -244,6 +244,15 @@ def check_imperial_cult(loc, sprites):
             err(f"scripted GUI {gname}: window {win} not found in interface/goys40k_imperial_cult.gui")
             continue
         inside = names_in(windows[win])
+        # dynamic lists: the gridbox is in the window, its entries are separate containers
+        for grid, _, dl in first(g, "dynamic_lists", []):
+            if grid not in inside or elements[grid][0] != "gridboxtype":
+                err(f"scripted GUI {gname}: dynamic list {grid} has no gridbox in {win}")
+            entry = first(dl, "entry_container")
+            if entry not in windows:
+                err(f"scripted GUI {gname}: dynamic list {grid}: unknown entry container {entry}")
+            else:
+                inside |= names_in(windows[entry])
         for k, _, v in first(g, "effects", []):
             el = re.sub(r"_(click|right_click|alt_click|shift_click|control_click)$", "", k)
             if el not in inside:

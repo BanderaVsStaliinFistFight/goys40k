@@ -474,8 +474,9 @@ def build(mod_root, pictures):
     # Chapter Command window and the general traits of its offices
     sprite("GFX_goys40k_cult_command_button", command_button(), "command_button", kind="textSpriteType",
            effect=BUTTON)
-    sprite("GFX_goys40k_command_banner", banner(pictures["command_banner"], 796, 90), "command_banner")
-    sprite("GFX_goys40k_command_row_bg", row_bg(772, 84), "command_row_bg")
+    sprite("GFX_goys40k_command_banner", banner(pictures["command_banner"], 976, 90), "command_banner")
+    sprite("GFX_goys40k_command_row_bg", row_bg(476, 88), "command_row_bg")
+    sprite("GFX_goys40k_command_entry_bg", row_bg(440, 38), "command_entry_bg")
     sprite("GFX_idea_goys40k_chapter_command", framed(pictures["idea_command"], 64, 64, r=8),
            "idea_goys40k_chapter_command")
     for r in ROLES:

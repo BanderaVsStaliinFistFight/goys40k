@@ -449,6 +449,11 @@ goys40k_command_refresh = {
 	else = { set_variable = { goys40k_cmd_efficiency = 0 } }
 	if = { limit = { goys40k_role_apothecary_held = yes } set_variable = { goys40k_cmd_xp_loss = -0.15 } }
 	else = { set_variable = { goys40k_cmd_xp_loss = 0 } }
+	if = { limit = { NOT = { goys40k_role_chapter_master_held = yes } } clear_variable = goys40k_role_chapter_master_holder }
+	if = { limit = { NOT = { goys40k_role_chaplain_held = yes } } clear_variable = goys40k_role_chaplain_holder }
+	if = { limit = { NOT = { goys40k_role_librarian_held = yes } } clear_variable = goys40k_role_librarian_holder }
+	if = { limit = { NOT = { goys40k_role_techmarine_held = yes } } clear_variable = goys40k_role_techmarine_holder }
+	if = { limit = { NOT = { goys40k_role_apothecary_held = yes } } clear_variable = goys40k_role_apothecary_holder }
 	every_army_leader = {
 		limit = { has_character_flag = goys40k_role_holder NOT = { OR = { has_trait = goys40k_role_chapter_master has_trait = goys40k_role_chaplain has_trait = goys40k_role_librarian has_trait = goys40k_role_techmarine has_trait = goys40k_role_apothecary } } }
 		clr_character_flag = goys40k_role_holder
@@ -459,20 +464,11 @@ goys40k_command_refresh = {
 goys40k_role_chapter_master_appoint = {
 	add_unit_leader_trait = goys40k_role_chapter_master
 	set_character_flag = goys40k_role_holder
-}
-goys40k_role_chapter_master_promote = {
-	if = { limit = { any_army_leader = { goys40k_role_chapter_master_candidate = yes skill > 9 } } random_army_leader = { limit = { goys40k_role_chapter_master_candidate = yes skill > 9 } goys40k_role_chapter_master_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_chapter_master_candidate = yes skill > 8 } } random_army_leader = { limit = { goys40k_role_chapter_master_candidate = yes skill > 8 } goys40k_role_chapter_master_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_chapter_master_candidate = yes skill > 7 } } random_army_leader = { limit = { goys40k_role_chapter_master_candidate = yes skill > 7 } goys40k_role_chapter_master_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_chapter_master_candidate = yes skill > 6 } } random_army_leader = { limit = { goys40k_role_chapter_master_candidate = yes skill > 6 } goys40k_role_chapter_master_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_chapter_master_candidate = yes skill > 5 } } random_army_leader = { limit = { goys40k_role_chapter_master_candidate = yes skill > 5 } goys40k_role_chapter_master_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_chapter_master_candidate = yes skill > 4 } } random_army_leader = { limit = { goys40k_role_chapter_master_candidate = yes skill > 4 } goys40k_role_chapter_master_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_chapter_master_candidate = yes skill > 3 } } random_army_leader = { limit = { goys40k_role_chapter_master_candidate = yes skill > 3 } goys40k_role_chapter_master_appoint = yes } }
-	else_if = { limit = { has_country_flag = goys40k_debug any_army_leader = { NOT = { has_character_flag = goys40k_role_holder } } } random_army_leader = { limit = { NOT = { has_character_flag = goys40k_role_holder } } goys40k_role_chapter_master_appoint = yes } }
-	goys40k_command_refresh = yes
+	owner = { set_variable = { goys40k_role_chapter_master_holder = PREV } }
 }
 goys40k_role_chapter_master_relieve = {
 	every_army_leader = { limit = { has_trait = goys40k_role_chapter_master } remove_unit_leader_trait = goys40k_role_chapter_master clr_character_flag = goys40k_role_holder }
+	clear_variable = goys40k_role_chapter_master_holder
 	goys40k_command_refresh = yes
 }
 
@@ -480,21 +476,11 @@ goys40k_role_chapter_master_relieve = {
 goys40k_role_chaplain_appoint = {
 	add_unit_leader_trait = goys40k_role_chaplain
 	set_character_flag = goys40k_role_holder
-}
-goys40k_role_chaplain_promote = {
-	if = { limit = { any_army_leader = { goys40k_role_chaplain_candidate = yes attack_skill_level > 9 } } random_army_leader = { limit = { goys40k_role_chaplain_candidate = yes attack_skill_level > 9 } goys40k_role_chaplain_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_chaplain_candidate = yes attack_skill_level > 8 } } random_army_leader = { limit = { goys40k_role_chaplain_candidate = yes attack_skill_level > 8 } goys40k_role_chaplain_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_chaplain_candidate = yes attack_skill_level > 7 } } random_army_leader = { limit = { goys40k_role_chaplain_candidate = yes attack_skill_level > 7 } goys40k_role_chaplain_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_chaplain_candidate = yes attack_skill_level > 6 } } random_army_leader = { limit = { goys40k_role_chaplain_candidate = yes attack_skill_level > 6 } goys40k_role_chaplain_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_chaplain_candidate = yes attack_skill_level > 5 } } random_army_leader = { limit = { goys40k_role_chaplain_candidate = yes attack_skill_level > 5 } goys40k_role_chaplain_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_chaplain_candidate = yes attack_skill_level > 4 } } random_army_leader = { limit = { goys40k_role_chaplain_candidate = yes attack_skill_level > 4 } goys40k_role_chaplain_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_chaplain_candidate = yes attack_skill_level > 3 } } random_army_leader = { limit = { goys40k_role_chaplain_candidate = yes attack_skill_level > 3 } goys40k_role_chaplain_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_chaplain_candidate = yes attack_skill_level > 2 } } random_army_leader = { limit = { goys40k_role_chaplain_candidate = yes attack_skill_level > 2 } goys40k_role_chaplain_appoint = yes } }
-	else_if = { limit = { has_country_flag = goys40k_debug any_army_leader = { NOT = { has_character_flag = goys40k_role_holder } } } random_army_leader = { limit = { NOT = { has_character_flag = goys40k_role_holder } } goys40k_role_chaplain_appoint = yes } }
-	goys40k_command_refresh = yes
+	owner = { set_variable = { goys40k_role_chaplain_holder = PREV } }
 }
 goys40k_role_chaplain_relieve = {
 	every_army_leader = { limit = { has_trait = goys40k_role_chaplain } remove_unit_leader_trait = goys40k_role_chaplain clr_character_flag = goys40k_role_holder }
+	clear_variable = goys40k_role_chaplain_holder
 	goys40k_command_refresh = yes
 }
 
@@ -502,21 +488,11 @@ goys40k_role_chaplain_relieve = {
 goys40k_role_librarian_appoint = {
 	add_unit_leader_trait = goys40k_role_librarian
 	set_character_flag = goys40k_role_holder
-}
-goys40k_role_librarian_promote = {
-	if = { limit = { any_army_leader = { goys40k_role_librarian_candidate = yes planning_skill_level > 9 } } random_army_leader = { limit = { goys40k_role_librarian_candidate = yes planning_skill_level > 9 } goys40k_role_librarian_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_librarian_candidate = yes planning_skill_level > 8 } } random_army_leader = { limit = { goys40k_role_librarian_candidate = yes planning_skill_level > 8 } goys40k_role_librarian_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_librarian_candidate = yes planning_skill_level > 7 } } random_army_leader = { limit = { goys40k_role_librarian_candidate = yes planning_skill_level > 7 } goys40k_role_librarian_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_librarian_candidate = yes planning_skill_level > 6 } } random_army_leader = { limit = { goys40k_role_librarian_candidate = yes planning_skill_level > 6 } goys40k_role_librarian_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_librarian_candidate = yes planning_skill_level > 5 } } random_army_leader = { limit = { goys40k_role_librarian_candidate = yes planning_skill_level > 5 } goys40k_role_librarian_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_librarian_candidate = yes planning_skill_level > 4 } } random_army_leader = { limit = { goys40k_role_librarian_candidate = yes planning_skill_level > 4 } goys40k_role_librarian_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_librarian_candidate = yes planning_skill_level > 3 } } random_army_leader = { limit = { goys40k_role_librarian_candidate = yes planning_skill_level > 3 } goys40k_role_librarian_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_librarian_candidate = yes planning_skill_level > 2 } } random_army_leader = { limit = { goys40k_role_librarian_candidate = yes planning_skill_level > 2 } goys40k_role_librarian_appoint = yes } }
-	else_if = { limit = { has_country_flag = goys40k_debug any_army_leader = { NOT = { has_character_flag = goys40k_role_holder } } } random_army_leader = { limit = { NOT = { has_character_flag = goys40k_role_holder } } goys40k_role_librarian_appoint = yes } }
-	goys40k_command_refresh = yes
+	owner = { set_variable = { goys40k_role_librarian_holder = PREV } }
 }
 goys40k_role_librarian_relieve = {
 	every_army_leader = { limit = { has_trait = goys40k_role_librarian } remove_unit_leader_trait = goys40k_role_librarian clr_character_flag = goys40k_role_holder }
+	clear_variable = goys40k_role_librarian_holder
 	goys40k_command_refresh = yes
 }
 
@@ -524,21 +500,11 @@ goys40k_role_librarian_relieve = {
 goys40k_role_techmarine_appoint = {
 	add_unit_leader_trait = goys40k_role_techmarine
 	set_character_flag = goys40k_role_holder
-}
-goys40k_role_techmarine_promote = {
-	if = { limit = { any_army_leader = { goys40k_role_techmarine_candidate = yes logistics_skill_level > 9 } } random_army_leader = { limit = { goys40k_role_techmarine_candidate = yes logistics_skill_level > 9 } goys40k_role_techmarine_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_techmarine_candidate = yes logistics_skill_level > 8 } } random_army_leader = { limit = { goys40k_role_techmarine_candidate = yes logistics_skill_level > 8 } goys40k_role_techmarine_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_techmarine_candidate = yes logistics_skill_level > 7 } } random_army_leader = { limit = { goys40k_role_techmarine_candidate = yes logistics_skill_level > 7 } goys40k_role_techmarine_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_techmarine_candidate = yes logistics_skill_level > 6 } } random_army_leader = { limit = { goys40k_role_techmarine_candidate = yes logistics_skill_level > 6 } goys40k_role_techmarine_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_techmarine_candidate = yes logistics_skill_level > 5 } } random_army_leader = { limit = { goys40k_role_techmarine_candidate = yes logistics_skill_level > 5 } goys40k_role_techmarine_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_techmarine_candidate = yes logistics_skill_level > 4 } } random_army_leader = { limit = { goys40k_role_techmarine_candidate = yes logistics_skill_level > 4 } goys40k_role_techmarine_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_techmarine_candidate = yes logistics_skill_level > 3 } } random_army_leader = { limit = { goys40k_role_techmarine_candidate = yes logistics_skill_level > 3 } goys40k_role_techmarine_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_techmarine_candidate = yes logistics_skill_level > 2 } } random_army_leader = { limit = { goys40k_role_techmarine_candidate = yes logistics_skill_level > 2 } goys40k_role_techmarine_appoint = yes } }
-	else_if = { limit = { has_country_flag = goys40k_debug any_army_leader = { NOT = { has_character_flag = goys40k_role_holder } } } random_army_leader = { limit = { NOT = { has_character_flag = goys40k_role_holder } } goys40k_role_techmarine_appoint = yes } }
-	goys40k_command_refresh = yes
+	owner = { set_variable = { goys40k_role_techmarine_holder = PREV } }
 }
 goys40k_role_techmarine_relieve = {
 	every_army_leader = { limit = { has_trait = goys40k_role_techmarine } remove_unit_leader_trait = goys40k_role_techmarine clr_character_flag = goys40k_role_holder }
+	clear_variable = goys40k_role_techmarine_holder
 	goys40k_command_refresh = yes
 }
 
@@ -546,24 +512,23 @@ goys40k_role_techmarine_relieve = {
 goys40k_role_apothecary_appoint = {
 	add_unit_leader_trait = goys40k_role_apothecary
 	set_character_flag = goys40k_role_holder
-}
-goys40k_role_apothecary_promote = {
-	if = { limit = { any_army_leader = { goys40k_role_apothecary_candidate = yes defense_skill_level > 9 } } random_army_leader = { limit = { goys40k_role_apothecary_candidate = yes defense_skill_level > 9 } goys40k_role_apothecary_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_apothecary_candidate = yes defense_skill_level > 8 } } random_army_leader = { limit = { goys40k_role_apothecary_candidate = yes defense_skill_level > 8 } goys40k_role_apothecary_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_apothecary_candidate = yes defense_skill_level > 7 } } random_army_leader = { limit = { goys40k_role_apothecary_candidate = yes defense_skill_level > 7 } goys40k_role_apothecary_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_apothecary_candidate = yes defense_skill_level > 6 } } random_army_leader = { limit = { goys40k_role_apothecary_candidate = yes defense_skill_level > 6 } goys40k_role_apothecary_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_apothecary_candidate = yes defense_skill_level > 5 } } random_army_leader = { limit = { goys40k_role_apothecary_candidate = yes defense_skill_level > 5 } goys40k_role_apothecary_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_apothecary_candidate = yes defense_skill_level > 4 } } random_army_leader = { limit = { goys40k_role_apothecary_candidate = yes defense_skill_level > 4 } goys40k_role_apothecary_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_apothecary_candidate = yes defense_skill_level > 3 } } random_army_leader = { limit = { goys40k_role_apothecary_candidate = yes defense_skill_level > 3 } goys40k_role_apothecary_appoint = yes } }
-	else_if = { limit = { any_army_leader = { goys40k_role_apothecary_candidate = yes defense_skill_level > 2 } } random_army_leader = { limit = { goys40k_role_apothecary_candidate = yes defense_skill_level > 2 } goys40k_role_apothecary_appoint = yes } }
-	else_if = { limit = { has_country_flag = goys40k_debug any_army_leader = { NOT = { has_character_flag = goys40k_role_holder } } } random_army_leader = { limit = { NOT = { has_character_flag = goys40k_role_holder } } goys40k_role_apothecary_appoint = yes } }
-	goys40k_command_refresh = yes
+	owner = { set_variable = { goys40k_role_apothecary_holder = PREV } }
 }
 goys40k_role_apothecary_relieve = {
 	every_army_leader = { limit = { has_trait = goys40k_role_apothecary } remove_unit_leader_trait = goys40k_role_apothecary clr_character_flag = goys40k_role_holder }
+	clear_variable = goys40k_role_apothecary_holder
 	goys40k_command_refresh = yes
 }
 
+# character scope: appoint this general to the office selected in the window
+goys40k_command_appoint_selected = {
+	if = { limit = { owner = { goys40k_role_chapter_master_selected = yes } goys40k_role_chapter_master_can_appoint = yes } goys40k_role_chapter_master_appoint = yes }
+	else_if = { limit = { owner = { goys40k_role_chaplain_selected = yes } goys40k_role_chaplain_can_appoint = yes } goys40k_role_chaplain_appoint = yes }
+	else_if = { limit = { owner = { goys40k_role_librarian_selected = yes } goys40k_role_librarian_can_appoint = yes } goys40k_role_librarian_appoint = yes }
+	else_if = { limit = { owner = { goys40k_role_techmarine_selected = yes } goys40k_role_techmarine_can_appoint = yes } goys40k_role_techmarine_appoint = yes }
+	else_if = { limit = { owner = { goys40k_role_apothecary_selected = yes } goys40k_role_apothecary_can_appoint = yes } goys40k_role_apothecary_appoint = yes }
+	owner = { goys40k_command_refresh = yes }
+}
 
 # ---- High Lords of Terra (on declaring the Imperium) -------------------------
 goys40k_recruit_high_lords = {

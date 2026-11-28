@@ -501,9 +501,11 @@ MARINE_UNITS = ["space_marine", "space_marine_mechanized", "space_marine_bikers"
 
 # --------------------------------------------------------------------------
 # Chapter Command (separate window).  Each role is held by one existing army
-# leader.  "Promote" gives it to the best qualified general that holds no other
-# role; the general gets the role trait (and a +1 skill bonus) and the country
-# gets the role's bonus while the role is held.
+# leader, picked by the player: select a role on the left, then "Appoint" a
+# general from the list of all army leaders (ROOT.army_leaders) on the right.
+# The general must have the role's skill and hold no other role; he gets the
+# role trait (and a +1 skill bonus) and the country gets the role's bonus while
+# the role is held.
 #   stat: unit leader trigger compared against `min`; label for the tooltip
 #   country: (modifier, value, variable) for the Chapter Command national modifier
 # --------------------------------------------------------------------------
@@ -543,6 +545,11 @@ ROLES = [
                "Nation: §G-15%§! Experience Loss"]),
 ]
 COMMAND_UNLOCKED = "has_tech = astartes_gene_seed"
+SELECTED = "goys40k_cmd_selected"   # country variable: the office selected in the window (1..5)
+
+
+def n_role(role_id):
+    return [r["id"] for r in ROLES].index(role_id) + 1
 ROLE_HOLDER_FLAG = "goys40k_role_holder"
 
 # --------------------------------------------------------------------------
@@ -669,19 +676,19 @@ EXTRA_LOC = {
     # Chapter Command window
     "goys40k_command_title": "Chapter Command",
     "goys40k_command_subtitle":
-        "Raise your most accomplished generals to the great offices of the Chapter. Each office is "
-        "held by one general, and each general holds at most one office.",
-    "goys40k_command_promote": "Promote",
+        "Raise your generals to the great offices of the Chapter: one general per office, one office per general.",
+    "goys40k_command_select": "Select",
+    "goys40k_command_appoint": "Appoint",
     "goys40k_command_relieve": "Relieve",
+    "goys40k_command_generals": "§HOur generals§!",
+    "goys40k_cmd_header_none": "§gSelect an office on the left, then appoint one of our generals to it.§!",
+    "goys40k_cmd_gen_tt_none": "Select an office on the left first.",
     "goys40k_command_back": "Imperial Cult",
     "goys40k_command_back_tt": "Back to the §YImperial Cult§! window.",
-    "goys40k_command_held": "§GHeld§! - the general has the §Y{trait}§! trait",
-    "goys40k_command_vacant_ok": "§YVacant§! - a general qualifies",
-    "goys40k_command_vacant_none": "§RVacant§! - no general qualifies yet",
     "goys40k_command_locked": "§RResearch Gene-Seed Implantation first§!",
     "goys40k_command_hint":
-        "§gThe office holder is the general with the office's trait (hover over your generals in the army "
-        "screen). If he dies or leaves, the office falls vacant.§!",
+        "§gThe holder also has the office as a trait. If he dies or leaves, the office falls vacant; "
+        "relieve a holder to give his office to another general.§!",
     "goys40k_chapter_command_modifier": "Chapter Command",
     "goys40k_chapter_command_modifier_desc": "Bonuses of the great offices of the Chapter held by our generals.",
 
@@ -982,11 +989,19 @@ def build_extra_triggers():
         out += [f"# character scope"]
         out += block(f"goys40k_role_{i}_candidate",
                      [f"NOT = {{ has_character_flag = {ROLE_HOLDER_FLAG} }}", f"{r['stat']} > {r['min'] - 1}"])
-        out += block(f"goys40k_role_{i}_can_promote",
-                     ["goys40k_command_unlocked = yes", f"NOT = {{ goys40k_role_{i}_held = yes }}",
-                      f"OR = {{ any_army_leader = {{ goys40k_role_{i}_candidate = yes }} "
-                      f"AND = {{ {DEBUG} any_army_leader = {{ NOT = {{ has_character_flag = {ROLE_HOLDER_FLAG} }} }} }} }}"])
+        out += block(f"goys40k_role_{i}_has_candidate",
+                     [f"NOT = {{ goys40k_role_{i}_held = yes }}", f"any_army_leader = {{ goys40k_role_{i}_candidate = yes }}"])
+        out += block(f"goys40k_role_{i}_selected", [f"check_variable = {{ {SELECTED} = {n_role(i)} }}"])
+        out += ["# character scope: this general can take the office now (debug mode: any skill)"]
+        out += block(f"goys40k_role_{i}_can_appoint",
+                     [f"owner = {{ goys40k_command_unlocked = yes NOT = {{ goys40k_role_{i}_held = yes }} }}",
+                      f"NOT = {{ has_character_flag = {ROLE_HOLDER_FLAG} }}",
+                      f"OR = {{ {r['stat']} > {r['min'] - 1} owner = {{ {DEBUG} }} }}"])
         out.append("")
+    out += ["# character scope: the general can take the office selected in the window"]
+    out += block("goys40k_command_can_appoint_selected",
+                 ["OR = { " + " ".join(f"AND = {{ owner = {{ goys40k_role_{r['id']}_selected = yes }} "
+                                       f"goys40k_role_{r['id']}_can_appoint = yes }}" for r in ROLES) + " }"])
     return out
 
 
@@ -1016,6 +1031,9 @@ def build_extra_effects():
         out += [f"\tif = {{ limit = {{ goys40k_role_{r['id']}_held = yes }} {' '.join(held)} }}",
                 f"\telse = {{ {' '.join(vacant)} }}"]
     traits = " ".join(f"has_trait = goys40k_role_{r['id']}" for r in ROLES)
+    for r in ROLES:  # the holder variable only names a general who still holds the office
+        out.append(f"\tif = {{ limit = {{ NOT = {{ goys40k_role_{r['id']}_held = yes }} }} "
+                   f"clear_variable = goys40k_role_{r['id']}_holder }}")
     out += ["\tevery_army_leader = {",
             f"\t\tlimit = {{ has_character_flag = {ROLE_HOLDER_FLAG} NOT = {{ OR = {{ {traits} }} }} }}",
             f"\t\tclr_character_flag = {ROLE_HOLDER_FLAG}",
@@ -1024,23 +1042,19 @@ def build_extra_effects():
         i = r["id"]
         out += [f"# {r['name']}: character scope"]
         out += block(f"goys40k_role_{i}_appoint", [f"add_unit_leader_trait = goys40k_role_{i}",
-                                                    f"set_character_flag = {ROLE_HOLDER_FLAG}"])
-        # the best qualified general: try the highest skill level first
-        cascade = []
-        for level in range(10, r["min"] - 1, -1):
-            cond = f"goys40k_role_{i}_candidate = yes {r['stat']} > {level - 1}"
-            cascade.append(("if" if level == 10 else "else_if") +
-                           f" = {{ limit = {{ any_army_leader = {{ {cond} }} }} "
-                           f"random_army_leader = {{ limit = {{ {cond} }} goys40k_role_{i}_appoint = yes }} }}")
-        free = f"NOT = {{ has_character_flag = {ROLE_HOLDER_FLAG} }}"
-        cascade.append(f"else_if = {{ limit = {{ {DEBUG} any_army_leader = {{ {free} }} }} "
-                       f"random_army_leader = {{ limit = {{ {free} }} goys40k_role_{i}_appoint = yes }} }}")
-        out += block(f"goys40k_role_{i}_promote", cascade + ["goys40k_command_refresh = yes"])
+                                                    f"set_character_flag = {ROLE_HOLDER_FLAG}",
+                                                    f"owner = {{ set_variable = {{ goys40k_role_{i}_holder = PREV }} }}"])
         out += block(f"goys40k_role_{i}_relieve",
                      [f"every_army_leader = {{ limit = {{ has_trait = goys40k_role_{i} }} "
                       f"remove_unit_leader_trait = goys40k_role_{i} clr_character_flag = {ROLE_HOLDER_FLAG} }}",
-                      "goys40k_command_refresh = yes"])
+                      f"clear_variable = goys40k_role_{i}_holder", "goys40k_command_refresh = yes"])
         out.append("")
+    out += ["# character scope: appoint this general to the office selected in the window"]
+    out += block("goys40k_command_appoint_selected",
+                 [("if" if n == 0 else "else_if") +
+                  f" = {{ limit = {{ owner = {{ goys40k_role_{r['id']}_selected = yes }} goys40k_role_{r['id']}_can_appoint = yes }} "
+                  f"goys40k_role_{r['id']}_appoint = yes }}" for n, r in enumerate(ROLES)] +
+                 ["owner = { goys40k_command_refresh = yes }"])
     out += ["", "# ---- High Lords of Terra (on declaring the Imperium) -------------------------",
             "goys40k_recruit_high_lords = {",
             "\tif = {",
@@ -1089,32 +1103,61 @@ def build_extra_localisation(sl, loc):
         loc[f"goys40k_names_{i}"] = f"{c['name']} Companies"
 
     # ---- Chapter Command
+    sel_cases = []
     for r in ROLES:
         i, p = r["id"], f"goys40k_role_{r['id']}"
         loc[p] = r["name"]
         loc[p + "_desc"] = r["desc"]
-        loc[p + "_held"] = EXTRA_LOC["goys40k_command_held"].format(trait=r["name"])
-        loc[p + "_vacant_ok"] = f"§YVacant§! - a general with {r['label']} §Y{r['min']}+§! qualifies"
-        loc[p + "_vacant_none"] = f"§RVacant§! - needs a general with {r['label']} §Y{r['min']}+§!"
+        loc[p + "_need"] = f"Needs a general with {r['label']} §Y{r['min']}+§!"
+        loc[p + "_held"] = f"§GHeld by§! §Y[?ROOT.goys40k_role_{i}_holder.GetName]§!"
+        loc[p + "_vacant_ok"] = f"§YVacant§! - a general qualifies"
+        loc[p + "_vacant_none"] = f"§RVacant§! - no general qualifies yet"
         sl += multi_state(p + "_status", [("NOT = { goys40k_command_unlocked = yes }", "goys40k_command_locked"),
                                           (f"{p}_held = yes", p + "_held"),
-                                          (f"{p}_can_promote = yes", p + "_vacant_ok"),
+                                          (f"{p}_has_candidate = yes", p + "_vacant_ok"),
                                           (None, p + "_vacant_none")])
         loc[p + "_status_text"] = f"[{p}_status]"
-        sl += multi_state(p + "_frame_sprite", [(f"{p}_held = yes", "goys40k_spr_mframe_done"),
-                                                (f"{p}_can_promote = yes", "goys40k_spr_mframe_ready"),
+        loc[p + "_need_text"] = f"${p}_need$"
+        sl += multi_state(p + "_frame_sprite", [(f"{p}_selected = yes", "goys40k_spr_mframe_ready"),
+                                                (f"{p}_held = yes", "goys40k_spr_mframe_done"),
                                                 (None, "goys40k_spr_mframe_open")])
-        s, l, refs = req_lines(p, [(COMMAND_UNLOCKED, "Researched §Y$astartes_gene_seed$§!"),
-                                   (f"NOT = {{ {p}_held = yes }}", "The office is vacant"),
-                                   (f"any_army_leader = {{ {p}_candidate = yes }}",
-                                    f"A general with {r['label']} §Y{r['min']}+§! who holds no other office")])
-        sl += s
-        loc.update(l)
-        loc[p + "_tt"] = "\\n".join([f"§Y{r['name']}§!", r["desc"], "", f"[{p}_status]", "",
-                                     "§HPromote§! raises the best qualified general:"] + refs +
-                                    ["", "$goys40k_cult_effects$"] + r["text"] +
-                                    ["", "§gRelieve§! removes the office from its holder."])
-        loc[f"goys40k_role_{i}_desc_trait"] = r["desc"]
+        loc[p + "_tt"] = "\\n".join([f"§Y{r['name']}§!", r["desc"], "", f"[{p}_status]", f"${p}_need$", "",
+                                     "$goys40k_cult_effects$"] + r["text"] +
+                                    ["", "§HSelect§! it, then press §HAppoint§! next to a general in the list.",
+                                     "§HRelieve§! removes the office from its holder."])
+        # header of the general list, and the general's office badge (character scope)
+        loc[f"goys40k_cmd_header_{i}"] = (f"Appoint a §Y{r['name']}§!: a general with {r['label']} "
+                                          f"§Y{r['min']}+§! who holds no other office.")
+        sel_cases.append((f"{p}_selected = yes", f"goys40k_cmd_header_{i}"))
+        loc[f"goys40k_cmd_office_{i}"] = f"§Y({r['name']})§!"
+        # Appoint tooltip lines for this office (character scope)
+        s_, l_, refs = req_lines(f"goys40k_cmd_gen_{i}", [
+            (f"owner = {{ NOT = {{ {p}_held = yes }} }}", f"The office of §Y{r['name']}§! is vacant"),
+            (f"NOT = {{ has_character_flag = {ROLE_HOLDER_FLAG} }}", "Holds no other office"),
+            (f"OR = {{ {r['stat']} > {r['min'] - 1} owner = {{ {DEBUG} }} }}",
+             f"{r['label']} §Y{r['min']}+§!")])
+        sl += s_
+        loc.update(l_)
+        loc[f"goys40k_cmd_gen_tt_{i}"] = "\\n".join(
+            [f"Appoint §Y[THIS.GetName]§! as §Y{r['name']}§!:"] + refs + ["", "$goys40k_cult_effects$"] + r["text"])
+    sl += multi_state("goys40k_cmd_header", sel_cases + [(None, "goys40k_cmd_header_none")])
+    loc["goys40k_cmd_header_text"] = "[goys40k_cmd_header]"
+    sl += multi_state("goys40k_cmd_gen_office", [(f"has_trait = goys40k_role_{r['id']}", f"goys40k_cmd_office_{r['id']}")
+                                                 for r in ROLES] + [(None, "goys40k_cult_empty")])
+    sl += multi_state("goys40k_cmd_gen_mark", [("NOT = { owner = { check_variable = { " + SELECTED + " > 0 } } }",
+                                                "goys40k_cult_empty"),
+                                               ("goys40k_command_can_appoint_selected = yes", "goys40k_cmd_mark_yes"),
+                                               (None, "goys40k_cmd_mark_no")])
+    sl += multi_state("goys40k_cmd_gen_tt_state",
+                      [(f"owner = {{ goys40k_role_{r['id']}_selected = yes }}", f"goys40k_cmd_gen_tt_{r['id']}")
+                       for r in ROLES] + [(None, "goys40k_cmd_gen_tt_none")])
+    loc["goys40k_cmd_gen_name"] = "[goys40k_cmd_gen_mark][THIS.GetName] [goys40k_cmd_gen_office]"
+    loc["goys40k_cmd_gen_skills"] = ("Skill §Y[?THIS.skill_level|0]§!   Attack §Y[?THIS.attack_level|0]§!   "
+                                     "Defense §Y[?THIS.defense_level|0]§!   Planning §Y[?THIS.planning_level|0]§!   "
+                                     "Logistics §Y[?THIS.logistics_level|0]§!")
+    loc["goys40k_cmd_gen_tt"] = "[goys40k_cmd_gen_tt_state]"
+    loc["goys40k_cmd_mark_yes"] = "£trigger_yes "
+    loc["goys40k_cmd_mark_no"] = "£trigger_no "
 
     # ---- High Lords
     for h in HIGH_LORDS:
@@ -1398,7 +1441,7 @@ def build_localisation():
         loc[f"goys40k_cult_col_{key}_desc"] = sub
         loc[f"goys40k_cult_col_{key}_tt"] = f"§Y{title}§!\\n{sub}"
     for k, v in EXTRA_LOC.items():
-        if k not in ("goys40k_cult_d_locked", "goys40k_command_held"):
+        if k != "goys40k_cult_d_locked":
             loc.setdefault(k, v.replace("{n_missions}", str(len(MISSIONS))))
 
     lines = ["﻿l_english:", " # Generated by tools/build_imperial_cult.py - do not edit by hand."]
@@ -1420,12 +1463,15 @@ CELL = 72                       # mission frame size; the icon button is 64x64
 ROW_H = 36                      # decision row pitch
 FOOT_Y = 630                    # top of the declaration footer
 CARD_W, CARD_H = 230, 192       # Chapter cards
-CMD_W, CMD_H, CMD_ROW = 820, 630, 90   # Chapter Command window
+CMD_W, CMD_H, CMD_ROW = 1000, 640, 92  # Chapter Command window: offices left, generals right
+CMD_LEFT_W = 476                        # office rows
+LIST_X, LIST_Y, LIST_W, LIST_H = 516, 182, 460, 400   # the scrolling list of generals
+ENTRY_W, ENTRY_H = 440, 40
 
 
 class Gui:
     BARE = {"format", "orientation", "Orientation", "clicksound", "fixedsize", "moveable",
-            "alwaystransparent"}
+            "alwaystransparent", "clipping"}
 
     def __init__(self):
         self.lines = []
@@ -1619,24 +1665,49 @@ def build_gui():
     g.container("goys40k_command_window", -CMD_W // 2, -CMD_H // 2, CMD_W, CMD_H,
                 orientation="center", moveable="yes")
     g.chrome("goys40k_command", CMD_W, "goys40k_command_title", "goys40k_command_subtitle",
-             "GFX_goys40k_command_banner", title_y=20, sub_y=64, sub_h=36, sub_font="hoi_16mbs")
+             "GFX_goys40k_command_banner", title_y=20, sub_y=70, sub_h=20, sub_font="hoi_16mbs")
     for n, r in enumerate(ROLES):
         i, y = r["id"], 116 + n * CMD_ROW
         tt = f"goys40k_role_{i}_tt"
         g.icon(f"goys40k_role_{i}_row", "GFX_goys40k_command_row_bg", 24, y)
-        g.icon(f"goys40k_role_{i}_frame", "GFX_goys40k_cult_mframe_open", 32, y + 6)
-        g.icon(f"goys40k_role_{i}_icon", f"GFX_goys40k_role_{i}", 36, y + 10, pdx_tooltip=tt)
-        g.text(f"goys40k_role_{i}_name", 116, y + 6, 500, 22, f"goys40k_role_{i}", font="hoi_20b", pdx_tooltip=tt)
-        g.text(f"goys40k_role_{i}_desc", 116, y + 30, 500, 32, f"goys40k_role_{i}_desc", pdx_tooltip=tt)
-        g.text(f"goys40k_role_{i}_status", 116, y + 62, 500, 18, f"goys40k_role_{i}_status_text", pdx_tooltip=tt)
-        g.button(f"goys40k_role_{i}_promote", "GFX_button_123x34", CMD_W - 24 - 135, y + 6, quad=True,
-                 buttonText="goys40k_command_promote", buttonFont="hoi_16mbs", pdx_tooltip=tt)
-        g.button(f"goys40k_role_{i}_relieve", "GFX_button_123x34", CMD_W - 24 - 135, y + 44, quad=True,
+        g.icon(f"goys40k_role_{i}_frame", "GFX_goys40k_cult_mframe_open", 32, y + 8)
+        g.icon(f"goys40k_role_{i}_icon", f"GFX_goys40k_role_{i}", 36, y + 12, pdx_tooltip=tt)
+        g.text(f"goys40k_role_{i}_name", 114, y + 6, 240, 22, f"goys40k_role_{i}", font="hoi_20b", pdx_tooltip=tt)
+        g.text(f"goys40k_role_{i}_status", 114, y + 32, 240, 32, f"goys40k_role_{i}_status_text", pdx_tooltip=tt)
+        g.text(f"goys40k_role_{i}_need", 114, y + 66, 240, 18, f"goys40k_role_{i}_need_text", pdx_tooltip=tt)
+        g.button(f"goys40k_role_{i}_select", "GFX_button_123x34", 24 + CMD_LEFT_W - 131, y + 8, quad=True,
+                 buttonText="goys40k_command_select", buttonFont="hoi_16mbs", pdx_tooltip=tt)
+        g.button(f"goys40k_role_{i}_relieve", "GFX_button_123x34", 24 + CMD_LEFT_W - 131, y + 46, quad=True,
                  buttonText="goys40k_command_relieve", buttonFont="hoi_16mbs", pdx_tooltip=tt)
+    g.text("goys40k_command_header", LIST_X, 116, LIST_W, 40, "goys40k_cmd_header_text")
+    g.text("goys40k_command_generals_label", LIST_X, 160, LIST_W, 20, "goys40k_command_generals", font="hoi_18mbs")
+    g.container("goys40k_command_generals_scroll", LIST_X, LIST_Y, LIST_W, LIST_H, clipping="yes",
+                verticalScrollbar="right_vertical_slider", scroll_wheel_factor=40)
+    g.open("background", name="goys40k_command_generals_bg", quadTextureSprite="GFX_tiled_window_transparent")
+    g.close()
+    g.open("gridboxtype", name="goys40k_command_generals")
+    g.kv("position", ("x", 0, "y", 0))
+    g.kv("size", ("width", ENTRY_W, "height", LIST_H))
+    g.kv("slotsize", ("width", ENTRY_W, "height", ENTRY_H))
+    g.kv("max_slots_horizontal", 1)
+    g.kv("max_slots_vertical", 200)
+    g.kv("format", "UPPER_LEFT")
+    g.close()
+    g.close()
     y = 116 + len(ROLES) * CMD_ROW + 6
-    g.text("goys40k_command_hint", 24, y, CMD_W - 220, 40, "goys40k_command_hint")
-    g.button("goys40k_command_back", "GFX_goys40k_cult_command_button", CMD_W - 24 - 180, y + 4, quad=True,
+    g.text("goys40k_command_hint", 24, y, CMD_W - 230, 36, "goys40k_command_hint")
+    g.button("goys40k_command_back", "GFX_goys40k_cult_command_button", CMD_W - 24 - 180, y + 2, quad=True,
              buttonText="goys40k_command_back", buttonFont="hoi_18mbs", pdx_tooltip="goys40k_command_back_tt")
+    g.close()
+
+    # one general in the list (scope: the general; ROOT: our country)
+    g.container("goys40k_command_general_entry", 0, 0, ENTRY_W, ENTRY_H)
+    g.icon("goys40k_cmd_gen_bg", "GFX_goys40k_command_entry_bg", 0, 1)
+    g.text("goys40k_cmd_gen_name", 8, 3, 290, 18, "goys40k_cmd_gen_name", font="hoi_18mbs",
+           pdx_tooltip="goys40k_cmd_gen_tt")
+    g.text("goys40k_cmd_gen_skills", 8, 21, 300, 16, "goys40k_cmd_gen_skills", pdx_tooltip="goys40k_cmd_gen_tt")
+    g.button("goys40k_cmd_gen_appoint", "GFX_button_123x34", ENTRY_W - 127, 3, quad=True,
+             buttonText="goys40k_command_appoint", buttonFont="hoi_16mbs", pdx_tooltip="goys40k_cmd_gen_tt")
     g.close()
 
     # ---- decision category banner (opens the windows) ---------------------
@@ -1655,14 +1726,20 @@ def build_gui():
 
 
 def scripted_gui(name, comment, window, visible, properties=(), effects=(), triggers=(), parent=None,
-                 context="player_context"):
-    """One scripted_gui entry.  properties: [(element, key, value)]; effects/triggers: [(name, [lines])]."""
+                 context="player_context", dynamic_lists=()):
+    """One scripted_gui entry.  properties: [(element, key, value)]; effects/triggers: [(name, [lines])];
+    dynamic_lists: [(gridbox, array, entry container)] (entries are scoped to the array element)."""
     out = [""] + [f"\t# {c}" for c in comment] + [f"\t{name} = {{", f"\t\tcontext_type = {context}",
                                                   f'\t\twindow_name = "{window}"']
     if parent:
         out.append(f"\t\tparent_scripted_gui = {parent}")
     if visible:
         out += [""] + block("visible", visible, 2)
+    if dynamic_lists:
+        out += ["", "\t\tdynamic_lists = {"]
+        for grid, array, entry in dynamic_lists:
+            out += block(grid, [f"array = {array}", "change_scope = yes", f'entry_container = "{entry}"'], 3)
+        out.append("\t\t}")
     if properties:
         out += ["", "\t\tproperties = {"]
         for el, key, value in properties:
@@ -1751,18 +1828,22 @@ def build_scripted_gui():
     for r in ROLES:
         i = r["id"]
         props.append((f"goys40k_role_{i}_frame", "image", f'"[goys40k_role_{i}_frame_sprite]"'))
-        effects.append((f"goys40k_role_{i}_promote_click",
-                        [f"if = {{ limit = {{ goys40k_role_{i}_can_promote = yes }} goys40k_role_{i}_promote = yes }}"]))
+        effects.append((f"goys40k_role_{i}_select_click", [f"set_variable = {{ {SELECTED} = {n_role(i)} }}"]))
         effects.append((f"goys40k_role_{i}_relieve_click",
                         [f"if = {{ limit = {{ goys40k_role_{i}_held = yes }} goys40k_role_{i}_relieve = yes }}"]))
-        triggers.append((f"goys40k_role_{i}_promote_click_enabled", [f"goys40k_role_{i}_can_promote = yes"]))
         triggers.append((f"goys40k_role_{i}_relieve_click_enabled", [f"goys40k_role_{i}_held = yes"]))
+    # entries of the general list: THIS is the general, ROOT our country
+    effects.append(("goys40k_cmd_gen_appoint_click",
+                    ["if = { limit = { goys40k_command_can_appoint_selected = yes } goys40k_command_appoint_selected = yes }"]))
+    triggers.append(("goys40k_cmd_gen_appoint_click_enabled", ["goys40k_command_can_appoint_selected = yes"]))
     out += scripted_gui(
         "goys40k_command_ui",
-        ["Chapter Command: appoint existing generals to the great offices of the Chapter.",
-         "A separate window (opened from the cult window or the decision category)."],
+        ["Chapter Command: appoint our generals to the great offices of the Chapter.",
+         "A separate window (opened from the cult window or the decision category): select an",
+         "office on the left, then press Appoint next to a general in the list on the right."],
         "goys40k_command_window", ["has_country_flag = goys40k_command_gui_open", "goys40k_command_unlocked = yes"],
         properties=props,
+        dynamic_lists=[("goys40k_command_generals", "ROOT.army_leaders", "goys40k_command_general_entry")],
         effects=[("goys40k_command_close_click", ["clr_country_flag = goys40k_command_gui_open"]),
                  ("goys40k_command_back_click", ["clr_country_flag = goys40k_command_gui_open",
                                                  "set_country_flag = goys40k_cult_gui_open"])] + effects,

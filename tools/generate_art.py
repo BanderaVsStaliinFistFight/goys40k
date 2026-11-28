@@ -1729,8 +1729,8 @@ def cult_pictures():
     pics["banner"] = (scene(976, 112, [(20, 8, 160, 96, 0.9), (796, 8, 160, 96, 0.9),
                                        (388, 2, 200, 108, 0.18)]), "cover")
     pics["category"] = (scene(254, 72, [(8, 6, 80, 48, 1.0), (100, 4, 150, 60, 0.12)]), "cover")
-    helmets = Image.new("RGBA", (796, 90), (0, 0, 0, 0))
-    for x, alpha in ((24, 0.9), (692, 0.9), (330, 0.15)):
+    helmets = Image.new("RGBA", (976, 90), (0, 0, 0, 0))
+    for x, alpha in ((24, 0.9), (872, 0.9), (420, 0.15)):
         e = glyph_picture("helmet", 150 if alpha > 0.5 else 136, 84)
         if alpha < 1:
             e.putalpha(e.getchannel("A").point(lambda v: int(v * alpha)))
