@@ -9,23 +9,35 @@ goys40k_imperial_cult_category = {
 	goys40k_demand_fealty = {
 		icon = generic_political_discourse
 
+		# (debug mode, decision in the Goys40K Debug category: any country not at war with us)
 		visible = {
-			has_country_flag = goys40k_m_d1_done
+			OR = {
+				has_country_flag = goys40k_m_d1_done
+				has_country_flag = goys40k_debug
+			}
 		}
 
 		target_root_trigger = {
-			has_country_flag = goys40k_imperium_declared
+			OR = {
+				has_country_flag = goys40k_imperium_declared
+				has_country_flag = goys40k_debug
+			}
 		}
 
 		target_trigger = {
 			FROM = {
 				exists = yes
 				NOT = { tag = ROOT }
-				is_major = no
-				is_subject = no
-				is_neighbor_of = ROOT
 				NOT = { has_war_with = ROOT }
-				NOT = { has_wargoal_against = ROOT }
+			}
+			OR = {
+				has_country_flag = goys40k_debug
+				FROM = {
+					is_major = no
+					is_subject = no
+					is_neighbor_of = ROOT
+					NOT = { has_wargoal_against = ROOT }
+				}
 			}
 		}
 

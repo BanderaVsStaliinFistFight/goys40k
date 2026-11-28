@@ -5,6 +5,7 @@
 goys40k_cult_unlocked = {
 	OR = {
 		has_country_flag = goys40k_imperial_cult_unlocked
+		has_country_flag = goys40k_debug
 		AND = {
 			NOT = { has_dlc = "Gotterdammerung" }
 			has_tech = astartes_gene_seed
@@ -22,8 +23,7 @@ goys40k_m_a1_met = {
 }
 goys40k_m_a1_ready = {
 	NOT = { has_country_flag = goys40k_m_a1_done }
-	goys40k_m_a1_open = yes
-	goys40k_m_a1_met = yes
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_m_a1_open = yes goys40k_m_a1_met = yes } }
 }
 
 # Missionaria Galaxia
@@ -38,8 +38,7 @@ goys40k_m_a2_met = {
 }
 goys40k_m_a2_ready = {
 	NOT = { has_country_flag = goys40k_m_a2_done }
-	goys40k_m_a2_open = yes
-	goys40k_m_a2_met = yes
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_m_a2_open = yes goys40k_m_a2_met = yes } }
 }
 
 # The Adepta Sororitas
@@ -54,8 +53,7 @@ goys40k_m_a3_met = {
 }
 goys40k_m_a3_ready = {
 	NOT = { has_country_flag = goys40k_m_a3_done }
-	goys40k_m_a3_open = yes
-	goys40k_m_a3_met = yes
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_m_a3_open = yes goys40k_m_a3_met = yes } }
 }
 
 # The God-Emperor Enthroned
@@ -71,8 +69,7 @@ goys40k_m_a4_met = {
 }
 goys40k_m_a4_ready = {
 	NOT = { has_country_flag = goys40k_m_a4_done }
-	goys40k_m_a4_open = yes
-	goys40k_m_a4_met = yes
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_m_a4_open = yes goys40k_m_a4_met = yes } }
 }
 
 # The First Founding
@@ -85,8 +82,7 @@ goys40k_m_b1_met = {
 }
 goys40k_m_b1_ready = {
 	NOT = { has_country_flag = goys40k_m_b1_done }
-	goys40k_m_b1_open = yes
-	goys40k_m_b1_met = yes
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_m_b1_open = yes goys40k_m_b1_met = yes } }
 }
 
 # The Codex Astartes
@@ -101,8 +97,7 @@ goys40k_m_b2_met = {
 }
 goys40k_m_b2_ready = {
 	NOT = { has_country_flag = goys40k_m_b2_done }
-	goys40k_m_b2_open = yes
-	goys40k_m_b2_met = yes
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_m_b2_open = yes goys40k_m_b2_met = yes } }
 }
 
 # Angels of Death
@@ -117,8 +112,7 @@ goys40k_m_b3_met = {
 }
 goys40k_m_b3_ready = {
 	NOT = { has_country_flag = goys40k_m_b3_done }
-	goys40k_m_b3_open = yes
-	goys40k_m_b3_met = yes
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_m_b3_open = yes goys40k_m_b3_met = yes } }
 }
 
 # The Great Crusade
@@ -134,8 +128,7 @@ goys40k_m_b4_met = {
 }
 goys40k_m_b4_ready = {
 	NOT = { has_country_flag = goys40k_m_b4_done }
-	goys40k_m_b4_open = yes
-	goys40k_m_b4_met = yes
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_m_b4_open = yes goys40k_m_b4_met = yes } }
 }
 
 # Ave Imperator
@@ -148,8 +141,7 @@ goys40k_m_c1_met = {
 }
 goys40k_m_c1_ready = {
 	NOT = { has_country_flag = goys40k_m_c1_done }
-	goys40k_m_c1_open = yes
-	goys40k_m_c1_met = yes
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_m_c1_open = yes goys40k_m_c1_met = yes } }
 }
 
 # The Adeptus Administratum
@@ -164,8 +156,7 @@ goys40k_m_c2_met = {
 }
 goys40k_m_c2_ready = {
 	NOT = { has_country_flag = goys40k_m_c2_done }
-	goys40k_m_c2_open = yes
-	goys40k_m_c2_met = yes
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_m_c2_open = yes goys40k_m_c2_met = yes } }
 }
 
 # The Holy Inquisition
@@ -181,8 +172,7 @@ goys40k_m_c3_met = {
 }
 goys40k_m_c3_ready = {
 	NOT = { has_country_flag = goys40k_m_c3_done }
-	goys40k_m_c3_open = yes
-	goys40k_m_c3_met = yes
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_m_c3_open = yes goys40k_m_c3_met = yes } }
 }
 
 # One Imperium
@@ -198,8 +188,7 @@ goys40k_m_c4_met = {
 }
 goys40k_m_c4_ready = {
 	NOT = { has_country_flag = goys40k_m_c4_done }
-	goys40k_m_c4_open = yes
-	goys40k_m_c4_met = yes
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_m_c4_open = yes goys40k_m_c4_met = yes } }
 }
 
 # The Imperial Truth
@@ -213,8 +202,7 @@ goys40k_m_d1_met = {
 }
 goys40k_m_d1_ready = {
 	NOT = { has_country_flag = goys40k_m_d1_done }
-	goys40k_m_d1_open = yes
-	goys40k_m_d1_met = yes
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_m_d1_open = yes goys40k_m_d1_met = yes } }
 }
 
 # The Banner of the Aquila
@@ -228,8 +216,7 @@ goys40k_m_d2_met = {
 }
 goys40k_m_d2_ready = {
 	NOT = { has_country_flag = goys40k_m_d2_done }
-	goys40k_m_d2_open = yes
-	goys40k_m_d2_met = yes
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_m_d2_open = yes goys40k_m_d2_met = yes } }
 }
 
 # Vassals of Terra
@@ -243,8 +230,7 @@ goys40k_m_d3_met = {
 }
 goys40k_m_d3_ready = {
 	NOT = { has_country_flag = goys40k_m_d3_done }
-	goys40k_m_d3_open = yes
-	goys40k_m_d3_met = yes
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_m_d3_open = yes goys40k_m_d3_met = yes } }
 }
 
 # Ten Thousand Years
@@ -260,139 +246,101 @@ goys40k_m_d4_met = {
 }
 goys40k_m_d4_ready = {
 	NOT = { has_country_flag = goys40k_m_d4_done }
-	goys40k_m_d4_open = yes
-	goys40k_m_d4_met = yes
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_m_d4_open = yes goys40k_m_d4_met = yes } }
 }
 
 # Found the Imperial Cult
 goys40k_d_found_ready = {
 	NOT = { has_country_flag = goys40k_imperial_cult_founded }
-	has_political_power > 49.99
 	NOT = { has_country_flag = goys40k_d_found_taken }
+	OR = { has_country_flag = goys40k_debug AND = { has_political_power > 49.99 } }
 }
 
 # Raise Shrines to the God-Emperor
 goys40k_d_shrines_ready = {
-	has_country_flag = goys40k_imperial_cult_founded
-	check_variable = { goys40k_shrines < 10 }
-	has_political_power > 24.99
-	NOT = { has_country_flag = goys40k_d_shrines_cd }
+	OR = { has_country_flag = goys40k_debug AND = { has_country_flag = goys40k_imperial_cult_founded check_variable = { goys40k_shrines < 10 } has_political_power > 24.99 NOT = { has_country_flag = goys40k_d_shrines_cd } } }
 }
 
 # Proclaim the Emperor's Chosen
 goys40k_d_proclaim_ready = {
-	has_country_flag = goys40k_imperial_cult_founded
-	check_variable = { goys40k_devotion > 9.99 }
-	NOT = { has_country_leader_with_trait = goys40k_emperors_chosen has_country_leader_with_trait = goys40k_master_of_mankind }
-	has_political_power > 49.99
+	OR = { has_country_flag = goys40k_debug AND = { has_country_flag = goys40k_imperial_cult_founded check_variable = { goys40k_devotion > 9.99 } NOT = { has_country_leader_with_trait = goys40k_emperors_chosen has_country_leader_with_trait = goys40k_master_of_mankind } has_political_power > 49.99 } }
 }
 
 # Dispatch the Missionaria
 goys40k_d_missionaries_ready = {
-	has_country_flag = goys40k_imperial_cult_founded
-	has_country_flag = goys40k_m_a2_done
-	has_political_power > 39.99
-	NOT = { has_country_flag = goys40k_d_missionaries_cd }
+	OR = { has_country_flag = goys40k_debug AND = { has_country_flag = goys40k_imperial_cult_founded has_country_flag = goys40k_m_a2_done has_political_power > 39.99 NOT = { has_country_flag = goys40k_d_missionaries_cd } } }
 }
 
 # Bless the Chapters
 goys40k_d_bless_ready = {
-	has_country_flag = goys40k_imperial_cult_founded
-	has_country_flag = goys40k_m_b1_done
-	has_political_power > 34.99
-	NOT = { has_country_flag = goys40k_d_bless_cd }
+	OR = { has_country_flag = goys40k_debug AND = { has_country_flag = goys40k_imperial_cult_founded has_country_flag = goys40k_m_b1_done has_political_power > 34.99 NOT = { has_country_flag = goys40k_d_bless_cd } } }
 }
 
 # Levy the Imperial Tithe
 goys40k_d_tithe_ready = {
-	has_country_flag = goys40k_imperial_cult_founded
-	has_country_flag = goys40k_m_c1_done
-	check_variable = { goys40k_devotion > 19.99 }
-	NOT = { has_country_flag = goys40k_d_tithe_cd }
+	OR = { has_country_flag = goys40k_debug AND = { has_country_flag = goys40k_imperial_cult_founded has_country_flag = goys40k_m_c1_done check_variable = { goys40k_devotion > 19.99 } NOT = { has_country_flag = goys40k_d_tithe_cd } } }
 }
 
 # Convene the Synod of the Ecclesiarchy
 goys40k_d_ecclesiarchy_ready = {
-	has_country_flag = goys40k_imperial_cult_founded
-	has_country_flag = goys40k_m_a3_done
-	has_political_power > 99.99
 	NOT = { has_country_flag = goys40k_d_ecclesiarchy_taken }
+	OR = { has_country_flag = goys40k_debug AND = { has_country_flag = goys40k_imperial_cult_founded has_country_flag = goys40k_m_a3_done has_political_power > 99.99 } }
 }
 
 # Celebrate an Imperial Triumph
 goys40k_d_triumph_ready = {
-	has_country_flag = goys40k_imperial_cult_founded
-	has_country_flag = goys40k_m_b3_done
-	has_political_power > 49.99
-	NOT = { has_country_flag = goys40k_d_triumph_cd }
+	OR = { has_country_flag = goys40k_debug AND = { has_country_flag = goys40k_imperial_cult_founded has_country_flag = goys40k_m_b3_done has_political_power > 49.99 NOT = { has_country_flag = goys40k_d_triumph_cd } } }
 }
 
 # Purge the Heretics
 goys40k_d_purge_ready = {
-	has_country_flag = goys40k_imperial_cult_founded
-	has_country_flag = goys40k_m_c3_done
-	has_political_power > 24.99
-	NOT = { has_country_flag = goys40k_d_purge_cd }
+	OR = { has_country_flag = goys40k_debug AND = { has_country_flag = goys40k_imperial_cult_founded has_country_flag = goys40k_m_c3_done has_political_power > 24.99 NOT = { has_country_flag = goys40k_d_purge_cd } } }
 }
 
 # Raise the Banner of the Imperium
 goys40k_d_banner_ready = {
-	has_country_flag = goys40k_imperial_cult_founded
-	has_country_flag = goys40k_m_d1_done
 	is_in_faction = no
-	has_political_power > 49.99
+	OR = { has_country_flag = goys40k_debug AND = { has_country_flag = goys40k_imperial_cult_founded has_country_flag = goys40k_m_d1_done has_political_power > 49.99 } }
 }
 
 # Declare the Imperium of Mankind
 goys40k_declare_ready = {
-	has_country_flag = goys40k_imperial_cult_founded
 	NOT = { has_country_flag = goys40k_imperium_declared }
-	has_country_flag = goys40k_m_a4_done
-	has_country_flag = goys40k_m_c4_done
-	check_variable = { goys40k_devotion > 89.99 }
-	check_variable = { goys40k_cult_months > 23.99 }
-	has_political_power > 149.99
+	OR = { has_country_flag = goys40k_debug AND = { has_country_flag = goys40k_imperial_cult_founded has_country_flag = goys40k_m_a4_done has_country_flag = goys40k_m_c4_done check_variable = { goys40k_devotion > 89.99 } check_variable = { goys40k_cult_months > 23.99 } has_political_power > 149.99 } }
 }
 
 # ---- Chapter tab ----------------------------------------------------------
 goys40k_command_unlocked = {
-	has_tech = astartes_gene_seed
+	OR = { has_tech = astartes_gene_seed has_country_flag = goys40k_debug }
 }
 
 goys40k_ch_ultramarines_ready = {
-	has_tech = astartes_gene_seed
-	NOT = { has_country_flag = goys40k_chapter_chosen }
-	has_political_power > 49.99
+	NOT = { has_country_flag = goys40k_chapter_ultramarines }
+	OR = { has_country_flag = goys40k_debug AND = { has_tech = astartes_gene_seed NOT = { has_country_flag = goys40k_chapter_chosen } has_political_power > 49.99 } }
 }
 goys40k_ch_blood_angels_ready = {
-	has_tech = astartes_gene_seed
-	NOT = { has_country_flag = goys40k_chapter_chosen }
-	has_political_power > 49.99
+	NOT = { has_country_flag = goys40k_chapter_blood_angels }
+	OR = { has_country_flag = goys40k_debug AND = { has_tech = astartes_gene_seed NOT = { has_country_flag = goys40k_chapter_chosen } has_political_power > 49.99 } }
 }
 goys40k_ch_space_wolves_ready = {
-	has_tech = astartes_gene_seed
-	NOT = { has_country_flag = goys40k_chapter_chosen }
-	has_political_power > 49.99
+	NOT = { has_country_flag = goys40k_chapter_space_wolves }
+	OR = { has_country_flag = goys40k_debug AND = { has_tech = astartes_gene_seed NOT = { has_country_flag = goys40k_chapter_chosen } has_political_power > 49.99 } }
 }
 goys40k_ch_dark_angels_ready = {
-	has_tech = astartes_gene_seed
-	NOT = { has_country_flag = goys40k_chapter_chosen }
-	has_political_power > 49.99
+	NOT = { has_country_flag = goys40k_chapter_dark_angels }
+	OR = { has_country_flag = goys40k_debug AND = { has_tech = astartes_gene_seed NOT = { has_country_flag = goys40k_chapter_chosen } has_political_power > 49.99 } }
 }
 goys40k_ch_imperial_fists_ready = {
-	has_tech = astartes_gene_seed
-	NOT = { has_country_flag = goys40k_chapter_chosen }
-	has_political_power > 49.99
+	NOT = { has_country_flag = goys40k_chapter_imperial_fists }
+	OR = { has_country_flag = goys40k_debug AND = { has_tech = astartes_gene_seed NOT = { has_country_flag = goys40k_chapter_chosen } has_political_power > 49.99 } }
 }
 goys40k_ch_white_scars_ready = {
-	has_tech = astartes_gene_seed
-	NOT = { has_country_flag = goys40k_chapter_chosen }
-	has_political_power > 49.99
+	NOT = { has_country_flag = goys40k_chapter_white_scars }
+	OR = { has_country_flag = goys40k_debug AND = { has_tech = astartes_gene_seed NOT = { has_country_flag = goys40k_chapter_chosen } has_political_power > 49.99 } }
 }
 goys40k_ch_raven_guard_ready = {
-	has_tech = astartes_gene_seed
-	NOT = { has_country_flag = goys40k_chapter_chosen }
-	has_political_power > 49.99
+	NOT = { has_country_flag = goys40k_chapter_raven_guard }
+	OR = { has_country_flag = goys40k_debug AND = { has_tech = astartes_gene_seed NOT = { has_country_flag = goys40k_chapter_chosen } has_political_power > 49.99 } }
 }
 
 # ---- Chapter Command --------------------------------------------------------
@@ -408,7 +356,7 @@ goys40k_role_chapter_master_candidate = {
 goys40k_role_chapter_master_can_promote = {
 	goys40k_command_unlocked = yes
 	NOT = { goys40k_role_chapter_master_held = yes }
-	any_army_leader = { goys40k_role_chapter_master_candidate = yes }
+	OR = { any_army_leader = { goys40k_role_chapter_master_candidate = yes } AND = { has_country_flag = goys40k_debug any_army_leader = { NOT = { has_character_flag = goys40k_role_holder } } } }
 }
 
 # Reclusiarch
@@ -423,7 +371,7 @@ goys40k_role_chaplain_candidate = {
 goys40k_role_chaplain_can_promote = {
 	goys40k_command_unlocked = yes
 	NOT = { goys40k_role_chaplain_held = yes }
-	any_army_leader = { goys40k_role_chaplain_candidate = yes }
+	OR = { any_army_leader = { goys40k_role_chaplain_candidate = yes } AND = { has_country_flag = goys40k_debug any_army_leader = { NOT = { has_character_flag = goys40k_role_holder } } } }
 }
 
 # Chief Librarian
@@ -438,7 +386,7 @@ goys40k_role_librarian_candidate = {
 goys40k_role_librarian_can_promote = {
 	goys40k_command_unlocked = yes
 	NOT = { goys40k_role_librarian_held = yes }
-	any_army_leader = { goys40k_role_librarian_candidate = yes }
+	OR = { any_army_leader = { goys40k_role_librarian_candidate = yes } AND = { has_country_flag = goys40k_debug any_army_leader = { NOT = { has_character_flag = goys40k_role_holder } } } }
 }
 
 # Master of the Forge
@@ -453,7 +401,7 @@ goys40k_role_techmarine_candidate = {
 goys40k_role_techmarine_can_promote = {
 	goys40k_command_unlocked = yes
 	NOT = { goys40k_role_techmarine_held = yes }
-	any_army_leader = { goys40k_role_techmarine_candidate = yes }
+	OR = { any_army_leader = { goys40k_role_techmarine_candidate = yes } AND = { has_country_flag = goys40k_debug any_army_leader = { NOT = { has_character_flag = goys40k_role_holder } } } }
 }
 
 # Chief Apothecary
@@ -468,6 +416,6 @@ goys40k_role_apothecary_candidate = {
 goys40k_role_apothecary_can_promote = {
 	goys40k_command_unlocked = yes
 	NOT = { goys40k_role_apothecary_held = yes }
-	any_army_leader = { goys40k_role_apothecary_candidate = yes }
+	OR = { any_army_leader = { goys40k_role_apothecary_candidate = yes } AND = { has_country_flag = goys40k_debug any_army_leader = { NOT = { has_character_flag = goys40k_role_holder } } } }
 }
 

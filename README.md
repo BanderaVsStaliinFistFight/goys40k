@@ -185,6 +185,16 @@ The launcher lists a mod from its `.mod` file, but can only enable it if `path=`
 5. **Chapter Command:** open it from the cult window or the Imperial Cult decision category and press **Promote** on an office once one of your generals has the skill it needs.
 6. **Imperial Cult:** run the **Lectitio Divinitatus** special project in a Fortress-Monastery (without the DLC, research Gene-Seed Implantation instead). Then open the decisions screen, find **The Imperial Cult**, click **Open the Imperial Cult** and take **Found the Imperial Cult** in the Decisions tab.
 
+### Debug mode
+
+For testing, the **Goys40K Debug** decision category (player countries only, never used by the AI) has **Enable Debug Mode**:
+
+- sets every Goys40K technology (Space Marines and Adeptus Mechanicus) and unlocks the Imperial Cult;
+- gives 1000 political power and 500 army experience;
+- makes every button pressable regardless of requirements, costs and cooldowns: missions, decisions, Chapters (you can switch Chapter), Chapter Command offices (Promote picks any general without an office), **Declare the Imperium of Mankind**, and Demand Fealty (any country not at war with you).
+
+A few guards stay so the game state doesn't break: a mission can't be completed twice, one-time decisions stay one-time, the Imperium can only be declared once, and Raise the Banner needs you outside a faction. **Disable Debug Mode** turns it off again (the technologies stay).
+
 ## Research tab compatibility
 
 HOI4 only shows a research folder if its window is inside the base game's `interface/countrytechtreeview.gui`, so this mod overrides that file. The shipped copy is the **unmodified vanilla 1.19.4 file** (that file is unchanged in 1.20) with two blocks added between `### GOYS40K BEGIN/END ###` markers:
@@ -215,7 +225,7 @@ Everything the game loads is inside `goys40k/`; `tools/` is only for modders.
 | `common/special_projects/projects/goys40k_astartes_projects.txt` | The five Adeptus Astartes special projects |
 | `common/special_projects/specialization/goys40k_specializations.txt` | The Adeptus Astartes specialization |
 | `common/buildings/goys40k_buildings.txt` | The Fortress-Monastery facility |
-| `common/decisions/` | Request Techmarines / a Magos from Mars; the Imperial Cult category; Demand Fealty |
+| `common/decisions/` | Request Techmarines / a Magos from Mars; the Imperial Cult category; Demand Fealty; debug mode (generated) |
 | `common/scripted_guis/`, `interface/goys40k_imperial_cult.gui`, `common/scripted_triggers/`, `common/scripted_effects/`, `common/scripted_localisation/`, `localisation/english/goys40k_imperial_cult_l_english.yml` | Generated: the Imperial Cult window, missions and decisions |
 | `common/ideas/`, `common/country_leader/`, `common/dynamic_modifiers/`, `common/on_actions/`, `events/`, `common/wargoals/` | Imperial Cult national spirits, leader traits, the Devotion modifier, monthly growth, the declaration news event, fealty events, the Imperial Crusade war goal |
 | `common/ideas/goys40k_chapters.txt`, `common/units/names_divisions/`, `common/unit_leader/`, `common/characters/` | Generated: Chapter spirits and company names, Chapter Command office traits, the High Lords of Terra |

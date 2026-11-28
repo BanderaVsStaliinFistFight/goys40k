@@ -285,42 +285,126 @@ goys40k_declare_imperium = {
 
 # ---- Chapter tab ----------------------------------------------------------
 goys40k_ch_ultramarines_choose = {
+	if = { limit = { has_idea = goys40k_chapter_blood_angels } remove_ideas = goys40k_chapter_blood_angels }
+	if = { limit = { has_idea = goys40k_chapter_space_wolves } remove_ideas = goys40k_chapter_space_wolves }
+	if = { limit = { has_idea = goys40k_chapter_dark_angels } remove_ideas = goys40k_chapter_dark_angels }
+	if = { limit = { has_idea = goys40k_chapter_imperial_fists } remove_ideas = goys40k_chapter_imperial_fists }
+	if = { limit = { has_idea = goys40k_chapter_white_scars } remove_ideas = goys40k_chapter_white_scars }
+	if = { limit = { has_idea = goys40k_chapter_raven_guard } remove_ideas = goys40k_chapter_raven_guard }
+	clr_country_flag = goys40k_chapter_blood_angels
+	clr_country_flag = goys40k_chapter_space_wolves
+	clr_country_flag = goys40k_chapter_dark_angels
+	clr_country_flag = goys40k_chapter_imperial_fists
+	clr_country_flag = goys40k_chapter_white_scars
+	clr_country_flag = goys40k_chapter_raven_guard
 	add_political_power = -50
 	set_country_flag = goys40k_chapter_chosen
 	set_country_flag = goys40k_chapter_ultramarines
 	add_ideas = goys40k_chapter_ultramarines
 }
 goys40k_ch_blood_angels_choose = {
+	if = { limit = { has_idea = goys40k_chapter_ultramarines } remove_ideas = goys40k_chapter_ultramarines }
+	if = { limit = { has_idea = goys40k_chapter_space_wolves } remove_ideas = goys40k_chapter_space_wolves }
+	if = { limit = { has_idea = goys40k_chapter_dark_angels } remove_ideas = goys40k_chapter_dark_angels }
+	if = { limit = { has_idea = goys40k_chapter_imperial_fists } remove_ideas = goys40k_chapter_imperial_fists }
+	if = { limit = { has_idea = goys40k_chapter_white_scars } remove_ideas = goys40k_chapter_white_scars }
+	if = { limit = { has_idea = goys40k_chapter_raven_guard } remove_ideas = goys40k_chapter_raven_guard }
+	clr_country_flag = goys40k_chapter_ultramarines
+	clr_country_flag = goys40k_chapter_space_wolves
+	clr_country_flag = goys40k_chapter_dark_angels
+	clr_country_flag = goys40k_chapter_imperial_fists
+	clr_country_flag = goys40k_chapter_white_scars
+	clr_country_flag = goys40k_chapter_raven_guard
 	add_political_power = -50
 	set_country_flag = goys40k_chapter_chosen
 	set_country_flag = goys40k_chapter_blood_angels
 	add_ideas = goys40k_chapter_blood_angels
 }
 goys40k_ch_space_wolves_choose = {
+	if = { limit = { has_idea = goys40k_chapter_ultramarines } remove_ideas = goys40k_chapter_ultramarines }
+	if = { limit = { has_idea = goys40k_chapter_blood_angels } remove_ideas = goys40k_chapter_blood_angels }
+	if = { limit = { has_idea = goys40k_chapter_dark_angels } remove_ideas = goys40k_chapter_dark_angels }
+	if = { limit = { has_idea = goys40k_chapter_imperial_fists } remove_ideas = goys40k_chapter_imperial_fists }
+	if = { limit = { has_idea = goys40k_chapter_white_scars } remove_ideas = goys40k_chapter_white_scars }
+	if = { limit = { has_idea = goys40k_chapter_raven_guard } remove_ideas = goys40k_chapter_raven_guard }
+	clr_country_flag = goys40k_chapter_ultramarines
+	clr_country_flag = goys40k_chapter_blood_angels
+	clr_country_flag = goys40k_chapter_dark_angels
+	clr_country_flag = goys40k_chapter_imperial_fists
+	clr_country_flag = goys40k_chapter_white_scars
+	clr_country_flag = goys40k_chapter_raven_guard
 	add_political_power = -50
 	set_country_flag = goys40k_chapter_chosen
 	set_country_flag = goys40k_chapter_space_wolves
 	add_ideas = goys40k_chapter_space_wolves
 }
 goys40k_ch_dark_angels_choose = {
+	if = { limit = { has_idea = goys40k_chapter_ultramarines } remove_ideas = goys40k_chapter_ultramarines }
+	if = { limit = { has_idea = goys40k_chapter_blood_angels } remove_ideas = goys40k_chapter_blood_angels }
+	if = { limit = { has_idea = goys40k_chapter_space_wolves } remove_ideas = goys40k_chapter_space_wolves }
+	if = { limit = { has_idea = goys40k_chapter_imperial_fists } remove_ideas = goys40k_chapter_imperial_fists }
+	if = { limit = { has_idea = goys40k_chapter_white_scars } remove_ideas = goys40k_chapter_white_scars }
+	if = { limit = { has_idea = goys40k_chapter_raven_guard } remove_ideas = goys40k_chapter_raven_guard }
+	clr_country_flag = goys40k_chapter_ultramarines
+	clr_country_flag = goys40k_chapter_blood_angels
+	clr_country_flag = goys40k_chapter_space_wolves
+	clr_country_flag = goys40k_chapter_imperial_fists
+	clr_country_flag = goys40k_chapter_white_scars
+	clr_country_flag = goys40k_chapter_raven_guard
 	add_political_power = -50
 	set_country_flag = goys40k_chapter_chosen
 	set_country_flag = goys40k_chapter_dark_angels
 	add_ideas = goys40k_chapter_dark_angels
 }
 goys40k_ch_imperial_fists_choose = {
+	if = { limit = { has_idea = goys40k_chapter_ultramarines } remove_ideas = goys40k_chapter_ultramarines }
+	if = { limit = { has_idea = goys40k_chapter_blood_angels } remove_ideas = goys40k_chapter_blood_angels }
+	if = { limit = { has_idea = goys40k_chapter_space_wolves } remove_ideas = goys40k_chapter_space_wolves }
+	if = { limit = { has_idea = goys40k_chapter_dark_angels } remove_ideas = goys40k_chapter_dark_angels }
+	if = { limit = { has_idea = goys40k_chapter_white_scars } remove_ideas = goys40k_chapter_white_scars }
+	if = { limit = { has_idea = goys40k_chapter_raven_guard } remove_ideas = goys40k_chapter_raven_guard }
+	clr_country_flag = goys40k_chapter_ultramarines
+	clr_country_flag = goys40k_chapter_blood_angels
+	clr_country_flag = goys40k_chapter_space_wolves
+	clr_country_flag = goys40k_chapter_dark_angels
+	clr_country_flag = goys40k_chapter_white_scars
+	clr_country_flag = goys40k_chapter_raven_guard
 	add_political_power = -50
 	set_country_flag = goys40k_chapter_chosen
 	set_country_flag = goys40k_chapter_imperial_fists
 	add_ideas = goys40k_chapter_imperial_fists
 }
 goys40k_ch_white_scars_choose = {
+	if = { limit = { has_idea = goys40k_chapter_ultramarines } remove_ideas = goys40k_chapter_ultramarines }
+	if = { limit = { has_idea = goys40k_chapter_blood_angels } remove_ideas = goys40k_chapter_blood_angels }
+	if = { limit = { has_idea = goys40k_chapter_space_wolves } remove_ideas = goys40k_chapter_space_wolves }
+	if = { limit = { has_idea = goys40k_chapter_dark_angels } remove_ideas = goys40k_chapter_dark_angels }
+	if = { limit = { has_idea = goys40k_chapter_imperial_fists } remove_ideas = goys40k_chapter_imperial_fists }
+	if = { limit = { has_idea = goys40k_chapter_raven_guard } remove_ideas = goys40k_chapter_raven_guard }
+	clr_country_flag = goys40k_chapter_ultramarines
+	clr_country_flag = goys40k_chapter_blood_angels
+	clr_country_flag = goys40k_chapter_space_wolves
+	clr_country_flag = goys40k_chapter_dark_angels
+	clr_country_flag = goys40k_chapter_imperial_fists
+	clr_country_flag = goys40k_chapter_raven_guard
 	add_political_power = -50
 	set_country_flag = goys40k_chapter_chosen
 	set_country_flag = goys40k_chapter_white_scars
 	add_ideas = goys40k_chapter_white_scars
 }
 goys40k_ch_raven_guard_choose = {
+	if = { limit = { has_idea = goys40k_chapter_ultramarines } remove_ideas = goys40k_chapter_ultramarines }
+	if = { limit = { has_idea = goys40k_chapter_blood_angels } remove_ideas = goys40k_chapter_blood_angels }
+	if = { limit = { has_idea = goys40k_chapter_space_wolves } remove_ideas = goys40k_chapter_space_wolves }
+	if = { limit = { has_idea = goys40k_chapter_dark_angels } remove_ideas = goys40k_chapter_dark_angels }
+	if = { limit = { has_idea = goys40k_chapter_imperial_fists } remove_ideas = goys40k_chapter_imperial_fists }
+	if = { limit = { has_idea = goys40k_chapter_white_scars } remove_ideas = goys40k_chapter_white_scars }
+	clr_country_flag = goys40k_chapter_ultramarines
+	clr_country_flag = goys40k_chapter_blood_angels
+	clr_country_flag = goys40k_chapter_space_wolves
+	clr_country_flag = goys40k_chapter_dark_angels
+	clr_country_flag = goys40k_chapter_imperial_fists
+	clr_country_flag = goys40k_chapter_white_scars
 	add_political_power = -50
 	set_country_flag = goys40k_chapter_chosen
 	set_country_flag = goys40k_chapter_raven_guard
@@ -365,6 +449,7 @@ goys40k_role_chapter_master_promote = {
 	else_if = { limit = { any_army_leader = { goys40k_role_chapter_master_candidate = yes skill > 5 } } random_army_leader = { limit = { goys40k_role_chapter_master_candidate = yes skill > 5 } goys40k_role_chapter_master_appoint = yes } }
 	else_if = { limit = { any_army_leader = { goys40k_role_chapter_master_candidate = yes skill > 4 } } random_army_leader = { limit = { goys40k_role_chapter_master_candidate = yes skill > 4 } goys40k_role_chapter_master_appoint = yes } }
 	else_if = { limit = { any_army_leader = { goys40k_role_chapter_master_candidate = yes skill > 3 } } random_army_leader = { limit = { goys40k_role_chapter_master_candidate = yes skill > 3 } goys40k_role_chapter_master_appoint = yes } }
+	else_if = { limit = { has_country_flag = goys40k_debug any_army_leader = { NOT = { has_character_flag = goys40k_role_holder } } } random_army_leader = { limit = { NOT = { has_character_flag = goys40k_role_holder } } goys40k_role_chapter_master_appoint = yes } }
 	goys40k_command_refresh = yes
 }
 goys40k_role_chapter_master_relieve = {
@@ -386,6 +471,7 @@ goys40k_role_chaplain_promote = {
 	else_if = { limit = { any_army_leader = { goys40k_role_chaplain_candidate = yes attack_skill_level > 4 } } random_army_leader = { limit = { goys40k_role_chaplain_candidate = yes attack_skill_level > 4 } goys40k_role_chaplain_appoint = yes } }
 	else_if = { limit = { any_army_leader = { goys40k_role_chaplain_candidate = yes attack_skill_level > 3 } } random_army_leader = { limit = { goys40k_role_chaplain_candidate = yes attack_skill_level > 3 } goys40k_role_chaplain_appoint = yes } }
 	else_if = { limit = { any_army_leader = { goys40k_role_chaplain_candidate = yes attack_skill_level > 2 } } random_army_leader = { limit = { goys40k_role_chaplain_candidate = yes attack_skill_level > 2 } goys40k_role_chaplain_appoint = yes } }
+	else_if = { limit = { has_country_flag = goys40k_debug any_army_leader = { NOT = { has_character_flag = goys40k_role_holder } } } random_army_leader = { limit = { NOT = { has_character_flag = goys40k_role_holder } } goys40k_role_chaplain_appoint = yes } }
 	goys40k_command_refresh = yes
 }
 goys40k_role_chaplain_relieve = {
@@ -407,6 +493,7 @@ goys40k_role_librarian_promote = {
 	else_if = { limit = { any_army_leader = { goys40k_role_librarian_candidate = yes planning_skill_level > 4 } } random_army_leader = { limit = { goys40k_role_librarian_candidate = yes planning_skill_level > 4 } goys40k_role_librarian_appoint = yes } }
 	else_if = { limit = { any_army_leader = { goys40k_role_librarian_candidate = yes planning_skill_level > 3 } } random_army_leader = { limit = { goys40k_role_librarian_candidate = yes planning_skill_level > 3 } goys40k_role_librarian_appoint = yes } }
 	else_if = { limit = { any_army_leader = { goys40k_role_librarian_candidate = yes planning_skill_level > 2 } } random_army_leader = { limit = { goys40k_role_librarian_candidate = yes planning_skill_level > 2 } goys40k_role_librarian_appoint = yes } }
+	else_if = { limit = { has_country_flag = goys40k_debug any_army_leader = { NOT = { has_character_flag = goys40k_role_holder } } } random_army_leader = { limit = { NOT = { has_character_flag = goys40k_role_holder } } goys40k_role_librarian_appoint = yes } }
 	goys40k_command_refresh = yes
 }
 goys40k_role_librarian_relieve = {
@@ -428,6 +515,7 @@ goys40k_role_techmarine_promote = {
 	else_if = { limit = { any_army_leader = { goys40k_role_techmarine_candidate = yes logistics_skill_level > 4 } } random_army_leader = { limit = { goys40k_role_techmarine_candidate = yes logistics_skill_level > 4 } goys40k_role_techmarine_appoint = yes } }
 	else_if = { limit = { any_army_leader = { goys40k_role_techmarine_candidate = yes logistics_skill_level > 3 } } random_army_leader = { limit = { goys40k_role_techmarine_candidate = yes logistics_skill_level > 3 } goys40k_role_techmarine_appoint = yes } }
 	else_if = { limit = { any_army_leader = { goys40k_role_techmarine_candidate = yes logistics_skill_level > 2 } } random_army_leader = { limit = { goys40k_role_techmarine_candidate = yes logistics_skill_level > 2 } goys40k_role_techmarine_appoint = yes } }
+	else_if = { limit = { has_country_flag = goys40k_debug any_army_leader = { NOT = { has_character_flag = goys40k_role_holder } } } random_army_leader = { limit = { NOT = { has_character_flag = goys40k_role_holder } } goys40k_role_techmarine_appoint = yes } }
 	goys40k_command_refresh = yes
 }
 goys40k_role_techmarine_relieve = {
@@ -449,6 +537,7 @@ goys40k_role_apothecary_promote = {
 	else_if = { limit = { any_army_leader = { goys40k_role_apothecary_candidate = yes defense_skill_level > 4 } } random_army_leader = { limit = { goys40k_role_apothecary_candidate = yes defense_skill_level > 4 } goys40k_role_apothecary_appoint = yes } }
 	else_if = { limit = { any_army_leader = { goys40k_role_apothecary_candidate = yes defense_skill_level > 3 } } random_army_leader = { limit = { goys40k_role_apothecary_candidate = yes defense_skill_level > 3 } goys40k_role_apothecary_appoint = yes } }
 	else_if = { limit = { any_army_leader = { goys40k_role_apothecary_candidate = yes defense_skill_level > 2 } } random_army_leader = { limit = { goys40k_role_apothecary_candidate = yes defense_skill_level > 2 } goys40k_role_apothecary_appoint = yes } }
+	else_if = { limit = { has_country_flag = goys40k_debug any_army_leader = { NOT = { has_character_flag = goys40k_role_holder } } } random_army_leader = { limit = { NOT = { has_character_flag = goys40k_role_holder } } goys40k_role_apothecary_appoint = yes } }
 	goys40k_command_refresh = yes
 }
 goys40k_role_apothecary_relieve = {

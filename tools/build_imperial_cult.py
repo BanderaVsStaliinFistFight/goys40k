@@ -43,6 +43,8 @@ DECLARED = "has_country_flag = goys40k_imperium_declared"
 TAB = "has_country_flag = goys40k_cult_tab_decisions"   # Decisions tab selected
 TAB_CH = "has_country_flag = goys40k_cult_tab_chapters"   # Chapter tab selected
 OPEN = ["has_country_flag = goys40k_cult_gui_open", "goys40k_cult_unlocked = yes"]
+# Debug mode (decision in the Goys40K Debug category): every button can be pressed.
+DEBUG = "has_country_flag = goys40k_debug"
 
 
 # --------------------------------------------------------------------------
@@ -299,6 +301,7 @@ DECISIONS = [
          desc="Gather the preachers, the veterans and the faithful into one creed: the worship of "
               "the God-Emperor, whose will is made flesh in [ROOT.GetLeader].",
          requires=[], founded=False, reqs=[("NOT = { " + FOUNDED + " }", "The Imperial Cult has not been founded yet")],
+         debug_keep=["NOT = { " + FOUNDED + " }"],
          cost=50, cooldown=None, once=True,
          effect=FOUND_EFFECT,
          effect_text=["Founds the §YImperial Cult§! of [ROOT.GetLeader]",
@@ -374,7 +377,7 @@ DECISIONS = [
     dict(id="banner", name="Raise the Banner of the Imperium",
          desc="Found the Imperium of Mankind as a faction, so that other nations may join the "
               "Emperor's crusade.",
-         requires=["d1"], reqs=[("is_in_faction = no", "Not in a faction")],
+         requires=["d1"], reqs=[("is_in_faction = no", "Not in a faction")], debug_keep=["is_in_faction = no"],
          cost=50, cooldown=None, once=False,
          done=("is_faction_leader = yes", "§GLeader of a faction§!"),
          effect=["create_faction = GOYS40K_IMPERIUM_FACTION"],
@@ -699,6 +702,24 @@ EXTRA_LOC = {
         "From Holy Terra to the furthest frontier, all of Mankind serves the Emperor. The Imperium "
         "will endure for ten thousand years.",
 
+    # debug mode
+    "goys40k_debug_category": "Goys40K Debug",
+    "goys40k_debug_category_desc": "Testing tools for the Goys40K mod. Never used by the AI.",
+    "goys40k_debug_enable": "Enable Debug Mode",
+    "goys40k_debug_enable_desc":
+        "Unlock every Goys40K technology and the Imperial Cult, and make every button of the Imperial "
+        "Cult, the Chapter tab, Chapter Command and the declaration of the Imperium pressable, "
+        "whatever their requirements, costs and cooldowns.",
+    "goys40k_debug_enable_tt":
+        "Sets every §YGoys40K technology§! (Space Marines and Adeptus Mechanicus)\\n"
+        "Unlocks the §YImperial Cult§!\\n"
+        "Every mission, decision, Chapter, office and the §YDeclare the Imperium§! button can be "
+        "pressed regardless of requirements, costs and cooldowns\\n"
+        "£pol_power §G+1000§! Political Power, £army_experience §G+500§! Army Experience",
+    "goys40k_debug_disable": "Disable Debug Mode",
+    "goys40k_debug_disable_desc": "Requirements, costs and cooldowns apply again. Unlocked technologies stay.",
+    "goys40k_debug_disable_tt": "Requirements, costs and cooldowns apply again",
+
     # national modifier, ideas, traits
     "goys40k_imperial_cult_modifier": "The Imperial Cult",
     "goys40k_imperial_cult_modifier_desc":
@@ -754,19 +775,25 @@ def block(name, lines, indent=0):
     return out
 
 
+def debug_or(lines, keep=()):
+    """Trigger lines: `keep` always applies; the rest is bypassed in debug mode."""
+    return list(keep) + [f"OR = {{ {DEBUG} AND = {{ {' '.join(lines)} }} }}"]
+
+
 def decision_ready_lines(d):
     lines = []
     if d.get("founded", True):
         lines.append(FOUNDED)
     lines += [mission_done(m) for m in d["requires"]]
-    lines += [s for s, _ in d["reqs"]]
+    lines += [s for s, _ in d["reqs"] if s not in d.get("debug_keep", [])]
     if d["cost"]:
         lines.append(pp(d["cost"])[0])
     if d["cooldown"]:
         lines.append(f"NOT = {{ has_country_flag = goys40k_d_{d['id']}_cd }}")
+    keep = list(d.get("debug_keep", []))
     if d["once"]:
-        lines.append(f"NOT = {{ has_country_flag = goys40k_d_{d['id']}_taken }}")
-    return lines
+        keep.append(f"NOT = {{ has_country_flag = goys40k_d_{d['id']}_taken }}")
+    return debug_or(lines, keep)
 
 
 def build_triggers():
@@ -776,6 +803,7 @@ def build_triggers():
            "goys40k_cult_unlocked = {",
            "\tOR = {",
            "\t\thas_country_flag = goys40k_imperial_cult_unlocked",
+           f"\t\t{DEBUG}",
            "\t\tAND = {",
            '\t\t\tNOT = { has_dlc = "Gotterdammerung" }',
            "\t\t\thas_tech = astartes_gene_seed",
@@ -788,8 +816,8 @@ def build_triggers():
         out += block(f"goys40k_m_{i}_open", [FOUNDED] + [mission_done(p) for p in m["prereqs"]] +
                      [t for t, _ in m.get("needs", [])])
         out += block(f"goys40k_m_{i}_met", [s for s, _ in m["reqs"]])
-        out += block(f"goys40k_m_{i}_ready", [f"NOT = {{ {mission_done(i)} }}",
-                                              f"goys40k_m_{i}_open = yes", f"goys40k_m_{i}_met = yes"])
+        out += block(f"goys40k_m_{i}_ready", debug_or([f"goys40k_m_{i}_open = yes", f"goys40k_m_{i}_met = yes"],
+                                                      keep=[f"NOT = {{ {mission_done(i)} }}"]))
         out.append("")
     for d in DECISIONS:
         out += [f"# {d['name']}"]
@@ -797,9 +825,9 @@ def build_triggers():
         out.append("")
     out += ["# Declare the Imperium of Mankind"]
     out += block("goys40k_declare_ready",
-                 [FOUNDED, "NOT = { has_country_flag = goys40k_imperium_declared }"] +
-                 [mission_done(m) for m in DECLARE["requires"]] +
-                 [s for s, _ in DECLARE["reqs"]] + [pp(DECLARE["cost"])[0]])
+                 debug_or([FOUNDED] + [mission_done(m) for m in DECLARE["requires"]] +
+                          [s for s, _ in DECLARE["reqs"]] + [pp(DECLARE["cost"])[0]],
+                          keep=["NOT = { has_country_flag = goys40k_imperium_declared }"]))
     out += build_extra_triggers()
     return "\n".join(out) + "\n"
 
@@ -895,10 +923,12 @@ def fmt(v):
 
 def build_extra_triggers():
     out = ["", "# ---- Chapter tab ----------------------------------------------------------",
-           "goys40k_command_unlocked = {", f"\t{COMMAND_UNLOCKED}", "}", ""]
+           "goys40k_command_unlocked = {", f"\tOR = {{ {COMMAND_UNLOCKED} {DEBUG} }}", "}", ""]
     for c in CHAPTERS:
+        # in debug mode any Chapter can be chosen, replacing the current one
         out += block(f"goys40k_ch_{c['id']}_ready",
-                     [COMMAND_UNLOCKED, f"NOT = {{ {CHAPTER_CHOSEN} }}", pp(CHAPTER_COST)[0]])
+                     debug_or([COMMAND_UNLOCKED, f"NOT = {{ {CHAPTER_CHOSEN} }}", pp(CHAPTER_COST)[0]],
+                              keep=[f"NOT = {{ has_country_flag = goys40k_chapter_{c['id']} }}"]))
     out += ["", "# ---- Chapter Command --------------------------------------------------------"]
     for r in ROLES:
         i = r["id"]
@@ -909,7 +939,8 @@ def build_extra_triggers():
                      [f"NOT = {{ has_character_flag = {ROLE_HOLDER_FLAG} }}", f"{r['stat']} > {r['min'] - 1}"])
         out += block(f"goys40k_role_{i}_can_promote",
                      ["goys40k_command_unlocked = yes", f"NOT = {{ goys40k_role_{i}_held = yes }}",
-                      f"any_army_leader = {{ goys40k_role_{i}_candidate = yes }}"])
+                      f"OR = {{ any_army_leader = {{ goys40k_role_{i}_candidate = yes }} "
+                      f"AND = {{ {DEBUG} any_army_leader = {{ NOT = {{ has_character_flag = {ROLE_HOLDER_FLAG} }} }} }} }}"])
         out.append("")
     return out
 
@@ -917,7 +948,12 @@ def build_extra_triggers():
 def build_extra_effects():
     out = ["", "# ---- Chapter tab ----------------------------------------------------------"]
     for c in CHAPTERS:
+        # (removing another Chapter only matters in debug mode, where the choice can be changed)
+        others = [o["id"] for o in CHAPTERS if o["id"] != c["id"]]
         out += block(f"goys40k_ch_{c['id']}_choose",
+                     [f"if = {{ limit = {{ has_idea = goys40k_chapter_{o} }} remove_ideas = goys40k_chapter_{o} }}"
+                      for o in others] +
+                     [f"clr_country_flag = goys40k_chapter_{o}" for o in others] +
                      [f"add_political_power = -{CHAPTER_COST}", "set_country_flag = goys40k_chapter_chosen",
                       f"set_country_flag = goys40k_chapter_{c['id']}", f"add_ideas = goys40k_chapter_{c['id']}"])
     out += ["", "# ---- Chapter Command --------------------------------------------------------",
@@ -951,6 +987,9 @@ def build_extra_effects():
             cascade.append(("if" if level == 10 else "else_if") +
                            f" = {{ limit = {{ any_army_leader = {{ {cond} }} }} "
                            f"random_army_leader = {{ limit = {{ {cond} }} goys40k_role_{i}_appoint = yes }} }}")
+        free = f"NOT = {{ has_character_flag = {ROLE_HOLDER_FLAG} }}"
+        cascade.append(f"else_if = {{ limit = {{ {DEBUG} any_army_leader = {{ {free} }} }} "
+                       f"random_army_leader = {{ limit = {{ {free} }} goys40k_role_{i}_appoint = yes }} }}")
         out += block(f"goys40k_role_{i}_promote", cascade + ["goys40k_command_refresh = yes"])
         out += block(f"goys40k_role_{i}_relieve",
                      [f"every_army_leader = {{ limit = {{ has_trait = goys40k_role_{i} }} "
@@ -1121,6 +1160,52 @@ def build_high_lords():
     chars.append("}")
     traits.append("}")
     return "\n".join(chars) + "\n", "\n".join(traits) + "\n"
+
+
+def mod_techs():
+    """Names of the mod's technologies, in file order."""
+    import re
+    text = open(os.path.join(ROOT, "common", "technologies", "goys40k_astartes.txt"), encoding="utf-8").read()
+    text = re.sub(r"#[^\n]*", "", text)
+    names, depth = [], 0
+    for t in re.finditer(r"([A-Za-z0-9_@]+)\s*=\s*\{|\{|\}", text):
+        if t.group(0) == "{":
+            depth += 1
+        elif t.group(0) == "}":
+            depth -= 1
+        else:
+            if depth == 1 and not t.group(1).startswith("@"):
+                names.append(t.group(1))
+            depth += 1
+    return names
+
+
+def build_debug_decisions():
+    """Debug mode: a toggle decision for testing (never taken by the AI)."""
+    techs = mod_techs()
+    cat = [HEADER, "# Debug mode for testing the mod (player countries only).", "",
+           "goys40k_debug_category = {", "\ticon = generic_political_actions", "\tvisible = { is_ai = no }",
+           "\tpriority = 1", "}"]
+    dec = [HEADER, "# Debug mode: sets every Goys40K technology and makes every button of the Imperial",
+           "# Cult window, the Chapter tab, Chapter Command and the declaration pressable (the",
+           "# scripted triggers check the country flag goys40k_debug).", "",
+           "goys40k_debug_category = {", "",
+           "\tgoys40k_debug_enable = {", "\t\ticon = generic_research", "",
+           f"\t\tvisible = {{ NOT = {{ {DEBUG} }} }}", "", "\t\tcost = 0", "",
+           "\t\tcomplete_effect = {",
+           f"\t\t\tset_country_flag = goys40k_debug",
+           "\t\t\tset_country_flag = goys40k_imperial_cult_unlocked",
+           "\t\t\tset_technology = {"] + [f"\t\t\t\t{t} = 1" for t in techs] + [
+           "\t\t\t\tpopup = no", "\t\t\t}",
+           "\t\t\tadd_political_power = 1000", "\t\t\tarmy_experience = 500",
+           "\t\t\tcustom_effect_tooltip = goys40k_debug_enable_tt", "\t\t}", "",
+           "\t\tai_will_do = { factor = 0 }", "\t}", "",
+           "\tgoys40k_debug_disable = {", "\t\ticon = generic_research", "",
+           f"\t\tvisible = {{ {DEBUG} }}", "", "\t\tcost = 0", "",
+           "\t\tcomplete_effect = {", "\t\t\tclr_country_flag = goys40k_debug",
+           "\t\t\tcustom_effect_tooltip = goys40k_debug_disable_tt", "\t\t}", "",
+           "\t\tai_will_do = { factor = 0 }", "\t}", "}"]
+    return "\n".join(cat) + "\n", "\n".join(dec) + "\n"
 
 
 def build_localisation():
@@ -1672,6 +1757,9 @@ def main():
     write("common/units/names_divisions/goys40k_chapters.txt", build_division_names())
     write("common/unit_leader/goys40k_chapter_command.txt", build_role_traits())
     write("common/dynamic_modifiers/goys40k_chapter_command.txt", build_command_modifier())
+    cat, dec = build_debug_decisions()
+    write("common/decisions/categories/goys40k_debug_category.txt", cat)
+    write("common/decisions/goys40k_debug_decisions.txt", dec)
     chars, traits = build_high_lords()
     write("common/characters/goys40k_high_lords.txt", chars)
     write("common/country_leader/goys40k_high_lords_traits.txt", traits)

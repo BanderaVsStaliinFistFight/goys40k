@@ -860,6 +860,17 @@ def main():
             if c not in names and not all(m in names for m in categories[c]):
                 err(f"{a} designer GUI has no window for category {c} or its modules")
 
+    # ---- debug mode sets every technology -------------------------------
+    debug_rel = "common/decisions/goys40k_debug_decisions.txt"
+    if not os.path.isfile(os.path.join(ROOT, debug_rel)):
+        err("debug decisions missing - run tools/build_imperial_cult.py")
+    else:
+        dbg = open(os.path.join(ROOT, debug_rel), encoding="utf-8").read()
+        set_techs = set(re.findall(r"^\t+(\w+) = 1$", dbg, re.M))
+        for t in techs:
+            if t not in set_techs:
+                err(f"debug mode does not set tech {t} - run tools/build_imperial_cult.py")
+
     # ---- every script file parses --------------------------------------
     for p in glob.glob(os.path.join(ROOT, "common", "**", "*.txt"), recursive=True):
         load(os.path.relpath(p, ROOT))
