@@ -27,6 +27,7 @@ import sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import building_icons  # noqa: E402
 import cult_art  # noqa: E402
 import designer_layout  # noqa: E402
 import sp_icons  # noqa: E402
@@ -767,11 +768,27 @@ def g_raven_guard(p):
     p.poly([(44, 44), (50, 58), (56, 44)])
 
 
+def g_bastion(p):
+    p.poly([(14, 58), (14, 22), (22, 22), (22, 13), (30, 13), (30, 22), (38, 22), (38, 13), (46, 13),
+            (46, 22), (54, 22), (54, 13), (62, 13), (62, 22), (70, 22), (70, 13), (78, 13), (78, 22),
+            (86, 22), (86, 58)])
+    p.rect(42, 40, 58, 58, fill=DARK_G)
+    p.poly([(50, 26), (56, 32), (50, 38), (44, 32)], fill=(255, 236, 170, 255))
+
+
+def g_void_shield(p):
+    p.arc(4, 8, 96, 108, 180, 360, width=3.5)
+    p.arc(16, 20, 84, 96, 180, 360, width=2)
+    p.poly([(36, 58), (64, 58), (58, 46), (42, 46)])
+    p.rect(44, 30, 56, 46)
+    p.ellipse(42, 20, 58, 34, fill=(170, 220, 255, 255))
+
+
 MECH_GLYPHS = {
     "knight": g_knight, "titan": g_titan, "cog": g_cog, "skull": g_skull,
     "ultramarines": g_ultramarines, "blood_angels": g_blood_angels, "space_wolves": g_space_wolves,
     "dark_angels": g_dark_angels, "imperial_fists": g_power_fist, "white_scars": g_white_scars,
-    "raven_guard": g_raven_guard,
+    "raven_guard": g_raven_guard, "bastion": g_bastion, "void_shield": g_void_shield,
 }
 
 CULT_GLYPHS = {
@@ -1526,6 +1543,9 @@ def main():
 
     # Imperial Cult window, national spirits, news picture, flags.
     n_cult = cult_art.build(ROOT, cult_pictures())
+
+    # Construction-menu icons of the buildings (extended base game icon strip).
+    building_icons.build(ROOT, lambda g: glyph_picture(g, 300, 300, width=1.6))
 
     write_thumbnail()
     write_dreadnought_designer(sprite)

@@ -804,8 +804,33 @@ def main():
 
     # ---- sprites and textures -------------------------------------------
     sprites = {}
+    strip_frames = None
     for p in glob.glob(os.path.join(ROOT, "interface", "**", "*.gfx"), recursive=True):
         text = open(p, encoding="utf-8-sig").read()
+        if os.path.basename(p) == "countrystateview.gfx":
+            # base game file overridden for one sprite: the building icon strip
+            m = re.search(r'name = "GFX_buildings_strip"\s*textureFile = "([^"]+)"\s*noOfFrames = (\d+)', text)
+            if not m:
+                err("interface/countrystateview.gfx: GFX_buildings_strip missing - run tools/generate_art.py")
+                continue
+            sprites["GFX_buildings_strip"] = m.group(1)
+            strip_frames = int(m.group(2))
+            tex = os.path.join(ROOT, m.group(1))
+            if os.path.isfile(tex):
+                d = open(tex, "rb").read(32)
+                w, h = int.from_bytes(d[16:20], "little"), int.from_bytes(d[12:16], "little")
+                if (w, h) != (strip_frames * 46, 46):
+                    err(f"building icon strip is {w}x{h}, expected {strip_frames} frames of 46x46")
+            vanilla = os.path.join(REPO, "tools", "data", "countrystateview_vanilla.gfx")
+            ours = text.splitlines()
+            if ours and ours[0].startswith("# Goys40K"):
+                ours = ours[3:]  # the generated header
+            base = open(vanilla, encoding="utf-8-sig").read().splitlines()
+            diff = [i for i, (a, b) in enumerate(zip(ours, base)) if a != b]
+            if len(ours) != len(base) or len(diff) != 2:
+                err("interface/countrystateview.gfx: must be the base game file with only GFX_buildings_strip "
+                    "changed - run tools/generate_art.py")
+            continue
         for m in re.finditer(r'name\s*=\s*"([^"]+)"\s*textureFile\s*=\s*"([^"]+)"', text, re.S | re.I):
             sprites[m.group(1)] = m.group(2)
     for name, tex in sprites.items():
@@ -831,6 +856,9 @@ def main():
             if key not in sprites:
                 err(f"specialization {spec} has no {key} sprite")
     for b, body in buildings.items():
+        frame = first(body, "icon_frame")
+        if frame and strip_frames and not 1 <= int(frame) <= strip_frames:
+            err(f"building {b}: icon_frame {frame} is outside the building icon strip (1-{strip_frames})")
         icon = first(body, "special_icon")
         if icon and icon not in sprites:
             err(f"building {b}: unknown special_icon {icon}")

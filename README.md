@@ -68,7 +68,7 @@ A Hearts of Iron IV mod that adds **Space Marines**. Install it like any other m
   | The Warlord Pattern | Warlord Titan | Reaver Titan, 3 Mechanicus breakthroughs |
 
   The **Imperial Knight** battalion is a lance of six Knights (Paladin, Errant, Crusader, Castellan); the **Titan** battalion is a single Warhound, Reaver or Warlord (combat width 4, a year to train). Their techs are two new columns in the Adeptus Astartes research tab.
-- **Buildings** (their construction-menu icons reuse base-game icons):
+- **Buildings**, each with its own construction-menu icon in the base game's style (the Fortress-Monastery and the Forge World get one too):
   | Building | How you get it | Effect |
   |---|---|---|
   | Cathedral of the God-Emperor | Decision **Raise a Cathedral in [state]** (Imperial Cult category, 25 PP, 60 days); one per state | +0.5% stability each, more compliance in the state, +0.05 Devotion per month each (at most +1) |
@@ -217,6 +217,10 @@ Players don't need to do anything.
 
 Like any mod that adds a research tab, it conflicts with other mods that also override `countrytechtreeview.gui`. Load the other mod first and copy the two marked blocks into its file. Or, for mod maintainers: `tools/build_techtree_gui.py` does this automatically for any `countrytechtreeview.gui` (for example after a future game update changes the base file).
 
+### Building icons and compatibility
+
+HOI4 draws every building's construction icon from one image strip (`GFX_buildings_strip`, 31 frames in the base game). The mod ships an extended copy of that strip with seven more frames and overrides `interface/countrystateview.gfx`: it is the **unmodified 1.19.4 base game file** except for that one sprite. Like the research tab, this conflicts with other mods that override `countrystateview.gfx` or the building strip; to merge, point their `GFX_buildings_strip` at `gfx/interface/goys40k/buildings/building_icon_strip.dds` and raise its `noOfFrames` to 38 (their own extra frames must then be added to that strip). `tools/building_icons.py` (run by `generate_art.py`) builds both from the copies in `tools/data/`.
+
 ## Files
 
 Everything the game loads is inside `goys40k/`; `tools/` is only for modders.
@@ -244,6 +248,7 @@ Everything the game loads is inside `goys40k/`; `tools/` is only for modders.
 | `common/technology_tags/goys40k_technology_tags.txt` | Research folder and category |
 | `interface/goys40k_astartes_techtree.gui` | Research item templates for the new tab |
 | `interface/countrytechtreeview.gui` | Vanilla research screen + Astartes tab |
+| `interface/countrystateview.gfx`, `gfx/interface/goys40k/buildings/` | Generated: vanilla state-view sprites with the extended building icon strip |
 | `interface/equipmentdesigner/tanks/goys40k_astartes_*.gui` | Generated: equipment designer layouts (wargear, Dreadnought) |
 | `interface/goys40k_astartes.gfx`, `interface/goys40k_imperial_cult.gfx`, `gfx/interface/goys40k/` | Generated: sprites and textures |
 | `localisation/english/goys40k_astartes_l_english.yml` | English text |

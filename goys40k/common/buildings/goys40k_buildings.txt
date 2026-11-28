@@ -18,7 +18,7 @@ buildings = {
 		base_cost = 10000
 		per_controlled_building_extra_cost = 6000
 		damage_factor = 0 # can't be damaged by strategic bombing, like the base game facilities
-		icon_frame = 19 # building icon strip: shares the land facility icon
+		icon_frame = 32 # Goys40K icon
 		value = 1
 
 		# No 3D map model; the facility shows on the map with its pin icon.
@@ -47,7 +47,7 @@ buildings = {
 		base_cost = 10000
 		per_controlled_building_extra_cost = 6000
 		damage_factor = 0 # can't be damaged by strategic bombing, like the base game facilities
-		icon_frame = 19 # building icon strip: shares the land facility icon
+		icon_frame = 33 # Goys40K icon
 		value = 1
 
 		# No 3D map model; the facility shows on the map with its pin icon.
@@ -76,7 +76,7 @@ buildings = {
 	# every Cathedral also adds Devotion each month (goys40k_cult_monthly).
 	goys40k_cathedral = {
 		base_cost = 4000
-		icon_frame = 22 # landmark icon
+		icon_frame = 34 # Goys40K icon
 		value = 1
 		is_buildable = no
 		only_display_if_exists = yes
@@ -101,7 +101,7 @@ buildings = {
 	# the special forces cap by six battalions.
 	goys40k_gene_seed_vault = {
 		base_cost = 6000
-		icon_frame = 19 # special project facility icon
+		icon_frame = 35 # Goys40K icon
 		value = 1
 		show_on_map = 0
 		damage_factor = 0.5
@@ -122,7 +122,7 @@ buildings = {
 	goys40k_bastion = {
 		base_cost = 1500
 		per_level_extra_cost = 1500
-		icon_frame = 7 # bunker icon
+		icon_frame = 36 # Goys40K icon
 		land_fort = 2
 		value = 1
 		show_on_map = 0
@@ -137,7 +137,7 @@ buildings = {
 	# can't be damaged by bombing.
 	goys40k_void_shield = {
 		base_cost = 6000
-		icon_frame = 9 # anti-air icon
+		icon_frame = 37 # Goys40K icon
 		anti_air = yes
 		air_defence = 3
 		damage_factor = 0
@@ -154,7 +154,7 @@ buildings = {
 	# the capital of the Imperium of Mankind.
 	goys40k_imperial_palace = {
 		base_cost = 20000
-		icon_frame = 22 # landmark icon
+		icon_frame = 38 # Goys40K icon
 		value = 5
 		is_buildable = no
 		only_display_if_exists = yes
