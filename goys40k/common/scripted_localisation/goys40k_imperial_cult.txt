@@ -1419,3 +1419,506 @@ defined_text = {
 	}
 }
 
+defined_text = {
+	name = goys40k_m_a1_frame_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_a1_done }
+		localization_key = goys40k_spr_mframe_done
+	}
+	text = {
+		trigger = { goys40k_m_a1_ready = yes }
+		localization_key = goys40k_spr_mframe_ready
+	}
+	text = {
+		trigger = { goys40k_m_a1_open = yes }
+		localization_key = goys40k_spr_mframe_open
+	}
+	text = {
+		localization_key = goys40k_spr_mframe_locked
+	}
+}
+
+defined_text = {
+	name = goys40k_m_a1_tick_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_a1_done }
+		localization_key = goys40k_spr_tick
+	}
+	text = {
+		localization_key = goys40k_spr_blank
+	}
+}
+
+defined_text = {
+	name = goys40k_m_a2_frame_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_a2_done }
+		localization_key = goys40k_spr_mframe_done
+	}
+	text = {
+		trigger = { goys40k_m_a2_ready = yes }
+		localization_key = goys40k_spr_mframe_ready
+	}
+	text = {
+		trigger = { goys40k_m_a2_open = yes }
+		localization_key = goys40k_spr_mframe_open
+	}
+	text = {
+		localization_key = goys40k_spr_mframe_locked
+	}
+}
+
+defined_text = {
+	name = goys40k_m_a2_tick_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_a2_done }
+		localization_key = goys40k_spr_tick
+	}
+	text = {
+		localization_key = goys40k_spr_blank
+	}
+}
+
+defined_text = {
+	name = goys40k_m_a3_frame_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_a3_done }
+		localization_key = goys40k_spr_mframe_done
+	}
+	text = {
+		trigger = { goys40k_m_a3_ready = yes }
+		localization_key = goys40k_spr_mframe_ready
+	}
+	text = {
+		trigger = { goys40k_m_a3_open = yes }
+		localization_key = goys40k_spr_mframe_open
+	}
+	text = {
+		localization_key = goys40k_spr_mframe_locked
+	}
+}
+
+defined_text = {
+	name = goys40k_m_a3_tick_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_a3_done }
+		localization_key = goys40k_spr_tick
+	}
+	text = {
+		localization_key = goys40k_spr_blank
+	}
+}
+
+defined_text = {
+	name = goys40k_m_a4_frame_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_a4_done }
+		localization_key = goys40k_spr_mframe_done
+	}
+	text = {
+		trigger = { goys40k_m_a4_ready = yes }
+		localization_key = goys40k_spr_mframe_ready
+	}
+	text = {
+		trigger = { goys40k_m_a4_open = yes }
+		localization_key = goys40k_spr_mframe_open
+	}
+	text = {
+		localization_key = goys40k_spr_mframe_locked
+	}
+}
+
+defined_text = {
+	name = goys40k_m_a4_tick_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_a4_done }
+		localization_key = goys40k_spr_tick
+	}
+	text = {
+		localization_key = goys40k_spr_blank
+	}
+}
+
+defined_text = {
+	name = goys40k_m_b1_frame_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_b1_done }
+		localization_key = goys40k_spr_mframe_done
+	}
+	text = {
+		trigger = { goys40k_m_b1_ready = yes }
+		localization_key = goys40k_spr_mframe_ready
+	}
+	text = {
+		trigger = { goys40k_m_b1_open = yes }
+		localization_key = goys40k_spr_mframe_open
+	}
+	text = {
+		localization_key = goys40k_spr_mframe_locked
+	}
+}
+
+defined_text = {
+	name = goys40k_m_b1_tick_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_b1_done }
+		localization_key = goys40k_spr_tick
+	}
+	text = {
+		localization_key = goys40k_spr_blank
+	}
+}
+
+defined_text = {
+	name = goys40k_m_b2_frame_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_b2_done }
+		localization_key = goys40k_spr_mframe_done
+	}
+	text = {
+		trigger = { goys40k_m_b2_ready = yes }
+		localization_key = goys40k_spr_mframe_ready
+	}
+	text = {
+		trigger = { goys40k_m_b2_open = yes }
+		localization_key = goys40k_spr_mframe_open
+	}
+	text = {
+		localization_key = goys40k_spr_mframe_locked
+	}
+}
+
+defined_text = {
+	name = goys40k_m_b2_tick_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_b2_done }
+		localization_key = goys40k_spr_tick
+	}
+	text = {
+		localization_key = goys40k_spr_blank
+	}
+}
+
+defined_text = {
+	name = goys40k_m_b3_frame_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_b3_done }
+		localization_key = goys40k_spr_mframe_done
+	}
+	text = {
+		trigger = { goys40k_m_b3_ready = yes }
+		localization_key = goys40k_spr_mframe_ready
+	}
+	text = {
+		trigger = { goys40k_m_b3_open = yes }
+		localization_key = goys40k_spr_mframe_open
+	}
+	text = {
+		localization_key = goys40k_spr_mframe_locked
+	}
+}
+
+defined_text = {
+	name = goys40k_m_b3_tick_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_b3_done }
+		localization_key = goys40k_spr_tick
+	}
+	text = {
+		localization_key = goys40k_spr_blank
+	}
+}
+
+defined_text = {
+	name = goys40k_m_b4_frame_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_b4_done }
+		localization_key = goys40k_spr_mframe_done
+	}
+	text = {
+		trigger = { goys40k_m_b4_ready = yes }
+		localization_key = goys40k_spr_mframe_ready
+	}
+	text = {
+		trigger = { goys40k_m_b4_open = yes }
+		localization_key = goys40k_spr_mframe_open
+	}
+	text = {
+		localization_key = goys40k_spr_mframe_locked
+	}
+}
+
+defined_text = {
+	name = goys40k_m_b4_tick_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_b4_done }
+		localization_key = goys40k_spr_tick
+	}
+	text = {
+		localization_key = goys40k_spr_blank
+	}
+}
+
+defined_text = {
+	name = goys40k_m_c1_frame_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_c1_done }
+		localization_key = goys40k_spr_mframe_done
+	}
+	text = {
+		trigger = { goys40k_m_c1_ready = yes }
+		localization_key = goys40k_spr_mframe_ready
+	}
+	text = {
+		trigger = { goys40k_m_c1_open = yes }
+		localization_key = goys40k_spr_mframe_open
+	}
+	text = {
+		localization_key = goys40k_spr_mframe_locked
+	}
+}
+
+defined_text = {
+	name = goys40k_m_c1_tick_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_c1_done }
+		localization_key = goys40k_spr_tick
+	}
+	text = {
+		localization_key = goys40k_spr_blank
+	}
+}
+
+defined_text = {
+	name = goys40k_m_c2_frame_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_c2_done }
+		localization_key = goys40k_spr_mframe_done
+	}
+	text = {
+		trigger = { goys40k_m_c2_ready = yes }
+		localization_key = goys40k_spr_mframe_ready
+	}
+	text = {
+		trigger = { goys40k_m_c2_open = yes }
+		localization_key = goys40k_spr_mframe_open
+	}
+	text = {
+		localization_key = goys40k_spr_mframe_locked
+	}
+}
+
+defined_text = {
+	name = goys40k_m_c2_tick_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_c2_done }
+		localization_key = goys40k_spr_tick
+	}
+	text = {
+		localization_key = goys40k_spr_blank
+	}
+}
+
+defined_text = {
+	name = goys40k_m_c3_frame_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_c3_done }
+		localization_key = goys40k_spr_mframe_done
+	}
+	text = {
+		trigger = { goys40k_m_c3_ready = yes }
+		localization_key = goys40k_spr_mframe_ready
+	}
+	text = {
+		trigger = { goys40k_m_c3_open = yes }
+		localization_key = goys40k_spr_mframe_open
+	}
+	text = {
+		localization_key = goys40k_spr_mframe_locked
+	}
+}
+
+defined_text = {
+	name = goys40k_m_c3_tick_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_c3_done }
+		localization_key = goys40k_spr_tick
+	}
+	text = {
+		localization_key = goys40k_spr_blank
+	}
+}
+
+defined_text = {
+	name = goys40k_m_c4_frame_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_c4_done }
+		localization_key = goys40k_spr_mframe_done
+	}
+	text = {
+		trigger = { goys40k_m_c4_ready = yes }
+		localization_key = goys40k_spr_mframe_ready
+	}
+	text = {
+		trigger = { goys40k_m_c4_open = yes }
+		localization_key = goys40k_spr_mframe_open
+	}
+	text = {
+		localization_key = goys40k_spr_mframe_locked
+	}
+}
+
+defined_text = {
+	name = goys40k_m_c4_tick_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_c4_done }
+		localization_key = goys40k_spr_tick
+	}
+	text = {
+		localization_key = goys40k_spr_blank
+	}
+}
+
+defined_text = {
+	name = goys40k_link_a1_a2_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_a1_done }
+		localization_key = goys40k_spr_link_on
+	}
+	text = {
+		localization_key = goys40k_spr_link_off
+	}
+}
+
+defined_text = {
+	name = goys40k_link_a2_a3_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_a2_done }
+		localization_key = goys40k_spr_link_on
+	}
+	text = {
+		localization_key = goys40k_spr_link_off
+	}
+}
+
+defined_text = {
+	name = goys40k_link_a3_a4_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_a3_done }
+		localization_key = goys40k_spr_link_on
+	}
+	text = {
+		localization_key = goys40k_spr_link_off
+	}
+}
+
+defined_text = {
+	name = goys40k_link_b1_b2_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_b1_done }
+		localization_key = goys40k_spr_link_on
+	}
+	text = {
+		localization_key = goys40k_spr_link_off
+	}
+}
+
+defined_text = {
+	name = goys40k_link_b2_b3_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_b2_done }
+		localization_key = goys40k_spr_link_on
+	}
+	text = {
+		localization_key = goys40k_spr_link_off
+	}
+}
+
+defined_text = {
+	name = goys40k_link_b3_b4_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_b3_done }
+		localization_key = goys40k_spr_link_on
+	}
+	text = {
+		localization_key = goys40k_spr_link_off
+	}
+}
+
+defined_text = {
+	name = goys40k_link_c1_c2_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_c1_done }
+		localization_key = goys40k_spr_link_on
+	}
+	text = {
+		localization_key = goys40k_spr_link_off
+	}
+}
+
+defined_text = {
+	name = goys40k_link_c2_c3_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_c2_done }
+		localization_key = goys40k_spr_link_on
+	}
+	text = {
+		localization_key = goys40k_spr_link_off
+	}
+}
+
+defined_text = {
+	name = goys40k_link_c3_c4_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_m_c3_done }
+		localization_key = goys40k_spr_link_on
+	}
+	text = {
+		localization_key = goys40k_spr_link_off
+	}
+}
+
+defined_text = {
+	name = goys40k_cult_tab_missions_sprite
+	text = {
+		trigger = { NOT = { has_country_flag = goys40k_cult_tab_decisions } }
+		localization_key = goys40k_spr_tab_on
+	}
+	text = {
+		localization_key = goys40k_spr_tab_off
+	}
+}
+
+defined_text = {
+	name = goys40k_cult_tab_decisions_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_cult_tab_decisions }
+		localization_key = goys40k_spr_tab_on
+	}
+	text = {
+		localization_key = goys40k_spr_tab_off
+	}
+}
+
+defined_text = {
+	name = goys40k_cult_hint_state
+	text = {
+		trigger = { NOT = { has_country_flag = goys40k_imperial_cult_founded } }
+		localization_key = goys40k_cult_hint
+	}
+	text = {
+		localization_key = goys40k_cult_empty
+	}
+}
+
+defined_text = {
+	name = goys40k_cult_declared_state
+	text = {
+		trigger = { has_country_flag = goys40k_imperium_declared }
+		localization_key = goys40k_cult_declared
+	}
+	text = {
+		localization_key = goys40k_cult_empty
+	}
+}
+

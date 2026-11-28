@@ -2,7 +2,8 @@
 
 scripted_gui = {
 
-	# The Imperial Cult window.  Opened from the decision category banner below.
+	# The Imperial Cult window (header, Devotion, tabs).  Opened from the decision
+	# category banner at the bottom of this file.
 	goys40k_cult_window_ui = {
 		context_type = player_context
 		window_name = "goys40k_cult_window"
@@ -16,24 +17,144 @@ scripted_gui = {
 			goys40k_cult_devotion_bar = {
 				frame = goys40k_devotion_frame
 			}
+			goys40k_cult_tab_missions_bg = {
+				image = "[goys40k_cult_tab_missions_sprite]"
+			}
+			goys40k_cult_tab_decisions_bg = {
+				image = "[goys40k_cult_tab_decisions_sprite]"
+			}
 		}
 
 		effects = {
 			goys40k_cult_close_click = {
 				clr_country_flag = goys40k_cult_gui_open
 			}
-			goys40k_cult_tab_missions_on_click = {
+			goys40k_cult_tab_missions_click = {
 				clr_country_flag = goys40k_cult_tab_decisions
 			}
-			goys40k_cult_tab_decisions_on_click = {
+			goys40k_cult_tab_decisions_click = {
 				set_country_flag = goys40k_cult_tab_decisions
 			}
-			goys40k_cult_tab_missions_off_click = {
-				clr_country_flag = goys40k_cult_tab_decisions
+		}
+
+		ai_enabled = { always = no }
+	}
+
+	# Missions tab (shown while the Decisions tab is not selected).
+	goys40k_cult_missions_ui = {
+		context_type = player_context
+		window_name = "goys40k_cult_missions_panel"
+		parent_scripted_gui = goys40k_cult_window_ui
+
+		visible = {
+			has_country_flag = goys40k_cult_gui_open
+			goys40k_cult_unlocked = yes
+			NOT = { has_country_flag = goys40k_cult_tab_decisions }
+		}
+
+		properties = {
+			goys40k_link_a1_a2 = {
+				image = "[goys40k_link_a1_a2_sprite]"
 			}
-			goys40k_cult_tab_decisions_off_click = {
-				set_country_flag = goys40k_cult_tab_decisions
+			goys40k_link_a2_a3 = {
+				image = "[goys40k_link_a2_a3_sprite]"
 			}
+			goys40k_link_a3_a4 = {
+				image = "[goys40k_link_a3_a4_sprite]"
+			}
+			goys40k_link_b1_b2 = {
+				image = "[goys40k_link_b1_b2_sprite]"
+			}
+			goys40k_link_b2_b3 = {
+				image = "[goys40k_link_b2_b3_sprite]"
+			}
+			goys40k_link_b3_b4 = {
+				image = "[goys40k_link_b3_b4_sprite]"
+			}
+			goys40k_link_c1_c2 = {
+				image = "[goys40k_link_c1_c2_sprite]"
+			}
+			goys40k_link_c2_c3 = {
+				image = "[goys40k_link_c2_c3_sprite]"
+			}
+			goys40k_link_c3_c4 = {
+				image = "[goys40k_link_c3_c4_sprite]"
+			}
+			goys40k_m_a1_frame = {
+				image = "[goys40k_m_a1_frame_sprite]"
+			}
+			goys40k_m_a1_tick = {
+				image = "[goys40k_m_a1_tick_sprite]"
+			}
+			goys40k_m_a2_frame = {
+				image = "[goys40k_m_a2_frame_sprite]"
+			}
+			goys40k_m_a2_tick = {
+				image = "[goys40k_m_a2_tick_sprite]"
+			}
+			goys40k_m_a3_frame = {
+				image = "[goys40k_m_a3_frame_sprite]"
+			}
+			goys40k_m_a3_tick = {
+				image = "[goys40k_m_a3_tick_sprite]"
+			}
+			goys40k_m_a4_frame = {
+				image = "[goys40k_m_a4_frame_sprite]"
+			}
+			goys40k_m_a4_tick = {
+				image = "[goys40k_m_a4_tick_sprite]"
+			}
+			goys40k_m_b1_frame = {
+				image = "[goys40k_m_b1_frame_sprite]"
+			}
+			goys40k_m_b1_tick = {
+				image = "[goys40k_m_b1_tick_sprite]"
+			}
+			goys40k_m_b2_frame = {
+				image = "[goys40k_m_b2_frame_sprite]"
+			}
+			goys40k_m_b2_tick = {
+				image = "[goys40k_m_b2_tick_sprite]"
+			}
+			goys40k_m_b3_frame = {
+				image = "[goys40k_m_b3_frame_sprite]"
+			}
+			goys40k_m_b3_tick = {
+				image = "[goys40k_m_b3_tick_sprite]"
+			}
+			goys40k_m_b4_frame = {
+				image = "[goys40k_m_b4_frame_sprite]"
+			}
+			goys40k_m_b4_tick = {
+				image = "[goys40k_m_b4_tick_sprite]"
+			}
+			goys40k_m_c1_frame = {
+				image = "[goys40k_m_c1_frame_sprite]"
+			}
+			goys40k_m_c1_tick = {
+				image = "[goys40k_m_c1_tick_sprite]"
+			}
+			goys40k_m_c2_frame = {
+				image = "[goys40k_m_c2_frame_sprite]"
+			}
+			goys40k_m_c2_tick = {
+				image = "[goys40k_m_c2_tick_sprite]"
+			}
+			goys40k_m_c3_frame = {
+				image = "[goys40k_m_c3_frame_sprite]"
+			}
+			goys40k_m_c3_tick = {
+				image = "[goys40k_m_c3_tick_sprite]"
+			}
+			goys40k_m_c4_frame = {
+				image = "[goys40k_m_c4_frame_sprite]"
+			}
+			goys40k_m_c4_tick = {
+				image = "[goys40k_m_c4_tick_sprite]"
+			}
+		}
+
+		effects = {
 			goys40k_m_a1_click = {
 				if = { limit = { goys40k_m_a1_ready = yes } goys40k_m_a1_complete = yes }
 			}
@@ -70,6 +191,63 @@ scripted_gui = {
 			goys40k_m_c4_click = {
 				if = { limit = { goys40k_m_c4_ready = yes } goys40k_m_c4_complete = yes }
 			}
+		}
+
+		triggers = {
+			goys40k_m_a1_click_enabled = {
+				OR = { has_country_flag = goys40k_m_a1_done goys40k_m_a1_ready = yes }
+			}
+			goys40k_m_a2_click_enabled = {
+				OR = { has_country_flag = goys40k_m_a2_done goys40k_m_a2_ready = yes }
+			}
+			goys40k_m_a3_click_enabled = {
+				OR = { has_country_flag = goys40k_m_a3_done goys40k_m_a3_ready = yes }
+			}
+			goys40k_m_a4_click_enabled = {
+				OR = { has_country_flag = goys40k_m_a4_done goys40k_m_a4_ready = yes }
+			}
+			goys40k_m_b1_click_enabled = {
+				OR = { has_country_flag = goys40k_m_b1_done goys40k_m_b1_ready = yes }
+			}
+			goys40k_m_b2_click_enabled = {
+				OR = { has_country_flag = goys40k_m_b2_done goys40k_m_b2_ready = yes }
+			}
+			goys40k_m_b3_click_enabled = {
+				OR = { has_country_flag = goys40k_m_b3_done goys40k_m_b3_ready = yes }
+			}
+			goys40k_m_b4_click_enabled = {
+				OR = { has_country_flag = goys40k_m_b4_done goys40k_m_b4_ready = yes }
+			}
+			goys40k_m_c1_click_enabled = {
+				OR = { has_country_flag = goys40k_m_c1_done goys40k_m_c1_ready = yes }
+			}
+			goys40k_m_c2_click_enabled = {
+				OR = { has_country_flag = goys40k_m_c2_done goys40k_m_c2_ready = yes }
+			}
+			goys40k_m_c3_click_enabled = {
+				OR = { has_country_flag = goys40k_m_c3_done goys40k_m_c3_ready = yes }
+			}
+			goys40k_m_c4_click_enabled = {
+				OR = { has_country_flag = goys40k_m_c4_done goys40k_m_c4_ready = yes }
+			}
+		}
+
+		ai_enabled = { always = no }
+	}
+
+	# Decisions tab.
+	goys40k_cult_decisions_ui = {
+		context_type = player_context
+		window_name = "goys40k_cult_decisions_panel"
+		parent_scripted_gui = goys40k_cult_window_ui
+
+		visible = {
+			has_country_flag = goys40k_cult_gui_open
+			goys40k_cult_unlocked = yes
+			has_country_flag = goys40k_cult_tab_decisions
+		}
+
+		effects = {
 			goys40k_d_found_enact_click = {
 				if = { limit = { goys40k_d_found_ready = yes } goys40k_d_found_enact = yes }
 			}
@@ -97,339 +275,9 @@ scripted_gui = {
 			goys40k_d_purge_enact_click = {
 				if = { limit = { goys40k_d_purge_ready = yes } goys40k_d_purge_enact = yes }
 			}
-			goys40k_cult_declare_click = {
-				if = { limit = { goys40k_declare_ready = yes } goys40k_declare_imperium = yes }
-			}
 		}
 
 		triggers = {
-			goys40k_cult_tab_missions_on_visible = {
-				NOT = { has_country_flag = goys40k_cult_tab_decisions }
-			}
-			goys40k_cult_tab_missions_off_visible = {
-				has_country_flag = goys40k_cult_tab_decisions
-			}
-			goys40k_cult_tab_decisions_on_visible = {
-				has_country_flag = goys40k_cult_tab_decisions
-			}
-			goys40k_cult_tab_decisions_off_visible = {
-				NOT = { has_country_flag = goys40k_cult_tab_decisions }
-			}
-			goys40k_cult_missions_panel_visible = {
-				NOT = { has_country_flag = goys40k_cult_tab_decisions }
-			}
-			goys40k_cult_decisions_panel_visible = {
-				has_country_flag = goys40k_cult_tab_decisions
-			}
-			goys40k_cult_hint_visible = {
-				NOT = { has_country_flag = goys40k_imperial_cult_founded }
-			}
-			goys40k_m_a1_click_enabled = {
-				OR = { has_country_flag = goys40k_m_a1_done goys40k_m_a1_ready = yes }
-			}
-			goys40k_m_a1_bg_done_visible = {
-				has_country_flag = goys40k_m_a1_done
-			}
-			goys40k_m_a1_bg_ready_visible = {
-				goys40k_m_a1_ready = yes
-			}
-			goys40k_m_a1_bg_open_visible = {
-				NOT = { has_country_flag = goys40k_m_a1_done }
-				goys40k_m_a1_open = yes
-				NOT = { goys40k_m_a1_met = yes }
-			}
-			goys40k_m_a1_bg_locked_visible = {
-				NOT = { has_country_flag = goys40k_m_a1_done }
-				NOT = { goys40k_m_a1_open = yes }
-			}
-			goys40k_m_a1_tick_visible = {
-				has_country_flag = goys40k_m_a1_done
-			}
-			goys40k_m_a2_click_enabled = {
-				OR = { has_country_flag = goys40k_m_a2_done goys40k_m_a2_ready = yes }
-			}
-			goys40k_m_a2_bg_done_visible = {
-				has_country_flag = goys40k_m_a2_done
-			}
-			goys40k_m_a2_bg_ready_visible = {
-				goys40k_m_a2_ready = yes
-			}
-			goys40k_m_a2_bg_open_visible = {
-				NOT = { has_country_flag = goys40k_m_a2_done }
-				goys40k_m_a2_open = yes
-				NOT = { goys40k_m_a2_met = yes }
-			}
-			goys40k_m_a2_bg_locked_visible = {
-				NOT = { has_country_flag = goys40k_m_a2_done }
-				NOT = { goys40k_m_a2_open = yes }
-			}
-			goys40k_m_a2_tick_visible = {
-				has_country_flag = goys40k_m_a2_done
-			}
-			goys40k_link_a1_a2_on_visible = {
-				has_country_flag = goys40k_m_a1_done
-			}
-			goys40k_link_a1_a2_off_visible = {
-				NOT = { has_country_flag = goys40k_m_a1_done }
-			}
-			goys40k_m_a3_click_enabled = {
-				OR = { has_country_flag = goys40k_m_a3_done goys40k_m_a3_ready = yes }
-			}
-			goys40k_m_a3_bg_done_visible = {
-				has_country_flag = goys40k_m_a3_done
-			}
-			goys40k_m_a3_bg_ready_visible = {
-				goys40k_m_a3_ready = yes
-			}
-			goys40k_m_a3_bg_open_visible = {
-				NOT = { has_country_flag = goys40k_m_a3_done }
-				goys40k_m_a3_open = yes
-				NOT = { goys40k_m_a3_met = yes }
-			}
-			goys40k_m_a3_bg_locked_visible = {
-				NOT = { has_country_flag = goys40k_m_a3_done }
-				NOT = { goys40k_m_a3_open = yes }
-			}
-			goys40k_m_a3_tick_visible = {
-				has_country_flag = goys40k_m_a3_done
-			}
-			goys40k_link_a2_a3_on_visible = {
-				has_country_flag = goys40k_m_a2_done
-			}
-			goys40k_link_a2_a3_off_visible = {
-				NOT = { has_country_flag = goys40k_m_a2_done }
-			}
-			goys40k_m_a4_click_enabled = {
-				OR = { has_country_flag = goys40k_m_a4_done goys40k_m_a4_ready = yes }
-			}
-			goys40k_m_a4_bg_done_visible = {
-				has_country_flag = goys40k_m_a4_done
-			}
-			goys40k_m_a4_bg_ready_visible = {
-				goys40k_m_a4_ready = yes
-			}
-			goys40k_m_a4_bg_open_visible = {
-				NOT = { has_country_flag = goys40k_m_a4_done }
-				goys40k_m_a4_open = yes
-				NOT = { goys40k_m_a4_met = yes }
-			}
-			goys40k_m_a4_bg_locked_visible = {
-				NOT = { has_country_flag = goys40k_m_a4_done }
-				NOT = { goys40k_m_a4_open = yes }
-			}
-			goys40k_m_a4_tick_visible = {
-				has_country_flag = goys40k_m_a4_done
-			}
-			goys40k_link_a3_a4_on_visible = {
-				has_country_flag = goys40k_m_a3_done
-			}
-			goys40k_link_a3_a4_off_visible = {
-				NOT = { has_country_flag = goys40k_m_a3_done }
-			}
-			goys40k_m_b1_click_enabled = {
-				OR = { has_country_flag = goys40k_m_b1_done goys40k_m_b1_ready = yes }
-			}
-			goys40k_m_b1_bg_done_visible = {
-				has_country_flag = goys40k_m_b1_done
-			}
-			goys40k_m_b1_bg_ready_visible = {
-				goys40k_m_b1_ready = yes
-			}
-			goys40k_m_b1_bg_open_visible = {
-				NOT = { has_country_flag = goys40k_m_b1_done }
-				goys40k_m_b1_open = yes
-				NOT = { goys40k_m_b1_met = yes }
-			}
-			goys40k_m_b1_bg_locked_visible = {
-				NOT = { has_country_flag = goys40k_m_b1_done }
-				NOT = { goys40k_m_b1_open = yes }
-			}
-			goys40k_m_b1_tick_visible = {
-				has_country_flag = goys40k_m_b1_done
-			}
-			goys40k_m_b2_click_enabled = {
-				OR = { has_country_flag = goys40k_m_b2_done goys40k_m_b2_ready = yes }
-			}
-			goys40k_m_b2_bg_done_visible = {
-				has_country_flag = goys40k_m_b2_done
-			}
-			goys40k_m_b2_bg_ready_visible = {
-				goys40k_m_b2_ready = yes
-			}
-			goys40k_m_b2_bg_open_visible = {
-				NOT = { has_country_flag = goys40k_m_b2_done }
-				goys40k_m_b2_open = yes
-				NOT = { goys40k_m_b2_met = yes }
-			}
-			goys40k_m_b2_bg_locked_visible = {
-				NOT = { has_country_flag = goys40k_m_b2_done }
-				NOT = { goys40k_m_b2_open = yes }
-			}
-			goys40k_m_b2_tick_visible = {
-				has_country_flag = goys40k_m_b2_done
-			}
-			goys40k_link_b1_b2_on_visible = {
-				has_country_flag = goys40k_m_b1_done
-			}
-			goys40k_link_b1_b2_off_visible = {
-				NOT = { has_country_flag = goys40k_m_b1_done }
-			}
-			goys40k_m_b3_click_enabled = {
-				OR = { has_country_flag = goys40k_m_b3_done goys40k_m_b3_ready = yes }
-			}
-			goys40k_m_b3_bg_done_visible = {
-				has_country_flag = goys40k_m_b3_done
-			}
-			goys40k_m_b3_bg_ready_visible = {
-				goys40k_m_b3_ready = yes
-			}
-			goys40k_m_b3_bg_open_visible = {
-				NOT = { has_country_flag = goys40k_m_b3_done }
-				goys40k_m_b3_open = yes
-				NOT = { goys40k_m_b3_met = yes }
-			}
-			goys40k_m_b3_bg_locked_visible = {
-				NOT = { has_country_flag = goys40k_m_b3_done }
-				NOT = { goys40k_m_b3_open = yes }
-			}
-			goys40k_m_b3_tick_visible = {
-				has_country_flag = goys40k_m_b3_done
-			}
-			goys40k_link_b2_b3_on_visible = {
-				has_country_flag = goys40k_m_b2_done
-			}
-			goys40k_link_b2_b3_off_visible = {
-				NOT = { has_country_flag = goys40k_m_b2_done }
-			}
-			goys40k_m_b4_click_enabled = {
-				OR = { has_country_flag = goys40k_m_b4_done goys40k_m_b4_ready = yes }
-			}
-			goys40k_m_b4_bg_done_visible = {
-				has_country_flag = goys40k_m_b4_done
-			}
-			goys40k_m_b4_bg_ready_visible = {
-				goys40k_m_b4_ready = yes
-			}
-			goys40k_m_b4_bg_open_visible = {
-				NOT = { has_country_flag = goys40k_m_b4_done }
-				goys40k_m_b4_open = yes
-				NOT = { goys40k_m_b4_met = yes }
-			}
-			goys40k_m_b4_bg_locked_visible = {
-				NOT = { has_country_flag = goys40k_m_b4_done }
-				NOT = { goys40k_m_b4_open = yes }
-			}
-			goys40k_m_b4_tick_visible = {
-				has_country_flag = goys40k_m_b4_done
-			}
-			goys40k_link_b3_b4_on_visible = {
-				has_country_flag = goys40k_m_b3_done
-			}
-			goys40k_link_b3_b4_off_visible = {
-				NOT = { has_country_flag = goys40k_m_b3_done }
-			}
-			goys40k_m_c1_click_enabled = {
-				OR = { has_country_flag = goys40k_m_c1_done goys40k_m_c1_ready = yes }
-			}
-			goys40k_m_c1_bg_done_visible = {
-				has_country_flag = goys40k_m_c1_done
-			}
-			goys40k_m_c1_bg_ready_visible = {
-				goys40k_m_c1_ready = yes
-			}
-			goys40k_m_c1_bg_open_visible = {
-				NOT = { has_country_flag = goys40k_m_c1_done }
-				goys40k_m_c1_open = yes
-				NOT = { goys40k_m_c1_met = yes }
-			}
-			goys40k_m_c1_bg_locked_visible = {
-				NOT = { has_country_flag = goys40k_m_c1_done }
-				NOT = { goys40k_m_c1_open = yes }
-			}
-			goys40k_m_c1_tick_visible = {
-				has_country_flag = goys40k_m_c1_done
-			}
-			goys40k_m_c2_click_enabled = {
-				OR = { has_country_flag = goys40k_m_c2_done goys40k_m_c2_ready = yes }
-			}
-			goys40k_m_c2_bg_done_visible = {
-				has_country_flag = goys40k_m_c2_done
-			}
-			goys40k_m_c2_bg_ready_visible = {
-				goys40k_m_c2_ready = yes
-			}
-			goys40k_m_c2_bg_open_visible = {
-				NOT = { has_country_flag = goys40k_m_c2_done }
-				goys40k_m_c2_open = yes
-				NOT = { goys40k_m_c2_met = yes }
-			}
-			goys40k_m_c2_bg_locked_visible = {
-				NOT = { has_country_flag = goys40k_m_c2_done }
-				NOT = { goys40k_m_c2_open = yes }
-			}
-			goys40k_m_c2_tick_visible = {
-				has_country_flag = goys40k_m_c2_done
-			}
-			goys40k_link_c1_c2_on_visible = {
-				has_country_flag = goys40k_m_c1_done
-			}
-			goys40k_link_c1_c2_off_visible = {
-				NOT = { has_country_flag = goys40k_m_c1_done }
-			}
-			goys40k_m_c3_click_enabled = {
-				OR = { has_country_flag = goys40k_m_c3_done goys40k_m_c3_ready = yes }
-			}
-			goys40k_m_c3_bg_done_visible = {
-				has_country_flag = goys40k_m_c3_done
-			}
-			goys40k_m_c3_bg_ready_visible = {
-				goys40k_m_c3_ready = yes
-			}
-			goys40k_m_c3_bg_open_visible = {
-				NOT = { has_country_flag = goys40k_m_c3_done }
-				goys40k_m_c3_open = yes
-				NOT = { goys40k_m_c3_met = yes }
-			}
-			goys40k_m_c3_bg_locked_visible = {
-				NOT = { has_country_flag = goys40k_m_c3_done }
-				NOT = { goys40k_m_c3_open = yes }
-			}
-			goys40k_m_c3_tick_visible = {
-				has_country_flag = goys40k_m_c3_done
-			}
-			goys40k_link_c2_c3_on_visible = {
-				has_country_flag = goys40k_m_c2_done
-			}
-			goys40k_link_c2_c3_off_visible = {
-				NOT = { has_country_flag = goys40k_m_c2_done }
-			}
-			goys40k_m_c4_click_enabled = {
-				OR = { has_country_flag = goys40k_m_c4_done goys40k_m_c4_ready = yes }
-			}
-			goys40k_m_c4_bg_done_visible = {
-				has_country_flag = goys40k_m_c4_done
-			}
-			goys40k_m_c4_bg_ready_visible = {
-				goys40k_m_c4_ready = yes
-			}
-			goys40k_m_c4_bg_open_visible = {
-				NOT = { has_country_flag = goys40k_m_c4_done }
-				goys40k_m_c4_open = yes
-				NOT = { goys40k_m_c4_met = yes }
-			}
-			goys40k_m_c4_bg_locked_visible = {
-				NOT = { has_country_flag = goys40k_m_c4_done }
-				NOT = { goys40k_m_c4_open = yes }
-			}
-			goys40k_m_c4_tick_visible = {
-				has_country_flag = goys40k_m_c4_done
-			}
-			goys40k_link_c3_c4_on_visible = {
-				has_country_flag = goys40k_m_c3_done
-			}
-			goys40k_link_c3_c4_off_visible = {
-				NOT = { has_country_flag = goys40k_m_c3_done }
-			}
 			goys40k_d_found_enact_click_enabled = {
 				goys40k_d_found_ready = yes
 			}
@@ -457,25 +305,39 @@ scripted_gui = {
 			goys40k_d_purge_enact_click_enabled = {
 				goys40k_d_purge_ready = yes
 			}
+		}
+
+		ai_enabled = { always = no }
+	}
+
+	# Declare the Imperium of Mankind (until it has been declared).
+	goys40k_cult_footer_ui = {
+		context_type = player_context
+		window_name = "goys40k_cult_footer"
+		parent_scripted_gui = goys40k_cult_window_ui
+
+		visible = {
+			has_country_flag = goys40k_cult_gui_open
+			goys40k_cult_unlocked = yes
+			NOT = { has_country_flag = goys40k_imperium_declared }
+		}
+
+		effects = {
+			goys40k_cult_declare_click = {
+				if = { limit = { goys40k_declare_ready = yes } goys40k_declare_imperium = yes }
+			}
+		}
+
+		triggers = {
 			goys40k_cult_declare_click_enabled = {
 				goys40k_declare_ready = yes
-			}
-			goys40k_cult_declare_visible = {
-				NOT = { has_country_flag = goys40k_imperium_declared }
-			}
-			goys40k_cult_declare_state_visible = {
-				NOT = { has_country_flag = goys40k_imperium_declared }
-			}
-			goys40k_cult_declared_visible = {
-				has_country_flag = goys40k_imperium_declared
 			}
 		}
 
 		ai_enabled = { always = no }
 	}
 
-	# Banner in the Imperial Cult decision category with the button that opens
-	# the window.
+	# Banner in the Imperial Cult decision category with the button that opens the window.
 	goys40k_cult_category_ui = {
 		context_type = decision_category
 		window_name = "goys40k_cult_category_window"
@@ -483,10 +345,7 @@ scripted_gui = {
 		effects = {
 			goys40k_cult_open_click = {
 				set_country_flag = goys40k_cult_gui_open
-				if = {
-					limit = { NOT = { has_country_flag = goys40k_imperial_cult_founded } }
-					set_country_flag = goys40k_cult_tab_decisions
-				}
+				if = { limit = { NOT = { has_country_flag = goys40k_imperial_cult_founded } } set_country_flag = goys40k_cult_tab_decisions }
 			}
 		}
 

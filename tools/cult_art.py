@@ -385,8 +385,12 @@ def build(mod_root, pictures):
     sprite("GFX_goys40k_cult_banner", banner(pictures["banner"]), "banner")
     sprite("GFX_goys40k_cult_category_banner", category_banner(pictures["category"]), "category_banner")
     sprite("GFX_goys40k_cult_devotion_bar", devotion_bar(), "devotion_bar", frames=21)
-    sprite("GFX_goys40k_cult_tab_on", tab(True), "tab_on", kind="textSpriteType", effect=BUTTON)
-    sprite("GFX_goys40k_cult_tab_off", tab(False), "tab_off", kind="textSpriteType", effect=BUTTON)
+    # Tabs: an icon whose image switches between these two, under a transparent button.
+    sprite("GFX_goys40k_cult_tab_on", tab(True), "tab_on")
+    sprite("GFX_goys40k_cult_tab_off", tab(False), "tab_off")
+    sprite("GFX_goys40k_cult_tab_hit", Image.new("RGBA", (180, 32), (0, 0, 0, 0)), "tab_hit",
+           kind="textSpriteType", effect=BUTTON)
+    sprite("GFX_goys40k_cult_blank", Image.new("RGBA", (4, 4), (0, 0, 0, 0)), "blank")
     sprite("GFX_goys40k_cult_declare_button", declare_button(), "declare_button", kind="textSpriteType",
            effect=BUTTON)
     sprite("GFX_goys40k_cult_separator", separator(), "separator")

@@ -25,16 +25,25 @@ spriteTypes = {
 		noOfFrames = 21
 		legacy_lazy_load = no
 	}
-	textSpriteType = {
+	spriteType = {
 		name = "GFX_goys40k_cult_tab_on"
 		textureFile = "gfx/interface/goys40k/imperial_cult/tab_on.dds"
-		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cult_tab_off"
+		textureFile = "gfx/interface/goys40k/imperial_cult/tab_off.dds"
 		legacy_lazy_load = no
 	}
 	textSpriteType = {
-		name = "GFX_goys40k_cult_tab_off"
-		textureFile = "gfx/interface/goys40k/imperial_cult/tab_off.dds"
+		name = "GFX_goys40k_cult_tab_hit"
+		textureFile = "gfx/interface/goys40k/imperial_cult/tab_hit.dds"
 		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cult_blank"
+		textureFile = "gfx/interface/goys40k/imperial_cult/blank.dds"
 		legacy_lazy_load = no
 	}
 	textSpriteType = {

@@ -255,11 +255,56 @@ def check_imperial_cult(loc, sprites):
             el = re.sub(r"_(click_enabled|visible)$", "", k)
             if el == k or el not in inside:
                 err(f"scripted GUI {gname}: trigger {k} has no element")
+            elif k.endswith("_visible") and elements[el][0] == "containerWindowType":
+                # the game ignores these: a hidden tab stays visible.  Give the container its
+                # own scripted GUI (parent_scripted_gui) with a `visible` block instead.
+                err(f"scripted GUI {gname}: {k} hides a container window, which does not work")
             check_calls(v, f"scripted GUI {gname} {k}", "trigger")
-        for k, _, _ in first(g, "properties", []):
+        for k, _, v in first(g, "properties", []):
             if k not in inside:
                 err(f"scripted GUI {gname}: property for unknown element {k}")
+            image = first(v, "image")
+            if image:
+                m = re.fullmatch(r"\[(\w+)\]", image)
+                if not m or m.group(1) not in s_loc:
+                    err(f"scripted GUI {gname}: image of {k} is not a scripted localisation: {image}")
+                    continue
+                for t in get(s_loc[m.group(1)], "text"):
+                    sprite = loc.get(first(t, "localization_key"), "")
+                    if sprite not in sprites and sprite not in VANILLA_SPRITES:
+                        err(f"scripted GUI {gname}: image of {k} can be {sprite!r}, not a sprite")
         check_calls(first(g, "visible", []), f"scripted GUI {gname} visible", "trigger")
+        parent = first(g, "parent_scripted_gui")
+        if parent and parent not in guis:
+            err(f"scripted GUI {gname}: unknown parent_scripted_gui {parent}")
+
+    # child windows of the same parent that overlap must never be visible together:
+    # one needs a condition the other has negated (e.g. the two tabs)
+    def canon(item):
+        k, op, v = item
+        return f"{k}{op}{' '.join(canon(x) for x in v) if isinstance(v, list) else v}"
+
+    def rect(win):
+        pos, size = first(windows[win], "position", []), first(windows[win], "size", [])
+        try:
+            x, y = int(first(pos, "x")), int(first(pos, "y"))
+            return x, y, x + int(first(size, "width")), y + int(first(size, "height"))
+        except (TypeError, ValueError):
+            return None
+    children = [(n, g) for n, g in guis.items() if first(g, "parent_scripted_gui")]
+    for i, (a, ga) in enumerate(children):
+        for b, gb in children[i + 1:]:
+            if first(ga, "parent_scripted_gui") != first(gb, "parent_scripted_gui"):
+                continue
+            ra, rb = rect(first(ga, "window_name")), rect(first(gb, "window_name"))
+            if not ra or not rb or ra[2] <= rb[0] or rb[2] <= ra[0] or ra[3] <= rb[1] or rb[3] <= ra[1]:
+                continue
+            va = {canon(x) for x in first(ga, "visible", [])}
+            vb = {canon(x) for x in first(gb, "visible", [])}
+            nots_a = {canon(x) for k, _, v in first(ga, "visible", []) if k == "NOT" for x in v}
+            nots_b = {canon(x) for k, _, v in first(gb, "visible", []) if k == "NOT" for x in v}
+            if not (va & nots_b or vb & nots_a):
+                err(f"scripted GUIs {a} and {b} overlap and can be visible at the same time")
         if first(g, "context_type") == "decision_category" and \
                 not any(first(c, "scripted_gui") == gname for c in categories.values()):
             err(f"scripted GUI {gname}: no decision category uses it")
@@ -301,6 +346,8 @@ def check_imperial_cult(loc, sprites):
                 continue
             if ref not in s_loc:
                 err(f"localisation {k}: unknown scripted localisation [{ref}]")
+        if re.fullmatch(r"GFX_\w+", text) and text not in sprites and text not in VANILLA_SPRITES:
+            err(f"localisation {k}: unknown sprite {text}")
         for ref in re.findall(r"£(\w+)", text):
             if ref not in VANILLA_TEXT_ICONS and f"GFX_{ref}" not in sprites:
                 err(f"localisation {k}: unknown text icon £{ref}")
