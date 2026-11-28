@@ -1048,6 +1048,13 @@ def main():
            marine_bust((120, 64), (24, 44, 110, 255), GOLD_LIGHT, lens=(90, 220, 255, 255)),
            "equipment/astartes_wargear_3")
 
+    # Special project icons (161x98).  The game looks up GFX_<project id>.
+    projects = top_level_keys_root(read("common/special_projects/projects/goys40k_astartes_projects.txt"))
+    for proj in projects:
+        if proj not in PROJECT_ART:
+            sys.exit(f"No project art defined for {proj}")
+        sprite(f"GFX_{proj}", project_icon(*PROJECT_ART[proj]), f"special_projects/{proj}")
+
     # Research tab and folder background.
     sprite("GFX_astartes_folder_tab", folder_tab(), "techtree/astartes_folder_tab", frames=2)
     sprite("GFX_astartes_techtree_watermark", watermark((540, 324)), "techtree/astartes_watermark")
@@ -1084,6 +1091,52 @@ def main():
     write_gfx(sprites)
     write_designer_gui(parts, callout)
     print(f"Wrote {len(sprites)} sprites.")
+
+
+def top_level_keys_root(text):
+    """Names of the top-level entries of a file (e.g. special projects)."""
+    text = re.sub(r"#[^\n]*", "", text)
+    names, depth = [], 0
+    for t in re.finditer(r"([A-Za-z0-9_@\.]+)\s*=\s*\{|\{|\}", text):
+        if t.group(0) == "{":
+            depth += 1
+        elif t.group(0) == "}":
+            depth -= 1
+        else:
+            if depth == 0:
+                names.append(t.group(1))
+            depth += 1
+    return names
+
+
+# project id -> (armour colour, trim colour, lens colour, backdrop glyph)
+PROJECT_ART = {
+    "sp_land_adeptus_astartes": (ULTRA_BLUE, GOLD, (255, 50, 40, 255), "helix"),
+    "sp_land_primaris_project": ((24, 44, 110, 255), GOLD_LIGHT, (90, 220, 255, 255), "aquila"),
+}
+
+
+def project_icon(armour, trim, lens, backdrop):
+    """161x98 special project card art: backdrop emblem + Space Marine bust."""
+    w, h = 161, 98
+    W, H = w * SS, h * SS
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([0, 0, W - 1, H - 1], radius=6 * SS, fill=(16, 22, 36, 255))
+    for i in range(0, W, 12 * SS):
+        d.line([(i, 0), (i, H)], fill=(28, 42, 70, 255), width=SS)
+    for i in range(0, H, 12 * SS):
+        d.line([(0, i), (W, i)], fill=(28, 42, 70, 255), width=SS)
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    GLYPHS[backdrop](Pen(ImageDraw.Draw(layer), (int(W * 0.05), int(H * 0.02), int(W * 0.95), int(H * 0.7)),
+                         (120, 90, 30, 200), (150, 110, 40, 150), width=1.0))
+    img.alpha_composite(layer)
+    img = img.resize((w, h), Image.Resampling.LANCZOS)
+    bust = marine_bust((int(w * 0.9), int(h * 0.72)), armour, trim, lens)
+    img.alpha_composite(bust, ((w - bust.width) // 2, h - bust.height - 2))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=6, outline=GOLD, width=2)
+    return img
 
 
 def write_thumbnail():

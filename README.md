@@ -1,7 +1,8 @@
 # Goys40K: Adeptus Astartes
 
-A Hearts of Iron IV mod that adds **Space Marines**:
+A Hearts of Iron IV mod that adds **Space Marines**. Install it like any other mod; there's nothing to run.
 
+- **Project Astartes (special project)**: with Götterdämmerung, the Space Marines are created through a land Special Project. Completing it unlocks the battalion and Crusade-pattern wargear, and grants the root technology of the Adeptus Astartes research tab. A follow-up project, **The Primaris Project**, grants the Primaris technology (Mk X armour, bolt rifle, Primaris-pattern wargear). Both projects have their own trial events with choices.
 - **Space Marines battalion** (`space_marine`): an elite infantry battalion of 100 gene-forged warriors. It uses very little manpower but needs expensive wargear, trains slowly and eats a lot of supply. It can be dropped by air ("drop pods"), and it gets terrain bonuses everywhere.
 - **Customisable wargear in the equipment designer**: "Astartes Wargear" is a designable equipment type that opens in the No Step Back designer. You choose:
   | Slot | Options |
@@ -18,12 +19,14 @@ A Hearts of Iron IV mod that adds **Space Marines**:
 
   ```
         Power Armour  │ Ranged               │ Close Combat   │ Chapter             │ Scouts & Specialists
-  1936  Gene-Seed Implantation (root: unlocks the battalion and Crusade wargear)
+  1936  Gene-Seed Implantation (root: unlocks the battalion and Crusade wargear) *
   1938  Mk VII Aquila │ Bolt Weapon Patterns │ Chain Weapons  │ Codex Astartes      │ 10th Company
   1940  Terminator    │ Promethium & Melta   │ Power Weapons  │ Jump Packs          │ Apothecarion
   1942  Mk VIII       │ Plasma Weaponry      │ Relic Weapons  │ Drop Pod Assault    │ Armorium
-  1944  Primaris      │ Heavy Ordnance       │                │                     │
+  1944  Primaris *    │ Heavy Ordnance       │                │                     │
   ```
+  \* Special-project techs. With Götterdämmerung they come from **Project Astartes** and **The Primaris Project**. Without the DLC they are researched like any other tech.
+
   Most techs unlock wargear modules. Gene-Seed, Codex Astartes and Primaris also unlock the three wargear patterns (base designs). Codex, Drop Pod Assault, Apothecarion, Armorium and Primaris also give stat bonuses to the Space Marine battalion.
 
 ## Example designs
@@ -48,35 +51,30 @@ For comparison, 1936 infantry equipment has 6 soft attack, 22 defense and 3 brea
    - Linux: `~/.local/share/Paradox Interactive/Hearts of Iron IV/mod/goys40k`
    - macOS: `~/Documents/Paradox Interactive/Hearts of Iron IV/mod/goys40k`
 2. Copy `goys40k.mod` from the repository into the `mod` folder next to it, so you have `mod/goys40k.mod` and `mod/goys40k/`.
-3. **Recommended: build the research-tab GUI for your exact game version** (needs Python 3):
-   ```bash
-   python3 tools/build_techtree_gui.py "C:/Program Files (x86)/Steam/steamapps/common/Hearts of Iron IV"
-   ```
-   With no argument, the script tries the usual Steam install paths. Run it again after every game update. See [Research tab compatibility](#research-tab-compatibility) for why.
-4. Enable "Goys40K: Adeptus Astartes" in your playset in the launcher.
+3. Enable "Goys40K: Adeptus Astartes" in your playset in the launcher.
 
-The equipment designer needs the **No Step Back** DLC. Without it, you can still research and build Space Marines, but you can only produce the three default designs.
+DLC:
+- **No Step Back** is needed for the equipment designer. Without it, you can still build Space Marines, but only the three default designs.
+- **Götterdämmerung** adds the special projects. Without it, Gene-Seed Implantation and The Primaris Project are normal research.
 
 ## How to play
 
-1. Open research and go to the **Adeptus Astartes** tab. Research **Gene-Seed Implantation**.
+1. **With Götterdämmerung:** build a land research facility, assign a scientist and start **Project Astartes** in the Special Projects screen. It needs Infantry Equipment I and 2 land breakthrough points. When it finishes you get the Space Marines battalion, Crusade wargear and Gene-Seed Implantation.
+   **Without it:** open the **Adeptus Astartes** research tab and research **Gene-Seed Implantation**.
+   Then continue down the Adeptus Astartes tab for better armour, weapons and battalion bonuses.
 2. Open the production screen. Under the armour/tank equipment, create a new design using the **Astartes Wargear** pattern and fit armour, weapons and wargear. This uses army experience like tank design does.
 3. Add **Space Marines** battalions to a division template and produce your design.
 
 ## Research tab compatibility
 
-HOI4 only shows a research folder if its window is inside the base game's `interface/countrytechtreeview.gui`, so this mod has to override that file. It doesn't hand-edit a copy. Instead, `tools/build_techtree_gui.py` takes the base game's file and inserts two blocks:
+HOI4 only shows a research folder if its window is inside the base game's `interface/countrytechtreeview.gui`, so this mod overrides that file. The shipped copy is the **unmodified vanilla 1.19.4 file** (that file is unchanged in 1.20) with two blocks added between `### GOYS40K BEGIN/END ###` markers:
 
-- the `astartes_folder` window from `tools/techtree_patch/astartes_folder.gui`;
-- the tab button from `tools/techtree_patch/astartes_folder_tab.gui`, placed to the right of the last vanilla tab.
+- the `astartes_folder` window;
+- the tab button, to the right of the last vanilla tab.
 
-The copy shipped in `interface/countrytechtreeview.gui` was built from a reconstructed base-game file. That file is the newest unmodified vanilla copy I could find, plus the infantry folder's Rangers row from 1.19/1.20. It should work, but **run the script against your own install** so the other research tabs exactly match your game version.
+Players don't need to do anything.
 
-If you also use another mod that overrides `countrytechtreeview.gui`, point the script at that mod's file to make a combined version:
-
-```bash
-python3 tools/build_techtree_gui.py "path/to/other_mod/interface/countrytechtreeview.gui"
-```
+Like any mod that adds a research tab, it conflicts with other mods that also override `countrytechtreeview.gui`. Load the other mod first and copy the two marked blocks into its file. Or, for mod maintainers: `tools/build_techtree_gui.py` does this automatically for any `countrytechtreeview.gui` (for example after a future game update changes the base file).
 
 ## Files
 
@@ -86,20 +84,21 @@ python3 tools/build_techtree_gui.py "path/to/other_mod/interface/countrytechtree
 | `common/units/equipment/goys40k_astartes_wargear.txt` | Designable wargear: slots, defaults, limits, the three patterns |
 | `common/units/equipment/modules/goys40k_astartes_modules.txt` | All 44 wargear modules and their stats |
 | `common/technologies/goys40k_astartes.txt` | The 18 technologies |
+| `common/special_projects/projects/goys40k_astartes_projects.txt` | Project Astartes and The Primaris Project |
 | `common/technology_tags/goys40k_technology_tags.txt` | Research folder and category |
 | `interface/goys40k_astartes_techtree.gui` | Research item templates for the new tab |
-| `interface/countrytechtreeview.gui` | Generated: vanilla research screen + Astartes tab |
+| `interface/countrytechtreeview.gui` | Vanilla research screen + Astartes tab |
 | `interface/equipmentdesigner/tanks/goys40k_astartes_wargear.gui` | Generated: equipment designer blueprint layout |
 | `interface/goys40k_astartes.gfx`, `gfx/interface/goys40k/` | Generated: sprites and textures |
 | `localisation/english/goys40k_astartes_l_english.yml` | English text |
 
-## Tools
+## Tools (for modders only)
 
-All tools need only Python 3; `generate_art.py` also needs Pillow (`pip install pillow`).
+Playing the mod doesn't need any of these. They are for changing it. All tools need only Python 3; `generate_art.py` also needs Pillow (`pip install pillow`).
 
 - `python3 tools/validate.py` parses every file and cross-checks all references: slots and categories, tech unlocks, tech layout, localisation, sprites and textures. Run it after any change.
 - `python3 tools/generate_art.py` redraws all icons, the research tab, the equipment pictures, the designer blueprint and `thumbnail.png`. It writes `interface/goys40k_astartes.gfx` and the designer `.gui`. Run it after adding a module or a tech, and add a glyph for it in `MODULE_GLYPHS` / `TECH_GLYPHS`.
-- `python3 tools/build_techtree_gui.py [game folder or .gui file]` rebuilds the research screen GUI (see above).
+- `python3 tools/build_techtree_gui.py [game folder or .gui file]` re-adds the Astartes tab to a different `countrytechtreeview.gui` (see above).
 
 ## Adding a new module
 
@@ -110,4 +109,4 @@ All tools need only Python 3; `generate_art.py` also needs Pillow (`pip install 
 
 ## Status
 
-The mod has not been loaded in the game yet. All files pass `tools/validate.py`, and the syntax follows the base game's own files (NSB tank chassis/modules, research GUI, equipment designer documentation). If something looks off in-game, check `Documents/Paradox Interactive/Hearts of Iron IV/logs/error.log` for lines mentioning `astartes`.
+The mod has not been loaded in the game yet. All files pass `tools/validate.py`. The syntax was checked against the vanilla 1.19.4 game files: NSB tank chassis and modules, special projects, the research GUI and the equipment designer documentation. If something looks off in-game, check `Documents/Paradox Interactive/Hearts of Iron IV/logs/error.log` for lines mentioning `astartes`.

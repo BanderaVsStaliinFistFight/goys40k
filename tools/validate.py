@@ -22,6 +22,16 @@ VANILLA_SPRITES = {
     "GFX_design_team_icon", "GFX_tiled_window_2b_border", "GFX_techtree_stripes",
 }
 VANILLA_TEXTURE_PREFIXES = ("gfx/interface/counters/",)
+VANILLA_SPECIALIZATIONS = {"specialization_land", "specialization_naval", "specialization_air",
+                           "specialization_nuclear"}
+VANILLA_LAND_REWARDS = {f"sp_land_generic_reward_{r}" for r in (
+    "scientist_xp_1", "scientist_xp_2", "scientist_xp_3", "army_xp_1", "army_xp_2", "army_xp_3",
+    "major_progress_1", "major_progress_2", "major_progress_3", "test_failure_1",
+    "test_failure_2", "test_failure_3", "armor_tech_1", "armor_tech_2", "armor_tech_3",
+    "artillery_tech_1", "artillery_tech_2", "artillery_tech_3", "armor_bonus_1",
+    "armor_bonus_2", "armor_bonus_3", "engine_bonus_1", "engine_bonus_2", "engine_bonus_3",
+    "artillery_bonus_1", "artillery_bonus_2", "artillery_bonus_3", "resource_scarcity",
+    "critical_failure")}
 
 errors = []
 
@@ -253,6 +263,53 @@ def main():
             if abs(pa[0] - pb[0]) < 3 and abs(pa[1] - pb[1]) < 2:
                 err(f"techs {a} {pa} and {b} {pb} overlap in the research tab")
 
+    # ---- special projects ------------------------------------------------
+    sp_file = "common/special_projects/projects/goys40k_astartes_projects.txt"
+    projects = {k: v for k, _, v in load(sp_file) if k}
+    sp_loc = []
+    for name, body in projects.items():
+        sp_loc += [name, name + "_desc"]
+        if first(body, "specialization") not in VANILLA_SPECIALIZATIONS:
+            err(f"project {name}: unknown specialization")
+        for p in values(first(body, "special_project_parent", [])):
+            if p not in projects:
+                err(f"project {name}: unknown parent project {p}")
+        for r in values(first(body, "generic_prototype_rewards", [])):
+            if r not in VANILLA_LAND_REWARDS:
+                err(f"project {name}: unknown generic reward {r}")
+        outputs = [first(body, "project_output", [])]
+        for rk, _, rbody in first(body, "unique_prototype_rewards", []):
+            sp_loc += [rk, rk + "_desc"]
+            for opt in get(rbody, "option"):
+                sp_loc.append(first(opt, "token"))
+                outputs.append(first(opt, "iteration_output", []))
+        for out in outputs:
+            for b in get(out, "enable_subunits"):
+                for u in values(b):
+                    if u not in units:
+                        err(f"project {name}: unknown sub-unit {u}")
+            for b in get(out, "enable_equipments"):
+                for e in values(b):
+                    if e not in equipment:
+                        err(f"project {name}: unknown equipment {e}")
+            for b in get(out, "enable_equipment_modules"):
+                for m in values(b):
+                    if m not in modules:
+                        err(f"project {name}: unknown module {m}")
+            for b in get(out, "equipment_bonus"):
+                for k, _, _ in b:
+                    if k not in equipment:
+                        err(f"project {name}: equipment_bonus for unknown equipment {k}")
+            for ce in get(out, "country_effects"):
+                for st in get(ce, "set_technology"):
+                    for k, _, _ in st:
+                        if k != "popup" and k not in techs:
+                            err(f"project {name}: set_technology unknown tech {k}")
+    tech_text = open(os.path.join(ROOT, tech_file), encoding="utf-8").read()
+    for ref in re.findall(r"sp:(\w+)", tech_text):
+        if ref not in projects:
+            err(f"technologies reference unknown special project {ref}")
+
     # ---- localisation ----------------------------------------------------
     loc = {}
     for p in glob.glob(os.path.join(ROOT, "localisation", "**", "*.yml"), recursive=True):
@@ -290,7 +347,7 @@ def main():
         need += [e, e + "_desc"]
         if e != "astartes_wargear":
             need.append(e + "_short")
-    need += sorted(folders) + [f + "_desc" for f in folders] + sorted(tech_cats)
+    need += sorted(folders) + [f + "_desc" for f in folders] + sorted(tech_cats) + sp_loc
     snippet = open(os.path.join(ROOT, "tools", "techtree_patch", "astartes_folder.gui"),
                    encoding="utf-8").read()
     need += re.findall(r'text = "([A-Z][A-Z_]+)"', snippet)
@@ -319,6 +376,9 @@ def main():
         key = "GFX_archetype_astartes_wargear_medium" if e == "astartes_wargear" else f"GFX_{e}_medium"
         if key not in sprites:
             err(f"equipment {e} has no picture sprite {key}")
+    for proj in projects:
+        if f"GFX_{proj}" not in sprites:
+            err(f"special project {proj} has no GFX_{proj} icon")
     for u in units:
         if f"GFX_unit_{u}_icon_medium" not in sprites:
             err(f"sub-unit {u} has no icon sprite")

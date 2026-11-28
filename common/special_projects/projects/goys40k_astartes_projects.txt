@@ -1,0 +1,310 @@
+###############################################################################
+# Goys40K - Adeptus Astartes special projects (Gotterdammerung)
+#
+# sp_land_adeptus_astartes  - creates the Space Marines.  Completing it unlocks
+#                             the battalion and grants the root tech of the
+#                             Adeptus Astartes research tab.
+# sp_land_primaris_project  - follow-up project that grants "The Primaris
+#                             Project" technology.
+#
+# Without the Gotterdammerung DLC there are no special projects; the two
+# technologies are then researched normally in the Adeptus Astartes tab
+# (see the "allow" blocks in common/technologies/goys40k_astartes.txt).
+###############################################################################
+
+sp_land_adeptus_astartes = {
+	specialization = specialization_land
+	# icon: GFX_sp_land_adeptus_astartes (matches the project ID)
+
+	allowed = {
+		has_dlc = "Gotterdammerung"
+	}
+
+	available = {
+		FROM = {
+			has_tech = infantry_weapons1
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_land = 2
+	}
+
+	resource_cost = {
+		resources = {
+			steel = 8
+			chromium = 4
+		}
+	}
+
+	prototype_time = sp_time.prototype.medium
+
+	complexity = sp_complexity.large
+
+	ai_will_do = {
+		base = 0.5
+		modifier = {
+			factor = 0
+			ROOT = { is_major = no }
+		}
+	}
+
+	project_output = {
+		country_effects = {
+			set_technology = {
+				astartes_gene_seed = 1
+				popup = no
+			}
+		}
+
+		enable_subunits = {
+			space_marine
+		}
+
+		enable_equipments = {
+			astartes_wargear_1
+		}
+
+		enable_equipment_modules = {
+			astartes_boltgun
+			astartes_combat_knife
+			astartes_bolt_pistol
+			astartes_mk6_corvus_armour
+			astartes_standard_power_pack
+			astartes_frag_grenades
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_scientist_xp_2
+		sp_land_generic_reward_scientist_xp_3
+		sp_land_generic_reward_army_xp_1
+		sp_land_generic_reward_army_xp_2
+		sp_land_generic_reward_army_xp_3
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_major_progress_2
+		sp_land_generic_reward_major_progress_3
+		sp_land_generic_reward_test_failure_1
+		sp_land_generic_reward_test_failure_2
+		sp_land_generic_reward_test_failure_3
+		sp_land_generic_reward_resource_scarcity
+	}
+
+	unique_prototype_rewards = {
+		# Early trials: the implanted organs are rejected by many aspirants.
+		sp_land_reward_astartes_gene_seed_rejection = {
+			fire_only_once = yes
+
+			threshold = {
+				min = 0
+				max = 60
+			}
+
+			weight = {
+				base = 3
+			}
+
+			option = {
+				token = sp_land_reward_option_astartes_purge_strains
+				default = yes
+
+				iteration_output = {
+					equipment_bonus = {
+						astartes_wargear = {
+							defense = 0.05
+						}
+					}
+
+					country_effects = {
+						FROM = {
+							add_project_progress_ratio = constant:sp_progress.loss.medium
+						}
+					}
+				}
+			}
+
+			option = {
+				token = sp_land_reward_option_astartes_accept_flaw
+
+				iteration_output = {
+					equipment_bonus = {
+						astartes_wargear = {
+							soft_attack = 0.05
+							reliability = -0.05
+						}
+					}
+				}
+			}
+		}
+
+		# Late trials: the Black Carapace neural interface.
+		sp_land_reward_astartes_black_carapace = {
+			fire_only_once = yes
+
+			threshold = {
+				min = 40
+				max = 100
+			}
+
+			weight = {
+				base = 2
+			}
+
+			option = {
+				token = sp_land_reward_option_astartes_carapace_refine
+				default = yes
+
+				iteration_output = {
+					equipment_bonus = {
+						astartes_wargear = {
+							reliability = 0.05
+						}
+					}
+
+					country_effects = {
+						FROM = {
+							add_project_progress_ratio = constant:sp_progress.loss.low
+						}
+					}
+				}
+			}
+
+			option = {
+				token = sp_land_reward_option_astartes_carapace_rush
+
+				iteration_output = {
+					country_effects = {
+						FROM = {
+							add_project_progress_ratio = constant:sp_progress.gain.medium
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+sp_land_primaris_project = {
+	specialization = specialization_land
+	# icon: GFX_sp_land_primaris_project (matches the project ID)
+
+	special_project_parent = {
+		sp_land_adeptus_astartes
+	}
+
+	allowed = {
+		has_dlc = "Gotterdammerung"
+	}
+
+	available = {
+		FROM = {
+			has_tech = astartes_mk8_errant
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_land = 3
+	}
+
+	resource_cost = {
+		resources = {
+			steel = 12
+			chromium = 8
+			tungsten = 4
+		}
+	}
+
+	prototype_time = sp_time.prototype.long
+
+	complexity = sp_complexity.large
+
+	ai_will_do = {
+		base = 0.5
+	}
+
+	project_output = {
+		country_effects = {
+			set_technology = {
+				astartes_primaris_project = 1
+				popup = no
+			}
+		}
+
+		enable_equipments = {
+			astartes_wargear_3
+		}
+
+		enable_equipment_modules = {
+			astartes_mk10_tacticus_armour
+			astartes_gravis_armour
+			astartes_bolt_rifle
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_scientist_xp_2
+		sp_land_generic_reward_scientist_xp_3
+		sp_land_generic_reward_army_xp_1
+		sp_land_generic_reward_army_xp_2
+		sp_land_generic_reward_army_xp_3
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_major_progress_2
+		sp_land_generic_reward_major_progress_3
+		sp_land_generic_reward_test_failure_1
+		sp_land_generic_reward_test_failure_2
+		sp_land_generic_reward_test_failure_3
+		sp_land_generic_reward_resource_scarcity
+		sp_land_generic_reward_critical_failure
+	}
+
+	unique_prototype_rewards = {
+		# The Rubicon Primaris: veterans may cross over into the new form.
+		sp_land_reward_astartes_rubicon = {
+			fire_only_once = yes
+
+			threshold = {
+				min = 30
+				max = 100
+			}
+
+			weight = {
+				base = 3
+			}
+
+			option = {
+				token = sp_land_reward_option_astartes_rubicon_veterans
+				default = yes
+
+				iteration_output = {
+					country_effects = {
+						army_experience = 25
+					}
+					equipment_bonus = {
+						astartes_wargear = {
+							breakthrough = 0.05
+						}
+					}
+				}
+			}
+
+			option = {
+				token = sp_land_reward_option_astartes_rubicon_neophytes
+
+				iteration_output = {
+					equipment_bonus = {
+						astartes_wargear = {
+							defense = 0.05
+						}
+					}
+					country_effects = {
+						FROM = {
+							add_project_progress_ratio = constant:sp_progress.gain.low
+						}
+					}
+				}
+			}
+		}
+	}
+}

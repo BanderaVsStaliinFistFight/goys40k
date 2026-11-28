@@ -332,6 +332,16 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	spriteType = {
+		name = "GFX_sp_land_adeptus_astartes"
+		textureFile = "gfx/interface/goys40k/special_projects/sp_land_adeptus_astartes.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_sp_land_primaris_project"
+		textureFile = "gfx/interface/goys40k/special_projects/sp_land_primaris_project.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
 		name = "GFX_astartes_folder_tab"
 		textureFile = "gfx/interface/goys40k/techtree/astartes_folder_tab.dds"
 		noOfFrames = 2

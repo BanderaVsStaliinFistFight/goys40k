@@ -203,3 +203,22 @@
  astartes_apothecarion_desc:0 "Apothecaries tend the wounded and recover the gene-seed of the fallen, returning casualties and experience to the Chapter."
  astartes_armorium:0 "The Armorium"
  astartes_armorium_desc:0 "Techmarines trained on Mars maintain the Chapter's wargear in the field."
+
+ ### SPECIAL PROJECTS ###
+ sp_land_adeptus_astartes:0 "Project Astartes"
+ sp_land_adeptus_astartes_desc:0 "Forge the gene-seed organs that turn chosen aspirants into transhuman Space Marines. Completing the project unlocks the §YSpace Marines§! battalion, Crusade-pattern wargear and the §YGene-Seed Implantation§! technology, opening the Adeptus Astartes research tab."
+ sp_land_primaris_project:0 "The Primaris Project"
+ sp_land_primaris_project_desc:0 "Create a new, larger and stronger generation of Space Marines with additional gene-forged organs. Completing the project grants the §YThe Primaris Project§! technology with Primaris-pattern wargear, Mk X armour and the bolt rifle."
+
+ sp_land_reward_astartes_gene_seed_rejection:0 "Gene-Seed Rejection"
+ sp_land_reward_astartes_gene_seed_rejection_desc:0 "Many aspirants of the [SpecialProject.GetName] reject the implanted organs. The apothecaries can purge the unstable gene-seed strains and start again, or accept the flaw and let the survivors' aggression run unchecked."
+ sp_land_reward_option_astartes_purge_strains:0 "Purge the Unstable Strains"
+ sp_land_reward_option_astartes_accept_flaw:0 "Accept the Flaw"
+ sp_land_reward_astartes_black_carapace:0 "The Black Carapace"
+ sp_land_reward_astartes_black_carapace_desc:0 "The neural interface that links a Space Marine to his power armour is ready for trials. Should the Techmarines refine it further or rush it into service?"
+ sp_land_reward_option_astartes_carapace_refine:0 "Refine the Interface"
+ sp_land_reward_option_astartes_carapace_rush:0 "Rush it into Service"
+ sp_land_reward_astartes_rubicon:0 "Crossing the Rubicon"
+ sp_land_reward_astartes_rubicon_desc:0 "Veteran Space Marines volunteer to undergo the [SpecialProject.GetName] procedures. Their experience would be invaluable, but fresh neophytes are easier to work with."
+ sp_land_reward_option_astartes_rubicon_veterans:0 "Let the Veterans Cross Over"
+ sp_land_reward_option_astartes_rubicon_neophytes:0 "Only Accept Neophytes"

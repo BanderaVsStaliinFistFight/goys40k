@@ -1,7 +1,9 @@
 ###############################################################################
 # Goys40K - Adeptus Astartes technology tree
 #
-# All techs live in the "astartes_folder" research tab.  The tree has a
+# All techs live in the "astartes_folder" research tab.  Gene-Seed
+# Implantation and The Primaris Project are special-project techs (see
+# common/special_projects/projects/goys40k_astartes_projects.txt).  The tree has a
 # single root (astartes_gene_seed) at grid position 0,0; the folder GUI has
 # one gridbox named "astartes_gene_seed_tree" that anchors the whole tree.
 #
@@ -30,6 +32,15 @@ technologies = {
 	###########################################################################
 
 	astartes_gene_seed = {
+		# With Gotterdammerung this tech comes from the special project sp_land_adeptus_astartes
+		# (its output grants it).  Without the DLC it is researched normally.
+		allow = {
+			OR = {
+				NOT = { has_dlc = "Gotterdammerung" }
+				ROOT = { is_special_project_completed = sp:sp_land_adeptus_astartes }
+			}
+		}
+
 		enable_subunits = {
 			space_marine
 		}
@@ -170,6 +181,15 @@ technologies = {
 	}
 
 	astartes_primaris_project = {
+		# With Gotterdammerung this tech comes from the special project sp_land_primaris_project
+		# (its output grants it).  Without the DLC it is researched normally.
+		allow = {
+			OR = {
+				NOT = { has_dlc = "Gotterdammerung" }
+				ROOT = { is_special_project_completed = sp:sp_land_primaris_project }
+			}
+		}
+
 		enable_equipments = {
 			astartes_wargear_3
 		}
