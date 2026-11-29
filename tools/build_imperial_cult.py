@@ -242,11 +242,11 @@ MISSIONS = [
                       "Unlocks the decision §Y$goys40k_d_banner$§!",
                       "Unlocks §YDemand Fealty§! (decisions screen, Imperial Cult category)"]),
     dict(id="d2", col=3, row=1, name="The Banner of the Aquila",
-         desc="Allied nations march beneath the double-headed eagle. Let them swear to the Imperium "
+         desc="Our vassals march beneath the double-headed eagle. Let them swear to the Imperium "
               "and its Master.",
          prereqs=["d1"],
          reqs=[("is_faction_leader = yes", "Lead a faction"),
-               ("num_faction_members > 2", "At least §Y3§! nations in the faction")],
+               ("num_faction_members > 2", "At least §Y3§! nations in the faction (our subjects join it)")],
          reward=["add_war_support = 0.10", "army_experience = 50"],
          reward_text=["§G+10%§! War Support", "£army_experience §G+50§! Army Experience"]),
     dict(id="d3", col=3, row=2, name="Vassals of Terra",
@@ -379,7 +379,7 @@ DECISIONS = [
          effect_text=[dev_text(12), "£stability_texticon §G+5%§! Stability",
                       "£manpower_texticon §R-5000§! Manpower"]),
     dict(id="banner", name="Raise the Banner of the Imperium",
-         desc="Found the Imperium of Mankind as a faction, so that other nations may join the "
+         desc="Found the Imperium of Mankind as a faction: our vassals will march under one banner in the "
               "Emperor's crusade.",
          requires=["d1"], reqs=[("is_in_faction = no", "Not in a faction")], debug_keep=["is_in_faction = no"],
          cost=50, cooldown=None, once=False,
@@ -417,6 +417,7 @@ DECLARE = dict(
         "add_war_support = 0.10",
         "army_experience = 50",
         "goys40k_recruit_high_lords = yes",
+        "every_state = { add_core_of = ROOT }",
         "every_country = { news_event = { id = goys40k_cult.1 } }",
     ],
     effect_text=["[ROOT.GetNameDefCap] becomes §YThe Imperium of Mankind§!, with a new name and flag",
@@ -426,6 +427,9 @@ DECLARE = dict(
                  "£stability_texticon §G+10%§! Stability, §G+10%§! War Support",
                  "£army_experience §G+50§! Army Experience",
                  "The §YHigh Lords of Terra§! become available as political advisors",
+                 "§YEvery state in the world§! becomes a core of the Imperium",
+                 "§RThe Imperium no longer conducts diplomacy:§! it can only declare war and justify war goals "
+                 "(and end existing treaties)",
                  "Opens the §YImperium§! missions"],
 )
 
@@ -786,6 +790,8 @@ EXTRA_LOC = {
         "The Sisters of Battle stand guard over the shrines of the God-Emperor, and fight with "
         "unshakeable faith wherever they are sent.",
     "goys40k_imperium_of_mankind": "The Imperium of Mankind",
+    "goys40k_imperium_no_diplomacy_tt":
+        "§RThe Imperium of Mankind does not treat with lesser powers:§! it only declares war and justifies war goals.",
     "goys40k_imperium_of_mankind_desc":
         "Ten thousand years of history begin today. The Imperium of Mankind stands united beneath "
         "the Aquila, and its enemies will know only the Emperor's wrath.",
@@ -1018,6 +1024,11 @@ def build_extra_triggers():
                                        f"goys40k_role_{r['id']}_can_appoint = yes }}" for r in ROLES) + " }"])
     out += build_chapter_triggers()
     out += build_primarch_triggers()
+    out += ["", "# ---- The Imperium does not treat with lesser powers --------------------------",
+            "# (common/scripted_triggers/diplomacy_scripted_triggers.txt; ROOT sends the action)"]
+    out += block("goys40k_imperium_diplomacy_allowed",
+                 ["custom_trigger_tooltip = {", "\ttooltip = goys40k_imperium_no_diplomacy_tt",
+                  f"\tROOT = {{ NOT = {{ {DECLARED} }} }}", "}"])
     return out
 
 
@@ -1955,6 +1966,46 @@ def scripted_gui_primarch():
                   ("goys40k_pri_gen_elevate_click_enabled", ["goys40k_primarch_can_elevate = yes"])])
 
 
+# --------------------------------------------------------------------------
+# The Imperium does not treat with lesser powers.  HOI4 checks DIPLOMACY_<action>_ENABLE_TRIGGER
+# (ROOT: the country sending the action) for its diplomatic actions; the base game defines some of
+# them in common/scripted_triggers/diplomacy_scripted_triggers.txt.  The mod overrides that file:
+# a copy of the base game 1.19 file (tools/data/diplomacy_scripted_triggers_vanilla.txt) where every
+# action but declaring war and justifying (and ending treaties, recalling volunteers and managing
+# subjects) also needs goys40k_imperium_diplomacy_allowed; the actions the base game leaves
+# undefined are added.  Action names: the DIPLOMACY_<action>_TITLE keys of the base game text.
+# --------------------------------------------------------------------------
+
+BLOCKED_DIPLOMACY = [
+    "GUARANTEE", "NONAGGRESSIONPACT", "IMPROVERELATION", "SEND_ATTACHE", "EMBARGO",
+    "MILACC", "OFFER_MILACC", "DOCKING_RIGHTS", "OFFER_DOCKING_RIGHTS", "AIR_BASE_ACCESS", "OFFER_AIR_BASE_ACCESS",
+    "LEND_LEASE", "INCOMING_LEND_LEASE", "SEND_VOLUNTEERS", "REQUEST_EXP_FORCE", "REQUEST_FOREIGN_MANPOWER",
+    "REQUEST_LICENSED_PRODUCTION", "REQUEST_ACCESS_TO_LICENCE_PRODUCTION", "REQUEST_EQUIPMENT_PURCHASE",
+    "REQUEST_INTERNATIONAL_MARKET_ACCESS_RIGHTS", "BOOST_PARTY_POPULARITY", "STAGE_COUP",
+    "JOIN_ALLY", "CALL_ALLY", "JOIN_FACTION", "OFFER_JOIN_FACTION", "ASSUME_FACTION_LEADERSHIP",
+    "PEACE_PROPOSAL", "RELEASE_NATION",
+]
+
+
+def build_diplomacy_triggers():
+    import re
+    text = open(os.path.join(REPO, "tools", "data", "diplomacy_scripted_triggers_vanilla.txt"),
+                encoding="utf-8-sig").read().replace("\r\n", "\n")
+    added = []
+    for action in BLOCKED_DIPLOMACY:
+        name = f"DIPLOMACY_{action}_ENABLE_TRIGGER"
+        text, n = re.subn(rf"(?m)^({name} = \{{[^\n]*\n)",
+                          r"\1\tgoys40k_imperium_diplomacy_allowed = yes # Goys40K: the Imperium does not treat\n", text)
+        assert n <= 1, name
+        if not n:
+            added += [f"{name} = {{", "\tgoys40k_imperium_diplomacy_allowed = yes", "}", ""]
+    head = ("# Goys40K: the base game 1.19 common/scripted_triggers/diplomacy_scripted_triggers.txt, with the\n"
+            "# Imperium of Mankind's diplomacy lock (goys40k_imperium_diplomacy_allowed) added to every diplomatic\n"
+            "# action but declaring war and justifying.  Generated by tools/build_imperial_cult.py.\n\n")
+    tail = ["", "# ---- Goys40K: diplomatic actions the base game leaves undefined ----", ""] + added
+    return head + text.rstrip("\n") + "\n" + "\n".join(tail)
+
+
 def build_chapter_ideas():
     out = [HEADER, "# National spirits of the Space Marine Chapters (Chapter tab).", "", "ideas = {", "\tcountry = {"]
     for c in CHAPTERS:
@@ -2728,6 +2779,7 @@ def main():
     write("common/dynamic_modifiers/goys40k_chapter_command.txt", build_command_modifier())
     write("common/dynamic_modifiers/goys40k_chapter_traditions.txt", build_traditions_modifier())
     write("common/dynamic_modifiers/goys40k_primarch.txt", build_primarch_modifier())
+    write("common/scripted_triggers/diplomacy_scripted_triggers.txt", build_diplomacy_triggers())
     write("common/units/goys40k_chapter_units.txt", build_chapter_units())
     cat, dec = build_debug_decisions()
     write("common/decisions/categories/goys40k_debug_category.txt", cat)

@@ -1091,3 +1091,12 @@ goys40k_primarch_can_elevate = {
 	NOT = { has_character_flag = goys40k_role_holder }
 	OR = { skill > 2 owner = { has_country_flag = goys40k_debug } }
 }
+
+# ---- The Imperium does not treat with lesser powers --------------------------
+# (common/scripted_triggers/diplomacy_scripted_triggers.txt; ROOT sends the action)
+goys40k_imperium_diplomacy_allowed = {
+	custom_trigger_tooltip = {
+		tooltip = goys40k_imperium_no_diplomacy_tt
+		ROOT = { NOT = { has_country_flag = goys40k_imperium_declared } }
+	}
+}
