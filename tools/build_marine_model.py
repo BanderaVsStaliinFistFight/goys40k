@@ -56,18 +56,20 @@ DUST = (0.46, 0.41, 0.33)
 GRIME = (0.10, 0.08, 0.06)
 # name -> (colour, specular, metalness, gloss, painted: can chip to steel)
 MATERIALS = {
-    "armour": ((0.15, 0.27, 0.58), 0.42, 0.10, 0.58, True),
-    "trim": ((0.80, 0.60, 0.23), 0.75, 0.90, 0.68, True),
+    "armour": ((0.10, 0.24, 0.68), 0.55, 0.12, 0.72, True),
+    "trim": ((0.88, 0.68, 0.27), 0.85, 0.95, 0.80, True),
     "joint": ((0.055, 0.055, 0.06), 0.30, 0.05, 0.38, False),
     "metal": ((0.48, 0.49, 0.51), 0.70, 0.90, 0.62, False),
     "lens": ((0.92, 0.10, 0.06), 0.95, 0.10, 0.95, False),
     "wax": ((0.45, 0.05, 0.05), 0.45, 0.00, 0.55, False),
     "parchment": ((0.80, 0.74, 0.58), 0.12, 0.00, 0.15, False),
-    "leather": ((0.27, 0.16, 0.09), 0.22, 0.00, 0.32, False),
+    "leather": ((0.30, 0.21, 0.13), 0.25, 0.00, 0.35, False),
+    "cloth": ((0.80, 0.76, 0.64), 0.10, 0.00, 0.12, False),
     "white": ((0.86, 0.86, 0.82), 0.42, 0.10, 0.55, True),
-    "gun_casing": ((0.085, 0.085, 0.095), 0.45, 0.35, 0.50, True),
+    "gun_casing": ((0.075, 0.075, 0.085), 0.50, 0.45, 0.55, True),
 }
 GOLD = MATERIALS["trim"][0]
+RED = (0.62, 0.06, 0.05)
 WHITE = MATERIALS["white"][0]
 
 
@@ -75,9 +77,15 @@ WHITE = MATERIALS["white"][0]
 # decals
 # --------------------------------------------------------------------------------------------
 
-def _alpha(img, size):
-    """Alpha of the image, cropped to its drawing and fitted (aspect kept) in size (w, h)."""
+def _alpha(img, size, luminance=False):
+    """Alpha of the image (times its brightness if luminance: dark lines become holes), cropped to
+    its drawing and fitted (aspect kept) in size (w, h)."""
     img = img.convert("RGBA")
+    if luminance:
+        a = np.asarray(img).astype(np.float32)
+        lum = a[..., :3].mean(-1) / 255
+        a[..., 3] = a[..., 3] * np.clip((lum - 0.25) / 0.5, 0, 1)
+        img = Image.fromarray(a.astype(np.uint8), "RGBA")
     img = img.crop(img.getchannel("A").getbbox())
     w, h = (size, size) if isinstance(size, int) else size
     img.thumbnail((w, h), Image.Resampling.LANCZOS)
@@ -91,7 +99,7 @@ def decal_alphas():
     tactical arrow."""
     import generate_art
     white = (255, 255, 255, 255)
-    skull = generate_art.glyph_picture("skull", 400, 400, line=(0, 0, 0, 255), fill=white)
+    skull = generate_art.glyph_picture("skull", 400, 400, line=(0, 0, 0, 255), fill=white, width=2.2)
     mark = Image.new("RGBA", (400, 400), (0, 0, 0, 0))
     d = ImageDraw.Draw(mark)
     d.ellipse([110, 110, 290, 290], outline=white, width=34)
@@ -102,8 +110,9 @@ def decal_alphas():
     arrow = Image.new("RGBA", (400, 400), (0, 0, 0, 0))
     ImageDraw.Draw(arrow).polygon([(200, 50), (350, 210), (275, 210), (275, 350), (125, 350), (125, 210), (50, 210)],
                                   fill=white)
-    return {"aquila": _alpha(_aquila_decal(), (704, 320)), "skull": _alpha(skull, 256), "mark": _alpha(mark, 256),
-            "arrow": _alpha(arrow, 256)}
+    chapter = generate_art.glyph_picture("ultramarines", 400, 400, line=(255, 255, 255, 255), fill=white)
+    return {"aquila": _alpha(_aquila_decal(), (704, 320)), "skull": _alpha(skull, 256, luminance=True),
+            "chapter": _alpha(chapter, 256), "arrow": _alpha(arrow, 256)}
 
 
 def bl_image(name, alpha):
@@ -135,7 +144,7 @@ def build_object(surfs, name, high):
     "orig" (the paint is evaluated there) and an exploded position: each group of surfaces is moved
     to its own spot so that the bake rays only find that group's sculpt.  Returns
     (object, positions, exploded positions)."""
-    verts, faces, fmat, weights, shifts = [], [], [], {}, []
+    verts, faces, fmat, weights, shifts, gouges = [], [], [], {}, [], []
     mats = []
     groups = list(dict.fromkeys(s.group for s in surfs))
     off = 0
@@ -143,6 +152,7 @@ def build_object(surfs, name, high):
         if s.lod not in ("both", "high" if high else "low"):
             continue
         v, f = s.mesh(high)
+        gouges.append(s.paint_mask if high else np.zeros(len(v)))
         k = groups.index(s.group)
         shifts.append(np.tile([40.0 * (k % 12 + 1), 40.0 * (k // 12 + 1), 0.0], (len(v), 1)))
         if s.material not in mats:
@@ -160,6 +170,8 @@ def build_object(surfs, name, high):
     me.from_pydata(P.tolist(), [], faces)
     attr = me.attributes.new("orig", "FLOAT_VECTOR", "POINT")
     attr.data.foreach_set("vector", P.astype(np.float32).ravel())
+    ga = me.attributes.new("gouge", "FLOAT", "POINT")
+    ga.data.foreach_set("value", np.concatenate(gouges).astype(np.float32))
     me.polygons.foreach_set("material_index", fmat)
     me.polygons.foreach_set("use_smooth", [True] * len(faces))
     if not high:
@@ -307,12 +319,21 @@ def setup_materials(ob, imgs, dust_on=True):
         color = col
         if name == "armour":
             sep = sh.sep.outputs
-            aq = sh.projected(imgs["aquila"], 0, -0.82, 0.82, 2, 5.3, 6.05, 1, -1)
-            mk = sh.math("MULTIPLY", sh.projected(imgs["mark"], 1, 0.42, -0.42, 2, 5.72, 6.56, 0, 1),
-                         sh.math("GREATER_THAN", sep[0], 0.95))
-            ar = sh.math("MULTIPLY", sh.projected(imgs["arrow"], 1, -0.36, 0.36, 2, 5.78, 6.42, 0, -1),
-                         sh.math("LESS_THAN", sep[0], -0.95))
-            color = sh.mix(sh.mix(sh.mix(col, GOLD, aq), WHITE, mk), WHITE, ar)
+            aq = sh.projected(imgs["aquila"], 0, -0.92, 0.92, 2, 5.3, 6.12, 1, -1)
+            ch = sh.math("MULTIPLY", sh.projected(imgs["chapter"], 1, 0.44, -0.44, 2, 5.78, 6.62, 0, 1),
+                         sh.math("GREATER_THAN", sep[0], 1.0))
+            kx, kz = BONES["LeftLeg"].x + 0.01, BONES["LeftLeg"].z + 0.06
+            kn = sh.math("MULTIPLY", sh.projected(imgs["chapter"], 0, kx - 0.3, kx + 0.3, 2, kz - 0.3, kz + 0.3, 1, -1),
+                         sh.math("LESS_THAN", sep[2], 2.7))
+            ar = sh.math("MULTIPLY", sh.projected(imgs["arrow"], 1, -0.28, 0.28, 2, 5.9, 6.46, 0, -1),
+                         sh.math("LESS_THAN", sep[0], -1.0))
+            ax = sh.math("ABSOLUTE", sep[0])
+            top = sh.math("MULTIPLY", sh.math("GREATER_THAN", sep[2], 6.8), sh.math("LESS_THAN", sep[1], 0.42))
+            stripe = sh.math("MULTIPLY", top, sh.math("LESS_THAN", ax, 0.12))
+            line = sh.math("MULTIPLY", top, sh.math("LESS_THAN", ax, 0.028))
+            color = sh.mix(sh.mix(sh.mix(sh.mix(col, GOLD, aq), WHITE, sh.math("MAXIMUM", ch, kn)), WHITE, ar),
+                           RED, stripe)
+            color = sh.mix(color, WHITE, line)
             gold = aq
         else:
             gold = None
@@ -338,12 +359,18 @@ def setup_materials(ob, imgs, dust_on=True):
                             sh.math("GREATER_THAN", sh.noise(18.0, 6.0), 0.5))
             spots = sh.math("GREATER_THAN", sh.noise(55.0, 3.0), 0.74)
             chips = sh.math("MAXIMUM", chips, sh.math("MULTIPLY", spots, 0.8))
-            vor = sh.node("ShaderNodeTexVoronoi")
-            vor.feature = "DISTANCE_TO_EDGE"
-            vor.inputs["Scale"].default_value = 14.0
-            sh.link(sh.pos, vor.inputs["Vector"])
-            scr = sh.math("MULTIPLY", sh.math("LESS_THAN", vor.outputs["Distance"], 0.012),
-                          sh.math("GREATER_THAN", sh.noise(6.0, 2.0), 0.55))
+            scr = 0.0
+            for scale, thr, keep in ((9.0, 0.008, 0.55), (23.0, 0.012, 0.62)):
+                vor = sh.node("ShaderNodeTexVoronoi")
+                vor.feature = "DISTANCE_TO_EDGE"
+                vor.inputs["Scale"].default_value = scale
+                sh.link(sh.pos, vor.inputs["Vector"])
+                part = sh.math("MULTIPLY", sh.math("LESS_THAN", vor.outputs["Distance"], thr),
+                               sh.math("GREATER_THAN", sh.noise(5.0, 2.0), keep))
+                scr = part if scr == 0.0 else sh.math("MAXIMUM", scr, part)
+            gat = sh.node("ShaderNodeAttribute")
+            gat.attribute_name = "gouge"
+            scr = sh.math("MAXIMUM", scr, sh.math("MULTIPLY", gat.outputs["Fac"], 1.5, clamp=True))
         else:
             chips, scr = 0.0, 0.0
         z = sh.sep.outputs[2]
@@ -410,12 +437,13 @@ def compose(p, lighten=1.0):
     paint = col * (1 + 0.45 * convex) + 0.05 * convex
     steel = np.array(STEEL) * (0.75 + 0.25 * np.clip(curv * 1.4, 0, 1))
     d = paint * (1 - chips) + steel * chips
-    d = d * (1 - 0.6 * scr) + (steel * 1.1) * 0.6 * scr
+    bare = np.array([0.72, 0.74, 0.76])
+    d = d * (1 - 0.8 * scr) + bare * 0.8 * scr
     # grime in the recesses, dust on the legs and upper faces, occlusion
-    grime = np.clip(cavity * 0.45 + (1 - ao) * 0.2, 0, 0.6)
+    grime = np.clip(cavity * 0.4 + (1 - ao) * 0.2, 0, 0.55)
     d = d * (1 - grime) + np.array(GRIME) * grime
-    d = d * (1 - 0.4 * dust) + np.array(DUST) * 0.4 * dust
-    d = d * (0.55 + 0.45 * ao) * lighten
+    d = d * (1 - 0.3 * dust) + np.array(DUST) * 0.3 * dust
+    d = d * (0.58 + 0.42 * ao) * lighten
     diffuse = np.dstack([np.clip(d, 0, 1), np.ones(d.shape[:2])])
     # normal map: Blender bakes +Y along +V (up the image); the game's +Y runs down the image
     n = p["normal"][..., :3] * 2 - 1
@@ -426,6 +454,7 @@ def compose(p, lighten=1.0):
     spec = mask[..., 0:1] * (1 - chips) + 0.75 * chips
     metal = mask[..., 1:2] * (1 - chips) + 0.9 * chips
     gl = mask[..., 2:3] * (1 - chips) + 0.7 * chips
+    gl = gl * (1 - 0.6 * scr) + 0.3 * scr
     rough = np.clip(dust * 0.8 + grime * 0.5, 0, 1)
     spec = spec * (1 - 0.7 * rough) * (0.55 + 0.45 * ao)
     gl = gl * (1 - 0.75 * rough) + 0.1 * convex
@@ -838,35 +867,35 @@ def node_matrix_blender(name):
 
 
 def _aquila_decal(size=(880, 400)):
-    """The Imperial Aquila of the breastplate: a double-headed eagle with broad fanned wings (the
-    image has the aspect of the area it is projected on)."""
+    """The Imperial Aquila of the breastplate: a double-headed eagle with compact wings of three
+    layered rows of feathers (the image has the aspect of the area it is projected on)."""
     W, H = size
     S = 2
     img = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    cx, cy = W * S / 2, H * S * 0.42
+    cx, cy = W * S / 2, H * S * 0.44
     white = (255, 255, 255, 255)
     for side in (-1, 1):
-        for k in range(8):                       # feathers: long and level at the top, short and low below
-            t = k / 7
-            root = (cx + side * S * (34 + 10 * t), cy + S * (6 + 70 * t))
-            ang = math.radians(14 - 62 * t)
-            length = S * (W * 0.47 - 150 * t)
-            tip = (root[0] + side * length * math.cos(ang), root[1] - length * math.sin(ang))
-            w = S * (30 - 14 * t)
-            nx, ny = -(tip[1] - root[1]), tip[0] - root[0]
-            nl = math.hypot(nx, ny) or 1
-            nx, ny = nx / nl * w, ny / nl * w
-            mid = ((root[0] + tip[0]) / 2, (root[1] + tip[1]) / 2)
-            d.polygon([(root[0] + nx, root[1] + ny), (mid[0] + nx * 0.8, mid[1] + ny * 0.8), tip,
-                       (mid[0] - nx * 0.6, mid[1] - ny * 0.6), (root[0] - nx, root[1] - ny)], fill=white)
-        hx, hy = cx + side * S * 40, cy - S * 52                     # the two heads, looking outward
-        d.ellipse([hx - S * 30, hy - S * 30, hx + S * 30, hy + S * 30], fill=white)
-        d.polygon([(hx + side * S * 18, hy - S * 14), (hx + side * S * 62, hy + S * 4), (hx + side * S * 14, hy + S * 20)],
+        for row, (n, reach, drop, width) in enumerate(((6, 0.40, 0.0, 20), (5, 0.3, 0.25, 17), (4, 0.2, 0.5, 15))):
+            for k in range(n):               # each row of feathers fans out and down from the shoulder
+                t = k / (n - 1)
+                root = (cx + side * S * (40 + 14 * row), cy + S * (10 + 46 * row + 10 * t))
+                ang = math.radians(22 - 70 * t - 12 * row)
+                length = W * S * (reach - 0.08 * t)
+                tip = (root[0] + side * length * math.cos(ang), root[1] - length * math.sin(ang) + S * drop * 40)
+                w = S * width * (1 - 0.35 * t)
+                nx, ny = -(tip[1] - root[1]), tip[0] - root[0]
+                nl = math.hypot(nx, ny) or 1
+                nx, ny = nx / nl * w, ny / nl * w
+                mid = ((root[0] * 0.4 + tip[0] * 0.6), (root[1] * 0.4 + tip[1] * 0.6))
+                d.polygon([(root[0] + nx * 0.7, root[1] + ny * 0.7), (mid[0] + nx, mid[1] + ny), tip,
+                           (mid[0] - nx * 0.7, mid[1] - ny * 0.7), (root[0] - nx * 0.7, root[1] - ny * 0.7)],
+                          fill=white)
+        hx, hy = cx + side * S * 44, cy - S * 58                     # the two heads, looking outward
+        d.ellipse([hx - S * 34, hy - S * 32, hx + S * 34, hy + S * 32], fill=white)
+        d.polygon([(hx + side * S * 20, hy - S * 16), (hx + side * S * 70, hy + S * 6), (hx + side * S * 16, hy + S * 22)],
                   fill=white)
-        d.polygon([(cx + side * S * 10, cy + S * 120), (cx + side * S * 60, cy + S * 175),   # talons
-                   (cx + side * S * 22, cy + S * 150)], fill=white)
-    d.rounded_rectangle([cx - S * 34, cy - S * 40, cx + S * 34, cy + S * 150], radius=S * 26, fill=white)
+    d.rounded_rectangle([cx - S * 42, cy - S * 44, cx + S * 42, cy + S * 170], radius=S * 30, fill=white)
     return img.resize(size, Image.Resampling.LANCZOS)
 
 
