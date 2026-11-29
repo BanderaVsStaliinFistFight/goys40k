@@ -371,7 +371,7 @@ def setup_materials(ob, imgs, dust_on=True):
             spots = sh.math("GREATER_THAN", sh.noise(55.0, 3.0), 0.74)
             chips = sh.math("MAXIMUM", chips, sh.math("MULTIPLY", spots, 0.8))
             scr = 0.0
-            for scale, thr, keep in ((9.0, 0.008, 0.55), (23.0, 0.012, 0.62)):
+            for scale, thr, keep in ((7.0, 0.0045, 0.62), (19.0, 0.006, 0.7)):
                 vor = sh.node("ShaderNodeTexVoronoi")
                 vor.feature = "DISTANCE_TO_EDGE"
                 vor.inputs["Scale"].default_value = scale
@@ -381,7 +381,9 @@ def setup_materials(ob, imgs, dust_on=True):
                 scr = part if scr == 0.0 else sh.math("MAXIMUM", scr, part)
             gat = sh.node("ShaderNodeAttribute")
             gat.attribute_name = "gouge"
-            scr = sh.math("MAXIMUM", scr, sh.math("MULTIPLY", gat.outputs["Fac"], 1.5, clamp=True))
+            # fine scratches at half strength (the composite lightens the paint), claw marks in full
+            scr = sh.math("MAXIMUM", sh.math("MULTIPLY", scr, 0.5),
+                          sh.math("MULTIPLY", gat.outputs["Fac"], 1.5, clamp=True))
         else:
             chips, scr = 0.0, 0.0
         z = sh.sep.outputs[2]
@@ -451,8 +453,12 @@ def compose(p, lighten=1.0):
     paint = paint * (1 - 0.45 * metallic * cavity) + np.array((0.16, 0.1, 0.03)) * 0.45 * metallic * cavity
     steel = np.array(STEEL) * (0.75 + 0.25 * np.clip(curv * 1.4, 0, 1))
     d = paint * (1 - chips) + steel * chips
-    bare = np.array([0.72, 0.74, 0.76])
-    d = d * (1 - 0.8 * scr) + bare * 0.8 * scr
+    # scratches: the clear coat scuffed lighter (faint ones) down to bare steel (claw marks)
+    bare = np.array([0.62, 0.64, 0.66])
+    scuff = np.clip(scr * 2, 0, 1) * 0.3
+    gouge = np.clip(scr * 2 - 1, 0, 1)
+    d = d * (1 - scuff) + (d * 1.6 + 0.05) * scuff
+    d = d * (1 - 0.85 * gouge) + bare * 0.85 * gouge
     # grime in the recesses, dust on the legs and upper faces, occlusion
     grime = np.clip(cavity * 0.4 + (1 - ao) * 0.2, 0, 0.55)
     d = d * (1 - grime) + np.array(GRIME) * grime
@@ -468,7 +474,7 @@ def compose(p, lighten=1.0):
     spec = mask[..., 0:1] * (1 - chips) + 0.75 * chips
     metal = mask[..., 1:2] * (1 - chips) + 0.9 * chips
     gl = mask[..., 2:3] * (1 - chips) + 0.7 * chips
-    gl = gl * (1 - 0.6 * scr) + 0.3 * scr
+    gl = gl * (1 - 0.5 * scr) + 0.25 * scr
     rough = np.clip(dust * 0.8 + grime * 0.5, 0, 1)
     spec = spec * (1 - 0.7 * rough) * (0.55 + 0.45 * ao)
     gl = gl * (1 - 0.75 * rough) + 0.1 * convex
@@ -815,8 +821,8 @@ def setup_render(res=(520, 640)):
     # map lighting (like the game's: a high sun and a bright sky) and studio lighting (a dark
     # backdrop, a key light and a rim light that move with the camera)
     lights = {}
-    for key, energy, rot, parent in (("map_sun", 3.5, (45, 10, -30), None), ("key", 4.0, (-35, -40, 0), co),
-                                     ("fill", 0.6, (-10, 50, 0), co), ("rim", 6.0, (-150, -35, 0), co)):
+    for key, energy, rot, parent in (("map_sun", 3.5, (45, 10, -30), None), ("key", 5.5, (-35, -40, 0), co),
+                                     ("fill", 0.5, (-10, 50, 0), co), ("rim", 9.0, (-150, -35, 0), co)):
         sun = bpy.data.lights.new(key, "SUN")
         sun.energy = energy
         sun.angle = math.radians(8)
@@ -837,7 +843,7 @@ def lighting(mode):
     bg = sc.world.node_tree.nodes["Background"]
     studio = mode == "studio"
     bg.inputs[0].default_value = (0.035, 0.037, 0.045, 1) if studio else (0.32, 0.34, 0.38, 1)
-    bg.inputs[1].default_value = 1.0 if studio else 0.8
+    bg.inputs[1].default_value = 0.6 if studio else 0.8
     for name in sc["lights"]:
         bpy.data.objects[name].hide_render = (name == "map_sun") == studio
 

@@ -342,7 +342,7 @@ def panel(N, axis, inner=0.9, depth=0.008, lip=0.006, width=0.018):
     edge of the plate's face (where the normal turns `inner` away from `axis`) and a raised lip
     along the plate's bevel."""
     dot = N @ (np.asarray(axis, float) / np.linalg.norm(axis))
-    return -depth * bump(dot, inner, width) + lip * bump(dot, 0.7, 0.07)
+    return -depth * bump(dot, inner, width) + 0.35 * lip * bump(dot, 0.7, 0.07)
 
 
 def marine(decals):
@@ -430,19 +430,21 @@ def marine(decals):
     # ---- torso ----------------------------------------------------------------------------------------
     spine = rigid("back_mid")
     aquila = Decal(decals["aquila"], 0, -0.92, 0.92, 2, 5.3, 6.12, 1, -1)
-    pec_fn = {s: superellipsoid(V(0.42 * s, -0.5, 5.62), (0.47, 0.26, 0.39), 0.4, 0.38,
-                                rot=look_rot((1, -0.15 * s, 0), (0, 0.18, 1))) for s in (1, -1)}
-    gouges = {1: gouge_at(pec_fn[1], 0.72, 0.38, -30, length=0.2, spacing=0.04),
-              -1: gouge_at(pec_fn[-1], 0.8, 0.3, 55, length=0.16, spacing=0.035, n=2)}
+    brot = look_rot((1, 0, 0), (0, 0.18, 1))
+    breast = superellipsoid(V(0, -0.47, 5.6), (0.9, 0.28, 0.43), 0.26, 0.3, rot=brot)
+    gouges = [gouge_at(breast, 0.25 + 0.06, 0.62, -30, length=0.2, spacing=0.04),
+              gouge_at(breast, 0.25 - 0.09, 0.42, 55, length=0.16, spacing=0.035, n=2)]
     add("chest", "armour", superellipsoid(V(0, 0.04, 5.52), (1.02, 0.72, 0.68), 0.42, 0.48), 26, 14, spine,
         lambda P, N, U, Vv, L: (0.045 * aquila(P, N) - 0.008 * bump(L[:, 2], -0.4, 0.008) * (L[:, 1] < 0.2) +
                                 panel(N, UP, 0.92, 0.007, 0.0)))
-    for s in (1, -1):
-        prot = pec_fn[s]
-        d_p, p_p = with_gouges(lambda P, N, U, Vv, L, s=s: (0.045 * aquila(P, N) +
-                                                            panel(N, look_rot((1, -0.15 * s, 0), (0, 0.18, 1))[:, 1] * -1,
-                                                                  0.86, 0.009, 0.007)), gouges[s])
-        add(f"pec{s}", "armour", prot, 20, 12, spine, d_p, paint=p_p)
+
+    def breast_detail(P, N, U, Vv, L):
+        d = 0.045 * aquila(P, N) + panel(N, -brot[:, 1], 0.9, 0.009, 0.006)
+        d -= 0.007 * bump(L[:, 0], 0.0, 0.007) * (L[:, 1] < 0) * (aquila(P, N) < 0.5)   # split between the halves
+        d -= 0.006 * bump(L[:, 2], -0.25, 0.007) * (np.abs(L[:, 0]) > 0.3) * (L[:, 1] < 0)  # lower rib line
+        return d
+    d_b, p_b = with_gouges(breast_detail, *gouges)
+    add("breastplate", "armour", breast, 30, 14, spine, d_b, paint=p_b)
     skull = Decal(decals["skull"], 0, -0.15, 0.15, 2, 5.56, 5.88, 1, -1)
     add("chest_skull", "trim", superellipsoid(V(0, -0.8, 5.72), (0.13, 0.08, 0.15), 0.7, 0.7), 12, 8, spine,
         lambda P, N, U, Vv, L: 0.025 * skull(P, N))
