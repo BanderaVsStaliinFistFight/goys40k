@@ -338,14 +338,11 @@ def chapter_card(state, w=230, h=192):
     return img
 
 
-def laurel_portrait(pic, w=156, h=210):
-    """Our Primarch: the Chapter symbol inside a golden laurel wreath, on a dark plate.  (The game
-    can't show a general's own portrait in a scripted window, and the Primarch is our general,
-    not the canon one.)"""
-    img, mode = pic
+def laurel_wreath(w, h, cy_frac=0.47):
+    """A golden laurel wreath (transparent), centred at cy_frac of the height."""
     big = Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0))
     d = ImageDraw.Draw(big)
-    cx, cy, r = w * SS / 2, h * SS * 0.47, min(w, h) * SS * 0.40
+    cx, cy, r = w * SS / 2, h * SS * cy_frac, min(w, h) * SS * 0.40
     for side in (-1, 1):   # two branches of leaves from the bottom up to the top
         for k in range(11):
             a = math.radians(105 + k * 16) if side < 0 else math.radians(75 - k * 16)
@@ -356,14 +353,38 @@ def laurel_portrait(pic, w=156, h=210):
                    for s_, q in ((-1, 0), (0, 1), (1, 0), (0, -1))]
             d.polygon(pts, fill=GOLD, outline=GOLD_DARK)
     d.line([(cx - r * 0.3, cy + r * 1.02), (cx + r * 0.3, cy + r * 1.02)], fill=CRIMSON, width=int(3 * SS))
-    wreath = big.resize((w, h), Image.Resampling.LANCZOS)
-    base = radial(w, h, (58, 30, 30, 255), (16, 10, 12, 255))
+    return big.resize((w, h), Image.Resampling.LANCZOS)
+
+
+def _wreathed(pic, w, h):
+    """(emblem image, position) of a Chapter picture sized to sit inside the wreath."""
+    img, mode = pic
     emblem = fit(img, int(w * 0.6), int(w * 0.6), "contain" if mode != "cover" else "cover")
     if mode == "cover":
         emblem = clip(emblem, rounded_mask(emblem.width, emblem.height, emblem.width // 2))
-    base.alpha_composite(glow(emblem, 3, (0, 0, 0, 200)), ((w - emblem.width) // 2, int(h * 0.47 - emblem.height / 2)))
-    base.alpha_composite(emblem, ((w - emblem.width) // 2, int(h * 0.47 - emblem.height / 2)))
-    base.alpha_composite(wreath)
+    return emblem, ((w - emblem.width) // 2, int(h * 0.47 - emblem.height / 2))
+
+
+def laurel_emblem(pic, size=256):
+    """The Primarch's emblem: the Chapter symbol in a golden laurel wreath, on a transparent
+    background (unit counters of the Primarch's hero battalion)."""
+    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    emblem, xy = _wreathed(pic, size, size)
+    img.alpha_composite(glow(emblem, max(1, size // 50), (0, 0, 0, 200)), xy)
+    img.alpha_composite(emblem, xy)
+    img.alpha_composite(laurel_wreath(size, size))
+    return img.crop(img.getchannel("A").getbbox() or (0, 0, size, size))
+
+
+def laurel_portrait(pic, w=156, h=210):
+    """Our Primarch: the Chapter symbol inside a golden laurel wreath, on a dark plate.  (The game
+    can't show a general's own portrait in a scripted window, and the Primarch is our general,
+    not the canon one.)"""
+    base = radial(w, h, (58, 30, 30, 255), (16, 10, 12, 255))
+    emblem, xy = _wreathed(pic, w, h)
+    base.alpha_composite(glow(emblem, 3, (0, 0, 0, 200)), xy)
+    base.alpha_composite(emblem, xy)
+    base.alpha_composite(laurel_wreath(w, h))
     base.alpha_composite(vignette(w, h, 90))
     return rim(clip(base, rounded_mask(w, h, 6)), 6, GOLD_LIGHT, 2)
 

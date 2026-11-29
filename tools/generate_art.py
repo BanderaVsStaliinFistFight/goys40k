@@ -1479,7 +1479,13 @@ def main():
 
     # Unit counters (division designer and map).
     for unit, glyph in UNIT_GLYPHS.items():
-        medium, small = unit_icons.counters(unit, unit_picture(glyph, chapter_fill(UNIT_TINTS.get(unit))))
+        if unit in unit_icons.HERO_UNITS:   # the Primarch: his emblem, the Chapter symbol in a laurel wreath
+            import build_imperial_cult as spec
+            c = next(c for c in spec.CHAPTERS if c["id"] == UNIT_TINTS[unit])
+            picture = cult_art.laurel_emblem((chapter_emblem(*c["colours"], c["glyph"]), "contain"))
+        else:
+            picture = unit_picture(glyph, chapter_fill(UNIT_TINTS.get(unit)))
+        medium, small = unit_icons.counters(unit, picture)
         sprite(f"GFX_unit_{unit}_icon_medium", medium, f"units/{unit}", frames=2)
         sprite(f"GFX_unit_{unit}_icon_medium_white", small, f"units/{unit}_small", frames=2)
 

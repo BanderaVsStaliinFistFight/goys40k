@@ -668,7 +668,10 @@ def build_textures(tex):
 
     # Unit counters: official art for the pictorial frame, NATO symbol frame.
     for unit, (key, opts) in UNIT_ART.items():
-        medium, small = unit_icons.counters(unit, art(key, opts))
+        picture = art(key, opts)
+        if unit in unit_icons.HERO_UNITS:   # the Primarch: the Chapter symbol in a laurel wreath
+            picture = cult_art.laurel_emblem((picture, opts.get("fit", "contain")))
+        medium, small = unit_icons.counters(unit, picture)
         out(f"GFX_unit_{unit}_icon_medium", medium)
         out(f"GFX_unit_{unit}_icon_medium_white", small)
 

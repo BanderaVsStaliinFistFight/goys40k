@@ -27,10 +27,11 @@ for _cid, _content in CHAPTER_CONTENT.items():
     for _u in _content["units"]:
         UNIT_KINDS[_u["id"]] = UNIT_BASES[_u["base"]]["kind"]
     UNIT_KINDS[f"goys40k_hero_{_cid}"] = UNIT_BASES[_content["primarch"]["hero"]["base"]]["kind"]
+HERO_UNITS = {f"goys40k_hero_{_cid}" for _cid in CHAPTER_CONTENT}   # the Primarchs: gold box with a star
 
 
-def _nato(w, h, kind, small):
-    """NATO-style unit symbol: grey box, black frame and the branch marking."""
+def _nato(w, h, kind, small, hero=False):
+    """NATO-style unit symbol: grey box (gold for a Primarch), black frame and the branch marking."""
     W_, H_ = w * SS, h * SS
     img = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
@@ -44,7 +45,7 @@ def _nato(w, h, kind, small):
     for y in range(by0, by1):
         t = (y - by0) / max(1, by1 - by0)
         g = int(232 - 60 * t)
-        d.line([(bx0, y), (bx1, y)], fill=(g, g, g, 255))
+        d.line([(bx0, y), (bx1, y)], fill=(255, int(214 - 40 * t), int(110 - 50 * t), 255) if hero else (g, g, g, 255))
     d.rectangle([bx0, by0, bx1, by1], outline=(0, 0, 0, 255), width=lw)
     ix0, iy0, ix1, iy1 = bx0 + lw, by0 + lw, bx1 - lw, by1 - lw
     line = max(1, lw // 2 + (0 if small else SS // 2))
@@ -63,8 +64,14 @@ def _nato(w, h, kind, small):
         for fx in (0.38, 0.62):
             x = ix0 + (ix1 - ix0) * fx
             d.line([(x, oval[3]), (x, iy1)], fill=(0, 0, 0, 255), width=line)
-    # elite marker: a small gold bar on top of the box (Adeptus Astartes)
-    if not small:
+    # elite marker: a small gold bar on top of the box (Adeptus Astartes); a Primarch gets a star
+    if hero and not small:
+        import math
+        r1, r2, sy = (by1 - by0) * 0.2, (by1 - by0) * 0.08, by0 - (by1 - by0) * 0.06
+        pts = [(cx + (r1 if k % 2 == 0 else r2) * math.sin(k * math.pi / 5),
+                sy - (r1 if k % 2 == 0 else r2) * math.cos(k * math.pi / 5)) for k in range(10)]
+        d.polygon(pts, fill=(255, 224, 150, 255), outline=(0, 0, 0, 255))
+    elif not small:
         d.rectangle([cx - (bx1 - bx0) * 0.16, by0 - 3 * SS, cx + (bx1 - bx0) * 0.16, by0 - SS],
                     fill=(214, 170, 72, 255))
     return img.resize((w, h), Image.Resampling.LANCZOS)
@@ -97,9 +104,9 @@ def counters(unit, picture):
     ox, oy = (76 - pic.width) // 2, (42 - pic.height) // 2
     medium.alpha_composite(shadow, (ox + 1, oy + 1))
     medium.alpha_composite(pic, (ox, oy))
-    medium.alpha_composite(_nato(76, 42, kind, small=False), (76, 0))
+    medium.alpha_composite(_nato(76, 42, kind, small=False, hero=unit in HERO_UNITS), (76, 0))
 
     small = Image.new("RGBA", (60, 12), (0, 0, 0, 0))
     small.alpha_composite(_silhouette(picture, 28, 12, (235, 235, 235, 255)), (1, 0))
-    small.alpha_composite(_nato(30, 12, kind, small=True), (30, 0))
+    small.alpha_composite(_nato(30, 12, kind, small=True, hero=unit in HERO_UNITS), (30, 0))
     return medium, small

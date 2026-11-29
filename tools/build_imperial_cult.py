@@ -1246,7 +1246,7 @@ def reward_script(c, rw):
     if kind == "trad":
         return [f"add_to_variable = {{ goys40k_trad_{k} = {fmt(v)} }}" for k, v in rw[1].items()]
     if kind == "primarch_skill":
-        v = fmt(round(0.1 * rw[1], 2))
+        v = fmt(round(0.25 * rw[1], 2))
         return [f"add_unit_bonus = {{ {hero_id(c)} = {{ soft_attack = {v} hard_attack = {v} defense = {v} "
                 f"name = goys40k_hero_bonus_honours }} }}"]
     if kind == "xp":
@@ -1267,7 +1267,7 @@ def reward_text(rw):
     if kind == "trad":
         return "Chapter Traditions: " + ", ".join(f"{fmt_bonus(k, v)} {TRADITION_LABELS[k]}" for k, v in rw[1].items())
     if kind == "primarch_skill":
-        return (f"The Primarch's hero battalion: §G+{10 * rw[1]}%§! Soft Attack, Hard Attack and Defense")
+        return (f"The Primarch's hero battalion: §G+{25 * rw[1]}%§! Soft Attack, Hard Attack and Defense")
     if kind == "xp":
         return f"£army_experience §G+{rw[1]}§! Army Experience"
     if kind == "war_support":
@@ -1528,16 +1528,19 @@ RECOVERY_MONTHS = 6
 MAX_LEVEL = 10
 # skill -> (character trigger, hero battalion bonus per level, label)
 HERO_SKILLS = [
-    ("attack", "attack_skill_level", {"soft_attack": 0.06, "hard_attack": 0.06}, "Attack"),
-    ("defense", "defense_skill_level", {"defense": 0.06}, "Defense"),
-    ("planning", "planning_skill_level", {"breakthrough": 0.06}, "Planning"),
-    ("logistics", "logistics_skill_level", {"soft_attack": 0.03, "defense": 0.03}, "Logistics"),
+    ("attack", "attack_skill_level", {"soft_attack": 0.15, "hard_attack": 0.15}, "Attack"),
+    ("defense", "defense_skill_level", {"defense": 0.15}, "Defense"),
+    ("planning", "planning_skill_level", {"breakthrough": 0.15}, "Planning"),
+    ("logistics", "logistics_skill_level", {"soft_attack": 0.08, "defense": 0.08}, "Logistics"),
 ]
 PRESENCE_BASE = {"stability_factor": 0.05, "experience_gain_army_factor": 0.10}   # while we have a Primarch
 PRESENCE_LABELS = dict(LEADER_LABELS, stability_factor="Stability")
-HERO_STRENGTH, HERO_ORG, HERO_MANPOWER = 60, 100, 40
-# like the base game's expeditionary_leader_trait: 24 - 23 = one division, no army group
-PRIMARCH_TRAIT_MODIFIER = {"max_commander_army_size": -23, "max_army_group_size": -4}
+HERO_STRENGTH, HERO_ORG, HERO_MANPOWER, HERO_MORALE = 200, 150, 40, 0.9
+# like the base game's expeditionary_leader_trait: 24 - 23 = one division, no army group; the
+# division he leads (his hero division) fights much harder
+PRIMARCH_TRAIT_MODIFIER = {"max_commander_army_size": -23, "max_army_group_size": -4,
+                           "army_attack_factor": 0.25, "army_defence_factor": 0.25,
+                           "army_org_factor": 0.25, "army_morale_factor": 0.25}
 
 
 def hero_id(c):
@@ -1715,7 +1718,7 @@ def hero_units_lines():
         if b["parachute"]:
             out.append("\t\tcan_be_parachuted = yes")
         out += ["\t\tcombat_width = 2", f"\t\tmax_strength = {HERO_STRENGTH}", f"\t\tmax_organisation = {HERO_ORG}",
-                "\t\tdefault_morale = 0.8", f"\t\tmanpower = {HERO_MANPOWER}", "",
+                f"\t\tdefault_morale = {HERO_MORALE}", f"\t\tmanpower = {HERO_MANPOWER}", "",
                 "\t\ttraining_time = 365", f"\t\tsuppression = {fmt(b['suppression'])}",
                 f"\t\tweight = {fmt(b['weight'])}", f"\t\tsupply_consumption = {fmt(b['supply'])}", ""]
         out += [f"\t\t{k} = {fmt(v)}" for k, v in h["stats"].items()]
@@ -1821,7 +1824,8 @@ def build_primarch_localisation(sl, loc):
             f"no Chapter Command office, §Y{PRIMARCH_COST}§! £pol_power. He will lead only his hero division.")
         loc[f"goys40k_primarch_{i}"] = f"Primarch of the {c['name']}"
         loc[f"goys40k_primarch_{i}_desc"] = ("Our Primarch. He leads only his own hero division: his army can hold "
-                                            "one division without penalty, and he can't lead an army group.")
+                                            "one division without penalty, and he can't lead an army group. The "
+                                            "division he leads gets +25% attack, defense, organisation and recovery.")
         loc[hero_id(c)] = f"Primarch of the {c['name']}"
         loc[hero_id(c) + "_desc"] = ("Our Primarch, the general we raised as gene-father of the Chapter, fights here "
                                      "with his honour guard. Only his own division has this battalion.")
@@ -1842,7 +1846,8 @@ def build_primarch_localisation(sl, loc):
         ["Elevate §Y[THIS.GetName]§! as the Primarch of our Chapter:"] + refs +
         ["", "$goys40k_cult_effects$", f"Costs §Y{PRIMARCH_COST}§! £pol_power Political Power",
          f"He gets the trait §YPrimarch of our Chapter§!: §Rhe can lead only one division§! (his hero division) "
-         "and no army group; a field marshal is demoted to general.",
+         "and no army group; a field marshal is demoted to general. The division he leads gets §G+25%§! attack, "
+         "defense, organisation and recovery.",
          "His hero division appears at once: make him its general. His skills make its hero battalion stronger."])
     s_, l_, refs = req_lines("goys40k_pri_deploy", [
         (PRI_ELEVATED, "A general has been elevated as our Primarch"),

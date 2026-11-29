@@ -582,7 +582,7 @@ goys40k_cm_ultramarines_4_complete = {
 # Ultramarines: The Avenging Son
 goys40k_cm_ultramarines_5_complete = {
 	set_country_flag = goys40k_cm_ultramarines_5_done
-	add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.1 hard_attack = 0.1 defense = 0.1 name = goys40k_hero_bonus_honours } }
+	add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.25 hard_attack = 0.25 defense = 0.25 name = goys40k_hero_bonus_honours } }
 	army_experience = 50
 }
 # Ultramarines: The Codex Perfected
@@ -617,7 +617,7 @@ goys40k_cm_blood_angels_4_complete = {
 # Blood Angels: The Angel Returns
 goys40k_cm_blood_angels_5_complete = {
 	set_country_flag = goys40k_cm_blood_angels_5_done
-	add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.1 hard_attack = 0.1 defense = 0.1 name = goys40k_hero_bonus_honours } }
+	add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.25 hard_attack = 0.25 defense = 0.25 name = goys40k_hero_bonus_honours } }
 	add_war_support = 0.05
 }
 # Blood Angels: The Host of Baal
@@ -651,7 +651,7 @@ goys40k_cm_space_wolves_4_complete = {
 # Space Wolves: The Wolf King
 goys40k_cm_space_wolves_5_complete = {
 	set_country_flag = goys40k_cm_space_wolves_5_done
-	add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.1 hard_attack = 0.1 defense = 0.1 name = goys40k_hero_bonus_honours } }
+	add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.25 hard_attack = 0.25 defense = 0.25 name = goys40k_hero_bonus_honours } }
 	army_experience = 50
 }
 # Space Wolves: The Thirteenth Company
@@ -685,7 +685,7 @@ goys40k_cm_dark_angels_4_complete = {
 # Dark Angels: The Lion Awakens
 goys40k_cm_dark_angels_5_complete = {
 	set_country_flag = goys40k_cm_dark_angels_5_done
-	add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.1 hard_attack = 0.1 defense = 0.1 name = goys40k_hero_bonus_honours } }
+	add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.25 hard_attack = 0.25 defense = 0.25 name = goys40k_hero_bonus_honours } }
 	add_stability = 0.05
 }
 # Dark Angels: The Unforgiven
@@ -719,7 +719,7 @@ goys40k_cm_imperial_fists_4_complete = {
 # Imperial Fists: The Praetorian
 goys40k_cm_imperial_fists_5_complete = {
 	set_country_flag = goys40k_cm_imperial_fists_5_done
-	add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.1 hard_attack = 0.1 defense = 0.1 name = goys40k_hero_bonus_honours } }
+	add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.25 hard_attack = 0.25 defense = 0.25 name = goys40k_hero_bonus_honours } }
 	add_stability = 0.05
 }
 # Imperial Fists: The Last Wall
@@ -752,7 +752,7 @@ goys40k_cm_white_scars_4_complete = {
 # White Scars: The Warhawk
 goys40k_cm_white_scars_5_complete = {
 	set_country_flag = goys40k_cm_white_scars_5_done
-	add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.1 hard_attack = 0.1 defense = 0.1 name = goys40k_hero_bonus_honours } }
+	add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.25 hard_attack = 0.25 defense = 0.25 name = goys40k_hero_bonus_honours } }
 	army_experience = 50
 }
 # White Scars: The Great Khan's Horde
@@ -786,7 +786,7 @@ goys40k_cm_raven_guard_4_complete = {
 # Raven Guard: The Raven Lord
 goys40k_cm_raven_guard_5_complete = {
 	set_country_flag = goys40k_cm_raven_guard_5_done
-	add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.1 hard_attack = 0.1 defense = 0.1 name = goys40k_hero_bonus_honours } }
+	add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.25 hard_attack = 0.25 defense = 0.25 name = goys40k_hero_bonus_honours } }
 	army_experience = 50
 }
 # Raven Guard: Strike from the Shadows
@@ -871,316 +871,316 @@ goys40k_primarch_setup = {
 		add_to_variable = { goys40k_primarch_planning = 2 }
 		add_to_variable = { goys40k_primarch_logistics = 2 }
 		add_to_variable = { goys40k_primarch_defense = 1 }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 0.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 1.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 2.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 3.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 4.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 5.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 6.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 7.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 8.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 9.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 0.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 1.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 2.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 3.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 4.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 5.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 6.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 7.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 8.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 9.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 0.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 1.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 2.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 3.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 4.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 5.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 6.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 7.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 8.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 9.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 0.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 1.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 2.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 3.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 4.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 5.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 6.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 7.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 8.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 9.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 0.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 1.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 2.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 3.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 4.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 5.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 6.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 7.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 8.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 9.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 0.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 1.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 2.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 3.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 4.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 5.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 6.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 7.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 8.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 9.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 0.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 1.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 2.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 3.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 4.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 5.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 6.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 7.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 8.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 9.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 0.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 1.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 2.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 3.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 4.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 5.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 6.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 7.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 8.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 9.5 } } add_unit_bonus = { goys40k_hero_ultramarines = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
 	}
 	if = {
 		limit = { has_country_flag = goys40k_chapter_blood_angels }
 		add_to_variable = { goys40k_primarch_attack = 3 }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 0.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 1.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 2.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 3.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 4.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 5.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 6.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 7.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 8.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 9.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 0.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 1.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 2.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 3.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 4.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 5.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 6.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 7.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 8.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 9.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 0.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 1.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 2.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 3.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 4.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 5.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 6.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 7.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 8.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 9.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 0.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 1.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 2.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 3.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 4.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 5.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 6.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 7.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 8.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 9.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 0.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 1.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 2.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 3.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 4.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 5.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 6.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 7.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 8.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 9.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 0.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 1.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 2.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 3.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 4.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 5.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 6.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 7.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 8.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 9.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 0.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 1.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 2.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 3.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 4.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 5.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 6.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 7.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 8.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 9.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 0.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 1.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 2.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 3.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 4.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 5.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 6.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 7.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 8.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 9.5 } } add_unit_bonus = { goys40k_hero_blood_angels = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
 	}
 	if = {
 		limit = { has_country_flag = goys40k_chapter_space_wolves }
 		add_to_variable = { goys40k_primarch_attack = 2 }
 		add_to_variable = { goys40k_primarch_defense = 1 }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 0.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 1.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 2.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 3.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 4.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 5.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 6.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 7.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 8.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 9.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 0.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 1.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 2.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 3.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 4.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 5.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 6.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 7.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 8.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 9.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 0.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 1.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 2.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 3.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 4.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 5.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 6.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 7.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 8.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 9.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 0.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 1.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 2.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 3.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 4.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 5.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 6.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 7.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 8.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 9.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 0.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 1.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 2.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 3.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 4.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 5.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 6.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 7.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 8.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 9.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 0.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 1.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 2.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 3.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 4.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 5.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 6.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 7.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 8.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 9.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 0.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 1.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 2.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 3.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 4.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 5.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 6.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 7.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 8.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 9.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 0.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 1.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 2.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 3.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 4.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 5.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 6.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 7.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 8.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 9.5 } } add_unit_bonus = { goys40k_hero_space_wolves = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
 	}
 	if = {
 		limit = { has_country_flag = goys40k_chapter_dark_angels }
 		add_to_variable = { goys40k_primarch_defense = 2 }
 		add_to_variable = { goys40k_primarch_attack = 1 }
 		add_to_variable = { goys40k_primarch_planning = 1 }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 0.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 1.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 2.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 3.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 4.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 5.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 6.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 7.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 8.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 9.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 0.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 1.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 2.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 3.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 4.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 5.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 6.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 7.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 8.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 9.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 0.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 1.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 2.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 3.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 4.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 5.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 6.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 7.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 8.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 9.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 0.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 1.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 2.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 3.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 4.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 5.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 6.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 7.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 8.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 9.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 0.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 1.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 2.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 3.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 4.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 5.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 6.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 7.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 8.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 9.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 0.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 1.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 2.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 3.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 4.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 5.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 6.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 7.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 8.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 9.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 0.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 1.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 2.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 3.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 4.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 5.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 6.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 7.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 8.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 9.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 0.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 1.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 2.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 3.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 4.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 5.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 6.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 7.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 8.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 9.5 } } add_unit_bonus = { goys40k_hero_dark_angels = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
 	}
 	if = {
 		limit = { has_country_flag = goys40k_chapter_imperial_fists }
 		add_to_variable = { goys40k_primarch_defense = 3 }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 0.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 1.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 2.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 3.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 4.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 5.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 6.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 7.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 8.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 9.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 0.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 1.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 2.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 3.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 4.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 5.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 6.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 7.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 8.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 9.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 0.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 1.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 2.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 3.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 4.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 5.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 6.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 7.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 8.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 9.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 0.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 1.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 2.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 3.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 4.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 5.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 6.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 7.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 8.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 9.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 0.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 1.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 2.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 3.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 4.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 5.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 6.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 7.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 8.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 9.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 0.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 1.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 2.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 3.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 4.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 5.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 6.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 7.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 8.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 9.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 0.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 1.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 2.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 3.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 4.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 5.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 6.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 7.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 8.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 9.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 0.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 1.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 2.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 3.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 4.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 5.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 6.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 7.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 8.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 9.5 } } add_unit_bonus = { goys40k_hero_imperial_fists = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
 	}
 	if = {
 		limit = { has_country_flag = goys40k_chapter_white_scars }
 		add_to_variable = { goys40k_primarch_attack = 1 }
 		add_to_variable = { goys40k_primarch_logistics = 1 }
 		add_to_variable = { goys40k_primarch_planning = 1 }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 0.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 1.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 2.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 3.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 4.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 5.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 6.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 7.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 8.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 9.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 0.5 } } add_unit_bonus = { goys40k_hero_white_scars = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 1.5 } } add_unit_bonus = { goys40k_hero_white_scars = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 2.5 } } add_unit_bonus = { goys40k_hero_white_scars = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 3.5 } } add_unit_bonus = { goys40k_hero_white_scars = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 4.5 } } add_unit_bonus = { goys40k_hero_white_scars = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 5.5 } } add_unit_bonus = { goys40k_hero_white_scars = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 6.5 } } add_unit_bonus = { goys40k_hero_white_scars = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 7.5 } } add_unit_bonus = { goys40k_hero_white_scars = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 8.5 } } add_unit_bonus = { goys40k_hero_white_scars = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 9.5 } } add_unit_bonus = { goys40k_hero_white_scars = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 0.5 } } add_unit_bonus = { goys40k_hero_white_scars = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 1.5 } } add_unit_bonus = { goys40k_hero_white_scars = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 2.5 } } add_unit_bonus = { goys40k_hero_white_scars = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 3.5 } } add_unit_bonus = { goys40k_hero_white_scars = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 4.5 } } add_unit_bonus = { goys40k_hero_white_scars = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 5.5 } } add_unit_bonus = { goys40k_hero_white_scars = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 6.5 } } add_unit_bonus = { goys40k_hero_white_scars = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 7.5 } } add_unit_bonus = { goys40k_hero_white_scars = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 8.5 } } add_unit_bonus = { goys40k_hero_white_scars = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 9.5 } } add_unit_bonus = { goys40k_hero_white_scars = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 0.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 1.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 2.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 3.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 4.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 5.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 6.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 7.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 8.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 9.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 0.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 1.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 2.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 3.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 4.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 5.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 6.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 7.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 8.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 9.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 0.5 } } add_unit_bonus = { goys40k_hero_white_scars = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 1.5 } } add_unit_bonus = { goys40k_hero_white_scars = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 2.5 } } add_unit_bonus = { goys40k_hero_white_scars = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 3.5 } } add_unit_bonus = { goys40k_hero_white_scars = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 4.5 } } add_unit_bonus = { goys40k_hero_white_scars = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 5.5 } } add_unit_bonus = { goys40k_hero_white_scars = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 6.5 } } add_unit_bonus = { goys40k_hero_white_scars = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 7.5 } } add_unit_bonus = { goys40k_hero_white_scars = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 8.5 } } add_unit_bonus = { goys40k_hero_white_scars = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 9.5 } } add_unit_bonus = { goys40k_hero_white_scars = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 0.5 } } add_unit_bonus = { goys40k_hero_white_scars = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 1.5 } } add_unit_bonus = { goys40k_hero_white_scars = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 2.5 } } add_unit_bonus = { goys40k_hero_white_scars = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 3.5 } } add_unit_bonus = { goys40k_hero_white_scars = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 4.5 } } add_unit_bonus = { goys40k_hero_white_scars = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 5.5 } } add_unit_bonus = { goys40k_hero_white_scars = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 6.5 } } add_unit_bonus = { goys40k_hero_white_scars = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 7.5 } } add_unit_bonus = { goys40k_hero_white_scars = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 8.5 } } add_unit_bonus = { goys40k_hero_white_scars = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 9.5 } } add_unit_bonus = { goys40k_hero_white_scars = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 0.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 1.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 2.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 3.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 4.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 5.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 6.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 7.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 8.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 9.5 } } add_unit_bonus = { goys40k_hero_white_scars = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
 	}
 	if = {
 		limit = { has_country_flag = goys40k_chapter_raven_guard }
 		add_to_variable = { goys40k_primarch_planning = 2 }
 		add_to_variable = { goys40k_primarch_attack = 1 }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 0.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 1.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 2.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 3.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 4.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 5.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 6.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 7.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 8.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_attack > 9.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.06 hard_attack = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 0.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 1.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 2.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 3.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 4.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 5.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 6.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 7.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 8.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_defense > 9.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { defense = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 0.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 1.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 2.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 3.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 4.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 5.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 6.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 7.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 8.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_planning > 9.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { breakthrough = 0.06 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 0.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 1.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 2.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 3.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 4.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 5.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 6.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 7.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 8.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
-		if = { limit = { check_variable = { goys40k_primarch_logistics > 9.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.03 defense = 0.03 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 0.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 1.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 2.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 3.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 4.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 5.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 6.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 7.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 8.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_attack > 9.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.15 hard_attack = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 0.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 1.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 2.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 3.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 4.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 5.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 6.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 7.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 8.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_defense > 9.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { defense = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 0.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 1.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 2.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 3.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 4.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 5.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 6.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 7.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 8.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_planning > 9.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { breakthrough = 0.15 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 0.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 1.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 2.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 3.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 4.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 5.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 6.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 7.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 8.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
+		if = { limit = { check_variable = { goys40k_primarch_logistics > 9.5 } } add_unit_bonus = { goys40k_hero_raven_guard = { soft_attack = 0.08 defense = 0.08 name = goys40k_hero_bonus_skills } } }
 	}
 	if = { limit = { NOT = { has_dynamic_modifier = { modifier = goys40k_primarch_modifier } } } add_dynamic_modifier = { modifier = goys40k_primarch_modifier } }
 	goys40k_primarch_refresh = yes

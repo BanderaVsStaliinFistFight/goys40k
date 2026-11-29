@@ -18,7 +18,7 @@ and text by the generator:
   ("unit", unit_id)                     unlock the battalion
   ("unit_bonus", unit_id, {stat: v})    permanent bonus to that battalion
   ("trad", {modifier: v})               Chapter traditions national modifier
-  ("primarch_skill", n)                 hero battalion: +10% x n soft attack, hard attack and defense
+  ("primarch_skill", n)                 hero battalion: +25% x n soft attack, hard attack and defense
   ("xp", n) / ("war_support", v) / ("stability", v)
 Texts may use $key$ for other localisation keys: the generator writes the text in.
 """
@@ -104,7 +104,7 @@ CHAPTER_CONTENT = {
                       desc="Hailed as the returned Avenging Son, master of the Codex Astartes.",
                       skills={"planning_skill": 2, "logistics_skill": 2, "defense_skill": 1},
                       modifier={"army_org_factor": 0.10, "planning_speed": 0.15},
-                      hero=dict(base="infantry", stats={"defense": 1.0, "soft_attack": 0.8, "hard_attack": 0.6, "breakthrough": 0.6})),
+                      hero=dict(base="infantry", stats={"defense": 3.5, "soft_attack": 3.0, "hard_attack": 2.5, "breakthrough": 2.5})),
         units=[
             unit("goys40k_victrix_guard", "VHG", "Victrix Honour Guard", "infantry", {"astartes_wargear": 60},
                  "The finest veterans of the Ultramarines, sworn to guard the Chapter Master.",
@@ -141,7 +141,7 @@ CHAPTER_CONTENT = {
         primarch=dict(name="Primarch Sanguinius", desc="The Great Angel, returned on golden wings.",
                       skills={"attack_skill": 3},
                       modifier={"breakthrough_factor": 0.15, "army_attack_factor": 0.10},
-                      hero=dict(base="jump", stats={"soft_attack": 1.0, "hard_attack": 0.8, "breakthrough": 1.0, "defense": 0.5})),
+                      hero=dict(base="jump", stats={"soft_attack": 3.5, "hard_attack": 3.0, "breakthrough": 3.5, "defense": 2.0})),
         units=[
             unit("goys40k_sanguinary_guard", "SGU", "Sanguinary Guard", "jump", {"astartes_wargear": 50},
                  "Golden-armoured warriors who fall upon the enemy from the skies.",
@@ -175,7 +175,7 @@ CHAPTER_CONTENT = {
         primarch=dict(name="Primarch Leman Russ", desc="The Wolf King, returned from his Great Hunt.",
                       skills={"attack_skill": 2, "defense_skill": 1},
                       modifier={"army_morale_factor": 0.15, "army_attack_factor": 0.05},
-                      hero=dict(base="infantry", stats={"soft_attack": 1.0, "breakthrough": 0.8, "hard_attack": 0.6, "defense": 0.6},
+                      hero=dict(base="infantry", stats={"soft_attack": 3.5, "breakthrough": 3.0, "hard_attack": 2.5, "defense": 2.5},
                           terrain={"forest": {"attack": 0.2}, "mountain": {"attack": 0.2}})),
         units=[
             unit("goys40k_wolf_guard", "WGU", "Wolf Guard", "infantry", {"astartes_wargear": 60},
@@ -211,7 +211,7 @@ CHAPTER_CONTENT = {
         primarch=dict(name="Primarch Lion El'Jonson", desc="The Lion of Caliban, awake once more.",
                       skills={"defense_skill": 2, "attack_skill": 1, "planning_skill": 1},
                       modifier={"army_defence_factor": 0.15},
-                      hero=dict(base="infantry", stats={"defense": 1.0, "hard_attack": 0.8, "soft_attack": 0.7, "breakthrough": 0.6})),
+                      hero=dict(base="infantry", stats={"defense": 3.5, "hard_attack": 3.0, "soft_attack": 2.5, "breakthrough": 2.5})),
         units=[
             unit("goys40k_deathwing", "DWT", "Deathwing", "terminator", {"astartes_wargear": 60},
                  "The bone-white Terminators of the Dark Angels' First Company.",
@@ -245,7 +245,7 @@ CHAPTER_CONTENT = {
         primarch=dict(name="Primarch Rogal Dorn", desc="The Praetorian of Terra, master of every wall.",
                       skills={"defense_skill": 3},
                       modifier={"army_defence_factor": 0.10, "dig_in_speed_factor": 0.25},
-                      hero=dict(base="infantry", stats={"defense": 1.2, "hard_attack": 0.6, "soft_attack": 0.6, "breakthrough": 0.4},
+                      hero=dict(base="infantry", stats={"defense": 4.0, "hard_attack": 2.5, "soft_attack": 2.5, "breakthrough": 2.0},
                           terrain={"fort": {"attack": 0.4}, "urban": {"defence": 0.3}})),
         units=[
             unit("goys40k_fist_veterans", "IFV", "Imperial Fists Veterans", "infantry", {"astartes_wargear": 60},
@@ -280,7 +280,7 @@ CHAPTER_CONTENT = {
         primarch=dict(name="Primarch Jaghatai Khan", desc="The Warhawk of Chogoris, fastest of the Primarchs.",
                       skills={"attack_skill": 1, "logistics_skill": 1, "planning_skill": 1},
                       modifier={"army_speed_factor": 0.15, "breakthrough_factor": 0.10},
-                      hero=dict(base="bike", stats={"breakthrough": 1.0, "soft_attack": 0.8, "hard_attack": 0.6, "defense": 0.5})),
+                      hero=dict(base="bike", stats={"breakthrough": 3.5, "soft_attack": 3.0, "hard_attack": 2.5, "defense": 2.0})),
         units=[
             unit("goys40k_khans_hunters", "KHU", "Khan's Hunters", "bike", {"astartes_wargear": 50, "astartes_bike": 50},
                  "Bike-mounted brotherhoods who strike before the enemy can react.",
@@ -315,7 +315,7 @@ CHAPTER_CONTENT = {
         primarch=dict(name="Primarch Corvus Corax", desc="The Raven Lord, who strikes from the shadows.",
                       skills={"planning_skill": 2, "attack_skill": 1},
                       modifier={"recon_factor": 0.30, "army_attack_factor": 0.05},
-                      hero=dict(base="jump", stats={"breakthrough": 1.0, "soft_attack": 0.9, "hard_attack": 0.6, "defense": 0.5},
+                      hero=dict(base="jump", stats={"breakthrough": 3.5, "soft_attack": 3.0, "hard_attack": 2.5, "defense": 2.0},
                           terrain={"forest": {"attack": 0.2}, "jungle": {"attack": 0.2}})),
         units=[
             unit("goys40k_shadowstalkers", "SHS", "Shadowstalkers", "infantry", {"astartes_wargear": 40},
