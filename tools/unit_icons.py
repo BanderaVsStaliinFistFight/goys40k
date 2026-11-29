@@ -23,9 +23,10 @@ UNIT_KINDS = {
 }
 # the special battalions of the Chapters (tools/chapter_content.py)
 from chapter_content import CHAPTER_CONTENT, UNIT_BASES  # noqa: E402
-for _content in CHAPTER_CONTENT.values():
+for _cid, _content in CHAPTER_CONTENT.items():
     for _u in _content["units"]:
         UNIT_KINDS[_u["id"]] = UNIT_BASES[_u["base"]]["kind"]
+    UNIT_KINDS[f"goys40k_hero_{_cid}"] = UNIT_BASES[_content["primarch"]["hero"]["base"]]["kind"]
 
 
 def _nato(w, h, kind, small):

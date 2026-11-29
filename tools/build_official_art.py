@@ -454,7 +454,8 @@ CULT_ART = {
     "hl_militant": ("lord_militant", C(0.1, 0.05, 0.9, 0.85)),
     "hl_inquisitor": ("karamazov", C(0.15, 0.0, 0.85, 0.7)),
     # Primarchs, Chapter battalions, Chapter Traditions
-    "role_primarch": ("pr_guilliman", C(0.0, 0.08, 1.0, 0.5)),
+    "primarch": ("pr_guilliman", C(0.0, 0.08, 1.0, 0.5)),
+    "primarch_banner": ("pr_dorn", C(0.0, 0.3, 1.0, 0.55)),
     "idea_traditions": ("if_banner", dict(bg="white")),
     "primarch_ultramarines": ("pr_guilliman", C(0.0, 0.08, 1.0, 0.5)),
     "primarch_blood_angels": ("pr_sanguinius", C(0.1, 0.05, 0.9, 0.65)),
@@ -478,6 +479,8 @@ CULT_ART = {
     "unit_goys40k_shadowstalkers": ("scout", W),
     "unit_goys40k_raptor_squad": ("u_rg_assault", W),
 }
+# the Primarchs' hero battalions: the Chapter symbol on their counters
+UNIT_ART.update({f"goys40k_hero_{k[3:]}": v for k, v in CULT_ART.items() if k.startswith("ch_")})
 
 GOLD = (214, 170, 72, 255)
 PLATE_BG = (22, 26, 34, 255)

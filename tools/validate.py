@@ -642,6 +642,18 @@ def main():
         if u not in units:
             err(f"unlock_subunit: unknown sub-unit {u}")
         unlocked_units.add(u)
+    # ... or exist only in divisions spawned from a template made by script (the Primarchs' hero
+    # divisions): those templates' regiments, and every create_unit template must be made somewhere
+    made = {}
+    for m in re.finditer(r'division_template = \{\s*name = "([^"]+)"\s*regiments = \{(.*?)\n\s*\}', script, re.S):
+        made[m.group(1)] = re.findall(r"(\w+) = \{ x = \d+ y = \d+ \}", m.group(2))
+        for u in made[m.group(1)]:
+            if u not in units:
+                err(f"division template {m.group(1)}: unknown sub-unit {u}")
+            unlocked_units.add(u)
+    for t in set(re.findall(r'create_unit = \{ division = "(?:[^"\\]|\\.)*?division_template = \\"([^"\\]+)\\"', script)):
+        if t not in made:
+            err(f"create_unit: division template {t!r} is never made by a division_template effect")
     for target in set(re.findall(r"\badd_unit_bonus = \{ (\w+) = \{", script)):
         if target not in units and not target.startswith("category_"):
             err(f"add_unit_bonus: unknown sub-unit {target}")

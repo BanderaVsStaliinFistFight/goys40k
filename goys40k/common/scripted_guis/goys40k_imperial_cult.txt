@@ -35,6 +35,12 @@ scripted_gui = {
 			goys40k_cult_command_click = {
 				set_country_flag = goys40k_command_gui_open
 				clr_country_flag = goys40k_cult_gui_open
+				clr_country_flag = goys40k_primarch_gui_open
+			}
+			goys40k_cult_primarch_click = {
+				set_country_flag = goys40k_primarch_gui_open
+				clr_country_flag = goys40k_cult_gui_open
+				clr_country_flag = goys40k_command_gui_open
 			}
 			goys40k_cult_tab_missions_click = {
 				clr_country_flag = goys40k_cult_tab_decisions
@@ -53,6 +59,9 @@ scripted_gui = {
 
 		triggers = {
 			goys40k_cult_command_click_enabled = {
+				goys40k_command_unlocked = yes
+			}
+			goys40k_cult_primarch_click_enabled = {
 				goys40k_command_unlocked = yes
 			}
 		}
@@ -581,6 +590,11 @@ scripted_gui = {
 			goys40k_cm_ultramarines_browse_click = {
 				if = { limit = { has_country_flag = goys40k_debug } set_country_flag = goys40k_cult_ch_browse }
 			}
+			goys40k_cm_ultramarines_primarch_icon_click = {
+				set_country_flag = goys40k_primarch_gui_open
+				clr_country_flag = goys40k_cult_gui_open
+				clr_country_flag = goys40k_command_gui_open
+			}
 		}
 
 		triggers = {
@@ -703,6 +717,11 @@ scripted_gui = {
 			}
 			goys40k_cm_blood_angels_browse_click = {
 				if = { limit = { has_country_flag = goys40k_debug } set_country_flag = goys40k_cult_ch_browse }
+			}
+			goys40k_cm_blood_angels_primarch_icon_click = {
+				set_country_flag = goys40k_primarch_gui_open
+				clr_country_flag = goys40k_cult_gui_open
+				clr_country_flag = goys40k_command_gui_open
 			}
 		}
 
@@ -827,6 +846,11 @@ scripted_gui = {
 			goys40k_cm_space_wolves_browse_click = {
 				if = { limit = { has_country_flag = goys40k_debug } set_country_flag = goys40k_cult_ch_browse }
 			}
+			goys40k_cm_space_wolves_primarch_icon_click = {
+				set_country_flag = goys40k_primarch_gui_open
+				clr_country_flag = goys40k_cult_gui_open
+				clr_country_flag = goys40k_command_gui_open
+			}
 		}
 
 		triggers = {
@@ -949,6 +973,11 @@ scripted_gui = {
 			}
 			goys40k_cm_dark_angels_browse_click = {
 				if = { limit = { has_country_flag = goys40k_debug } set_country_flag = goys40k_cult_ch_browse }
+			}
+			goys40k_cm_dark_angels_primarch_icon_click = {
+				set_country_flag = goys40k_primarch_gui_open
+				clr_country_flag = goys40k_cult_gui_open
+				clr_country_flag = goys40k_command_gui_open
 			}
 		}
 
@@ -1073,6 +1102,11 @@ scripted_gui = {
 			goys40k_cm_imperial_fists_browse_click = {
 				if = { limit = { has_country_flag = goys40k_debug } set_country_flag = goys40k_cult_ch_browse }
 			}
+			goys40k_cm_imperial_fists_primarch_icon_click = {
+				set_country_flag = goys40k_primarch_gui_open
+				clr_country_flag = goys40k_cult_gui_open
+				clr_country_flag = goys40k_command_gui_open
+			}
 		}
 
 		triggers = {
@@ -1195,6 +1229,11 @@ scripted_gui = {
 			}
 			goys40k_cm_white_scars_browse_click = {
 				if = { limit = { has_country_flag = goys40k_debug } set_country_flag = goys40k_cult_ch_browse }
+			}
+			goys40k_cm_white_scars_primarch_icon_click = {
+				set_country_flag = goys40k_primarch_gui_open
+				clr_country_flag = goys40k_cult_gui_open
+				clr_country_flag = goys40k_command_gui_open
 			}
 		}
 
@@ -1319,6 +1358,11 @@ scripted_gui = {
 			goys40k_cm_raven_guard_browse_click = {
 				if = { limit = { has_country_flag = goys40k_debug } set_country_flag = goys40k_cult_ch_browse }
 			}
+			goys40k_cm_raven_guard_primarch_icon_click = {
+				set_country_flag = goys40k_primarch_gui_open
+				clr_country_flag = goys40k_cult_gui_open
+				clr_country_flag = goys40k_command_gui_open
+			}
 		}
 
 		triggers = {
@@ -1414,9 +1458,6 @@ scripted_gui = {
 			goys40k_role_apothecary_frame = {
 				image = "[goys40k_role_apothecary_frame_sprite]"
 			}
-			goys40k_role_primarch_frame = {
-				image = "[goys40k_role_primarch_frame_sprite]"
-			}
 		}
 
 		effects = {
@@ -1457,12 +1498,6 @@ scripted_gui = {
 			goys40k_role_apothecary_relieve_click = {
 				if = { limit = { goys40k_role_apothecary_held = yes } goys40k_role_apothecary_relieve = yes }
 			}
-			goys40k_role_primarch_select_click = {
-				set_variable = { goys40k_cmd_selected = 6 }
-			}
-			goys40k_role_primarch_relieve_click = {
-				if = { limit = { goys40k_role_primarch_held = yes } goys40k_role_primarch_relieve = yes }
-			}
 			goys40k_cmd_gen_appoint_click = {
 				if = { limit = { goys40k_command_can_appoint_selected = yes } goys40k_command_appoint_selected = yes }
 			}
@@ -1487,11 +1522,64 @@ scripted_gui = {
 			goys40k_role_apothecary_relieve_click_enabled = {
 				goys40k_role_apothecary_held = yes
 			}
-			goys40k_role_primarch_relieve_click_enabled = {
-				goys40k_role_primarch_held = yes
-			}
 			goys40k_cmd_gen_appoint_click_enabled = {
 				goys40k_command_can_appoint_selected = yes
+			}
+		}
+
+		ai_enabled = { always = no }
+	}
+
+	# The Primarch: elevate one of our generals as the returned Primarch of our Chapter.
+	# A separate window (opened from the cult window, the Chapter tab or the decision category).
+	goys40k_primarch_ui = {
+		context_type = player_context
+		window_name = "goys40k_primarch_window"
+
+		visible = {
+			has_country_flag = goys40k_primarch_gui_open
+			goys40k_command_unlocked = yes
+		}
+
+		dynamic_lists = {
+			goys40k_primarch_generals = {
+				array = ROOT.army_leaders
+				change_scope = yes
+				entry_container = "goys40k_primarch_general_entry"
+			}
+		}
+
+		properties = {
+			goys40k_primarch_portrait = {
+				image = "[goys40k_pri_portrait_sprite]"
+			}
+		}
+
+		effects = {
+			goys40k_primarch_close_click = {
+				clr_country_flag = goys40k_primarch_gui_open
+			}
+			goys40k_primarch_back_click = {
+				clr_country_flag = goys40k_primarch_gui_open
+				set_country_flag = goys40k_cult_gui_open
+			}
+			goys40k_primarch_deploy_click = {
+				if = { limit = { goys40k_primarch_can_deploy = yes } goys40k_primarch_deploy = yes }
+			}
+			goys40k_pri_gen_elevate_click = {
+				if = { limit = { goys40k_primarch_can_elevate = yes } goys40k_primarch_elevate = yes }
+			}
+		}
+
+		triggers = {
+			goys40k_primarch_back_click_enabled = {
+				goys40k_cult_unlocked = yes
+			}
+			goys40k_primarch_deploy_click_enabled = {
+				goys40k_primarch_can_deploy = yes
+			}
+			goys40k_pri_gen_elevate_click_enabled = {
+				goys40k_primarch_can_elevate = yes
 			}
 		}
 
@@ -1507,16 +1595,26 @@ scripted_gui = {
 			goys40k_cult_open_click = {
 				set_country_flag = goys40k_cult_gui_open
 				clr_country_flag = goys40k_command_gui_open
+				clr_country_flag = goys40k_primarch_gui_open
 				if = { limit = { NOT = { has_country_flag = goys40k_imperial_cult_founded } } set_country_flag = goys40k_cult_tab_decisions clr_country_flag = goys40k_cult_tab_chapters }
 			}
 			goys40k_cult_open_command_click = {
 				set_country_flag = goys40k_command_gui_open
 				clr_country_flag = goys40k_cult_gui_open
+				clr_country_flag = goys40k_primarch_gui_open
+			}
+			goys40k_cult_open_primarch_click = {
+				set_country_flag = goys40k_primarch_gui_open
+				clr_country_flag = goys40k_cult_gui_open
+				clr_country_flag = goys40k_command_gui_open
 			}
 		}
 
 		triggers = {
 			goys40k_cult_open_command_click_enabled = {
+				goys40k_command_unlocked = yes
+			}
+			goys40k_cult_open_primarch_click_enabled = {
 				goys40k_command_unlocked = yes
 			}
 		}

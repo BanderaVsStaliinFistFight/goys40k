@@ -3293,73 +3293,6 @@ defined_text = {
 }
 
 defined_text = {
-	name = goys40k_role_primarch_status
-	text = {
-		trigger = { NOT = { goys40k_command_unlocked = yes } }
-		localization_key = goys40k_command_locked
-	}
-	text = {
-		trigger = { goys40k_role_primarch_held = yes }
-		localization_key = goys40k_role_primarch_held
-	}
-	text = {
-		trigger = { goys40k_role_primarch_has_candidate = yes }
-		localization_key = goys40k_role_primarch_vacant_ok
-	}
-	text = {
-		localization_key = goys40k_role_primarch_vacant_none
-	}
-}
-
-defined_text = {
-	name = goys40k_role_primarch_frame_sprite
-	text = {
-		trigger = { goys40k_role_primarch_selected = yes }
-		localization_key = goys40k_spr_mframe_ready
-	}
-	text = {
-		trigger = { goys40k_role_primarch_held = yes }
-		localization_key = goys40k_spr_mframe_done
-	}
-	text = {
-		localization_key = goys40k_spr_mframe_open
-	}
-}
-
-defined_text = {
-	name = goys40k_cmd_gen_primarch_r0
-	text = {
-		trigger = { owner = { NOT = { goys40k_role_primarch_held = yes } } }
-		localization_key = goys40k_cmd_gen_primarch_r0_yes
-	}
-	text = {
-		localization_key = goys40k_cmd_gen_primarch_r0_no
-	}
-}
-
-defined_text = {
-	name = goys40k_cmd_gen_primarch_r1
-	text = {
-		trigger = { NOT = { has_character_flag = goys40k_role_holder } }
-		localization_key = goys40k_cmd_gen_primarch_r1_yes
-	}
-	text = {
-		localization_key = goys40k_cmd_gen_primarch_r1_no
-	}
-}
-
-defined_text = {
-	name = goys40k_cmd_gen_primarch_r2
-	text = {
-		trigger = { OR = { skill > 2 owner = { has_country_flag = goys40k_debug } } }
-		localization_key = goys40k_cmd_gen_primarch_r2_yes
-	}
-	text = {
-		localization_key = goys40k_cmd_gen_primarch_r2_no
-	}
-}
-
-defined_text = {
 	name = goys40k_cmd_header
 	text = {
 		trigger = { goys40k_role_chapter_master_selected = yes }
@@ -3380,10 +3313,6 @@ defined_text = {
 	text = {
 		trigger = { goys40k_role_apothecary_selected = yes }
 		localization_key = goys40k_cmd_header_apothecary
-	}
-	text = {
-		trigger = { goys40k_role_primarch_selected = yes }
-		localization_key = goys40k_cmd_header_primarch
 	}
 	text = {
 		localization_key = goys40k_cmd_header_none
@@ -3411,10 +3340,6 @@ defined_text = {
 	text = {
 		trigger = { has_trait = goys40k_role_apothecary }
 		localization_key = goys40k_cmd_office_apothecary
-	}
-	text = {
-		trigger = { OR = { has_trait = goys40k_primarch_ultramarines has_trait = goys40k_primarch_blood_angels has_trait = goys40k_primarch_space_wolves has_trait = goys40k_primarch_dark_angels has_trait = goys40k_primarch_imperial_fists has_trait = goys40k_primarch_white_scars has_trait = goys40k_primarch_raven_guard } }
-		localization_key = goys40k_cmd_office_primarch
 	}
 	text = {
 		localization_key = goys40k_cult_empty
@@ -3459,10 +3384,6 @@ defined_text = {
 		localization_key = goys40k_cmd_gen_tt_apothecary
 	}
 	text = {
-		trigger = { owner = { goys40k_role_primarch_selected = yes } }
-		localization_key = goys40k_cmd_gen_tt_primarch
-	}
-	text = {
 		localization_key = goys40k_cmd_gen_tt_none
 	}
 }
@@ -3470,7 +3391,7 @@ defined_text = {
 defined_text = {
 	name = goys40k_ch_ultramarines_primarch_state
 	text = {
-		trigger = { goys40k_role_primarch_held = yes }
+		trigger = { has_country_flag = goys40k_primarch_elevated }
 		localization_key = goys40k_ch_ultramarines_primarch_held
 	}
 	text = {
@@ -3850,7 +3771,7 @@ defined_text = {
 defined_text = {
 	name = goys40k_cm_ultramarines_5_r0
 	text = {
-		trigger = { goys40k_role_primarch_held = yes }
+		trigger = { has_country_flag = goys40k_primarch_elevated }
 		localization_key = goys40k_cm_ultramarines_5_r0_yes
 	}
 	text = {
@@ -4006,7 +3927,7 @@ defined_text = {
 defined_text = {
 	name = goys40k_ch_blood_angels_primarch_state
 	text = {
-		trigger = { goys40k_role_primarch_held = yes }
+		trigger = { has_country_flag = goys40k_primarch_elevated }
 		localization_key = goys40k_ch_blood_angels_primarch_held
 	}
 	text = {
@@ -4375,7 +4296,7 @@ defined_text = {
 defined_text = {
 	name = goys40k_cm_blood_angels_5_r0
 	text = {
-		trigger = { goys40k_role_primarch_held = yes }
+		trigger = { has_country_flag = goys40k_primarch_elevated }
 		localization_key = goys40k_cm_blood_angels_5_r0_yes
 	}
 	text = {
@@ -4531,7 +4452,7 @@ defined_text = {
 defined_text = {
 	name = goys40k_ch_space_wolves_primarch_state
 	text = {
-		trigger = { goys40k_role_primarch_held = yes }
+		trigger = { has_country_flag = goys40k_primarch_elevated }
 		localization_key = goys40k_ch_space_wolves_primarch_held
 	}
 	text = {
@@ -4900,7 +4821,7 @@ defined_text = {
 defined_text = {
 	name = goys40k_cm_space_wolves_5_r0
 	text = {
-		trigger = { goys40k_role_primarch_held = yes }
+		trigger = { has_country_flag = goys40k_primarch_elevated }
 		localization_key = goys40k_cm_space_wolves_5_r0_yes
 	}
 	text = {
@@ -5056,7 +4977,7 @@ defined_text = {
 defined_text = {
 	name = goys40k_ch_dark_angels_primarch_state
 	text = {
-		trigger = { goys40k_role_primarch_held = yes }
+		trigger = { has_country_flag = goys40k_primarch_elevated }
 		localization_key = goys40k_ch_dark_angels_primarch_held
 	}
 	text = {
@@ -5425,7 +5346,7 @@ defined_text = {
 defined_text = {
 	name = goys40k_cm_dark_angels_5_r0
 	text = {
-		trigger = { goys40k_role_primarch_held = yes }
+		trigger = { has_country_flag = goys40k_primarch_elevated }
 		localization_key = goys40k_cm_dark_angels_5_r0_yes
 	}
 	text = {
@@ -5581,7 +5502,7 @@ defined_text = {
 defined_text = {
 	name = goys40k_ch_imperial_fists_primarch_state
 	text = {
-		trigger = { goys40k_role_primarch_held = yes }
+		trigger = { has_country_flag = goys40k_primarch_elevated }
 		localization_key = goys40k_ch_imperial_fists_primarch_held
 	}
 	text = {
@@ -5939,7 +5860,7 @@ defined_text = {
 defined_text = {
 	name = goys40k_cm_imperial_fists_5_r0
 	text = {
-		trigger = { goys40k_role_primarch_held = yes }
+		trigger = { has_country_flag = goys40k_primarch_elevated }
 		localization_key = goys40k_cm_imperial_fists_5_r0_yes
 	}
 	text = {
@@ -6095,7 +6016,7 @@ defined_text = {
 defined_text = {
 	name = goys40k_ch_white_scars_primarch_state
 	text = {
-		trigger = { goys40k_role_primarch_held = yes }
+		trigger = { has_country_flag = goys40k_primarch_elevated }
 		localization_key = goys40k_ch_white_scars_primarch_held
 	}
 	text = {
@@ -6464,7 +6385,7 @@ defined_text = {
 defined_text = {
 	name = goys40k_cm_white_scars_5_r0
 	text = {
-		trigger = { goys40k_role_primarch_held = yes }
+		trigger = { has_country_flag = goys40k_primarch_elevated }
 		localization_key = goys40k_cm_white_scars_5_r0_yes
 	}
 	text = {
@@ -6620,7 +6541,7 @@ defined_text = {
 defined_text = {
 	name = goys40k_ch_raven_guard_primarch_state
 	text = {
-		trigger = { goys40k_role_primarch_held = yes }
+		trigger = { has_country_flag = goys40k_primarch_elevated }
 		localization_key = goys40k_ch_raven_guard_primarch_held
 	}
 	text = {
@@ -6978,7 +6899,7 @@ defined_text = {
 defined_text = {
 	name = goys40k_cm_raven_guard_5_r0
 	text = {
-		trigger = { goys40k_role_primarch_held = yes }
+		trigger = { has_country_flag = goys40k_primarch_elevated }
 		localization_key = goys40k_cm_raven_guard_5_r0_yes
 	}
 	text = {
@@ -7128,6 +7049,372 @@ defined_text = {
 	}
 	text = {
 		localization_key = goys40k_spr_blank
+	}
+}
+
+defined_text = {
+	name = goys40k_pri_name
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_ultramarines }
+		localization_key = goys40k_primarch_ultramarines
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_blood_angels }
+		localization_key = goys40k_primarch_blood_angels
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_space_wolves }
+		localization_key = goys40k_primarch_space_wolves
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_dark_angels }
+		localization_key = goys40k_primarch_dark_angels
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_imperial_fists }
+		localization_key = goys40k_primarch_imperial_fists
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_white_scars }
+		localization_key = goys40k_primarch_white_scars
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_raven_guard }
+		localization_key = goys40k_primarch_raven_guard
+	}
+	text = {
+		localization_key = goys40k_primarch_name_none
+	}
+}
+
+defined_text = {
+	name = goys40k_pri_chapter
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_ultramarines }
+		localization_key = goys40k_primarch_chapter_ultramarines
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_blood_angels }
+		localization_key = goys40k_primarch_chapter_blood_angels
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_space_wolves }
+		localization_key = goys40k_primarch_chapter_space_wolves
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_dark_angels }
+		localization_key = goys40k_primarch_chapter_dark_angels
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_imperial_fists }
+		localization_key = goys40k_primarch_chapter_imperial_fists
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_white_scars }
+		localization_key = goys40k_primarch_chapter_white_scars
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_raven_guard }
+		localization_key = goys40k_primarch_chapter_raven_guard
+	}
+	text = {
+		localization_key = goys40k_primarch_chapter_none
+	}
+}
+
+defined_text = {
+	name = goys40k_pri_hailed
+	text = {
+		trigger = { has_country_flag = goys40k_primarch_elevated }
+		localization_key = goys40k_primarch_hailed_yes
+	}
+	text = {
+		localization_key = goys40k_primarch_hailed_no
+	}
+}
+
+defined_text = {
+	name = goys40k_pri_status
+	text = {
+		trigger = { goys40k_primarch_in_field = yes }
+		localization_key = goys40k_primarch_status_field
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_primarch_wounded }
+		localization_key = goys40k_primarch_status_wounded
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_primarch_elevated }
+		localization_key = goys40k_primarch_status_waiting
+	}
+	text = {
+		localization_key = goys40k_cult_empty
+	}
+}
+
+defined_text = {
+	name = goys40k_pri_short_status
+	text = {
+		trigger = { goys40k_primarch_in_field = yes }
+		localization_key = goys40k_primarch_short_field
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_primarch_wounded }
+		localization_key = goys40k_primarch_short_wounded
+	}
+	text = {
+		localization_key = goys40k_primarch_short_waiting
+	}
+}
+
+defined_text = {
+	name = goys40k_pri_division
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_ultramarines }
+		localization_key = goys40k_primarch_division_ultramarines
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_blood_angels }
+		localization_key = goys40k_primarch_division_blood_angels
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_space_wolves }
+		localization_key = goys40k_primarch_division_space_wolves
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_dark_angels }
+		localization_key = goys40k_primarch_division_dark_angels
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_imperial_fists }
+		localization_key = goys40k_primarch_division_imperial_fists
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_white_scars }
+		localization_key = goys40k_primarch_division_white_scars
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_raven_guard }
+		localization_key = goys40k_primarch_division_raven_guard
+	}
+	text = {
+		localization_key = goys40k_primarch_division_none
+	}
+}
+
+defined_text = {
+	name = goys40k_pri_presence
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_ultramarines }
+		localization_key = goys40k_primarch_presence_ultramarines
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_blood_angels }
+		localization_key = goys40k_primarch_presence_blood_angels
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_space_wolves }
+		localization_key = goys40k_primarch_presence_space_wolves
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_dark_angels }
+		localization_key = goys40k_primarch_presence_dark_angels
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_imperial_fists }
+		localization_key = goys40k_primarch_presence_imperial_fists
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_white_scars }
+		localization_key = goys40k_primarch_presence_white_scars
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_raven_guard }
+		localization_key = goys40k_primarch_presence_raven_guard
+	}
+	text = {
+		localization_key = goys40k_primarch_presence_none
+	}
+}
+
+defined_text = {
+	name = goys40k_pri_portrait_sprite
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_ultramarines }
+		localization_key = goys40k_spr_primarch_ultramarines
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_blood_angels }
+		localization_key = goys40k_spr_primarch_blood_angels
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_space_wolves }
+		localization_key = goys40k_spr_primarch_space_wolves
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_dark_angels }
+		localization_key = goys40k_spr_primarch_dark_angels
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_imperial_fists }
+		localization_key = goys40k_spr_primarch_imperial_fists
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_white_scars }
+		localization_key = goys40k_spr_primarch_white_scars
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_raven_guard }
+		localization_key = goys40k_spr_primarch_raven_guard
+	}
+	text = {
+		localization_key = goys40k_spr_primarch_none
+	}
+}
+
+defined_text = {
+	name = goys40k_pri_header
+	text = {
+		trigger = { has_country_flag = goys40k_primarch_elevated }
+		localization_key = goys40k_primarch_header_done
+	}
+	text = {
+		trigger = { NOT = { goys40k_primarch_unlocked = yes } }
+		localization_key = goys40k_primarch_header_locked
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_ultramarines }
+		localization_key = goys40k_primarch_header_ultramarines
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_blood_angels }
+		localization_key = goys40k_primarch_header_blood_angels
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_space_wolves }
+		localization_key = goys40k_primarch_header_space_wolves
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_dark_angels }
+		localization_key = goys40k_primarch_header_dark_angels
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_imperial_fists }
+		localization_key = goys40k_primarch_header_imperial_fists
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_white_scars }
+		localization_key = goys40k_primarch_header_white_scars
+	}
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_raven_guard }
+		localization_key = goys40k_primarch_header_raven_guard
+	}
+	text = {
+		localization_key = goys40k_primarch_header_locked
+	}
+}
+
+defined_text = {
+	name = goys40k_pri_gen_mark
+	text = {
+		trigger = { owner = { has_country_flag = goys40k_primarch_elevated } }
+		localization_key = goys40k_cult_empty
+	}
+	text = {
+		trigger = { goys40k_primarch_can_elevate = yes }
+		localization_key = goys40k_primarch_mark_yes
+	}
+	text = {
+		localization_key = goys40k_primarch_mark_no
+	}
+}
+
+defined_text = {
+	name = goys40k_pri_gen_r0
+	text = {
+		trigger = { owner = { goys40k_primarch_unlocked = yes } }
+		localization_key = goys40k_pri_gen_r0_yes
+	}
+	text = {
+		localization_key = goys40k_pri_gen_r0_no
+	}
+}
+
+defined_text = {
+	name = goys40k_pri_gen_r1
+	text = {
+		trigger = { owner = { NOT = { has_country_flag = goys40k_primarch_elevated } } }
+		localization_key = goys40k_pri_gen_r1_yes
+	}
+	text = {
+		localization_key = goys40k_pri_gen_r1_no
+	}
+}
+
+defined_text = {
+	name = goys40k_pri_gen_r2
+	text = {
+		trigger = { NOT = { has_character_flag = goys40k_role_holder } }
+		localization_key = goys40k_pri_gen_r2_yes
+	}
+	text = {
+		localization_key = goys40k_pri_gen_r2_no
+	}
+}
+
+defined_text = {
+	name = goys40k_pri_gen_r3
+	text = {
+		trigger = { OR = { skill > 2 owner = { has_country_flag = goys40k_debug } } }
+		localization_key = goys40k_pri_gen_r3_yes
+	}
+	text = {
+		localization_key = goys40k_pri_gen_r3_no
+	}
+}
+
+defined_text = {
+	name = goys40k_pri_gen_r4
+	text = {
+		trigger = { owner = { OR = { has_country_flag = goys40k_debug has_political_power > 99.99 } } }
+		localization_key = goys40k_pri_gen_r4_yes
+	}
+	text = {
+		localization_key = goys40k_pri_gen_r4_no
+	}
+}
+
+defined_text = {
+	name = goys40k_pri_deploy_r0
+	text = {
+		trigger = { has_country_flag = goys40k_primarch_elevated }
+		localization_key = goys40k_pri_deploy_r0_yes
+	}
+	text = {
+		localization_key = goys40k_pri_deploy_r0_no
+	}
+}
+
+defined_text = {
+	name = goys40k_pri_deploy_r1
+	text = {
+		trigger = { NOT = { goys40k_primarch_in_field = yes } }
+		localization_key = goys40k_pri_deploy_r1_yes
+	}
+	text = {
+		localization_key = goys40k_pri_deploy_r1_no
+	}
+}
+
+defined_text = {
+	name = goys40k_pri_deploy_r2
+	text = {
+		trigger = { OR = { has_country_flag = goys40k_debug NOT = { has_country_flag = goys40k_primarch_wounded } } }
+		localization_key = goys40k_pri_deploy_r2_yes
+	}
+	text = {
+		localization_key = goys40k_pri_deploy_r2_no
 	}
 }
 

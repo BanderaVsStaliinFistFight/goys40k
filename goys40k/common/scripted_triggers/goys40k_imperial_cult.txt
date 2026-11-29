@@ -467,33 +467,9 @@ goys40k_role_apothecary_can_appoint = {
 	OR = { defense_skill_level > 2 owner = { has_country_flag = goys40k_debug } }
 }
 
-# Primarch
-goys40k_role_primarch_held = {
-	any_army_leader = { OR = { has_trait = goys40k_primarch_ultramarines has_trait = goys40k_primarch_blood_angels has_trait = goys40k_primarch_space_wolves has_trait = goys40k_primarch_dark_angels has_trait = goys40k_primarch_imperial_fists has_trait = goys40k_primarch_white_scars has_trait = goys40k_primarch_raven_guard } }
-}
-# character scope
-goys40k_role_primarch_candidate = {
-	NOT = { has_character_flag = goys40k_role_holder }
-	skill > 2
-}
-goys40k_role_primarch_has_candidate = {
-	NOT = { goys40k_role_primarch_held = yes }
-	any_army_leader = { goys40k_role_primarch_candidate = yes }
-	has_country_flag = goys40k_chapter_chosen
-}
-goys40k_role_primarch_selected = {
-	check_variable = { goys40k_cmd_selected = 6 }
-}
-# character scope: this general can take the office now (debug mode: any skill)
-goys40k_role_primarch_can_appoint = {
-	owner = { goys40k_command_unlocked = yes NOT = { goys40k_role_primarch_held = yes } has_country_flag = goys40k_chapter_chosen }
-	NOT = { has_character_flag = goys40k_role_holder }
-	OR = { skill > 2 owner = { has_country_flag = goys40k_debug } }
-}
-
 # character scope: the general can take the office selected in the window
 goys40k_command_can_appoint_selected = {
-	OR = { AND = { owner = { goys40k_role_chapter_master_selected = yes } goys40k_role_chapter_master_can_appoint = yes } AND = { owner = { goys40k_role_chaplain_selected = yes } goys40k_role_chaplain_can_appoint = yes } AND = { owner = { goys40k_role_librarian_selected = yes } goys40k_role_librarian_can_appoint = yes } AND = { owner = { goys40k_role_techmarine_selected = yes } goys40k_role_techmarine_can_appoint = yes } AND = { owner = { goys40k_role_apothecary_selected = yes } goys40k_role_apothecary_can_appoint = yes } AND = { owner = { goys40k_role_primarch_selected = yes } goys40k_role_primarch_can_appoint = yes } }
+	OR = { AND = { owner = { goys40k_role_chapter_master_selected = yes } goys40k_role_chapter_master_can_appoint = yes } AND = { owner = { goys40k_role_chaplain_selected = yes } goys40k_role_chaplain_can_appoint = yes } AND = { owner = { goys40k_role_librarian_selected = yes } goys40k_role_librarian_can_appoint = yes } AND = { owner = { goys40k_role_techmarine_selected = yes } goys40k_role_techmarine_can_appoint = yes } AND = { owner = { goys40k_role_apothecary_selected = yes } goys40k_role_apothecary_can_appoint = yes } }
 }
 
 # ---- Chapter missions (Chapter tab, once the Chapter is chosen) --------------
@@ -562,7 +538,7 @@ goys40k_cm_ultramarines_5_open = {
 	has_country_flag = goys40k_chapter_ultramarines
 }
 goys40k_cm_ultramarines_5_met = {
-	goys40k_role_primarch_held = yes
+	has_country_flag = goys40k_primarch_elevated
 }
 goys40k_cm_ultramarines_5_ready = {
 	NOT = { has_country_flag = goys40k_cm_ultramarines_5_done }
@@ -643,7 +619,7 @@ goys40k_cm_blood_angels_5_open = {
 	has_country_flag = goys40k_chapter_blood_angels
 }
 goys40k_cm_blood_angels_5_met = {
-	goys40k_role_primarch_held = yes
+	has_country_flag = goys40k_primarch_elevated
 }
 goys40k_cm_blood_angels_5_ready = {
 	NOT = { has_country_flag = goys40k_cm_blood_angels_5_done }
@@ -724,7 +700,7 @@ goys40k_cm_space_wolves_5_open = {
 	has_country_flag = goys40k_chapter_space_wolves
 }
 goys40k_cm_space_wolves_5_met = {
-	goys40k_role_primarch_held = yes
+	has_country_flag = goys40k_primarch_elevated
 }
 goys40k_cm_space_wolves_5_ready = {
 	NOT = { has_country_flag = goys40k_cm_space_wolves_5_done }
@@ -805,7 +781,7 @@ goys40k_cm_dark_angels_5_open = {
 	has_country_flag = goys40k_chapter_dark_angels
 }
 goys40k_cm_dark_angels_5_met = {
-	goys40k_role_primarch_held = yes
+	has_country_flag = goys40k_primarch_elevated
 }
 goys40k_cm_dark_angels_5_ready = {
 	NOT = { has_country_flag = goys40k_cm_dark_angels_5_done }
@@ -885,7 +861,7 @@ goys40k_cm_imperial_fists_5_open = {
 	has_country_flag = goys40k_chapter_imperial_fists
 }
 goys40k_cm_imperial_fists_5_met = {
-	goys40k_role_primarch_held = yes
+	has_country_flag = goys40k_primarch_elevated
 }
 goys40k_cm_imperial_fists_5_ready = {
 	NOT = { has_country_flag = goys40k_cm_imperial_fists_5_done }
@@ -966,7 +942,7 @@ goys40k_cm_white_scars_5_open = {
 	has_country_flag = goys40k_chapter_white_scars
 }
 goys40k_cm_white_scars_5_met = {
-	goys40k_role_primarch_held = yes
+	has_country_flag = goys40k_primarch_elevated
 }
 goys40k_cm_white_scars_5_ready = {
 	NOT = { has_country_flag = goys40k_cm_white_scars_5_done }
@@ -1046,7 +1022,7 @@ goys40k_cm_raven_guard_5_open = {
 	has_country_flag = goys40k_chapter_raven_guard
 }
 goys40k_cm_raven_guard_5_met = {
-	goys40k_role_primarch_held = yes
+	has_country_flag = goys40k_primarch_elevated
 }
 goys40k_cm_raven_guard_5_ready = {
 	NOT = { has_country_flag = goys40k_cm_raven_guard_5_done }
@@ -1068,4 +1044,34 @@ goys40k_cm_raven_guard_6_ready = {
 	NOT = { has_country_flag = goys40k_cm_raven_guard_6_done }
 	has_country_flag = goys40k_chapter_raven_guard
 	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_raven_guard_6_open = yes goys40k_cm_raven_guard_6_met = yes } }
+}
+
+# ---- The Primarch (Primarch window) -------------------------------------------
+# a Primarch can be elevated once our Chapter is chosen
+goys40k_primarch_unlocked = {
+	goys40k_command_unlocked = yes
+	has_country_flag = goys40k_chapter_chosen
+}
+# his hero division is in the field
+goys40k_primarch_in_field = {
+	OR = {
+		AND = { has_country_flag = goys40k_chapter_ultramarines check_variable = { num_battalions_with_type@goys40k_hero_ultramarines > 0 } }
+		AND = { has_country_flag = goys40k_chapter_blood_angels check_variable = { num_battalions_with_type@goys40k_hero_blood_angels > 0 } }
+		AND = { has_country_flag = goys40k_chapter_space_wolves check_variable = { num_battalions_with_type@goys40k_hero_space_wolves > 0 } }
+		AND = { has_country_flag = goys40k_chapter_dark_angels check_variable = { num_battalions_with_type@goys40k_hero_dark_angels > 0 } }
+		AND = { has_country_flag = goys40k_chapter_imperial_fists check_variable = { num_battalions_with_type@goys40k_hero_imperial_fists > 0 } }
+		AND = { has_country_flag = goys40k_chapter_white_scars check_variable = { num_battalions_with_type@goys40k_hero_white_scars > 0 } }
+		AND = { has_country_flag = goys40k_chapter_raven_guard check_variable = { num_battalions_with_type@goys40k_hero_raven_guard > 0 } }
+	}
+}
+goys40k_primarch_can_deploy = {
+	has_country_flag = goys40k_primarch_elevated
+	NOT = { goys40k_primarch_in_field = yes }
+	OR = { has_country_flag = goys40k_debug NOT = { has_country_flag = goys40k_primarch_wounded } }
+}
+# character scope: this general can be elevated as the Primarch (debug mode: any skill)
+goys40k_primarch_can_elevate = {
+	owner = { goys40k_primarch_unlocked = yes NOT = { has_country_flag = goys40k_primarch_elevated } OR = { has_country_flag = goys40k_debug has_political_power > 99.99 } }
+	NOT = { has_character_flag = goys40k_role_holder }
+	OR = { skill > 2 owner = { has_country_flag = goys40k_debug } }
 }

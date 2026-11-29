@@ -755,6 +755,18 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	spriteType = {
+		name = "GFX_unit_goys40k_hero_ultramarines_icon_medium"
+		textureFile = "gfx/interface/goys40k/units/goys40k_hero_ultramarines.dds"
+		noOfFrames = 2
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_unit_goys40k_hero_ultramarines_icon_medium_white"
+		textureFile = "gfx/interface/goys40k/units/goys40k_hero_ultramarines_small.dds"
+		noOfFrames = 2
+		legacy_lazy_load = no
+	}
+	spriteType = {
 		name = "GFX_unit_goys40k_sanguinary_guard_icon_medium"
 		textureFile = "gfx/interface/goys40k/units/goys40k_sanguinary_guard.dds"
 		noOfFrames = 2
@@ -775,6 +787,18 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_unit_goys40k_death_company_icon_medium_white"
 		textureFile = "gfx/interface/goys40k/units/goys40k_death_company_small.dds"
+		noOfFrames = 2
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_unit_goys40k_hero_blood_angels_icon_medium"
+		textureFile = "gfx/interface/goys40k/units/goys40k_hero_blood_angels.dds"
+		noOfFrames = 2
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_unit_goys40k_hero_blood_angels_icon_medium_white"
+		textureFile = "gfx/interface/goys40k/units/goys40k_hero_blood_angels_small.dds"
 		noOfFrames = 2
 		legacy_lazy_load = no
 	}
@@ -803,6 +827,18 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	spriteType = {
+		name = "GFX_unit_goys40k_hero_space_wolves_icon_medium"
+		textureFile = "gfx/interface/goys40k/units/goys40k_hero_space_wolves.dds"
+		noOfFrames = 2
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_unit_goys40k_hero_space_wolves_icon_medium_white"
+		textureFile = "gfx/interface/goys40k/units/goys40k_hero_space_wolves_small.dds"
+		noOfFrames = 2
+		legacy_lazy_load = no
+	}
+	spriteType = {
 		name = "GFX_unit_goys40k_deathwing_icon_medium"
 		textureFile = "gfx/interface/goys40k/units/goys40k_deathwing.dds"
 		noOfFrames = 2
@@ -823,6 +859,18 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_unit_goys40k_ravenwing_icon_medium_white"
 		textureFile = "gfx/interface/goys40k/units/goys40k_ravenwing_small.dds"
+		noOfFrames = 2
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_unit_goys40k_hero_dark_angels_icon_medium"
+		textureFile = "gfx/interface/goys40k/units/goys40k_hero_dark_angels.dds"
+		noOfFrames = 2
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_unit_goys40k_hero_dark_angels_icon_medium_white"
+		textureFile = "gfx/interface/goys40k/units/goys40k_hero_dark_angels_small.dds"
 		noOfFrames = 2
 		legacy_lazy_load = no
 	}
@@ -851,6 +899,18 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	spriteType = {
+		name = "GFX_unit_goys40k_hero_imperial_fists_icon_medium"
+		textureFile = "gfx/interface/goys40k/units/goys40k_hero_imperial_fists.dds"
+		noOfFrames = 2
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_unit_goys40k_hero_imperial_fists_icon_medium_white"
+		textureFile = "gfx/interface/goys40k/units/goys40k_hero_imperial_fists_small.dds"
+		noOfFrames = 2
+		legacy_lazy_load = no
+	}
+	spriteType = {
 		name = "GFX_unit_goys40k_khans_hunters_icon_medium"
 		textureFile = "gfx/interface/goys40k/units/goys40k_khans_hunters.dds"
 		noOfFrames = 2
@@ -875,6 +935,18 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	spriteType = {
+		name = "GFX_unit_goys40k_hero_white_scars_icon_medium"
+		textureFile = "gfx/interface/goys40k/units/goys40k_hero_white_scars.dds"
+		noOfFrames = 2
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_unit_goys40k_hero_white_scars_icon_medium_white"
+		textureFile = "gfx/interface/goys40k/units/goys40k_hero_white_scars_small.dds"
+		noOfFrames = 2
+		legacy_lazy_load = no
+	}
+	spriteType = {
 		name = "GFX_unit_goys40k_shadowstalkers_icon_medium"
 		textureFile = "gfx/interface/goys40k/units/goys40k_shadowstalkers.dds"
 		noOfFrames = 2
@@ -895,6 +967,18 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_unit_goys40k_raptor_squad_icon_medium_white"
 		textureFile = "gfx/interface/goys40k/units/goys40k_raptor_squad_small.dds"
+		noOfFrames = 2
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_unit_goys40k_hero_raven_guard_icon_medium"
+		textureFile = "gfx/interface/goys40k/units/goys40k_hero_raven_guard.dds"
+		noOfFrames = 2
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_unit_goys40k_hero_raven_guard_icon_medium_white"
+		textureFile = "gfx/interface/goys40k/units/goys40k_hero_raven_guard_small.dds"
 		noOfFrames = 2
 		legacy_lazy_load = no
 	}

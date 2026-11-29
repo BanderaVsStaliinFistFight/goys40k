@@ -1007,6 +1007,8 @@ for _cid, _content in chapter_content.CHAPTER_CONTENT.items():
     for _u in _content["units"]:
         UNIT_GLYPHS[_u["id"]] = _u["glyph"]
         UNIT_TINTS[_u["id"]] = _cid
+    UNIT_GLYPHS[f"goys40k_hero_{_cid}"] = _cid      # the Primarch's hero battalion: the Chapter symbol
+    UNIT_TINTS[f"goys40k_hero_{_cid}"] = _cid
 
 GUNMETAL = (34, 38, 46, 255)
 GOLD = (214, 170, 72, 255)
@@ -1699,7 +1701,7 @@ CULT_ART = {  # purpose -> glyph
     "role_chapter_master": "helmet", "role_chaplain": "skull", "role_librarian": "book",
     "role_techmarine": "cog", "role_apothecary": "narthecium",
     "idea_eternal": "throne", "idea_command": "helmet", "fealty": "laurel",
-    "role_primarch": "laurel", "idea_traditions": "banner",
+    "primarch": "laurel", "idea_traditions": "banner",
 }
 # High Lords of Terra: (robe colour, emblem glyph) of the procedural portraits
 HIGH_LORD_ART = {
@@ -1767,6 +1769,13 @@ def cult_pictures():
     for h in spec.HIGH_LORDS:
         robe, glyph = HIGH_LORD_ART[h["id"]]
         pics[f"hl_{h['id']}"] = (lord_portrait(robe, glyph), "cover")
+    laurels = Image.new("RGBA", (976, 90), (0, 0, 0, 0))
+    for x, alpha in ((24, 0.9), (822, 0.9), (400, 0.15)):
+        e = glyph_picture("laurel", 150 if alpha > 0.5 else 176, 84)
+        if alpha < 1:
+            e.putalpha(e.getchannel("A").point(lambda v: int(v * alpha)))
+        laurels.alpha_composite(e, (x, 3))
+    pics["primarch_banner"] = (laurels, "cover")
     for c in spec.CHAPTERS:
         pics[f"primarch_{c['id']}"] = (primarch_emblem(*c["colours"], c["glyph"]), "contain")
         for u in c["units"]:

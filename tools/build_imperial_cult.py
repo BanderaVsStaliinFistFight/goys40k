@@ -548,30 +548,18 @@ ROLES = [
          country=[("experience_loss_factor", -0.15, "goys40k_cmd_xp_loss")],
          text=["General: §G+1§! Defense, §G+3%§! Defense of his divisions",
                "Nation: §G-15%§! Experience Loss"]),
-    # The general becomes the Primarch of our Chapter: his trait depends on the Chapter
-    # (chapter_content.py); needs a Chapter.
-    dict(id="primarch", name="Primarch", stat="skill", min=3, label="skill", per_chapter=True,
-         desc="One of our generals is hailed as the returned Primarch of our Chapter.",
-         country=[("stability_factor", 0.05, "goys40k_cmd_stability"),
-                  ("experience_gain_army_factor", 0.10, "goys40k_cmd_xp_gain")],
-         text=["General: becomes the Primarch of our Chapter (skills and bonuses depend on the Chapter)",
-               "Nation: §G+5%§! Stability, §G+10%§! Army Experience Gain"]),
 ]
 COMMAND_UNLOCKED = "has_tech = astartes_gene_seed"
-SELECTED = "goys40k_cmd_selected"   # country variable: the office selected in the window (1..6)
+SELECTED = "goys40k_cmd_selected"   # country variable: the office selected in the window (1..5)
 
 
 def role_traits(r):
-    """Unit leader traits of a role: one, or one per Chapter for the Primarch."""
-    if r.get("per_chapter"):
-        return [f"goys40k_primarch_{c['id']}" for c in CHAPTERS]
+    """Unit leader traits of a role."""
     return [f"goys40k_role_{r['id']}"]
 
 
 def has_role_trait(r):
-    traits = role_traits(r)
-    return f"has_trait = {traits[0]}" if len(traits) == 1 else \
-        "OR = { " + " ".join(f"has_trait = {t}" for t in traits) + " }"
+    return f"has_trait = goys40k_role_{r['id']}"
 
 
 def n_role(role_id):
@@ -1016,13 +1004,11 @@ def build_extra_triggers():
         out += block(f"goys40k_role_{i}_candidate",
                      [f"NOT = {{ has_character_flag = {ROLE_HOLDER_FLAG} }}", f"{r['stat']} > {r['min'] - 1}"])
         out += block(f"goys40k_role_{i}_has_candidate",
-                     [f"NOT = {{ goys40k_role_{i}_held = yes }}", f"any_army_leader = {{ goys40k_role_{i}_candidate = yes }}"] +
-                     ([CHAPTER_CHOSEN] if r.get("per_chapter") else []))
+                     [f"NOT = {{ goys40k_role_{i}_held = yes }}", f"any_army_leader = {{ goys40k_role_{i}_candidate = yes }}"])
         out += block(f"goys40k_role_{i}_selected", [f"check_variable = {{ {SELECTED} = {n_role(i)} }}"])
         out += ["# character scope: this general can take the office now (debug mode: any skill)"]
         out += block(f"goys40k_role_{i}_can_appoint",
-                     [f"owner = {{ goys40k_command_unlocked = yes NOT = {{ goys40k_role_{i}_held = yes }}"
-                      + (f" {CHAPTER_CHOSEN}" if r.get("per_chapter") else "") + " }",
+                     [f"owner = {{ goys40k_command_unlocked = yes NOT = {{ goys40k_role_{i}_held = yes }} }}",
                       f"NOT = {{ has_character_flag = {ROLE_HOLDER_FLAG} }}",
                       f"OR = {{ {r['stat']} > {r['min'] - 1} owner = {{ {DEBUG} }} }}"])
         out.append("")
@@ -1031,6 +1017,7 @@ def build_extra_triggers():
                  ["OR = { " + " ".join(f"AND = {{ owner = {{ goys40k_role_{r['id']}_selected = yes }} "
                                        f"goys40k_role_{r['id']}_can_appoint = yes }}" for r in ROLES) + " }"])
     out += build_chapter_triggers()
+    out += build_primarch_triggers()
     return out
 
 
@@ -1073,13 +1060,7 @@ def build_extra_effects():
     for r in ROLES:
         i = r["id"]
         out += [f"# {r['name']}: character scope"]
-        if r.get("per_chapter"):
-            add = ["if" if n == 0 else "else_if" for n in range(len(CHAPTERS))]
-            add = [f"{kw} = {{ limit = {{ owner = {{ has_country_flag = goys40k_chapter_{c['id']} }} }} "
-                   f"add_unit_leader_trait = goys40k_primarch_{c['id']} }}" for kw, c in zip(add, CHAPTERS)]
-        else:
-            add = [f"add_unit_leader_trait = goys40k_role_{i}"]
-        out += block(f"goys40k_role_{i}_appoint", add + [
+        out += block(f"goys40k_role_{i}_appoint", [f"add_unit_leader_trait = goys40k_role_{i}",
                                                     f"set_character_flag = {ROLE_HOLDER_FLAG}",
                                                     f"owner = {{ set_variable = {{ goys40k_role_{i}_holder = PREV }} }}"])
         out += block(f"goys40k_role_{i}_relieve",
@@ -1102,6 +1083,7 @@ def build_extra_effects():
     out += [f"\t\trecruit_character = goys40k_hl_{h['id']}" for h in HIGH_LORDS]
     out += ["\t}", "}"]
     out += build_chapter_effects()
+    out += build_primarch_effects()
     return out
 
 
@@ -1151,8 +1133,7 @@ def build_extra_localisation(sl, loc):
         i, p = r["id"], f"goys40k_role_{r['id']}"
         loc[p] = r["name"]
         loc[p + "_desc"] = r["desc"]
-        loc[p + "_need"] = (f"Needs a Chapter and a general with {r['label']} §Y{r['min']}+§!" if r.get("per_chapter")
-                            else f"Needs a general with {r['label']} §Y{r['min']}+§!")
+        loc[p + "_need"] = f"Needs a general with {r['label']} §Y{r['min']}+§!"
         loc[p + "_held"] = f"§GHeld by§! §Y[?ROOT.goys40k_role_{i}_holder.GetName]§!"
         loc[p + "_vacant_ok"] = f"§YVacant§! - a general qualifies"
         loc[p + "_vacant_none"] = f"§RVacant§! - no general qualifies yet"
@@ -1204,6 +1185,7 @@ def build_extra_localisation(sl, loc):
     loc["goys40k_cmd_mark_no"] = "£trigger_no "
 
     build_chapter_localisation(sl, loc)
+    build_primarch_localisation(sl, loc)
 
     # ---- High Lords
     for h in HIGH_LORDS:
@@ -1251,7 +1233,7 @@ def fmt_bonus(key, v):
     return f"§G{v * 100:+g}%§!" if v >= 0 else f"§R{v * 100:+g}%§!"
 
 
-def reward_script(rw):
+def reward_script(c, rw):
     kind = rw[0]
     if kind == "unit":
         return [f"unlock_subunit = {rw[1]}"]
@@ -1261,8 +1243,9 @@ def reward_script(rw):
     if kind == "trad":
         return [f"add_to_variable = {{ goys40k_trad_{k} = {fmt(v)} }}" for k, v in rw[1].items()]
     if kind == "primarch_skill":
-        primarch = next(r for r in ROLES if r.get("per_chapter"))
-        return [f"every_army_leader = {{ limit = {{ {has_role_trait(primarch)} }} add_skill_level = {rw[1]} }}"]
+        v = fmt(round(0.1 * rw[1], 2))
+        return [f"add_unit_bonus = {{ {hero_id(c)} = {{ soft_attack = {v} hard_attack = {v} defense = {v} "
+                f"name = goys40k_hero_bonus_honours }} }}"]
     if kind == "xp":
         return [f"army_experience = {rw[1]}"]
     if kind == "war_support":
@@ -1281,7 +1264,7 @@ def reward_text(rw):
     if kind == "trad":
         return "Chapter Traditions: " + ", ".join(f"{fmt_bonus(k, v)} {TRADITION_LABELS[k]}" for k, v in rw[1].items())
     if kind == "primarch_skill":
-        return f"Our Primarch gains §G+{rw[1]}§! skill level"
+        return (f"The Primarch's hero battalion: §G+{10 * rw[1]}%§! Soft Attack, Hard Attack and Defense")
     if kind == "xp":
         return f"£army_experience §G+{rw[1]}§! Army Experience"
     if kind == "war_support":
@@ -1300,9 +1283,9 @@ def unit_stats_text(u):
 
 def primarch_bonus_lines(c):
     pr = c["primarch"]
-    return ([", ".join(f"§G+{v}§! {SKILL_LABELS[k]}" for k, v in pr["skills"].items())] +
-            [", ".join(f"{fmt_bonus(k, v)} {LEADER_LABELS[k]}" for k, v in pr["modifier"].items()) +
-             " for his divisions"])
+    return ([", ".join(f"§G+{v}§! {SKILL_LABELS[k]}" for k, v in pr["skills"].items()) +
+             " added to the general's skills (they make the hero battalion stronger)"] +
+            ["While he fights: " + ", ".join(f"{fmt_bonus(k, v)} {LEADER_LABELS[k]}" for k, v in pr["modifier"].items())])
 
 
 def build_chapter_triggers():
@@ -1328,7 +1311,7 @@ def build_chapter_effects():
         for n, m in enumerate(c["missions"], 1):
             lines = [f"set_country_flag = {cm_id(c, n)}_done"]
             for rw in m["rewards"]:
-                lines += reward_script(rw)
+                lines += reward_script(c, rw)
             out += [f"# {c['name']}: {m['name']}"] + block(f"{cm_id(c, n)}_complete", lines)
     return out
 
@@ -1341,11 +1324,11 @@ def build_chapter_localisation(sl, loc):
         loc[f"goys40k_primarch_{i}_desc"] = pr["desc"]
         # header of the Chapter's mission tree
         loc[f"goys40k_ch_{i}_title"] = f"§Y{c['name']}§!  §g- {c['short']}§!"
-        loc[f"goys40k_ch_{i}_primarch_held"] = (f"Primarch: §Y[?ROOT.goys40k_role_primarch_holder.GetName]§!, "
-                                               f"hailed as §Y{c['primarch_name']}§!")
-        loc[f"goys40k_ch_{i}_primarch_none"] = (f"§gNo Primarch yet: appoint one of our generals as "
-                                               f"{c['primarch_name']} in§! §YChapter Command§!")
-        sl += two_state(f"goys40k_ch_{i}_primarch_state", "goys40k_role_primarch_held = yes",
+        loc[f"goys40k_ch_{i}_primarch_held"] = (f"§Y{c['primarch_name']}§! has returned: "
+                                               f"§Y[?ROOT.goys40k_primarch_char.GetName]§! [goys40k_pri_short_status]")
+        loc[f"goys40k_ch_{i}_primarch_none"] = (f"§g{c['primarch_name']} has not returned yet: elevate one of our "
+                                               f"generals in the§! §YPrimarch§! §gscreen§!")
+        sl += two_state(f"goys40k_ch_{i}_primarch_state", PRI_ELEVATED,
                         f"goys40k_ch_{i}_primarch_held", f"goys40k_ch_{i}_primarch_none")
         loc[f"goys40k_ch_{i}_primarch_text"] = f"[goys40k_ch_{i}_primarch_state]"
         loc[f"goys40k_ch_{i}_units_text"] = (
@@ -1353,8 +1336,9 @@ def build_chapter_localisation(sl, loc):
             "and honour our Primarch.")
         loc[f"goys40k_ch_{i}_primarch_tt"] = "\\n".join(
             [f"§Y{pr['name']}§!", pr["desc"], "", f"[goys40k_ch_{i}_primarch_state]", "",
-             "The general appointed §YPrimarch§! in §YChapter Command§! gets:"] +
-            [f"  {t}" for t in primarch_bonus_lines(c)])
+             "The general elevated as §YPrimarch§! leaves the general staff and fights as a hero at the "
+             "head of his own division:"] + [f"  {t}" for t in primarch_bonus_lines(c)] +
+            ["", "Click to open the §YPrimarch§! screen."])
         for u in c["units"]:
             uid = u["id"]
             n = unit_mission(c, uid)
@@ -1434,6 +1418,7 @@ def build_chapter_units():
             for terrain, mods in u["terrain"].items():
                 out += [f"\t\t{terrain} = {{"] + [f"\t\t\t{k} = {fmt(v)}" for k, v in mods.items()] + ["\t\t}"]
             out.append("\t}")
+    out += hero_units_lines()
     out.append("}")
     return "\n".join(out) + "\n"
 
@@ -1464,7 +1449,7 @@ def gui_chapter_panels(g):
         g.text(f"goys40k_cm_{i}_primarch", 104, 34, 600, 20, f"goys40k_ch_{i}_primarch_text", font="hoi_18mbs",
                pdx_tooltip=tt)
         g.text(f"goys40k_cm_{i}_units", 104, 56, 600, 20, f"goys40k_ch_{i}_units_text")
-        g.icon(f"goys40k_cm_{i}_primarch_icon", f"GFX_goys40k_primarch_{i}", WIN_W - 24 - 64, 6, pdx_tooltip=tt)
+        g.button(f"goys40k_cm_{i}_primarch_icon", f"GFX_goys40k_primarch_{i}", WIN_W - 24 - 64, 6, pdx_tooltip=tt)
         g.button(f"goys40k_cm_{i}_browse", "GFX_button_123x34", WIN_W - 24 - 64 - 12 - 127, 20, quad=True,
                  buttonText="goys40k_chapter_browse", buttonFont="hoi_16mbs", pdx_tooltip="goys40k_chapter_browse_tt")
         for n, m in enumerate(c["missions"], 1):   # links first so the frames are drawn over them
@@ -1510,6 +1495,7 @@ def scripted_gui_chapter_panels():
             effects.append((f"{mid}_click", [f"if = {{ limit = {{ {mid}_ready = yes }} {mid}_complete = yes }}"]))
             triggers.append((f"{mid}_click_enabled", [f"OR = {{ {cm_done(c, n)} {mid}_ready = yes }}"]))
         effects.append((f"goys40k_cm_{i}_browse_click", [f"if = {{ limit = {{ {DEBUG} }} set_country_flag = goys40k_cult_ch_browse }}"]))
+        effects.append((f"goys40k_cm_{i}_primarch_icon_click", OPEN_PRIMARCH))
         triggers += [(f"goys40k_cm_{i}_browse_click_enabled", [DEBUG]), (f"goys40k_cm_{i}_browse_visible", [DEBUG])]
         out += scripted_gui(
             f"goys40k_cult_ch_{i}_ui", [f"Chapter tab, {c['name']}: the Chapter's mission tree and battalions."],
@@ -1517,6 +1503,405 @@ def scripted_gui_chapter_panels():
             OPEN + [TAB_CH, f"NOT = {{ {TAB} }}", TREE, flag] + [f"NOT = {{ {o} }}" for o in flags if o != flag],
             properties=props, effects=effects, triggers=triggers, parent="goys40k_cult_window_ui")
     return out
+
+
+# --------------------------------------------------------------------------
+# The Primarch (its own window).  A general elevated as the Primarch of our Chapter
+# leaves the general staff for good (his unit leader role is removed, so he can no
+# longer lead armies or be assigned as an HQ) and fights as a hero at the head of his
+# own division: one unique, locked division of the Chapter's hero battalion and two
+# battalions of its honour guard.  His skills, plus the Primarch's own, make the hero
+# battalion stronger.  If the division is destroyed he is gravely wounded and can be
+# deployed again after RECOVERY_MONTHS.
+# --------------------------------------------------------------------------
+
+PRI_ELEVATED = "has_country_flag = goys40k_primarch_elevated"
+PRI_WOUNDED = "has_country_flag = goys40k_primarch_wounded"
+PRI_DEPLOYED = "has_country_flag = goys40k_primarch_deployed"
+PRI_IN_FIELD = "goys40k_primarch_in_field = yes"
+PRIMARCH_COST = 100
+PRIMARCH_MIN_SKILL = 3
+RECOVERY_MONTHS = 6
+MAX_LEVEL = 10
+# skill -> (character trigger, hero battalion bonus per level, label)
+HERO_SKILLS = [
+    ("attack", "attack_skill_level", {"soft_attack": 0.06, "hard_attack": 0.06}, "Attack"),
+    ("defense", "defense_skill_level", {"defense": 0.06}, "Defense"),
+    ("planning", "planning_skill_level", {"breakthrough": 0.06}, "Planning"),
+    ("logistics", "logistics_skill_level", {"soft_attack": 0.03, "defense": 0.03}, "Logistics"),
+]
+PRESENCE_BASE = {"stability_factor": 0.05, "experience_gain_army_factor": 0.10}   # while we have a Primarch
+PRESENCE_LABELS = dict(LEADER_LABELS, stability_factor="Stability")
+HERO_STRENGTH, HERO_ORG, HERO_MANPOWER = 60, 100, 40
+
+
+def hero_id(c):
+    return f"goys40k_hero_{c['id']}"
+
+
+def hero_template(c):
+    return f"Primarch {c['primarch_name']}"
+
+
+def hero_division(c):
+    return f"{c['primarch_name']}, Primarch of the {c['name']}"
+
+
+def hero_guard(c):
+    return c["units"][0]
+
+
+def hero_need(c):
+    base = c["primarch"]["hero"]["base"]
+    return {"astartes_wargear": 30, "astartes_bike": 30} if base == "bike" else {"astartes_wargear": 30}
+
+
+def presence_keys():
+    keys = list(PRESENCE_BASE)
+    for c in CHAPTERS:
+        keys += [k for k in c["primarch"]["modifier"] if k not in keys]
+    return keys
+
+
+def chapter_flag(c):
+    return f"has_country_flag = goys40k_chapter_{c['id']}"
+
+
+def build_primarch_triggers():
+    out = ["", "# ---- The Primarch (Primarch window) -------------------------------------------",
+           "# a Primarch can be elevated once our Chapter is chosen"]
+    out += block("goys40k_primarch_unlocked", ["goys40k_command_unlocked = yes", CHAPTER_CHOSEN])
+    out += ["# his hero division is in the field"]
+    out += block("goys40k_primarch_in_field", ["OR = {"] + [
+        f"\tAND = {{ {chapter_flag(c)} check_variable = {{ num_battalions_with_type@{hero_id(c)} > 0 }} }}"
+        for c in CHAPTERS] + ["}"])
+    out += block("goys40k_primarch_can_deploy", [PRI_ELEVATED, f"NOT = {{ {PRI_IN_FIELD} }}",
+                                                 f"OR = {{ {DEBUG} NOT = {{ {PRI_WOUNDED} }} }}"])
+    out += ["# character scope: this general can be elevated as the Primarch (debug mode: any skill)"]
+    out += block("goys40k_primarch_can_elevate",
+                 [f"owner = {{ goys40k_primarch_unlocked = yes NOT = {{ {PRI_ELEVATED} }} "
+                  f"OR = {{ {DEBUG} {pp(PRIMARCH_COST)[0]} }} }}",
+                  f"NOT = {{ has_character_flag = {ROLE_HOLDER_FLAG} }}",
+                  f"OR = {{ skill > {PRIMARCH_MIN_SKILL - 1} owner = {{ {DEBUG} }} }}"])
+    return out
+
+
+def build_primarch_effects():
+    out = ["", "# ---- The Primarch -------------------------------------------------------------",
+           "# character scope: elevate this general as the Primarch.  His skills are kept in country",
+           "# variables, then he loses his unit leader role (no more armies or HQ) and his hero",
+           "# division appears."]
+    lines = ["owner = {", f"\tadd_political_power = -{PRIMARCH_COST}", "\tset_country_flag = goys40k_primarch_elevated",
+             "\tset_variable = { goys40k_primarch_char = PREV }"]
+    lines += [f"\tset_variable = {{ goys40k_primarch_{k} = 0 }}" for k, _, _, _ in HERO_SKILLS] + ["}"]
+    for k, trig, _, _ in HERO_SKILLS:
+        lines += [f"if = {{ limit = {{ {trig} > {n - 1} }} owner = {{ set_variable = {{ goys40k_primarch_{k} = {n} }} }} }}"
+                  for n in range(1, MAX_LEVEL + 1)]
+    lines += ["owner = { goys40k_primarch_setup = yes goys40k_primarch_deploy = yes }",
+              "remove_unit_leader_role = yes"]
+    out += block("goys40k_primarch_elevate", lines)
+
+    out += ["", "# The Primarch's own skills, his locked division template and the hero battalion's bonuses"]
+    lines = []
+    for c in CHAPTERS:
+        pr, t = c["primarch"], hero_template(c)
+        inner = [f"add_to_variable = {{ goys40k_primarch_{k.replace('_skill', '')} = {v} }}" for k, v in pr["skills"].items()]
+        guard = hero_guard(c)["id"]
+        inner += [f'if = {{ limit = {{ NOT = {{ has_template = "{t}" }} }}',
+                  "\tdivision_template = {", f'\t\tname = "{t}"', "\t\tregiments = {",
+                  f"\t\t\t{hero_id(c)} = {{ x = 0 y = 0 }}", f"\t\t\t{guard} = {{ x = 1 y = 0 }}",
+                  f"\t\t\t{guard} = {{ x = 1 y = 1 }}", "\t\t}", "\t\tis_locked = yes", "\t}", "}",
+                  f'set_division_template_lock = {{ division_template = "{t}" is_locked = yes }}']
+        for k, _, bonus, _ in HERO_SKILLS:
+            stats = " ".join(f"{s} = {fmt(v)}" for s, v in bonus.items())
+            inner += [f"if = {{ limit = {{ check_variable = {{ goys40k_primarch_{k} > {n - 0.5:g} }} }} "
+                      f"add_unit_bonus = {{ {hero_id(c)} = {{ {stats} name = goys40k_hero_bonus_skills }} }} }}"
+                      for n in range(1, MAX_LEVEL + 1)]
+        lines += [f"if = {{", f"\tlimit = {{ {chapter_flag(c)} }}"] + [f"\t{x}" for x in inner] + ["}"]
+    lines += ["if = { limit = { NOT = { has_dynamic_modifier = { modifier = goys40k_primarch_modifier } } } "
+              "add_dynamic_modifier = { modifier = goys40k_primarch_modifier } }", "goys40k_primarch_refresh = yes"]
+    out += block("goys40k_primarch_setup", lines)
+
+    out += ["", "# The hero division appears at full strength in one of our provinces"]
+    lines = []
+    for c in CHAPTERS:
+        div = f'name = \\"{hero_division(c)}\\" division_template = \\"{hero_template(c)}\\" ' \
+              f'start_experience_factor = 1 start_equipment_factor = 1'
+        lines.append(f'if = {{ limit = {{ {chapter_flag(c)} }} create_unit = {{ division = "{div}" owner = ROOT }} }}')
+    lines += ["set_country_flag = goys40k_primarch_deployed", "clr_country_flag = goys40k_primarch_wounded",
+              "set_variable = { goys40k_primarch_recovery = 0 }", "goys40k_primarch_refresh = yes"]
+    out += block("goys40k_primarch_deploy", lines)
+
+    out += ["", "# Monthly: the Primarch falls when his division is gone, and recovers after "
+            f"{RECOVERY_MONTHS} months"]
+    out += block("goys40k_primarch_monthly", [
+        f"if = {{",
+        f"\tlimit = {{ {PRI_DEPLOYED} NOT = {{ {PRI_IN_FIELD} }} }}",
+        "\tclr_country_flag = goys40k_primarch_deployed", "\tset_country_flag = goys40k_primarch_wounded",
+        f"\tset_variable = {{ goys40k_primarch_recovery = {RECOVERY_MONTHS} }}",
+        "\tcountry_event = { id = goys40k_cult.5 }", "}",
+        f"else_if = {{", f"\tlimit = {{ {PRI_WOUNDED} }}",
+        "\tsubtract_from_variable = { goys40k_primarch_recovery = 1 }",
+        "\tif = {", "\t\tlimit = { check_variable = { goys40k_primarch_recovery < 0.5 } }",
+        "\t\tclr_country_flag = goys40k_primarch_wounded", "\t\tcountry_event = { id = goys40k_cult.6 }", "\t}", "}",
+        "goys40k_primarch_refresh = yes"])
+
+    out += ["", "# Values of the Primarch national modifier"]
+    lines = [f"set_variable = {{ goys40k_pri_{k} = 0 }}" for k in presence_keys()]
+    lines += [f"if = {{ limit = {{ {PRI_ELEVATED} }} " +
+              " ".join(f"set_variable = {{ goys40k_pri_{k} = {fmt(v)} }}" for k, v in PRESENCE_BASE.items()) + " }"]
+    for c in CHAPTERS:
+        lines.append(f"if = {{ limit = {{ {chapter_flag(c)} {PRI_IN_FIELD} }} " +
+                     " ".join(f"set_variable = {{ goys40k_pri_{k} = {fmt(v)} }}"
+                              for k, v in c["primarch"]["modifier"].items()) + " }")
+    out += block("goys40k_primarch_refresh", lines)
+    return out
+
+
+def build_primarch_modifier():
+    out = [HEADER + "# The Primarch national modifier: country variables set by goys40k_primarch_refresh",
+           "# (Stability and experience while we have a Primarch, his Chapter's bonuses while he fights).", "",
+           "goys40k_primarch_modifier = {", "\ticon = GFX_idea_goys40k_primarch", "",
+           "\tenable = { always = yes }", ""]
+    out += [f"\t{k} = goys40k_pri_{k}" for k in presence_keys()]
+    out.append("}")
+    return "\n".join(out) + "\n"
+
+
+def hero_units_lines():
+    out = ["", "\t###########################################################################",
+           "\t# The Primarchs' hero battalions.  Never unlocked: they only exist in the unique,",
+           "\t# locked division of the Primarch (Primarch window).",
+           "\t###########################################################################"]
+    for n, c in enumerate(CHAPTERS):
+        h = c["primarch"]["hero"]
+        b = UNIT_BASES[h["base"]]
+        need = hero_need(c)
+        out += ["", f"\t# {c['primarch']['name']} ({h['base']})", f"\t{hero_id(c)} = {{",
+                '\t\tabbreviation = "PRI"', f"\t\tsprite = {b['sprite']}", "\t\tmap_icon_category = infantry", "",
+                f"\t\tpriority = {800 + n}", "\t\tai_priority = 0", "\t\tactive = no", "",
+                "\t\ttype = {", f"\t\t\t{b['type']}", "\t\t}", "", f"\t\tgroup = {b['group']}", "",
+                "\t\tcategories = {"] + [f"\t\t\t{x}" for x in b["categories"]] + ["\t\t}", ""]
+        if b["parachute"]:
+            out.append("\t\tcan_be_parachuted = yes")
+        out += ["\t\tcombat_width = 2", f"\t\tmax_strength = {HERO_STRENGTH}", f"\t\tmax_organisation = {HERO_ORG}",
+                "\t\tdefault_morale = 0.8", f"\t\tmanpower = {HERO_MANPOWER}", "",
+                "\t\ttraining_time = 365", f"\t\tsuppression = {fmt(b['suppression'])}",
+                f"\t\tweight = {fmt(b['weight'])}", f"\t\tsupply_consumption = {fmt(b['supply'])}", ""]
+        out += [f"\t\t{k} = {fmt(v)}" for k, v in h["stats"].items()]
+        if b.get("transport"):
+            out += ["", f"\t\ttransport = {b['transport']}"]
+        out += ["", "\t\tneed = {"] + [f"\t\t\t{e} = {v}" for e, v in need.items()] + ["\t\t}"]
+        for terrain, mods in h.get("terrain", {}).items():
+            out += [f"\t\t{terrain} = {{"] + [f"\t\t\t{k} = {fmt(v)}" for k, v in mods.items()] + ["\t\t}"]
+        out.append("\t}")
+    return out
+
+
+def build_primarch_localisation(sl, loc):
+    flags = [(chapter_flag(c), c) for c in CHAPTERS]
+    loc["goys40k_primarch_title"] = "The Primarch"
+    loc["goys40k_primarch_subtitle"] = ("Raise one of our generals as the returned Primarch of our Chapter. He leaves the "
+                                        "general staff and fights as a hero at the head of his own division.")
+    loc["goys40k_cult_primarch_button"] = "The Primarch"
+    loc["goys40k_cult_primarch_button_tt"] = ("Open the §YPrimarch§! screen: elevate one of our generals as the returned "
+                                              "Primarch of our Chapter, a hero who fights at the head of his own division.")
+    loc["goys40k_cult_open_primarch"] = "The Primarch"
+    loc["goys40k_hero_bonus_skills"] = "The Primarch's prowess"
+    loc["goys40k_hero_bonus_honours"] = "Honours of the Primarch"
+    loc["goys40k_primarch_modifier"] = "The Primarch"
+    loc["goys40k_primarch_modifier_desc"] = "Our Primarch walks among his sons once more."
+    loc["goys40k_primarch_name_none"] = "The Primarchs"
+    loc["goys40k_primarch_chapter_none"] = "§gChoose our Chapter first (Chapter tab of the Imperial Cult).§!"
+    loc["goys40k_primarch_hailed_yes"] = "Embodied by §Y[?ROOT.goys40k_primarch_char.GetName]§!, once one of our generals"
+    loc["goys40k_primarch_hailed_no"] = "§gNot yet returned: elevate one of our generals (list on the right).§!"
+    loc["goys40k_primarch_status_field"] = "§GLeads his hero division in the field.§!"
+    loc["goys40k_primarch_status_wounded"] = ("§RGravely wounded:§! he can fight again in "
+                                              "§Y[?goys40k_primarch_recovery|0]§! months.")
+    loc["goys40k_primarch_status_waiting"] = "§YReady to be deployed.§!"
+    loc["goys40k_primarch_short_field"] = "§G(in the field)§!"
+    loc["goys40k_primarch_short_wounded"] = "§R(wounded)§!"
+    loc["goys40k_primarch_short_waiting"] = "§Y(ready to deploy)§!"
+    loc["goys40k_primarch_division_none"] = "Each Primarch fights at the head of his own hero division."
+    loc["goys40k_primarch_presence_none"] = ""
+    loc["goys40k_primarch_division_label"] = "§HHero division§!"
+    loc["goys40k_primarch_skills_label"] = "§HHis prowess§! (the general's skills plus the Primarch's own)"
+    loc["goys40k_primarch_skills_text"] = "   ".join(
+        f"{label} §Y[?goys40k_primarch_{k}|0]§!" for k, _, _, label in HERO_SKILLS)
+    loc["goys40k_primarch_skills_rule"] = (
+        "§gEach level gives his hero battalion: " +
+        ", ".join(f"{label} " + " and ".join(f"+{v * 100:g}% {UNIT_STAT_LABELS[s]}" for s, v in bonus.items())
+                  for _, _, bonus, label in HERO_SKILLS) + ".§!")
+    loc["goys40k_primarch_presence_label"] = "§HWhile he walks among us§!"
+    loc["goys40k_primarch_deploy"] = "Deploy the Primarch"
+    loc["goys40k_primarch_elevate"] = "Elevate"
+    loc["goys40k_primarch_generals"] = "§HOur generals§!"
+    loc["goys40k_primarch_back"] = "Imperial Cult"
+    loc["goys40k_primarch_hint"] = (f"§gOnly one general can ever be our Primarch. If his division is destroyed he is "
+                                    f"gravely wounded, and can be deployed again after {RECOVERY_MONTHS} months.§!")
+    loc["goys40k_primarch_header_done"] = ("§YThe Primarch has returned.§! He no longer appears among our generals: "
+                                           "he fights at the head of his hero division.")
+    loc["goys40k_primarch_header_locked"] = "§RResearch Gene-Seed Implantation and choose our Chapter first.§!"
+    loc["goys40k_primarch_mark_yes"] = "£trigger_yes "
+    loc["goys40k_primarch_mark_no"] = "£trigger_no "
+    sl += multi_state("goys40k_pri_name", [(f, f"goys40k_primarch_{c['id']}") for f, c in flags] +
+                      [(None, "goys40k_primarch_name_none")])
+    sl += multi_state("goys40k_pri_chapter", [(f, f"goys40k_primarch_chapter_{c['id']}") for f, c in flags] +
+                      [(None, "goys40k_primarch_chapter_none")])
+    sl += two_state("goys40k_pri_hailed", PRI_ELEVATED, "goys40k_primarch_hailed_yes", "goys40k_primarch_hailed_no")
+    sl += multi_state("goys40k_pri_status", [(PRI_IN_FIELD, "goys40k_primarch_status_field"),
+                                             (PRI_WOUNDED, "goys40k_primarch_status_wounded"),
+                                             (PRI_ELEVATED, "goys40k_primarch_status_waiting"),
+                                             (None, "goys40k_cult_empty")])
+    sl += multi_state("goys40k_pri_short_status", [(PRI_IN_FIELD, "goys40k_primarch_short_field"),
+                                                   (PRI_WOUNDED, "goys40k_primarch_short_wounded"),
+                                                   (None, "goys40k_primarch_short_waiting")])
+    sl += multi_state("goys40k_pri_division", [(f, f"goys40k_primarch_division_{c['id']}") for f, c in flags] +
+                      [(None, "goys40k_primarch_division_none")])
+    sl += multi_state("goys40k_pri_presence", [(f, f"goys40k_primarch_presence_{c['id']}") for f, c in flags] +
+                      [(None, "goys40k_primarch_presence_none")])
+    sl += multi_state("goys40k_pri_portrait_sprite", [(f, f"goys40k_spr_primarch_{c['id']}") for f, c in flags] +
+                      [(None, "goys40k_spr_primarch_none")])
+    sl += multi_state("goys40k_pri_header", [(PRI_ELEVATED, "goys40k_primarch_header_done"),
+                                             ("NOT = { goys40k_primarch_unlocked = yes }", "goys40k_primarch_header_locked")] +
+                      [(f, f"goys40k_primarch_header_{c['id']}") for f, c in flags] +
+                      [(None, "goys40k_primarch_header_locked")])
+    for key in ("name", "chapter", "hailed", "status", "division", "presence", "header"):
+        loc[f"goys40k_primarch_{key}_text"] = f"[goys40k_pri_{key}]"
+    loc["goys40k_spr_primarch_none"] = "GFX_goys40k_primarch_portrait_none"
+    for c in CHAPTERS:
+        i, pr = c["id"], c["primarch"]
+        guard = hero_guard(c)
+        loc[f"goys40k_spr_primarch_{i}"] = f"GFX_goys40k_primarch_portrait_{i}"
+        loc[f"goys40k_primarch_chapter_{i}"] = f"Gene-father of the §Y{c['name']}§!"
+        loc[f"goys40k_primarch_division_{i}"] = (
+            f"§Y{hero_division(c)}§!: his own battalion and two of §Y{guard['name']}§!. Unique: it cannot be "
+            f"trained or edited, and reinforces with Astartes Wargear.")
+        loc[f"goys40k_primarch_presence_{i}"] = (
+            ", ".join(f"{fmt_bonus(k, v)} {PRESENCE_LABELS[k]}" for k, v in pr["modifier"].items()) +
+            " while he fights; " + ", ".join(f"{fmt_bonus(k, v)} {PRESENCE_LABELS[k]}" for k, v in PRESENCE_BASE.items()) +
+            " while we have a Primarch.")
+        loc[f"goys40k_primarch_header_{i}"] = (
+            f"Choose the general who will be hailed as §Y{c['primarch_name']}§!: skill §Y{PRIMARCH_MIN_SKILL}+§!, no "
+            f"Chapter Command office, §Y{PRIMARCH_COST}§! £pol_power. He leaves the general staff for good.")
+        loc[hero_id(c)] = pr["name"]
+        loc[hero_id(c) + "_desc"] = (pr["desc"] + " Only the Primarch's own division has this battalion.")
+    # the general list (character scope)
+    sl += multi_state("goys40k_pri_gen_mark", [(f"owner = {{ {PRI_ELEVATED} }}", "goys40k_cult_empty"),
+                                               ("goys40k_primarch_can_elevate = yes", "goys40k_primarch_mark_yes"),
+                                               (None, "goys40k_primarch_mark_no")])
+    loc["goys40k_primarch_gen_name"] = "[goys40k_pri_gen_mark][THIS.GetName] [goys40k_cmd_gen_office]"
+    s_, l_, refs = req_lines("goys40k_pri_gen", [
+        ("owner = { goys40k_primarch_unlocked = yes }", "Our Chapter has been chosen"),
+        (f"owner = {{ NOT = {{ {PRI_ELEVATED} }} }}", "We have no Primarch yet"),
+        (f"NOT = {{ has_character_flag = {ROLE_HOLDER_FLAG} }}", "Holds no Chapter Command office"),
+        (f"OR = {{ skill > {PRIMARCH_MIN_SKILL - 1} owner = {{ {DEBUG} }} }}", f"Skill §Y{PRIMARCH_MIN_SKILL}+§!"),
+        (f"owner = {{ OR = {{ {DEBUG} {pp(PRIMARCH_COST)[0]} }} }}", pp(PRIMARCH_COST)[1])])
+    sl += s_
+    loc.update(l_)
+    loc["goys40k_primarch_gen_tt"] = "\\n".join(
+        ["Elevate §Y[THIS.GetName]§! as the returned Primarch of our Chapter:"] + refs +
+        ["", "$goys40k_cult_effects$", f"Costs §Y{PRIMARCH_COST}§! £pol_power Political Power",
+         "§RHe leaves the general staff for good: he can no longer lead armies or be assigned as an HQ.§!",
+         "He becomes the hero of his own division, which appears at once. His skills make its hero battalion "
+         "stronger."])
+    s_, l_, refs = req_lines("goys40k_pri_deploy", [
+        (PRI_ELEVATED, "A general has been elevated as our Primarch"),
+        (f"NOT = {{ {PRI_IN_FIELD} }}", "His division is not in the field"),
+        (f"OR = {{ {DEBUG} NOT = {{ {PRI_WOUNDED} }} }}", "He has recovered from his wounds")])
+    sl += s_
+    loc.update(l_)
+    loc["goys40k_primarch_deploy_tt"] = "\\n".join(
+        ["§YDeploy the Primarch§!", "His hero division appears at full strength in one of our provinces.", "",
+         "$goys40k_cult_requirements$"] + refs)
+    # events
+    loc["goys40k_cult.5.t"] = "The Primarch Has Fallen"
+    loc["goys40k_cult.5.d"] = (
+        "Our Primarch has been struck down at the head of his sons. His honour guard carried him from the field, and "
+        "the Apothecaries swear he will live, but it will be months before he can fight again. Across the Chapter, "
+        "the brothers keep vigil.")
+    loc["goys40k_cult.5.a"] = "He will return."
+    loc["goys40k_cult.6.t"] = "The Primarch Returns"
+    loc["goys40k_cult.6.d"] = (
+        "Our Primarch has risen from his sickbed, his wounds healed. He is ready to lead his hero division once more: "
+        "deploy him from the §YPrimarch§! screen.")
+    loc["goys40k_cult.6.a"] = "Ave Imperator!"
+
+
+# Primarch window layout
+PRI_W, PRI_H = 1000, 640
+
+
+def gui_primarch(g):
+    g.container("goys40k_primarch_window", -PRI_W // 2, -PRI_H // 2, PRI_W, PRI_H, orientation="center", moveable="yes")
+    g.chrome("goys40k_primarch", PRI_W, "goys40k_primarch_title", "goys40k_primarch_subtitle",
+             "GFX_goys40k_primarch_banner", title_y=20, sub_y=70, sub_h=20, sub_font="hoi_16mbs")
+    g.icon("goys40k_primarch_panel", "GFX_goys40k_primarch_panel_bg", 24, 116)
+    g.icon("goys40k_primarch_portrait", "GFX_goys40k_primarch_portrait_none", 36, 128)
+    x, w = 206, 282
+    g.text("goys40k_primarch_name", x, 130, w, 26, "goys40k_primarch_name_text", font="hoi_20b")
+    g.text("goys40k_primarch_chapter", x, 158, w, 20, "goys40k_primarch_chapter_text")
+    g.text("goys40k_primarch_hailed", x, 184, w, 40, "goys40k_primarch_hailed_text", font="hoi_18mbs")
+    g.text("goys40k_primarch_status", x, 232, w, 40, "goys40k_primarch_status_text")
+    g.button("goys40k_primarch_deploy", "GFX_button_221x34", x + (w - 221) // 2, 290, quad=True,
+             buttonText="goys40k_primarch_deploy", buttonFont="hoi_16mbs", pdx_tooltip="goys40k_primarch_deploy_tt")
+    g.text("goys40k_primarch_division_label", 36, 348, 440, 20, "goys40k_primarch_division_label", font="hoi_18mbs")
+    g.text("goys40k_primarch_division", 36, 368, 440, 48, "goys40k_primarch_division_text")
+    g.text("goys40k_primarch_skills_label", 36, 420, 440, 20, "goys40k_primarch_skills_label", font="hoi_18mbs")
+    g.text("goys40k_primarch_skills", 36, 440, 440, 20, "goys40k_primarch_skills_text", font="hoi_18mbs")
+    g.text("goys40k_primarch_skills_rule", 36, 460, 440, 48, "goys40k_primarch_skills_rule")
+    g.text("goys40k_primarch_presence_label", 36, 512, 440, 20, "goys40k_primarch_presence_label", font="hoi_18mbs")
+    g.text("goys40k_primarch_presence", 36, 532, 440, 48, "goys40k_primarch_presence_text")
+    g.text("goys40k_primarch_header", LIST_X, 114, LIST_W, 48, "goys40k_primarch_header_text")
+    g.text("goys40k_primarch_generals_label", LIST_X, 162, LIST_W, 20, "goys40k_primarch_generals", font="hoi_18mbs")
+    g.container("goys40k_primarch_generals_scroll", LIST_X, LIST_Y, LIST_W, LIST_H, clipping="yes",
+                verticalScrollbar="right_vertical_slider", scroll_wheel_factor=40)
+    g.open("background", name="goys40k_primarch_generals_bg", quadTextureSprite="GFX_tiled_window_transparent")
+    g.close()
+    g.open("gridboxtype", name="goys40k_primarch_generals")
+    g.kv("position", ("x", 0, "y", 0))
+    g.kv("size", ("width", ENTRY_W, "height", LIST_H))
+    g.kv("slotsize", ("width", ENTRY_W, "height", ENTRY_H))
+    g.kv("max_slots_horizontal", 1)
+    g.kv("max_slots_vertical", 200)
+    g.kv("format", "UPPER_LEFT")
+    g.close()
+    g.close()
+    y = LIST_Y + LIST_H + 10
+    g.text("goys40k_primarch_hint", 24, y, PRI_W - 230, 36, "goys40k_primarch_hint")
+    g.button("goys40k_primarch_back", "GFX_goys40k_cult_command_button", PRI_W - 24 - 180, y + 2, quad=True,
+             buttonText="goys40k_primarch_back", buttonFont="hoi_18mbs", pdx_tooltip="goys40k_command_back_tt")
+    g.close()
+
+    # one general in the list (scope: the general; ROOT: our country)
+    g.container("goys40k_primarch_general_entry", 0, 0, ENTRY_W, ENTRY_H)
+    g.icon("goys40k_pri_gen_bg", "GFX_goys40k_command_entry_bg", 0, 1)
+    g.text("goys40k_pri_gen_name", 8, 3, 290, 18, "goys40k_primarch_gen_name", font="hoi_18mbs",
+           pdx_tooltip="goys40k_primarch_gen_tt")
+    g.text("goys40k_pri_gen_skills", 8, 21, 300, 16, "goys40k_cmd_gen_skills", pdx_tooltip="goys40k_primarch_gen_tt")
+    g.button("goys40k_pri_gen_elevate", "GFX_button_123x34", ENTRY_W - 127, 3, quad=True,
+             buttonText="goys40k_primarch_elevate", buttonFont="hoi_16mbs", pdx_tooltip="goys40k_primarch_gen_tt")
+    g.close()
+
+
+def scripted_gui_primarch():
+    return scripted_gui(
+        "goys40k_primarch_ui",
+        ["The Primarch: elevate one of our generals as the returned Primarch of our Chapter.",
+         "A separate window (opened from the cult window, the Chapter tab or the decision category)."],
+        "goys40k_primarch_window", ["has_country_flag = goys40k_primarch_gui_open", "goys40k_command_unlocked = yes"],
+        properties=[("goys40k_primarch_portrait", "image", '"[goys40k_pri_portrait_sprite]"')],
+        dynamic_lists=[("goys40k_primarch_generals", "ROOT.army_leaders", "goys40k_primarch_general_entry")],
+        effects=[("goys40k_primarch_close_click", ["clr_country_flag = goys40k_primarch_gui_open"]),
+                 ("goys40k_primarch_back_click", ["clr_country_flag = goys40k_primarch_gui_open",
+                                                  "set_country_flag = goys40k_cult_gui_open"]),
+                 ("goys40k_primarch_deploy_click",
+                  ["if = { limit = { goys40k_primarch_can_deploy = yes } goys40k_primarch_deploy = yes }"]),
+                 ("goys40k_pri_gen_elevate_click",
+                  ["if = { limit = { goys40k_primarch_can_elevate = yes } goys40k_primarch_elevate = yes }"])],
+        triggers=[("goys40k_primarch_back_click_enabled", ["goys40k_cult_unlocked = yes"]),
+                  ("goys40k_primarch_deploy_click_enabled", ["goys40k_primarch_can_deploy = yes"]),
+                  ("goys40k_pri_gen_elevate_click_enabled", ["goys40k_primarch_can_elevate = yes"])])
 
 
 def build_chapter_ideas():
@@ -1556,8 +1941,7 @@ def build_division_names():
 def build_role_traits():
     out = [HEADER, "# General traits of the Chapter Command offices (granted by the Chapter Command window).", "",
            "leader_traits = {"]
-    traits = [(f"goys40k_role_{r['id']}", r["skills"], r["leader_modifier"]) for r in ROLES if not r.get("per_chapter")]
-    traits += [(f"goys40k_primarch_{c['id']}", c["primarch"]["skills"], c["primarch"]["modifier"]) for c in CHAPTERS]
+    traits = [(f"goys40k_role_{r['id']}", r["skills"], r["leader_modifier"]) for r in ROLES]
     for name, skills, modifier in traits:
         out += [f"\t{name} = {{", "\t\ttype = land", "\t\ttrait_type = status_trait"]
         out += [f"\t\t{k} = {v}" for k, v in skills.items()]
@@ -1845,9 +2229,9 @@ CELL = 72                       # mission frame size; the icon button is 64x64
 ROW_H = 36                      # decision row pitch
 FOOT_Y = 630                    # top of the declaration footer
 CARD_W, CARD_H = 230, 192       # Chapter cards
-CMD_W, CMD_H, CMD_ROW = 1000, 650, 80  # Chapter Command window: offices left, generals right
+CMD_W, CMD_H, CMD_ROW = 1000, 640, 92  # Chapter Command window: offices left, generals right
 CMD_LEFT_W = 476                        # office rows
-LIST_X, LIST_Y, LIST_W, LIST_H = 516, 182, 460, 410   # the scrolling list of generals
+LIST_X, LIST_Y, LIST_W, LIST_H = 516, 182, 460, 400   # the scrolling list of generals
 ENTRY_W, ENTRY_H = 440, 40
 
 
@@ -1964,6 +2348,9 @@ def build_gui():
         g.icon(f"goys40k_cult_tab_{tab}_bg", "GFX_goys40k_cult_tab_off", 24 + i * 192, 184)
         g.button(f"goys40k_cult_tab_{tab}", "GFX_goys40k_cult_tab_hit", 24 + i * 192, 184, quad=True,
                  buttonText=f"goys40k_cult_tab_{tab}", buttonFont="hoi_18mbs", clicksound="click_default")
+    g.button("goys40k_cult_primarch", "GFX_goys40k_cult_command_button", WIN_W - 24 - 180 - 12 - 180, 184, quad=True,
+             buttonText="goys40k_cult_primarch_button", buttonFont="hoi_18mbs",
+             pdx_tooltip="goys40k_cult_primarch_button_tt")
     g.button("goys40k_cult_command", "GFX_goys40k_cult_command_button", WIN_W - 24 - 180, 184, quad=True,
              buttonText="goys40k_cult_command_button", buttonFont="hoi_18mbs",
              pdx_tooltip="goys40k_cult_command_button_tt")
@@ -2055,14 +2442,14 @@ def build_gui():
         i, y = r["id"], 116 + n * CMD_ROW
         tt = f"goys40k_role_{i}_tt"
         g.icon(f"goys40k_role_{i}_row", "GFX_goys40k_command_row_bg", 24, y)
-        g.icon(f"goys40k_role_{i}_frame", "GFX_goys40k_cult_mframe_open", 30, y + 2)
-        g.icon(f"goys40k_role_{i}_icon", f"GFX_goys40k_role_{i}", 34, y + 6, pdx_tooltip=tt)
-        g.text(f"goys40k_role_{i}_name", 112, y + 4, 240, 22, f"goys40k_role_{i}", font="hoi_20b", pdx_tooltip=tt)
-        g.text(f"goys40k_role_{i}_status", 112, y + 27, 240, 30, f"goys40k_role_{i}_status_text", pdx_tooltip=tt)
-        g.text(f"goys40k_role_{i}_need", 112, y + 57, 240, 18, f"goys40k_role_{i}_need_text", pdx_tooltip=tt)
-        g.button(f"goys40k_role_{i}_select", "GFX_button_123x34", 24 + CMD_LEFT_W - 131, y + 3, quad=True,
+        g.icon(f"goys40k_role_{i}_frame", "GFX_goys40k_cult_mframe_open", 32, y + 8)
+        g.icon(f"goys40k_role_{i}_icon", f"GFX_goys40k_role_{i}", 36, y + 12, pdx_tooltip=tt)
+        g.text(f"goys40k_role_{i}_name", 114, y + 6, 240, 22, f"goys40k_role_{i}", font="hoi_20b", pdx_tooltip=tt)
+        g.text(f"goys40k_role_{i}_status", 114, y + 32, 240, 32, f"goys40k_role_{i}_status_text", pdx_tooltip=tt)
+        g.text(f"goys40k_role_{i}_need", 114, y + 66, 240, 18, f"goys40k_role_{i}_need_text", pdx_tooltip=tt)
+        g.button(f"goys40k_role_{i}_select", "GFX_button_123x34", 24 + CMD_LEFT_W - 131, y + 8, quad=True,
                  buttonText="goys40k_command_select", buttonFont="hoi_16mbs", pdx_tooltip=tt)
-        g.button(f"goys40k_role_{i}_relieve", "GFX_button_123x34", 24 + CMD_LEFT_W - 131, y + 39, quad=True,
+        g.button(f"goys40k_role_{i}_relieve", "GFX_button_123x34", 24 + CMD_LEFT_W - 131, y + 46, quad=True,
                  buttonText="goys40k_command_relieve", buttonFont="hoi_16mbs", pdx_tooltip=tt)
     g.text("goys40k_command_header", LIST_X, 116, LIST_W, 40, "goys40k_cmd_header_text")
     g.text("goys40k_command_generals_label", LIST_X, 160, LIST_W, 20, "goys40k_command_generals", font="hoi_18mbs")
@@ -2079,7 +2466,7 @@ def build_gui():
     g.kv("format", "UPPER_LEFT")
     g.close()
     g.close()
-    y = 116 + len(ROLES) * CMD_ROW + 4
+    y = 116 + len(ROLES) * CMD_ROW + 6
     g.text("goys40k_command_hint", 24, y, CMD_W - 230, 36, "goys40k_command_hint")
     g.button("goys40k_command_back", "GFX_goys40k_cult_command_button", CMD_W - 24 - 180, y + 2, quad=True,
              buttonText="goys40k_command_back", buttonFont="hoi_18mbs", pdx_tooltip="goys40k_command_back_tt")
@@ -2095,8 +2482,11 @@ def build_gui():
              buttonText="goys40k_command_appoint", buttonFont="hoi_16mbs", pdx_tooltip="goys40k_cmd_gen_tt")
     g.close()
 
+    # ---- the Primarch window ------------------------------------------------
+    gui_primarch(g)
+
     # ---- decision category banner (opens the windows) ---------------------
-    g.container("goys40k_cult_category_window", 0, 0, "100%", 82)
+    g.container("goys40k_cult_category_window", 0, 0, "100%", 120)
     g.icon("goys40k_cult_category_banner", "GFX_goys40k_cult_category_banner", 8, 4)
     g.text("goys40k_cult_category_text", 16, 58, 240, 18, "goys40k_cult_category_text")
     g.button("goys40k_cult_open", "GFX_button_221x34", 270, 4, quad=True, buttonText="goys40k_cult_open",
@@ -2104,6 +2494,9 @@ def build_gui():
     g.button("goys40k_cult_open_command", "GFX_button_221x34", 270, 42, quad=True,
              buttonText="goys40k_cult_open_command", buttonFont="hoi_16mbs",
              pdx_tooltip="goys40k_cult_command_button_tt", clicksound="click_default")
+    g.button("goys40k_cult_open_primarch", "GFX_button_221x34", 270, 80, quad=True,
+             buttonText="goys40k_cult_open_primarch", buttonFont="hoi_16mbs",
+             pdx_tooltip="goys40k_cult_primarch_button_tt", clicksound="click_default")
     g.close()
 
     g.lines.append("}")
@@ -2140,7 +2533,10 @@ def scripted_gui(name, comment, window, visible, properties=(), effects=(), trig
     return out
 
 
-OPEN_COMMAND = ["set_country_flag = goys40k_command_gui_open", "clr_country_flag = goys40k_cult_gui_open"]
+OPEN_COMMAND = ["set_country_flag = goys40k_command_gui_open", "clr_country_flag = goys40k_cult_gui_open",
+                "clr_country_flag = goys40k_primarch_gui_open"]
+OPEN_PRIMARCH = ["set_country_flag = goys40k_primarch_gui_open", "clr_country_flag = goys40k_cult_gui_open",
+                 "clr_country_flag = goys40k_command_gui_open"]
 TAB_EFFECTS = {"missions": ["clr_country_flag = goys40k_cult_tab_decisions",
                             "clr_country_flag = goys40k_cult_tab_chapters"],
                "decisions": ["set_country_flag = goys40k_cult_tab_decisions",
@@ -2160,9 +2556,11 @@ def build_scripted_gui():
         properties=[("goys40k_cult_devotion_bar", "frame", "goys40k_devotion_frame")] +
                    [(f"goys40k_cult_tab_{t}_bg", "image", f'"[goys40k_cult_tab_{t}_sprite]"') for t in TABS],
         effects=[("goys40k_cult_close_click", ["clr_country_flag = goys40k_cult_gui_open"]),
-                 ("goys40k_cult_command_click", OPEN_COMMAND)] +
+                 ("goys40k_cult_command_click", OPEN_COMMAND),
+                 ("goys40k_cult_primarch_click", OPEN_PRIMARCH)] +
                 [(f"goys40k_cult_tab_{t}_click", TAB_EFFECTS[t]) for t in TABS],
-        triggers=[("goys40k_cult_command_click_enabled", ["goys40k_command_unlocked = yes"])])
+        triggers=[("goys40k_cult_command_click_enabled", ["goys40k_command_unlocked = yes"]),
+                  ("goys40k_cult_primarch_click_enabled", ["goys40k_command_unlocked = yes"])])
 
     props, effects, triggers = [], [], []
     for p, m in LINKS:
@@ -2236,16 +2634,21 @@ def build_scripted_gui():
                                                  "set_country_flag = goys40k_cult_gui_open"])] + effects,
         triggers=[("goys40k_command_back_click_enabled", ["goys40k_cult_unlocked = yes"])] + triggers)
 
+    out += scripted_gui_primarch()
+
     out += scripted_gui(
         "goys40k_cult_category_ui",
         ["Banner in the Imperial Cult decision category with the buttons that open the windows."],
         "goys40k_cult_category_window", [], context="decision_category",
         effects=[("goys40k_cult_open_click",
                   ["set_country_flag = goys40k_cult_gui_open", "clr_country_flag = goys40k_command_gui_open",
+                   "clr_country_flag = goys40k_primarch_gui_open",
                    f"if = {{ limit = {{ NOT = {{ {FOUNDED} }} }} set_country_flag = goys40k_cult_tab_decisions "
                    "clr_country_flag = goys40k_cult_tab_chapters }"]),
-                 ("goys40k_cult_open_command_click", OPEN_COMMAND)],
-        triggers=[("goys40k_cult_open_command_click_enabled", ["goys40k_command_unlocked = yes"])])
+                 ("goys40k_cult_open_command_click", OPEN_COMMAND),
+                 ("goys40k_cult_open_primarch_click", OPEN_PRIMARCH)],
+        triggers=[("goys40k_cult_open_command_click_enabled", ["goys40k_command_unlocked = yes"]),
+                  ("goys40k_cult_open_primarch_click_enabled", ["goys40k_command_unlocked = yes"])])
     out.append("}")
     return "\n".join(out) + "\n"
 
@@ -2271,6 +2674,7 @@ def main():
     write("common/unit_leader/goys40k_chapter_command.txt", build_role_traits())
     write("common/dynamic_modifiers/goys40k_chapter_command.txt", build_command_modifier())
     write("common/dynamic_modifiers/goys40k_chapter_traditions.txt", build_traditions_modifier())
+    write("common/dynamic_modifiers/goys40k_primarch.txt", build_primarch_modifier())
     write("common/units/goys40k_chapter_units.txt", build_chapter_units())
     cat, dec = build_debug_decisions()
     write("common/decisions/categories/goys40k_debug_category.txt", cat)

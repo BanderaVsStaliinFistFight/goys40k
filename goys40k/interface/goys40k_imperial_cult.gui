@@ -127,6 +127,15 @@ guiTypes = {
 			clicksound = click_default
 		}
 		buttonType = {
+			name = "goys40k_cult_primarch"
+			position = { x = 604 y = 184 }
+			quadTextureSprite = "GFX_goys40k_cult_command_button"
+			buttonText = "goys40k_cult_primarch_button"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "goys40k_cult_primarch_button_tt"
+			clicksound = click_default
+		}
+		buttonType = {
 			name = "goys40k_cult_command"
 			position = { x = 796 y = 184 }
 			quadTextureSprite = "GFX_goys40k_cult_command_button"
@@ -2105,11 +2114,12 @@ guiTypes = {
 			format = left
 			fixedsize = yes
 		}
-		iconType = {
+		buttonType = {
 			name = "goys40k_cm_ultramarines_primarch_icon"
-			spriteType = "GFX_goys40k_primarch_ultramarines"
 			position = { x = 912 y = 6 }
+			spriteType = "GFX_goys40k_primarch_ultramarines"
 			pdx_tooltip = "goys40k_ch_ultramarines_primarch_tt"
+			clicksound = click_default
 		}
 		buttonType = {
 			name = "goys40k_cm_ultramarines_browse"
@@ -2537,11 +2547,12 @@ guiTypes = {
 			format = left
 			fixedsize = yes
 		}
-		iconType = {
+		buttonType = {
 			name = "goys40k_cm_blood_angels_primarch_icon"
-			spriteType = "GFX_goys40k_primarch_blood_angels"
 			position = { x = 912 y = 6 }
+			spriteType = "GFX_goys40k_primarch_blood_angels"
 			pdx_tooltip = "goys40k_ch_blood_angels_primarch_tt"
+			clicksound = click_default
 		}
 		buttonType = {
 			name = "goys40k_cm_blood_angels_browse"
@@ -2969,11 +2980,12 @@ guiTypes = {
 			format = left
 			fixedsize = yes
 		}
-		iconType = {
+		buttonType = {
 			name = "goys40k_cm_space_wolves_primarch_icon"
-			spriteType = "GFX_goys40k_primarch_space_wolves"
 			position = { x = 912 y = 6 }
+			spriteType = "GFX_goys40k_primarch_space_wolves"
 			pdx_tooltip = "goys40k_ch_space_wolves_primarch_tt"
+			clicksound = click_default
 		}
 		buttonType = {
 			name = "goys40k_cm_space_wolves_browse"
@@ -3401,11 +3413,12 @@ guiTypes = {
 			format = left
 			fixedsize = yes
 		}
-		iconType = {
+		buttonType = {
 			name = "goys40k_cm_dark_angels_primarch_icon"
-			spriteType = "GFX_goys40k_primarch_dark_angels"
 			position = { x = 912 y = 6 }
+			spriteType = "GFX_goys40k_primarch_dark_angels"
 			pdx_tooltip = "goys40k_ch_dark_angels_primarch_tt"
+			clicksound = click_default
 		}
 		buttonType = {
 			name = "goys40k_cm_dark_angels_browse"
@@ -3833,11 +3846,12 @@ guiTypes = {
 			format = left
 			fixedsize = yes
 		}
-		iconType = {
+		buttonType = {
 			name = "goys40k_cm_imperial_fists_primarch_icon"
-			spriteType = "GFX_goys40k_primarch_imperial_fists"
 			position = { x = 912 y = 6 }
+			spriteType = "GFX_goys40k_primarch_imperial_fists"
 			pdx_tooltip = "goys40k_ch_imperial_fists_primarch_tt"
+			clicksound = click_default
 		}
 		buttonType = {
 			name = "goys40k_cm_imperial_fists_browse"
@@ -4265,11 +4279,12 @@ guiTypes = {
 			format = left
 			fixedsize = yes
 		}
-		iconType = {
+		buttonType = {
 			name = "goys40k_cm_white_scars_primarch_icon"
-			spriteType = "GFX_goys40k_primarch_white_scars"
 			position = { x = 912 y = 6 }
+			spriteType = "GFX_goys40k_primarch_white_scars"
 			pdx_tooltip = "goys40k_ch_white_scars_primarch_tt"
+			clicksound = click_default
 		}
 		buttonType = {
 			name = "goys40k_cm_white_scars_browse"
@@ -4697,11 +4712,12 @@ guiTypes = {
 			format = left
 			fixedsize = yes
 		}
-		iconType = {
+		buttonType = {
 			name = "goys40k_cm_raven_guard_primarch_icon"
-			spriteType = "GFX_goys40k_primarch_raven_guard"
 			position = { x = 912 y = 6 }
+			spriteType = "GFX_goys40k_primarch_raven_guard"
 			pdx_tooltip = "goys40k_ch_raven_guard_primarch_tt"
+			clicksound = click_default
 		}
 		buttonType = {
 			name = "goys40k_cm_raven_guard_browse"
@@ -5113,8 +5129,8 @@ guiTypes = {
 	}
 	containerWindowType = {
 		name = "goys40k_command_window"
-		position = { x = -500 y = -325 }
-		size = { width = 1000 height = 650 }
+		position = { x = -500 y = -320 }
+		size = { width = 1000 height = 640 }
 		orientation = center
 		moveable = yes
 		background = {
@@ -5165,17 +5181,17 @@ guiTypes = {
 		iconType = {
 			name = "goys40k_role_chapter_master_frame"
 			spriteType = "GFX_goys40k_cult_mframe_open"
-			position = { x = 30 y = 118 }
+			position = { x = 32 y = 124 }
 		}
 		iconType = {
 			name = "goys40k_role_chapter_master_icon"
 			spriteType = "GFX_goys40k_role_chapter_master"
-			position = { x = 34 y = 122 }
+			position = { x = 36 y = 128 }
 			pdx_tooltip = "goys40k_role_chapter_master_tt"
 		}
 		instantTextBoxType = {
 			name = "goys40k_role_chapter_master_name"
-			position = { x = 112 y = 120 }
+			position = { x = 114 y = 122 }
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_role_chapter_master"
@@ -5187,19 +5203,19 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "goys40k_role_chapter_master_status"
-			position = { x = 112 y = 143 }
+			position = { x = 114 y = 148 }
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_role_chapter_master_status_text"
 			maxWidth = 240
-			maxHeight = 30
+			maxHeight = 32
 			format = left
 			fixedsize = yes
 			pdx_tooltip = "goys40k_role_chapter_master_tt"
 		}
 		instantTextBoxType = {
 			name = "goys40k_role_chapter_master_need"
-			position = { x = 112 y = 173 }
+			position = { x = 114 y = 182 }
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_role_chapter_master_need_text"
@@ -5211,7 +5227,7 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "goys40k_role_chapter_master_select"
-			position = { x = 369 y = 119 }
+			position = { x = 369 y = 124 }
 			quadTextureSprite = "GFX_button_123x34"
 			buttonText = "goys40k_command_select"
 			buttonFont = "hoi_16mbs"
@@ -5220,7 +5236,7 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "goys40k_role_chapter_master_relieve"
-			position = { x = 369 y = 155 }
+			position = { x = 369 y = 162 }
 			quadTextureSprite = "GFX_button_123x34"
 			buttonText = "goys40k_command_relieve"
 			buttonFont = "hoi_16mbs"
@@ -5230,22 +5246,22 @@ guiTypes = {
 		iconType = {
 			name = "goys40k_role_chaplain_row"
 			spriteType = "GFX_goys40k_command_row_bg"
-			position = { x = 24 y = 196 }
+			position = { x = 24 y = 208 }
 		}
 		iconType = {
 			name = "goys40k_role_chaplain_frame"
 			spriteType = "GFX_goys40k_cult_mframe_open"
-			position = { x = 30 y = 198 }
+			position = { x = 32 y = 216 }
 		}
 		iconType = {
 			name = "goys40k_role_chaplain_icon"
 			spriteType = "GFX_goys40k_role_chaplain"
-			position = { x = 34 y = 202 }
+			position = { x = 36 y = 220 }
 			pdx_tooltip = "goys40k_role_chaplain_tt"
 		}
 		instantTextBoxType = {
 			name = "goys40k_role_chaplain_name"
-			position = { x = 112 y = 200 }
+			position = { x = 114 y = 214 }
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_role_chaplain"
@@ -5257,19 +5273,19 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "goys40k_role_chaplain_status"
-			position = { x = 112 y = 223 }
+			position = { x = 114 y = 240 }
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_role_chaplain_status_text"
 			maxWidth = 240
-			maxHeight = 30
+			maxHeight = 32
 			format = left
 			fixedsize = yes
 			pdx_tooltip = "goys40k_role_chaplain_tt"
 		}
 		instantTextBoxType = {
 			name = "goys40k_role_chaplain_need"
-			position = { x = 112 y = 253 }
+			position = { x = 114 y = 274 }
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_role_chaplain_need_text"
@@ -5281,7 +5297,7 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "goys40k_role_chaplain_select"
-			position = { x = 369 y = 199 }
+			position = { x = 369 y = 216 }
 			quadTextureSprite = "GFX_button_123x34"
 			buttonText = "goys40k_command_select"
 			buttonFont = "hoi_16mbs"
@@ -5290,7 +5306,7 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "goys40k_role_chaplain_relieve"
-			position = { x = 369 y = 235 }
+			position = { x = 369 y = 254 }
 			quadTextureSprite = "GFX_button_123x34"
 			buttonText = "goys40k_command_relieve"
 			buttonFont = "hoi_16mbs"
@@ -5300,22 +5316,22 @@ guiTypes = {
 		iconType = {
 			name = "goys40k_role_librarian_row"
 			spriteType = "GFX_goys40k_command_row_bg"
-			position = { x = 24 y = 276 }
+			position = { x = 24 y = 300 }
 		}
 		iconType = {
 			name = "goys40k_role_librarian_frame"
 			spriteType = "GFX_goys40k_cult_mframe_open"
-			position = { x = 30 y = 278 }
+			position = { x = 32 y = 308 }
 		}
 		iconType = {
 			name = "goys40k_role_librarian_icon"
 			spriteType = "GFX_goys40k_role_librarian"
-			position = { x = 34 y = 282 }
+			position = { x = 36 y = 312 }
 			pdx_tooltip = "goys40k_role_librarian_tt"
 		}
 		instantTextBoxType = {
 			name = "goys40k_role_librarian_name"
-			position = { x = 112 y = 280 }
+			position = { x = 114 y = 306 }
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_role_librarian"
@@ -5327,19 +5343,19 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "goys40k_role_librarian_status"
-			position = { x = 112 y = 303 }
+			position = { x = 114 y = 332 }
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_role_librarian_status_text"
 			maxWidth = 240
-			maxHeight = 30
+			maxHeight = 32
 			format = left
 			fixedsize = yes
 			pdx_tooltip = "goys40k_role_librarian_tt"
 		}
 		instantTextBoxType = {
 			name = "goys40k_role_librarian_need"
-			position = { x = 112 y = 333 }
+			position = { x = 114 y = 366 }
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_role_librarian_need_text"
@@ -5351,7 +5367,7 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "goys40k_role_librarian_select"
-			position = { x = 369 y = 279 }
+			position = { x = 369 y = 308 }
 			quadTextureSprite = "GFX_button_123x34"
 			buttonText = "goys40k_command_select"
 			buttonFont = "hoi_16mbs"
@@ -5360,7 +5376,7 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "goys40k_role_librarian_relieve"
-			position = { x = 369 y = 315 }
+			position = { x = 369 y = 346 }
 			quadTextureSprite = "GFX_button_123x34"
 			buttonText = "goys40k_command_relieve"
 			buttonFont = "hoi_16mbs"
@@ -5370,22 +5386,22 @@ guiTypes = {
 		iconType = {
 			name = "goys40k_role_techmarine_row"
 			spriteType = "GFX_goys40k_command_row_bg"
-			position = { x = 24 y = 356 }
+			position = { x = 24 y = 392 }
 		}
 		iconType = {
 			name = "goys40k_role_techmarine_frame"
 			spriteType = "GFX_goys40k_cult_mframe_open"
-			position = { x = 30 y = 358 }
+			position = { x = 32 y = 400 }
 		}
 		iconType = {
 			name = "goys40k_role_techmarine_icon"
 			spriteType = "GFX_goys40k_role_techmarine"
-			position = { x = 34 y = 362 }
+			position = { x = 36 y = 404 }
 			pdx_tooltip = "goys40k_role_techmarine_tt"
 		}
 		instantTextBoxType = {
 			name = "goys40k_role_techmarine_name"
-			position = { x = 112 y = 360 }
+			position = { x = 114 y = 398 }
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_role_techmarine"
@@ -5397,19 +5413,19 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "goys40k_role_techmarine_status"
-			position = { x = 112 y = 383 }
+			position = { x = 114 y = 424 }
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_role_techmarine_status_text"
 			maxWidth = 240
-			maxHeight = 30
+			maxHeight = 32
 			format = left
 			fixedsize = yes
 			pdx_tooltip = "goys40k_role_techmarine_tt"
 		}
 		instantTextBoxType = {
 			name = "goys40k_role_techmarine_need"
-			position = { x = 112 y = 413 }
+			position = { x = 114 y = 458 }
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_role_techmarine_need_text"
@@ -5421,7 +5437,7 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "goys40k_role_techmarine_select"
-			position = { x = 369 y = 359 }
+			position = { x = 369 y = 400 }
 			quadTextureSprite = "GFX_button_123x34"
 			buttonText = "goys40k_command_select"
 			buttonFont = "hoi_16mbs"
@@ -5430,7 +5446,7 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "goys40k_role_techmarine_relieve"
-			position = { x = 369 y = 395 }
+			position = { x = 369 y = 438 }
 			quadTextureSprite = "GFX_button_123x34"
 			buttonText = "goys40k_command_relieve"
 			buttonFont = "hoi_16mbs"
@@ -5440,22 +5456,22 @@ guiTypes = {
 		iconType = {
 			name = "goys40k_role_apothecary_row"
 			spriteType = "GFX_goys40k_command_row_bg"
-			position = { x = 24 y = 436 }
+			position = { x = 24 y = 484 }
 		}
 		iconType = {
 			name = "goys40k_role_apothecary_frame"
 			spriteType = "GFX_goys40k_cult_mframe_open"
-			position = { x = 30 y = 438 }
+			position = { x = 32 y = 492 }
 		}
 		iconType = {
 			name = "goys40k_role_apothecary_icon"
 			spriteType = "GFX_goys40k_role_apothecary"
-			position = { x = 34 y = 442 }
+			position = { x = 36 y = 496 }
 			pdx_tooltip = "goys40k_role_apothecary_tt"
 		}
 		instantTextBoxType = {
 			name = "goys40k_role_apothecary_name"
-			position = { x = 112 y = 440 }
+			position = { x = 114 y = 490 }
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_role_apothecary"
@@ -5467,19 +5483,19 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "goys40k_role_apothecary_status"
-			position = { x = 112 y = 463 }
+			position = { x = 114 y = 516 }
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_role_apothecary_status_text"
 			maxWidth = 240
-			maxHeight = 30
+			maxHeight = 32
 			format = left
 			fixedsize = yes
 			pdx_tooltip = "goys40k_role_apothecary_tt"
 		}
 		instantTextBoxType = {
 			name = "goys40k_role_apothecary_need"
-			position = { x = 112 y = 493 }
+			position = { x = 114 y = 550 }
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_role_apothecary_need_text"
@@ -5491,7 +5507,7 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "goys40k_role_apothecary_select"
-			position = { x = 369 y = 439 }
+			position = { x = 369 y = 492 }
 			quadTextureSprite = "GFX_button_123x34"
 			buttonText = "goys40k_command_select"
 			buttonFont = "hoi_16mbs"
@@ -5500,81 +5516,11 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "goys40k_role_apothecary_relieve"
-			position = { x = 369 y = 475 }
+			position = { x = 369 y = 530 }
 			quadTextureSprite = "GFX_button_123x34"
 			buttonText = "goys40k_command_relieve"
 			buttonFont = "hoi_16mbs"
 			pdx_tooltip = "goys40k_role_apothecary_tt"
-			clicksound = click_default
-		}
-		iconType = {
-			name = "goys40k_role_primarch_row"
-			spriteType = "GFX_goys40k_command_row_bg"
-			position = { x = 24 y = 516 }
-		}
-		iconType = {
-			name = "goys40k_role_primarch_frame"
-			spriteType = "GFX_goys40k_cult_mframe_open"
-			position = { x = 30 y = 518 }
-		}
-		iconType = {
-			name = "goys40k_role_primarch_icon"
-			spriteType = "GFX_goys40k_role_primarch"
-			position = { x = 34 y = 522 }
-			pdx_tooltip = "goys40k_role_primarch_tt"
-		}
-		instantTextBoxType = {
-			name = "goys40k_role_primarch_name"
-			position = { x = 112 y = 520 }
-			font = "hoi_20b"
-			borderSize = { x = 0 y = 0 }
-			text = "goys40k_role_primarch"
-			maxWidth = 240
-			maxHeight = 22
-			format = left
-			fixedsize = yes
-			pdx_tooltip = "goys40k_role_primarch_tt"
-		}
-		instantTextBoxType = {
-			name = "goys40k_role_primarch_status"
-			position = { x = 112 y = 543 }
-			font = "hoi_16mbs"
-			borderSize = { x = 0 y = 0 }
-			text = "goys40k_role_primarch_status_text"
-			maxWidth = 240
-			maxHeight = 30
-			format = left
-			fixedsize = yes
-			pdx_tooltip = "goys40k_role_primarch_tt"
-		}
-		instantTextBoxType = {
-			name = "goys40k_role_primarch_need"
-			position = { x = 112 y = 573 }
-			font = "hoi_16mbs"
-			borderSize = { x = 0 y = 0 }
-			text = "goys40k_role_primarch_need_text"
-			maxWidth = 240
-			maxHeight = 18
-			format = left
-			fixedsize = yes
-			pdx_tooltip = "goys40k_role_primarch_tt"
-		}
-		buttonType = {
-			name = "goys40k_role_primarch_select"
-			position = { x = 369 y = 519 }
-			quadTextureSprite = "GFX_button_123x34"
-			buttonText = "goys40k_command_select"
-			buttonFont = "hoi_16mbs"
-			pdx_tooltip = "goys40k_role_primarch_tt"
-			clicksound = click_default
-		}
-		buttonType = {
-			name = "goys40k_role_primarch_relieve"
-			position = { x = 369 y = 555 }
-			quadTextureSprite = "GFX_button_123x34"
-			buttonText = "goys40k_command_relieve"
-			buttonFont = "hoi_16mbs"
-			pdx_tooltip = "goys40k_role_primarch_tt"
 			clicksound = click_default
 		}
 		instantTextBoxType = {
@@ -5602,7 +5548,7 @@ guiTypes = {
 		containerWindowType = {
 			name = "goys40k_command_generals_scroll"
 			position = { x = 516 y = 182 }
-			size = { width = 460 height = 410 }
+			size = { width = 460 height = 400 }
 			clipping = yes
 			verticalScrollbar = "right_vertical_slider"
 			scroll_wheel_factor = 40
@@ -5613,7 +5559,7 @@ guiTypes = {
 			gridboxtype = {
 				name = "goys40k_command_generals"
 				position = { x = 0 y = 0 }
-				size = { width = 440 height = 410 }
+				size = { width = 440 height = 400 }
 				slotsize = { width = 440 height = 40 }
 				max_slots_horizontal = 1
 				max_slots_vertical = 200
@@ -5622,7 +5568,7 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "goys40k_command_hint"
-			position = { x = 24 y = 600 }
+			position = { x = 24 y = 582 }
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_command_hint"
@@ -5633,7 +5579,7 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "goys40k_command_back"
-			position = { x = 796 y = 602 }
+			position = { x = 796 y = 584 }
 			quadTextureSprite = "GFX_goys40k_cult_command_button"
 			buttonText = "goys40k_command_back"
 			buttonFont = "hoi_18mbs"
@@ -5685,9 +5631,302 @@ guiTypes = {
 		}
 	}
 	containerWindowType = {
+		name = "goys40k_primarch_window"
+		position = { x = -500 y = -320 }
+		size = { width = 1000 height = 640 }
+		orientation = center
+		moveable = yes
+		background = {
+			name = "goys40k_primarch_bg"
+			quadTextureSprite = "GFX_goys40k_cult_window_bg"
+		}
+		iconType = {
+			name = "goys40k_primarch_banner"
+			spriteType = "GFX_goys40k_primarch_banner"
+			position = { x = 12 y = 12 }
+		}
+		instantTextBoxType = {
+			name = "goys40k_primarch_title_text"
+			position = { x = 12 y = 20 }
+			font = "hoi_36header"
+			borderSize = { x = 0 y = 0 }
+			text = "goys40k_primarch_title"
+			maxWidth = 976
+			maxHeight = 44
+			format = center
+			fixedsize = yes
+		}
+		instantTextBoxType = {
+			name = "goys40k_primarch_subtitle_text"
+			position = { x = 12 y = 70 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "goys40k_primarch_subtitle"
+			maxWidth = 976
+			maxHeight = 20
+			format = center
+			fixedsize = yes
+		}
+		buttonType = {
+			name = "goys40k_primarch_close"
+			position = { x = -44 y = 16 }
+			quadTextureSprite = "GFX_closebutton"
+			Orientation = UPPER_RIGHT
+			shortcut = "ESCAPE"
+			clicksound = click_close
+			pdx_tooltip = "goys40k_cult_close_tt"
+		}
+		iconType = {
+			name = "goys40k_primarch_panel"
+			spriteType = "GFX_goys40k_primarch_panel_bg"
+			position = { x = 24 y = 116 }
+		}
+		iconType = {
+			name = "goys40k_primarch_portrait"
+			spriteType = "GFX_goys40k_primarch_portrait_none"
+			position = { x = 36 y = 128 }
+		}
+		instantTextBoxType = {
+			name = "goys40k_primarch_name"
+			position = { x = 206 y = 130 }
+			font = "hoi_20b"
+			borderSize = { x = 0 y = 0 }
+			text = "goys40k_primarch_name_text"
+			maxWidth = 282
+			maxHeight = 26
+			format = left
+			fixedsize = yes
+		}
+		instantTextBoxType = {
+			name = "goys40k_primarch_chapter"
+			position = { x = 206 y = 158 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "goys40k_primarch_chapter_text"
+			maxWidth = 282
+			maxHeight = 20
+			format = left
+			fixedsize = yes
+		}
+		instantTextBoxType = {
+			name = "goys40k_primarch_hailed"
+			position = { x = 206 y = 184 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "goys40k_primarch_hailed_text"
+			maxWidth = 282
+			maxHeight = 40
+			format = left
+			fixedsize = yes
+		}
+		instantTextBoxType = {
+			name = "goys40k_primarch_status"
+			position = { x = 206 y = 232 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "goys40k_primarch_status_text"
+			maxWidth = 282
+			maxHeight = 40
+			format = left
+			fixedsize = yes
+		}
+		buttonType = {
+			name = "goys40k_primarch_deploy"
+			position = { x = 236 y = 290 }
+			quadTextureSprite = "GFX_button_221x34"
+			buttonText = "goys40k_primarch_deploy"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "goys40k_primarch_deploy_tt"
+			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "goys40k_primarch_division_label"
+			position = { x = 36 y = 348 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "goys40k_primarch_division_label"
+			maxWidth = 440
+			maxHeight = 20
+			format = left
+			fixedsize = yes
+		}
+		instantTextBoxType = {
+			name = "goys40k_primarch_division"
+			position = { x = 36 y = 368 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "goys40k_primarch_division_text"
+			maxWidth = 440
+			maxHeight = 48
+			format = left
+			fixedsize = yes
+		}
+		instantTextBoxType = {
+			name = "goys40k_primarch_skills_label"
+			position = { x = 36 y = 420 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "goys40k_primarch_skills_label"
+			maxWidth = 440
+			maxHeight = 20
+			format = left
+			fixedsize = yes
+		}
+		instantTextBoxType = {
+			name = "goys40k_primarch_skills"
+			position = { x = 36 y = 440 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "goys40k_primarch_skills_text"
+			maxWidth = 440
+			maxHeight = 20
+			format = left
+			fixedsize = yes
+		}
+		instantTextBoxType = {
+			name = "goys40k_primarch_skills_rule"
+			position = { x = 36 y = 460 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "goys40k_primarch_skills_rule"
+			maxWidth = 440
+			maxHeight = 48
+			format = left
+			fixedsize = yes
+		}
+		instantTextBoxType = {
+			name = "goys40k_primarch_presence_label"
+			position = { x = 36 y = 512 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "goys40k_primarch_presence_label"
+			maxWidth = 440
+			maxHeight = 20
+			format = left
+			fixedsize = yes
+		}
+		instantTextBoxType = {
+			name = "goys40k_primarch_presence"
+			position = { x = 36 y = 532 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "goys40k_primarch_presence_text"
+			maxWidth = 440
+			maxHeight = 48
+			format = left
+			fixedsize = yes
+		}
+		instantTextBoxType = {
+			name = "goys40k_primarch_header"
+			position = { x = 516 y = 114 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "goys40k_primarch_header_text"
+			maxWidth = 460
+			maxHeight = 48
+			format = left
+			fixedsize = yes
+		}
+		instantTextBoxType = {
+			name = "goys40k_primarch_generals_label"
+			position = { x = 516 y = 162 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "goys40k_primarch_generals"
+			maxWidth = 460
+			maxHeight = 20
+			format = left
+			fixedsize = yes
+		}
+		containerWindowType = {
+			name = "goys40k_primarch_generals_scroll"
+			position = { x = 516 y = 182 }
+			size = { width = 460 height = 400 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			scroll_wheel_factor = 40
+			background = {
+				name = "goys40k_primarch_generals_bg"
+				quadTextureSprite = "GFX_tiled_window_transparent"
+			}
+			gridboxtype = {
+				name = "goys40k_primarch_generals"
+				position = { x = 0 y = 0 }
+				size = { width = 440 height = 400 }
+				slotsize = { width = 440 height = 40 }
+				max_slots_horizontal = 1
+				max_slots_vertical = 200
+				format = UPPER_LEFT
+			}
+		}
+		instantTextBoxType = {
+			name = "goys40k_primarch_hint"
+			position = { x = 24 y = 592 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "goys40k_primarch_hint"
+			maxWidth = 770
+			maxHeight = 36
+			format = left
+			fixedsize = yes
+		}
+		buttonType = {
+			name = "goys40k_primarch_back"
+			position = { x = 796 y = 594 }
+			quadTextureSprite = "GFX_goys40k_cult_command_button"
+			buttonText = "goys40k_primarch_back"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "goys40k_command_back_tt"
+			clicksound = click_default
+		}
+	}
+	containerWindowType = {
+		name = "goys40k_primarch_general_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 440 height = 40 }
+		iconType = {
+			name = "goys40k_pri_gen_bg"
+			spriteType = "GFX_goys40k_command_entry_bg"
+			position = { x = 0 y = 1 }
+		}
+		instantTextBoxType = {
+			name = "goys40k_pri_gen_name"
+			position = { x = 8 y = 3 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "goys40k_primarch_gen_name"
+			maxWidth = 290
+			maxHeight = 18
+			format = left
+			fixedsize = yes
+			pdx_tooltip = "goys40k_primarch_gen_tt"
+		}
+		instantTextBoxType = {
+			name = "goys40k_pri_gen_skills"
+			position = { x = 8 y = 21 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "goys40k_cmd_gen_skills"
+			maxWidth = 300
+			maxHeight = 16
+			format = left
+			fixedsize = yes
+			pdx_tooltip = "goys40k_primarch_gen_tt"
+		}
+		buttonType = {
+			name = "goys40k_pri_gen_elevate"
+			position = { x = 313 y = 3 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "goys40k_primarch_elevate"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "goys40k_primarch_gen_tt"
+			clicksound = click_default
+		}
+	}
+	containerWindowType = {
 		name = "goys40k_cult_category_window"
 		position = { x = 0 y = 0 }
-		size = { width = 100% height = 82 }
+		size = { width = 100% height = 120 }
 		iconType = {
 			name = "goys40k_cult_category_banner"
 			spriteType = "GFX_goys40k_cult_category_banner"
@@ -5720,6 +5959,15 @@ guiTypes = {
 			buttonText = "goys40k_cult_open_command"
 			buttonFont = "hoi_16mbs"
 			pdx_tooltip = "goys40k_cult_command_button_tt"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "goys40k_cult_open_primarch"
+			position = { x = 270 y = 80 }
+			quadTextureSprite = "GFX_button_221x34"
+			buttonText = "goys40k_cult_open_primarch"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "goys40k_cult_primarch_button_tt"
 			clicksound = click_default
 		}
 	}

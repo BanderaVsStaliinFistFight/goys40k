@@ -82,3 +82,30 @@ country_event = {
 		name = goys40k_cult.4.a
 	}
 }
+
+# Our Primarch's hero division was destroyed (goys40k_primarch_monthly).
+country_event = {
+	id = goys40k_cult.5
+	title = goys40k_cult.5.t
+	desc = goys40k_cult.5.d
+	picture = GFX_report_event_goys40k_primarch
+	is_triggered_only = yes
+
+	option = {
+		name = goys40k_cult.5.a
+		add_war_support = -0.03
+	}
+}
+
+# Our Primarch has recovered and can be deployed again.
+country_event = {
+	id = goys40k_cult.6
+	title = goys40k_cult.6.t
+	desc = goys40k_cult.6.d
+	picture = GFX_report_event_goys40k_primarch
+	is_triggered_only = yes
+
+	option = {
+		name = goys40k_cult.6.a
+	}
+}

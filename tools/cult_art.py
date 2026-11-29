@@ -35,7 +35,6 @@ MISSIONS = [m["id"] for m in spec.MISSIONS]
 DECISIONS = [d["id"] for d in spec.DECISIONS]
 CHAPTERS = [c["id"] for c in spec.CHAPTERS]
 ROLES = [r["id"] for r in spec.ROLES]
-ROLE_TRAITS = [r["id"] for r in spec.ROLES if not r.get("per_chapter")]  # the Primarch has a trait per Chapter
 HIGH_LORDS = [h["id"] for h in spec.HIGH_LORDS]
 CHAPTER_UNITS = [u["id"] for c in spec.CHAPTERS for u in c["units"]]
 PURPOSES = ([f"m_{m}" for m in MISSIONS] + [f"d_{d}" for d in DECISIONS] +
@@ -43,7 +42,7 @@ PURPOSES = ([f"m_{m}" for m in MISSIONS] + [f"d_{d}" for d in DECISIONS] +
             [f"primarch_{c}" for c in CHAPTERS] + [f"unit_{u}" for u in CHAPTER_UNITS] +
             ["declare", "idea_cult", "idea_sororitas", "idea_imperium", "idea_eternal", "idea_command",
              "idea_traditions", "banner", "category", "command_banner", "news", "fealty", "project",
-             "flag_emblem"])
+             "flag_emblem", "primarch", "primarch_banner"])
 
 
 def chapter_mission_picture(chapter, m):
@@ -368,6 +367,15 @@ def portrait(pic, w, h):
     return base
 
 
+def primarch_portrait(pic, w=156, h=210):
+    """Large portrait of the Primarch window, with a gold rim."""
+    img, mode = pic
+    base = radial(w, h, (58, 30, 30, 255), (16, 10, 12, 255))
+    base.alpha_composite(fit(img, w, h, "cover" if mode == "cover" else "contain", pad=0 if mode == "cover" else 8))
+    base.alpha_composite(vignette(w, h, 110))
+    return rim(clip(base, rounded_mask(w, h, 6)), 6, GOLD_LIGHT, 2)
+
+
 def advisor_portrait(pic, w=65, h=67):
     """Advisor (small) portrait: the upper middle of the large portrait."""
     large = portrait(pic, 156, 210)
@@ -516,8 +524,14 @@ def build(mod_root, pictures):
            "idea_goys40k_chapter_command")
     for r in ROLES:
         sprite(f"GFX_goys40k_role_{r}", framed(pictures[f"role_{r}"], 64, 64, r=8), f"role_{r}")
-    for r in ROLE_TRAITS:
         sprite(f"GFX_trait_goys40k_role_{r}", trait_icon(pictures[f"role_{r}"]), f"trait_role_{r}")
+
+    # The Primarch window, its national modifier and events
+    sprite("GFX_goys40k_primarch_banner", banner(pictures["primarch_banner"], 976, 90), "primarch_banner")
+    sprite("GFX_goys40k_primarch_panel_bg", row_bg(476, 466), "primarch_panel_bg")
+    sprite("GFX_goys40k_primarch_portrait_none", primarch_portrait(pictures["primarch"]), "primarch_portrait_none")
+    sprite("GFX_idea_goys40k_primarch", framed(pictures["primarch"], 64, 64, r=8), "idea_goys40k_primarch")
+    sprite("GFX_report_event_goys40k_primarch", news(pictures["primarch"], 210, 176), "report_primarch")
 
     # Chapter missions (Chapter tab once the Chapter is chosen), battalions and Primarchs
     sprite("GFX_goys40k_chapter_unit_bg", row_bg(spec.UNIT_BOX_W, spec.UNIT_BOX_H), "chapter_unit_bg")
@@ -527,8 +541,8 @@ def build(mod_root, pictures):
         i = c["id"]
         sprite(f"GFX_goys40k_primarch_{i}", framed(pictures[f"primarch_{i}"], 64, 64, r=8, border=GOLD_LIGHT),
                f"chapter_missions/primarch_{i}")
-        sprite(f"GFX_trait_goys40k_primarch_{i}", trait_icon(pictures[f"primarch_{i}"]),
-               f"chapter_missions/trait_primarch_{i}")
+        sprite(f"GFX_goys40k_primarch_portrait_{i}", primarch_portrait(pictures[f"primarch_{i}"]),
+               f"chapter_missions/primarch_portrait_{i}")
         for u in c["units"]:
             sprite(f"GFX_goys40k_unit_{u['id']}", framed(pictures[f"unit_{u['id']}"], 64, 64, r=8),
                    f"chapter_missions/unit_{u['id']}")

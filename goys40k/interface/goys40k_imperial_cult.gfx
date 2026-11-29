@@ -400,33 +400,13 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	spriteType = {
-		name = "GFX_goys40k_role_chaplain"
-		textureFile = "gfx/interface/goys40k/imperial_cult/role_chaplain.dds"
-		legacy_lazy_load = no
-	}
-	spriteType = {
-		name = "GFX_goys40k_role_librarian"
-		textureFile = "gfx/interface/goys40k/imperial_cult/role_librarian.dds"
-		legacy_lazy_load = no
-	}
-	spriteType = {
-		name = "GFX_goys40k_role_techmarine"
-		textureFile = "gfx/interface/goys40k/imperial_cult/role_techmarine.dds"
-		legacy_lazy_load = no
-	}
-	spriteType = {
-		name = "GFX_goys40k_role_apothecary"
-		textureFile = "gfx/interface/goys40k/imperial_cult/role_apothecary.dds"
-		legacy_lazy_load = no
-	}
-	spriteType = {
-		name = "GFX_goys40k_role_primarch"
-		textureFile = "gfx/interface/goys40k/imperial_cult/role_primarch.dds"
-		legacy_lazy_load = no
-	}
-	spriteType = {
 		name = "GFX_trait_goys40k_role_chapter_master"
 		textureFile = "gfx/interface/goys40k/imperial_cult/trait_role_chapter_master.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_role_chaplain"
+		textureFile = "gfx/interface/goys40k/imperial_cult/role_chaplain.dds"
 		legacy_lazy_load = no
 	}
 	spriteType = {
@@ -435,8 +415,18 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	spriteType = {
+		name = "GFX_goys40k_role_librarian"
+		textureFile = "gfx/interface/goys40k/imperial_cult/role_librarian.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
 		name = "GFX_trait_goys40k_role_librarian"
 		textureFile = "gfx/interface/goys40k/imperial_cult/trait_role_librarian.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_role_techmarine"
+		textureFile = "gfx/interface/goys40k/imperial_cult/role_techmarine.dds"
 		legacy_lazy_load = no
 	}
 	spriteType = {
@@ -445,8 +435,38 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	spriteType = {
+		name = "GFX_goys40k_role_apothecary"
+		textureFile = "gfx/interface/goys40k/imperial_cult/role_apothecary.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
 		name = "GFX_trait_goys40k_role_apothecary"
 		textureFile = "gfx/interface/goys40k/imperial_cult/trait_role_apothecary.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_primarch_banner"
+		textureFile = "gfx/interface/goys40k/imperial_cult/primarch_banner.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_primarch_panel_bg"
+		textureFile = "gfx/interface/goys40k/imperial_cult/primarch_panel_bg.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_primarch_portrait_none"
+		textureFile = "gfx/interface/goys40k/imperial_cult/primarch_portrait_none.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_idea_goys40k_primarch"
+		textureFile = "gfx/interface/goys40k/imperial_cult/idea_goys40k_primarch.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_report_event_goys40k_primarch"
+		textureFile = "gfx/interface/goys40k/imperial_cult/report_primarch.dds"
 		legacy_lazy_load = no
 	}
 	spriteType = {
@@ -465,8 +485,8 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	spriteType = {
-		name = "GFX_trait_goys40k_primarch_ultramarines"
-		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/trait_primarch_ultramarines.dds"
+		name = "GFX_goys40k_primarch_portrait_ultramarines"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/primarch_portrait_ultramarines.dds"
 		legacy_lazy_load = no
 	}
 	spriteType = {
@@ -521,8 +541,8 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	spriteType = {
-		name = "GFX_trait_goys40k_primarch_blood_angels"
-		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/trait_primarch_blood_angels.dds"
+		name = "GFX_goys40k_primarch_portrait_blood_angels"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/primarch_portrait_blood_angels.dds"
 		legacy_lazy_load = no
 	}
 	spriteType = {
@@ -577,8 +597,8 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	spriteType = {
-		name = "GFX_trait_goys40k_primarch_space_wolves"
-		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/trait_primarch_space_wolves.dds"
+		name = "GFX_goys40k_primarch_portrait_space_wolves"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/primarch_portrait_space_wolves.dds"
 		legacy_lazy_load = no
 	}
 	spriteType = {
@@ -633,8 +653,8 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	spriteType = {
-		name = "GFX_trait_goys40k_primarch_dark_angels"
-		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/trait_primarch_dark_angels.dds"
+		name = "GFX_goys40k_primarch_portrait_dark_angels"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/primarch_portrait_dark_angels.dds"
 		legacy_lazy_load = no
 	}
 	spriteType = {
@@ -689,8 +709,8 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	spriteType = {
-		name = "GFX_trait_goys40k_primarch_imperial_fists"
-		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/trait_primarch_imperial_fists.dds"
+		name = "GFX_goys40k_primarch_portrait_imperial_fists"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/primarch_portrait_imperial_fists.dds"
 		legacy_lazy_load = no
 	}
 	spriteType = {
@@ -745,8 +765,8 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	spriteType = {
-		name = "GFX_trait_goys40k_primarch_white_scars"
-		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/trait_primarch_white_scars.dds"
+		name = "GFX_goys40k_primarch_portrait_white_scars"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/primarch_portrait_white_scars.dds"
 		legacy_lazy_load = no
 	}
 	spriteType = {
@@ -801,8 +821,8 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	spriteType = {
-		name = "GFX_trait_goys40k_primarch_raven_guard"
-		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/trait_primarch_raven_guard.dds"
+		name = "GFX_goys40k_primarch_portrait_raven_guard"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/primarch_portrait_raven_guard.dds"
 		legacy_lazy_load = no
 	}
 	spriteType = {

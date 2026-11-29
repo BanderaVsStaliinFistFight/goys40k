@@ -2,7 +2,10 @@
 
 Per Chapter:
   units     two special battalions, unlocked by the Chapter's missions
-  primarch  the trait a general gets when appointed Primarch (Chapter Command)
+  primarch  the Primarch (Primarch screen): a general elevated as Primarch leaves the general staff and
+            fights as a hero at the head of his own division.  skills: added to the general's skills,
+            which scale the hero battalion; modifier: national bonus while he is in the field;
+            hero: the hero battalion (base, stats as in a battalion, picture glyph)
   missions  six Chapter missions (Chapter tab, once the Chapter is chosen):
 
       col 0           col 1              col 2
@@ -15,7 +18,7 @@ and text by the generator:
   ("unit", unit_id)                     unlock the battalion
   ("unit_bonus", unit_id, {stat: v})    permanent bonus to that battalion
   ("trad", {modifier: v})               Chapter traditions national modifier
-  ("primarch_skill", n)                 +n skill to the Primarch general
+  ("primarch_skill", n)                 hero battalion: +10% x n soft attack, hard attack and defense
   ("xp", n) / ("war_support", v) / ("stability", v)
 Texts may use $key$ for other localisation keys: the generator writes the text in.
 """
@@ -51,7 +54,7 @@ def war_support(p):
     return (f"has_war_support > {p / 100 - 0.001:g}", f"At least §Y{p}%§! War Support")
 
 
-PRIMARCH = ("goys40k_role_primarch_held = yes", "A general has been appointed §YPrimarch§! (Chapter Command)")
+PRIMARCH = ("has_country_flag = goys40k_primarch_elevated", "Our Primarch has returned (§YPrimarch§! screen)")
 AT_WAR_OR_XP = ("OR = { has_war = yes has_army_experience > 74 }", "At war, or at least §Y75§! £army_experience Army Experience")
 BASTION = ("any_owned_state = { goys40k_bastion > 0 }", "Built a §YBastion-Fortress§!")
 
@@ -100,7 +103,8 @@ CHAPTER_CONTENT = {
         primarch=dict(name="Primarch Roboute Guilliman",
                       desc="Hailed as the returned Avenging Son, master of the Codex Astartes.",
                       skills={"planning_skill": 2, "logistics_skill": 2, "defense_skill": 1},
-                      modifier={"army_org_factor": 0.10, "max_planning": 0.10}),
+                      modifier={"army_org_factor": 0.10, "planning_speed": 0.15},
+                      hero=dict(base="infantry", stats={"defense": 1.0, "soft_attack": 0.8, "hard_attack": 0.6, "breakthrough": 0.6})),
         units=[
             unit("goys40k_victrix_guard", "VHG", "Victrix Honour Guard", "infantry", {"astartes_wargear": 60},
                  "The finest veterans of the Ultramarines, sworn to guard the Chapter Master.",
@@ -136,7 +140,8 @@ CHAPTER_CONTENT = {
     "blood_angels": dict(
         primarch=dict(name="Primarch Sanguinius", desc="The Great Angel, returned on golden wings.",
                       skills={"attack_skill": 3},
-                      modifier={"breakthrough_factor": 0.15, "army_attack_factor": 0.10}),
+                      modifier={"breakthrough_factor": 0.15, "army_attack_factor": 0.10},
+                      hero=dict(base="jump", stats={"soft_attack": 1.0, "hard_attack": 0.8, "breakthrough": 1.0, "defense": 0.5})),
         units=[
             unit("goys40k_sanguinary_guard", "SGU", "Sanguinary Guard", "jump", {"astartes_wargear": 50},
                  "Golden-armoured warriors who fall upon the enemy from the skies.",
@@ -169,7 +174,9 @@ CHAPTER_CONTENT = {
     "space_wolves": dict(
         primarch=dict(name="Primarch Leman Russ", desc="The Wolf King, returned from his Great Hunt.",
                       skills={"attack_skill": 2, "defense_skill": 1},
-                      modifier={"army_morale_factor": 0.15, "army_attack_factor": 0.05}),
+                      modifier={"army_morale_factor": 0.15, "army_attack_factor": 0.05},
+                      hero=dict(base="infantry", stats={"soft_attack": 1.0, "breakthrough": 0.8, "hard_attack": 0.6, "defense": 0.6},
+                          terrain={"forest": {"attack": 0.2}, "mountain": {"attack": 0.2}})),
         units=[
             unit("goys40k_wolf_guard", "WGU", "Wolf Guard", "infantry", {"astartes_wargear": 60},
                  "The bodyguard of the Wolf Lords, the mightiest warriors of Fenris.",
@@ -203,7 +210,8 @@ CHAPTER_CONTENT = {
     "dark_angels": dict(
         primarch=dict(name="Primarch Lion El'Jonson", desc="The Lion of Caliban, awake once more.",
                       skills={"defense_skill": 2, "attack_skill": 1, "planning_skill": 1},
-                      modifier={"army_defence_factor": 0.15}),
+                      modifier={"army_defence_factor": 0.15},
+                      hero=dict(base="infantry", stats={"defense": 1.0, "hard_attack": 0.8, "soft_attack": 0.7, "breakthrough": 0.6})),
         units=[
             unit("goys40k_deathwing", "DWT", "Deathwing", "terminator", {"astartes_wargear": 60},
                  "The bone-white Terminators of the Dark Angels' First Company.",
@@ -236,7 +244,9 @@ CHAPTER_CONTENT = {
     "imperial_fists": dict(
         primarch=dict(name="Primarch Rogal Dorn", desc="The Praetorian of Terra, master of every wall.",
                       skills={"defense_skill": 3},
-                      modifier={"army_defence_factor": 0.10, "dig_in_speed_factor": 0.25}),
+                      modifier={"army_defence_factor": 0.10, "dig_in_speed_factor": 0.25},
+                      hero=dict(base="infantry", stats={"defense": 1.2, "hard_attack": 0.6, "soft_attack": 0.6, "breakthrough": 0.4},
+                          terrain={"fort": {"attack": 0.4}, "urban": {"defence": 0.3}})),
         units=[
             unit("goys40k_fist_veterans", "IFV", "Imperial Fists Veterans", "infantry", {"astartes_wargear": 60},
                  "Unbreakable veterans who have held a hundred breaches.",
@@ -269,7 +279,8 @@ CHAPTER_CONTENT = {
     "white_scars": dict(
         primarch=dict(name="Primarch Jaghatai Khan", desc="The Warhawk of Chogoris, fastest of the Primarchs.",
                       skills={"attack_skill": 1, "logistics_skill": 1, "planning_skill": 1},
-                      modifier={"army_speed_factor": 0.15, "breakthrough_factor": 0.10}),
+                      modifier={"army_speed_factor": 0.15, "breakthrough_factor": 0.10},
+                      hero=dict(base="bike", stats={"breakthrough": 1.0, "soft_attack": 0.8, "hard_attack": 0.6, "defense": 0.5})),
         units=[
             unit("goys40k_khans_hunters", "KHU", "Khan's Hunters", "bike", {"astartes_wargear": 50, "astartes_bike": 50},
                  "Bike-mounted brotherhoods who strike before the enemy can react.",
@@ -303,7 +314,9 @@ CHAPTER_CONTENT = {
     "raven_guard": dict(
         primarch=dict(name="Primarch Corvus Corax", desc="The Raven Lord, who strikes from the shadows.",
                       skills={"planning_skill": 2, "attack_skill": 1},
-                      modifier={"recon_factor": 0.30, "army_attack_factor": 0.05}),
+                      modifier={"recon_factor": 0.30, "army_attack_factor": 0.05},
+                      hero=dict(base="jump", stats={"breakthrough": 1.0, "soft_attack": 0.9, "hard_attack": 0.6, "defense": 0.5},
+                          terrain={"forest": {"attack": 0.2}, "jungle": {"attack": 0.2}})),
         units=[
             unit("goys40k_shadowstalkers", "SHS", "Shadowstalkers", "infantry", {"astartes_wargear": 40},
                  "Infiltrators who move unseen behind the enemy lines.",
@@ -357,6 +370,6 @@ BASE_LABELS = {"infantry": "Infantry", "jump": "Jump infantry (drop pods)", "ter
 # skills and modifiers of the Primarch traits
 SKILL_LABELS = {"attack_skill": "Attack", "defense_skill": "Defense", "planning_skill": "Planning",
                 "logistics_skill": "Logistics"}
-LEADER_LABELS = dict(TRADITION_LABELS, max_planning="Max Planning")
+LEADER_LABELS = dict(TRADITION_LABELS)
 UNIT_STAT_LABELS = {"soft_attack": "Soft Attack", "hard_attack": "Hard Attack", "defense": "Defense",
                     "breakthrough": "Breakthrough"}

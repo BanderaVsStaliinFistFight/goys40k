@@ -1,4 +1,4 @@
-# Goys40K - monthly Devotion growth of the Imperial Cult and Chapter Command upkeep.
+# Goys40K - monthly Devotion growth of the Imperial Cult, Chapter Command and Primarch upkeep.
 
 on_actions = {
 	on_monthly = {
@@ -11,6 +11,11 @@ on_actions = {
 			if = {
 				limit = { has_country_flag = goys40k_command_active }
 				goys40k_command_refresh = yes
+			}
+			# The Primarch: wounded when his hero division is gone, recovers after six months.
+			if = {
+				limit = { has_country_flag = goys40k_primarch_elevated }
+				goys40k_primarch_monthly = yes
 			}
 		}
 	}
