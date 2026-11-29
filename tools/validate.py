@@ -392,6 +392,8 @@ def check_imperial_cult(loc, sprites):
         for k, _, body in load(os.path.relpath(f, ROOT)):
             if k in ("country_event", "news_event"):
                 event_ids.add(first(body, "id"))
+                if first(body, "hidden") == "yes":
+                    continue
                 for key in [first(body, "title"), first(body, "desc")] + \
                         [first(o, "name") for o in get(body, "option")]:
                     if key not in loc:

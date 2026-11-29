@@ -109,3 +109,17 @@ country_event = {
 		name = goys40k_cult.6.a
 	}
 }
+
+# Hidden: the Primarch's hero division appears (fired when a general is elevated, so that
+# the division is created in the country scope with ROOT = our country).
+country_event = {
+	id = goys40k_cult.7
+	title = goys40k_cult.7.t
+	desc = goys40k_cult.7.d
+	is_triggered_only = yes
+	hidden = yes
+
+	immediate = {
+		goys40k_primarch_deploy = yes
+	}
+}

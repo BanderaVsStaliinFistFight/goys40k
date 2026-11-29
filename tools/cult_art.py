@@ -39,7 +39,7 @@ HIGH_LORDS = [h["id"] for h in spec.HIGH_LORDS]
 CHAPTER_UNITS = [u["id"] for c in spec.CHAPTERS for u in c["units"]]
 PURPOSES = ([f"m_{m}" for m in MISSIONS] + [f"d_{d}" for d in DECISIONS] +
             [f"ch_{c}" for c in CHAPTERS] + [f"role_{r}" for r in ROLES] + [f"hl_{h}" for h in HIGH_LORDS] +
-            [f"primarch_{c}" for c in CHAPTERS] + [f"unit_{u}" for u in CHAPTER_UNITS] +
+            [f"unit_{u}" for u in CHAPTER_UNITS] +
             ["declare", "idea_cult", "idea_sororitas", "idea_imperium", "idea_eternal", "idea_command",
              "idea_traditions", "banner", "category", "command_banner", "news", "fealty", "project",
              "flag_emblem", "primarch", "primarch_banner"])
@@ -338,6 +338,36 @@ def chapter_card(state, w=230, h=192):
     return img
 
 
+def laurel_portrait(pic, w=156, h=210):
+    """Our Primarch: the Chapter symbol inside a golden laurel wreath, on a dark plate.  (The game
+    can't show a general's own portrait in a scripted window, and the Primarch is our general,
+    not the canon one.)"""
+    img, mode = pic
+    big = Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0))
+    d = ImageDraw.Draw(big)
+    cx, cy, r = w * SS / 2, h * SS * 0.47, min(w, h) * SS * 0.40
+    for side in (-1, 1):   # two branches of leaves from the bottom up to the top
+        for k in range(11):
+            a = math.radians(105 + k * 16) if side < 0 else math.radians(75 - k * 16)
+            x, y = cx + r * math.cos(a), cy + r * math.sin(a)
+            leaf = (r * 0.17, r * 0.075)
+            t = a + math.pi / 2 * side
+            pts = [(x + math.cos(t) * leaf[0] * s_ - math.sin(t) * leaf[1] * q, y + math.sin(t) * leaf[0] * s_ + math.cos(t) * leaf[1] * q)
+                   for s_, q in ((-1, 0), (0, 1), (1, 0), (0, -1))]
+            d.polygon(pts, fill=GOLD, outline=GOLD_DARK)
+    d.line([(cx - r * 0.3, cy + r * 1.02), (cx + r * 0.3, cy + r * 1.02)], fill=CRIMSON, width=int(3 * SS))
+    wreath = big.resize((w, h), Image.Resampling.LANCZOS)
+    base = radial(w, h, (58, 30, 30, 255), (16, 10, 12, 255))
+    emblem = fit(img, int(w * 0.6), int(w * 0.6), "contain" if mode != "cover" else "cover")
+    if mode == "cover":
+        emblem = clip(emblem, rounded_mask(emblem.width, emblem.height, emblem.width // 2))
+    base.alpha_composite(glow(emblem, 3, (0, 0, 0, 200)), ((w - emblem.width) // 2, int(h * 0.47 - emblem.height / 2)))
+    base.alpha_composite(emblem, ((w - emblem.width) // 2, int(h * 0.47 - emblem.height / 2)))
+    base.alpha_composite(wreath)
+    base.alpha_composite(vignette(w, h, 90))
+    return rim(clip(base, rounded_mask(w, h, 6)), 6, GOLD_LIGHT, 2)
+
+
 def honours_badge(img):
     """A small gold star roundel in the lower right corner (missions that honour a battalion)."""
     w = 22
@@ -456,6 +486,9 @@ def build(mod_root, pictures):
     missing = [p for p in PURPOSES if p not in pictures]
     if missing:
         raise SystemExit("cult_art: no picture for " + ", ".join(missing))
+    pictures = dict(pictures)
+    for c in CHAPTERS:   # our Primarch: the Chapter symbol in a laurel wreath
+        pictures[f"primarch_{c}"] = (laurel_portrait(pictures[f"ch_{c}"], 256, 256), "contain")
     entries = []  # (kind, name, rel, extra lines)
 
     def sprite(name, img, rel, frames=1, kind="spriteType", effect=None, extra=()):
@@ -541,7 +574,7 @@ def build(mod_root, pictures):
         i = c["id"]
         sprite(f"GFX_goys40k_primarch_{i}", framed(pictures[f"primarch_{i}"], 64, 64, r=8, border=GOLD_LIGHT),
                f"chapter_missions/primarch_{i}")
-        sprite(f"GFX_goys40k_primarch_portrait_{i}", primarch_portrait(pictures[f"primarch_{i}"]),
+        sprite(f"GFX_goys40k_primarch_portrait_{i}", laurel_portrait(pictures[f"ch_{i}"]),
                f"chapter_missions/primarch_portrait_{i}")
         for u in c["units"]:
             sprite(f"GFX_goys40k_unit_{u['id']}", framed(pictures[f"unit_{u['id']}"], 64, 64, r=8),

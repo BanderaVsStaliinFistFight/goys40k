@@ -7055,35 +7055,11 @@ defined_text = {
 defined_text = {
 	name = goys40k_pri_name
 	text = {
-		trigger = { has_country_flag = goys40k_chapter_ultramarines }
-		localization_key = goys40k_primarch_ultramarines
+		trigger = { has_country_flag = goys40k_primarch_elevated }
+		localization_key = goys40k_primarch_name_yes
 	}
 	text = {
-		trigger = { has_country_flag = goys40k_chapter_blood_angels }
-		localization_key = goys40k_primarch_blood_angels
-	}
-	text = {
-		trigger = { has_country_flag = goys40k_chapter_space_wolves }
-		localization_key = goys40k_primarch_space_wolves
-	}
-	text = {
-		trigger = { has_country_flag = goys40k_chapter_dark_angels }
-		localization_key = goys40k_primarch_dark_angels
-	}
-	text = {
-		trigger = { has_country_flag = goys40k_chapter_imperial_fists }
-		localization_key = goys40k_primarch_imperial_fists
-	}
-	text = {
-		trigger = { has_country_flag = goys40k_chapter_white_scars }
-		localization_key = goys40k_primarch_white_scars
-	}
-	text = {
-		trigger = { has_country_flag = goys40k_chapter_raven_guard }
-		localization_key = goys40k_primarch_raven_guard
-	}
-	text = {
-		localization_key = goys40k_primarch_name_none
+		localization_key = goys40k_primarch_name_no
 	}
 }
 

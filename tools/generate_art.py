@@ -1730,17 +1730,6 @@ def chapter_emblem(primary, trim, glyph, size=256):
     return render((size, size), paint)
 
 
-def primarch_emblem(primary, trim, glyph, size=256):
-    """A Primarch: the Chapter emblem inside a golden laurel wreath."""
-    wreath = glyph_picture("laurel", size, size)
-    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    img.alpha_composite(wreath.resize((size, int(size * wreath.height / wreath.width))),
-                        (0, (size - int(size * wreath.height / wreath.width)) // 2))
-    inner = chapter_emblem(primary, trim, glyph, int(size * 0.62))
-    img.alpha_composite(inner, ((size - inner.width) // 2, (size - inner.height) // 2))
-    return img
-
-
 def lord_portrait(robe, glyph, w=312, h=420):
     """A hooded High Lord of Terra: robe, shadowed face, emblem on the chest."""
     def paint(d, W, H):
@@ -1777,7 +1766,6 @@ def cult_pictures():
         laurels.alpha_composite(e, (x, 3))
     pics["primarch_banner"] = (laurels, "cover")
     for c in spec.CHAPTERS:
-        pics[f"primarch_{c['id']}"] = (primarch_emblem(*c["colours"], c["glyph"]), "contain")
         for u in c["units"]:
             pics[f"unit_{u['id']}"] = (glyph_picture(u["glyph"], fill=chapter_fill(c["id"]), line=(16, 12, 10, 255)),
                                        "contain")

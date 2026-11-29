@@ -1099,7 +1099,7 @@ def build_extra_localisation(sl, loc):
         i, p = c["id"], f"goys40k_ch_{c['id']}"
         mine = f"has_country_flag = goys40k_chapter_{i}"
         loc[p] = c["name"]
-        loc[p + "_primarch"] = f"§gPrimarch: {c['primarch_name']}§!"
+        loc[p + "_primarch"] = f"§gGene-seed of {c['primarch_name']}§!"
         loc[p + "_short"] = c["short"]
         loc[p + "_desc"] = c["desc"]
         sl += multi_state(p + "_card_sprite", [(mine, "goys40k_spr_card_chosen"), (CHAPTER_CHOSEN, "goys40k_spr_card_dim"),
@@ -1114,7 +1114,7 @@ def build_extra_localisation(sl, loc):
                                    pp(CHAPTER_COST)])
         sl += s
         loc.update(l)
-        loc[p + "_tt"] = "\\n".join([f"§Y{c['name']}§!  §g(Primarch: {c['primarch_name']})§!", c["desc"], "",
+        loc[p + "_tt"] = "\\n".join([f"§Y{c['name']}§!  §g(gene-seed of {c['primarch_name']})§!", c["desc"], "",
                                      f"[{p}_state]", "", "$goys40k_cult_requirements$"] + refs +
                                     ["", "$goys40k_cult_effects$", f"Costs §Y{CHAPTER_COST}§! £pol_power Political Power",
                                      f"Adds the national spirit §Y{c['name']}§!:"] +
@@ -1122,7 +1122,7 @@ def build_extra_localisation(sl, loc):
                                     ["Space Marine divisions are named after the Chapter's companies",
                                      "Opens the Chapter's missions, which unlock its battalions " +
                                      " and ".join(f"§Y{u['name']}§!" for u in c["units"]) + " and its Chapter Traditions",
-                                     f"A general appointed §YPrimarch§! in Chapter Command becomes §Y{c['primarch_name']}§!"])
+                                     "One of our generals can be elevated as the Chapter's §YPrimarch§!, a hero with his own division"])
         loc[f"goys40k_chapter_{i}"] = c["name"]
         loc[f"goys40k_chapter_{i}_desc"] = c["desc"]
         loc[f"goys40k_names_{i}"] = f"{c['name']} Companies"
@@ -1320,14 +1320,12 @@ def build_chapter_localisation(sl, loc):
     for c in CHAPTERS:
         i = c["id"]
         pr = c["primarch"]
-        loc[f"goys40k_primarch_{i}"] = pr["name"]
-        loc[f"goys40k_primarch_{i}_desc"] = pr["desc"]
         # header of the Chapter's mission tree
         loc[f"goys40k_ch_{i}_title"] = f"§Y{c['name']}§!  §g- {c['short']}§!"
-        loc[f"goys40k_ch_{i}_primarch_held"] = (f"§Y{c['primarch_name']}§! has returned: "
-                                               f"§Y[?ROOT.goys40k_primarch_char.GetName]§! [goys40k_pri_short_status]")
-        loc[f"goys40k_ch_{i}_primarch_none"] = (f"§g{c['primarch_name']} has not returned yet: elevate one of our "
-                                               f"generals in the§! §YPrimarch§! §gscreen§!")
+        loc[f"goys40k_ch_{i}_primarch_held"] = ("Primarch: §Y[?ROOT.goys40k_primarch_char.GetName]§! "
+                                               "[goys40k_pri_short_status]")
+        loc[f"goys40k_ch_{i}_primarch_none"] = ("§gNo Primarch yet: elevate one of our generals in the§! "
+                                               "§YPrimarch§! §gscreen§!")
         sl += two_state(f"goys40k_ch_{i}_primarch_state", PRI_ELEVATED,
                         f"goys40k_ch_{i}_primarch_held", f"goys40k_ch_{i}_primarch_none")
         loc[f"goys40k_ch_{i}_primarch_text"] = f"[goys40k_ch_{i}_primarch_state]"
@@ -1335,7 +1333,7 @@ def build_chapter_localisation(sl, loc):
             "Complete the Chapter missions to raise its special battalions, earn its §YChapter Traditions§! "
             "and honour our Primarch.")
         loc[f"goys40k_ch_{i}_primarch_tt"] = "\\n".join(
-            [f"§Y{pr['name']}§!", pr["desc"], "", f"[goys40k_ch_{i}_primarch_state]", "",
+            [f"§YPrimarch of the {c['name']}§!", "", f"[goys40k_ch_{i}_primarch_state]", "",
              "The general elevated as §YPrimarch§! leaves the general staff and fights as a hero at the "
              "head of his own division:"] + [f"  {t}" for t in primarch_bonus_lines(c)] +
             ["", "Click to open the §YPrimarch§! screen."])
@@ -1540,15 +1538,14 @@ def hero_id(c):
 
 
 def hero_template(c):
-    return f"Primarch {c['primarch_name']}"
+    return f"Primarch of the {c['name']}"
 
 
 def hero_division(c):
-    return f"{c['primarch_name']}, Primarch of the {c['name']}"
+    return f"The Primarch of the {c['name']}"
 
 
-def hero_guard(c):
-    return c["units"][0]
+HERO_GUARD = "space_marine"   # his honour guard: two Space Marine battalions (unlocked with the Primarch screen)
 
 
 def hero_need(c):
@@ -1597,7 +1594,7 @@ def build_primarch_effects():
     for k, trig, _, _ in HERO_SKILLS:
         lines += [f"if = {{ limit = {{ {trig} > {n - 1} }} owner = {{ set_variable = {{ goys40k_primarch_{k} = {n} }} }} }}"
                   for n in range(1, MAX_LEVEL + 1)]
-    lines += ["owner = { goys40k_primarch_setup = yes goys40k_primarch_deploy = yes }",
+    lines += ["owner = { goys40k_primarch_setup = yes country_event = { id = goys40k_cult.7 } }",
               "remove_unit_leader_role = yes"]
     out += block("goys40k_primarch_elevate", lines)
 
@@ -1606,12 +1603,7 @@ def build_primarch_effects():
     for c in CHAPTERS:
         pr, t = c["primarch"], hero_template(c)
         inner = [f"add_to_variable = {{ goys40k_primarch_{k.replace('_skill', '')} = {v} }}" for k, v in pr["skills"].items()]
-        guard = hero_guard(c)["id"]
-        inner += [f'if = {{ limit = {{ NOT = {{ has_template = "{t}" }} }}',
-                  "\tdivision_template = {", f'\t\tname = "{t}"', "\t\tregiments = {",
-                  f"\t\t\t{hero_id(c)} = {{ x = 0 y = 0 }}", f"\t\t\t{guard} = {{ x = 1 y = 0 }}",
-                  f"\t\t\t{guard} = {{ x = 1 y = 1 }}", "\t\t}", "\t\tis_locked = yes", "\t}", "}",
-                  f'set_division_template_lock = {{ division_template = "{t}" is_locked = yes }}']
+
         for k, _, bonus, _ in HERO_SKILLS:
             stats = " ".join(f"{s} = {fmt(v)}" for s, v in bonus.items())
             inner += [f"if = {{ limit = {{ check_variable = {{ goys40k_primarch_{k} > {n - 0.5:g} }} }} "
@@ -1622,12 +1614,30 @@ def build_primarch_effects():
               "add_dynamic_modifier = { modifier = goys40k_primarch_modifier } }", "goys40k_primarch_refresh = yes"]
     out += block("goys40k_primarch_setup", lines)
 
-    out += ["", "# The hero division appears at full strength in one of our provinces"]
+    out += ["", "# The locked template of the hero division.  The hero battalion is unlocked so the game",
+            "# accepts the template; the template is locked, so the Primarch's division stays the only one."]
     lines = []
     for c in CHAPTERS:
+        t = hero_template(c)
+        lines += [f"if = {{", f"\tlimit = {{ {chapter_flag(c)} }}", f"\tunlock_subunit = {hero_id(c)}",
+                  f'\tif = {{ limit = {{ NOT = {{ has_template = "{t}" }} }}',
+                  "\t\tdivision_template = {", f'\t\t\tname = "{t}"', "\t\t\tregiments = {",
+                  f"\t\t\t\t{hero_id(c)} = {{ x = 0 y = 0 }}", f"\t\t\t\t{HERO_GUARD} = {{ x = 1 y = 0 }}",
+                  f"\t\t\t\t{HERO_GUARD} = {{ x = 1 y = 1 }}", "\t\t\t}", "\t\t\tis_locked = yes", "\t\t}", "\t}",
+                  f'\tset_division_template_lock = {{ division_template = "{t}" is_locked = yes }}', "}"]
+    out += block("goys40k_primarch_template", lines)
+
+    out += ["", "# The hero division appears at full strength in our capital (or another state we control).",
+            "# Country scope with ROOT = our country (the Deploy button, or the hidden event goys40k_cult.7)."]
+    lines = ["goys40k_primarch_template = yes"]
+    for c in CHAPTERS:
         div = f'name = \\"{hero_division(c)}\\" division_template = \\"{hero_template(c)}\\" ' \
-              f'start_experience_factor = 1 start_equipment_factor = 1'
-        lines.append(f'if = {{ limit = {{ {chapter_flag(c)} }} create_unit = {{ division = "{div}" owner = ROOT }} }}')
+              f'start_experience_factor = 1 start_equipment_factor = 1 start_manpower_factor = 1'
+        spawn = f'create_unit = {{ division = "{div}" owner = ROOT allow_spawning_on_enemy_provs = no }}'
+        lines += [f"if = {{", f"\tlimit = {{ {chapter_flag(c)} }}",
+                  "\tif = {", "\t\tlimit = { capital_scope = { is_controlled_by = ROOT } }",
+                  f"\t\tcapital_scope = {{ {spawn} }}", "\t}",
+                  f"\telse = {{ random_owned_controlled_state = {{ {spawn} }} }}", "}"]
     lines += ["set_country_flag = goys40k_primarch_deployed", "clr_country_flag = goys40k_primarch_wounded",
               "set_variable = { goys40k_primarch_recovery = 0 }", "goys40k_primarch_refresh = yes"]
     out += block("goys40k_primarch_deploy", lines)
@@ -1701,20 +1711,21 @@ def hero_units_lines():
 def build_primarch_localisation(sl, loc):
     flags = [(chapter_flag(c), c) for c in CHAPTERS]
     loc["goys40k_primarch_title"] = "The Primarch"
-    loc["goys40k_primarch_subtitle"] = ("Raise one of our generals as the returned Primarch of our Chapter. He leaves the "
+    loc["goys40k_primarch_subtitle"] = ("Raise one of our generals as the Primarch of our Chapter. He leaves the "
                                         "general staff and fights as a hero at the head of his own division.")
     loc["goys40k_cult_primarch_button"] = "The Primarch"
-    loc["goys40k_cult_primarch_button_tt"] = ("Open the §YPrimarch§! screen: elevate one of our generals as the returned "
+    loc["goys40k_cult_primarch_button_tt"] = ("Open the §YPrimarch§! screen: elevate one of our generals as the "
                                               "Primarch of our Chapter, a hero who fights at the head of his own division.")
     loc["goys40k_cult_open_primarch"] = "The Primarch"
     loc["goys40k_hero_bonus_skills"] = "The Primarch's prowess"
     loc["goys40k_hero_bonus_honours"] = "Honours of the Primarch"
     loc["goys40k_primarch_modifier"] = "The Primarch"
     loc["goys40k_primarch_modifier_desc"] = "Our Primarch walks among his sons once more."
-    loc["goys40k_primarch_name_none"] = "The Primarchs"
+    loc["goys40k_primarch_name_yes"] = "§Y[?ROOT.goys40k_primarch_char.GetName]§!"
+    loc["goys40k_primarch_name_no"] = "§gNo Primarch yet§!"
     loc["goys40k_primarch_chapter_none"] = "§gChoose our Chapter first (Chapter tab of the Imperial Cult).§!"
-    loc["goys40k_primarch_hailed_yes"] = "Embodied by §Y[?ROOT.goys40k_primarch_char.GetName]§!, once one of our generals"
-    loc["goys40k_primarch_hailed_no"] = "§gNot yet returned: elevate one of our generals (list on the right).§!"
+    loc["goys40k_primarch_hailed_yes"] = "Once one of our generals, now a hero who fights at the head of his own division."
+    loc["goys40k_primarch_hailed_no"] = "§gElevate one of our generals (list on the right).§!"
     loc["goys40k_primarch_status_field"] = "§GLeads his hero division in the field.§!"
     loc["goys40k_primarch_status_wounded"] = ("§RGravely wounded:§! he can fight again in "
                                               "§Y[?goys40k_primarch_recovery|0]§! months.")
@@ -1744,8 +1755,7 @@ def build_primarch_localisation(sl, loc):
     loc["goys40k_primarch_header_locked"] = "§RResearch Gene-Seed Implantation and choose our Chapter first.§!"
     loc["goys40k_primarch_mark_yes"] = "£trigger_yes "
     loc["goys40k_primarch_mark_no"] = "£trigger_no "
-    sl += multi_state("goys40k_pri_name", [(f, f"goys40k_primarch_{c['id']}") for f, c in flags] +
-                      [(None, "goys40k_primarch_name_none")])
+    sl += two_state("goys40k_pri_name", PRI_ELEVATED, "goys40k_primarch_name_yes", "goys40k_primarch_name_no")
     sl += multi_state("goys40k_pri_chapter", [(f, f"goys40k_primarch_chapter_{c['id']}") for f, c in flags] +
                       [(None, "goys40k_primarch_chapter_none")])
     sl += two_state("goys40k_pri_hailed", PRI_ELEVATED, "goys40k_primarch_hailed_yes", "goys40k_primarch_hailed_no")
@@ -1771,21 +1781,21 @@ def build_primarch_localisation(sl, loc):
     loc["goys40k_spr_primarch_none"] = "GFX_goys40k_primarch_portrait_none"
     for c in CHAPTERS:
         i, pr = c["id"], c["primarch"]
-        guard = hero_guard(c)
         loc[f"goys40k_spr_primarch_{i}"] = f"GFX_goys40k_primarch_portrait_{i}"
-        loc[f"goys40k_primarch_chapter_{i}"] = f"Gene-father of the §Y{c['name']}§!"
+        loc[f"goys40k_primarch_chapter_{i}"] = f"Primarch of the §Y{c['name']}§!"
         loc[f"goys40k_primarch_division_{i}"] = (
-            f"§Y{hero_division(c)}§!: his own battalion and two of §Y{guard['name']}§!. Unique: it cannot be "
-            f"trained or edited, and reinforces with Astartes Wargear.")
+            f"§Y{hero_division(c)}§!: his own battalion and two Space Marine battalions as his honour guard. "
+            f"Unique: it cannot be trained or edited, and reinforces with Astartes Wargear.")
         loc[f"goys40k_primarch_presence_{i}"] = (
             ", ".join(f"{fmt_bonus(k, v)} {PRESENCE_LABELS[k]}" for k, v in pr["modifier"].items()) +
             " while he fights; " + ", ".join(f"{fmt_bonus(k, v)} {PRESENCE_LABELS[k]}" for k, v in PRESENCE_BASE.items()) +
             " while we have a Primarch.")
         loc[f"goys40k_primarch_header_{i}"] = (
-            f"Choose the general who will be hailed as §Y{c['primarch_name']}§!: skill §Y{PRIMARCH_MIN_SKILL}+§!, no "
-            f"Chapter Command office, §Y{PRIMARCH_COST}§! £pol_power. He leaves the general staff for good.")
-        loc[hero_id(c)] = pr["name"]
-        loc[hero_id(c) + "_desc"] = (pr["desc"] + " Only the Primarch's own division has this battalion.")
+            f"Choose the general who becomes the Primarch of the §Y{c['name']}§!: skill §Y{PRIMARCH_MIN_SKILL}+§!, "
+            f"no Chapter Command office, §Y{PRIMARCH_COST}§! £pol_power. He leaves the general staff for good.")
+        loc[hero_id(c)] = f"Primarch of the {c['name']}"
+        loc[hero_id(c) + "_desc"] = ("Our Primarch, the general we raised as gene-father of the Chapter, fights here "
+                                     "with his honour guard. Only his own division has this battalion.")
     # the general list (character scope)
     sl += multi_state("goys40k_pri_gen_mark", [(f"owner = {{ {PRI_ELEVATED} }}", "goys40k_cult_empty"),
                                                ("goys40k_primarch_can_elevate = yes", "goys40k_primarch_mark_yes"),
@@ -1800,7 +1810,7 @@ def build_primarch_localisation(sl, loc):
     sl += s_
     loc.update(l_)
     loc["goys40k_primarch_gen_tt"] = "\\n".join(
-        ["Elevate §Y[THIS.GetName]§! as the returned Primarch of our Chapter:"] + refs +
+        ["Elevate §Y[THIS.GetName]§! as the Primarch of our Chapter:"] + refs +
         ["", "$goys40k_cult_effects$", f"Costs §Y{PRIMARCH_COST}§! £pol_power Political Power",
          "§RHe leaves the general staff for good: he can no longer lead armies or be assigned as an HQ.§!",
          "He becomes the hero of his own division, which appears at once. His skills make its hero battalion "
@@ -1817,15 +1827,18 @@ def build_primarch_localisation(sl, loc):
     # events
     loc["goys40k_cult.5.t"] = "The Primarch Has Fallen"
     loc["goys40k_cult.5.d"] = (
-        "Our Primarch has been struck down at the head of his sons. His honour guard carried him from the field, and "
+        "Our Primarch, [?ROOT.goys40k_primarch_char.GetName], has been struck down at the head of his sons. His "
+        "honour guard carried him from the field, and "
         "the Apothecaries swear he will live, but it will be months before he can fight again. Across the Chapter, "
         "the brothers keep vigil.")
     loc["goys40k_cult.5.a"] = "He will return."
     loc["goys40k_cult.6.t"] = "The Primarch Returns"
     loc["goys40k_cult.6.d"] = (
-        "Our Primarch has risen from his sickbed, his wounds healed. He is ready to lead his hero division once more: "
+        "Our Primarch, [?ROOT.goys40k_primarch_char.GetName], has risen from his sickbed, his wounds healed. He is ready to lead his hero division once more: "
         "deploy him from the §YPrimarch§! screen.")
     loc["goys40k_cult.6.a"] = "Ave Imperator!"
+    loc["goys40k_cult.7.t"] = "The Primarch Takes the Field"
+    loc["goys40k_cult.7.d"] = "Hidden event: the Primarch's hero division appears."
 
 
 # Primarch window layout
