@@ -54,4 +54,88 @@ leader_traits = {
 		new_commander_weight = { factor = 0 }
 	}
 
+	goys40k_primarch_ultramarines = {
+		type = land
+		trait_type = status_trait
+		planning_skill = 2
+		logistics_skill = 2
+		defense_skill = 1
+		modifier = {
+			army_org_factor = 0.1
+			max_planning = 0.1
+		}
+		new_commander_weight = { factor = 0 }
+	}
+
+	goys40k_primarch_blood_angels = {
+		type = land
+		trait_type = status_trait
+		attack_skill = 3
+		modifier = {
+			breakthrough_factor = 0.15
+			army_attack_factor = 0.1
+		}
+		new_commander_weight = { factor = 0 }
+	}
+
+	goys40k_primarch_space_wolves = {
+		type = land
+		trait_type = status_trait
+		attack_skill = 2
+		defense_skill = 1
+		modifier = {
+			army_morale_factor = 0.15
+			army_attack_factor = 0.05
+		}
+		new_commander_weight = { factor = 0 }
+	}
+
+	goys40k_primarch_dark_angels = {
+		type = land
+		trait_type = status_trait
+		defense_skill = 2
+		attack_skill = 1
+		planning_skill = 1
+		modifier = {
+			army_defence_factor = 0.15
+		}
+		new_commander_weight = { factor = 0 }
+	}
+
+	goys40k_primarch_imperial_fists = {
+		type = land
+		trait_type = status_trait
+		defense_skill = 3
+		modifier = {
+			army_defence_factor = 0.1
+			dig_in_speed_factor = 0.25
+		}
+		new_commander_weight = { factor = 0 }
+	}
+
+	goys40k_primarch_white_scars = {
+		type = land
+		trait_type = status_trait
+		attack_skill = 1
+		logistics_skill = 1
+		planning_skill = 1
+		modifier = {
+			army_speed_factor = 0.15
+			breakthrough_factor = 0.1
+		}
+		new_commander_weight = { factor = 0 }
+	}
+
+	goys40k_primarch_raven_guard = {
+		type = land
+		trait_type = status_trait
+		planning_skill = 2
+		attack_skill = 1
+		modifier = {
+			recon_factor = 0.3
+			army_attack_factor = 0.05
+		}
+		new_commander_weight = { factor = 0 }
+	}
+
 }

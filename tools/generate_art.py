@@ -1000,6 +1000,13 @@ UNIT_GLYPHS = {
     "imperial_knight_battalion": "knight",
     "titan_battalion": "titan",
 }
+# Chapter battalions (tools/chapter_content.py): their glyph, in the Chapter's colours
+import chapter_content  # noqa: E402
+UNIT_TINTS = {}
+for _cid, _content in chapter_content.CHAPTER_CONTENT.items():
+    for _u in _content["units"]:
+        UNIT_GLYPHS[_u["id"]] = _u["glyph"]
+        UNIT_TINTS[_u["id"]] = _cid
 
 GUNMETAL = (34, 38, 46, 255)
 GOLD = (214, 170, 72, 255)
@@ -1470,7 +1477,7 @@ def main():
 
     # Unit counters (division designer and map).
     for unit, glyph in UNIT_GLYPHS.items():
-        medium, small = unit_icons.counters(unit, unit_picture(glyph))
+        medium, small = unit_icons.counters(unit, unit_picture(glyph, chapter_fill(UNIT_TINTS.get(unit))))
         sprite(f"GFX_unit_{unit}_icon_medium", medium, f"units/{unit}", frames=2)
         sprite(f"GFX_unit_{unit}_icon_medium_white", small, f"units/{unit}_small", frames=2)
 
@@ -1612,12 +1619,24 @@ def project_icon(armour, trim, lens, backdrop):
     return img
 
 
-def unit_picture(glyph):
+def chapter_fill(chapter_id):
+    """Glyph fill colour of a Chapter battalion: the Chapter colour, or its trim if too dark."""
+    if not chapter_id:
+        return (200, 210, 230, 255)
+    import build_imperial_cult as spec
+    primary, trim = next(c["colours"] for c in spec.CHAPTERS if c["id"] == chapter_id)
+    lum = 0.3 * primary[0] + 0.59 * primary[1] + 0.11 * primary[2]
+    base = primary if lum > 45 else trim
+    # lighten a little so it reads on the dark counters and plates
+    return tuple(min(255, int(v * 0.75 + 70)) for v in base) + (255,)
+
+
+def unit_picture(glyph, fill=(200, 210, 230, 255)):
     """Light-coloured glyph on transparent background for unit counters."""
     W_, H_ = 76 * SS, 42 * SS
     img = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
     GLYPHS[glyph](Pen(ImageDraw.Draw(img), (2 * SS, 2 * SS, W_ - 2 * SS, H_ - 2 * SS),
-                      (20, 24, 32, 255), (200, 210, 230, 255), width=1.6))
+                      (20, 24, 32, 255), fill, width=1.6))
     return img.resize((76, 42), Image.Resampling.LANCZOS)
 
 
@@ -1680,6 +1699,7 @@ CULT_ART = {  # purpose -> glyph
     "role_chapter_master": "helmet", "role_chaplain": "skull", "role_librarian": "book",
     "role_techmarine": "cog", "role_apothecary": "narthecium",
     "idea_eternal": "throne", "idea_command": "helmet", "fealty": "laurel",
+    "role_primarch": "laurel", "idea_traditions": "banner",
 }
 # High Lords of Terra: (robe colour, emblem glyph) of the procedural portraits
 HIGH_LORD_ART = {
@@ -1706,6 +1726,17 @@ def chapter_emblem(primary, trim, glyph, size=256):
         GLYPHS[glyph](Pen(d, (W * 0.16, H * 0.2, W * 0.84, H * 0.8), (12, 10, 10, 255), tuple(trim) + (255,),
                           width=1.0))
     return render((size, size), paint)
+
+
+def primarch_emblem(primary, trim, glyph, size=256):
+    """A Primarch: the Chapter emblem inside a golden laurel wreath."""
+    wreath = glyph_picture("laurel", size, size)
+    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    img.alpha_composite(wreath.resize((size, int(size * wreath.height / wreath.width))),
+                        (0, (size - int(size * wreath.height / wreath.width)) // 2))
+    inner = chapter_emblem(primary, trim, glyph, int(size * 0.62))
+    img.alpha_composite(inner, ((size - inner.width) // 2, (size - inner.height) // 2))
+    return img
 
 
 def lord_portrait(robe, glyph, w=312, h=420):
@@ -1736,6 +1767,11 @@ def cult_pictures():
     for h in spec.HIGH_LORDS:
         robe, glyph = HIGH_LORD_ART[h["id"]]
         pics[f"hl_{h['id']}"] = (lord_portrait(robe, glyph), "cover")
+    for c in spec.CHAPTERS:
+        pics[f"primarch_{c['id']}"] = (primarch_emblem(*c["colours"], c["glyph"]), "contain")
+        for u in c["units"]:
+            pics[f"unit_{u['id']}"] = (glyph_picture(u["glyph"], fill=chapter_fill(c["id"]), line=(16, 12, 10, 255)),
+                                       "contain")
 
     def scene(w, h, eagles):
         img = Image.new("RGBA", (w, h), (0, 0, 0, 0))

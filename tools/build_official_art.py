@@ -178,6 +178,25 @@ ART_SOURCES = {
     "titan_warhound": "Warhound Scout Titan.jpg",
     "titan_reaver": "Imperial Reaver Titan.jpg",
     "titan_warlord": "Legio Honorum Warlord Titan.png",
+    # Primarchs and Chapter battalions
+    "pr_guilliman": "Primarch Roboute Guilliman.jpg",
+    "pr_sanguinius": "Sanguinius Portrait.jpg",
+    "pr_russ": "Leman Russ.jpg",
+    "pr_jonson": "Lion El'Jonson.jpg",
+    "pr_dorn": "Rogal Dorn Portrait.jpg",
+    "pr_khan": "Jaghatai Khan.png",
+    "pr_corax": "Corvus Corax.jpg",
+    "u_sanguinary_guard": "Sanguinary Guard.jpg",
+    "u_death_company": "Art-death-company.jpg",
+    "u_wolf_guard": "Wolf Guard.jpg",
+    "u_thunderwolf": "Thunderwolf Cavalry.jpg",
+    "u_deathwing": "Deathwing Terminator.jpg",
+    "u_ravenwing": "Ravenwing.jpg",
+    "u_centurion": "IF Assault Centurion.png",
+    "u_fist_veteran": "Imperial Fists Veteran Brother.jpg",
+    "u_ws_bikes": "Bike Squadron White Scars.jpg",
+    "u_land_speeder": "Land Speeder.jpg",
+    "u_rg_assault": "RavenGuardAssaultMarine.jpg",
 }
 
 # art spec: (source key, options).  Options:
@@ -302,6 +321,21 @@ UNIT_ART = {  # unit -> (key, opts): transparent picture for the unit counters
     "astartes_land_raider_battalion": ("land_raider_plate", W),
     "imperial_knight_battalion": ("knight_castellan", W),
     "titan_battalion": ("titan_reaver", W),
+    # Chapter battalions
+    "goys40k_victrix_guard": ("mk8", dict(W, crop=(0.0, 0.0, 1.0, 0.6))),
+    "goys40k_codex_company": ("razorback", W),
+    "goys40k_sanguinary_guard": ("u_sanguinary_guard", dict(W, crop=(0.0, 0.0, 1.0, 0.6))),
+    "goys40k_death_company": ("assault_marine", W),
+    "goys40k_wolf_guard": ("mk7", dict(W, crop=(0.0, 0.0, 1.0, 0.55))),
+    "goys40k_thunderwolf_cavalry": ("raider_bike_schematic", dict(bg="white", tol=200)),
+    "goys40k_deathwing": ("u_deathwing", dict(W, crop=(0.0, 0.0, 1.0, 0.6))),
+    "goys40k_ravenwing": ("raider_bike_schematic", dict(bg="white", tol=200)),
+    "goys40k_fist_veterans": ("u_fist_veteran", dict(W, crop=(0.1, 0.0, 1.0, 0.6))),
+    "goys40k_centurion_siege": ("u_centurion", dict(W, crop=(0.17, 0.12, 0.83, 1.0))),
+    "goys40k_khans_hunters": ("u_ws_bikes", dict(W, crop=(0.0, 0.0, 0.36, 1.0))),
+    "goys40k_stormspeeders": ("u_land_speeder", W),
+    "goys40k_shadowstalkers": ("scout", dict(W, crop=(0.0, 0.0, 1.0, 0.55))),
+    "goys40k_raptor_squad": ("u_rg_assault", dict(W, crop=(0.0, 0.0, 1.0, 0.6))),
 }
 
 CHASSIS_ART = {  # Dreadnought variant -> picture in the designer's centre panel
@@ -419,6 +453,30 @@ CULT_ART = {
     "hl_fabricator": ("fabricator_general", C(0.05, 0.0, 0.95, 0.8)),
     "hl_militant": ("lord_militant", C(0.1, 0.05, 0.9, 0.85)),
     "hl_inquisitor": ("karamazov", C(0.15, 0.0, 0.85, 0.7)),
+    # Primarchs, Chapter battalions, Chapter Traditions
+    "role_primarch": ("pr_guilliman", C(0.0, 0.08, 1.0, 0.5)),
+    "idea_traditions": ("if_banner", dict(bg="white")),
+    "primarch_ultramarines": ("pr_guilliman", C(0.0, 0.08, 1.0, 0.5)),
+    "primarch_blood_angels": ("pr_sanguinius", C(0.1, 0.05, 0.9, 0.65)),
+    "primarch_space_wolves": ("pr_russ", C(0.25, 0.05, 0.75, 0.45)),
+    "primarch_dark_angels": ("pr_jonson", C(0.2, 0.1, 0.8, 0.55)),
+    "primarch_imperial_fists": ("pr_dorn", C(0.35, 0.15, 0.85, 0.8)),
+    "primarch_white_scars": ("pr_khan", C(0.15, 0.05, 0.85, 0.42)),
+    "primarch_raven_guard": ("pr_corax", C(0.15, 0.2, 0.8, 0.65)),
+    "unit_goys40k_victrix_guard": ("chapter_master", C(0.2, 0.0, 0.8, 0.5)),
+    "unit_goys40k_codex_company": ("rhino_painting", C(0.3, 0.15, 0.95, 0.9)),
+    "unit_goys40k_sanguinary_guard": ("u_sanguinary_guard", dict(W, crop=(0.0, 0.0, 1.0, 0.7))),
+    "unit_goys40k_death_company": ("u_death_company", C(0.3, 0.0, 0.95, 0.65)),
+    "unit_goys40k_wolf_guard": ("u_wolf_guard", C(0.2, 0.1, 0.7, 0.9)),
+    "unit_goys40k_thunderwolf_cavalry": ("u_thunderwolf", C(0.05, 0.2, 0.55, 0.95)),
+    "unit_goys40k_deathwing": ("u_deathwing", W),
+    "unit_goys40k_ravenwing": ("u_ravenwing", C(0.45, 0.3, 0.95, 1.0)),
+    "unit_goys40k_fist_veterans": ("u_fist_veteran", W),
+    "unit_goys40k_centurion_siege": ("u_centurion", dict(W, crop=(0.17, 0.12, 0.83, 1.0))),
+    "unit_goys40k_khans_hunters": ("u_ws_bikes", dict(W, crop=(0.0, 0.0, 0.36, 1.0))),
+    "unit_goys40k_stormspeeders": ("u_land_speeder", W),
+    "unit_goys40k_shadowstalkers": ("scout", W),
+    "unit_goys40k_raptor_squad": ("u_rg_assault", W),
 }
 
 GOLD = (214, 170, 72, 255)

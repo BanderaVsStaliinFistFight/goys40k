@@ -48,9 +48,22 @@ A Hearts of Iron IV mod that adds **Space Marines**. Install it like any other m
     | Imperial Fists | +25% entrenchment speed, +2 max entrenchment, +5% construction speed, wargear +5% defense |
     | White Scars | +10% division speed, +5% initiative, bikes +10% speed and soft attack |
     | Raven Guard | +25% recon, +15% night attack, +5% initiative, wargear +5% breakthrough |
+
+    Once chosen, the Chapter tab shows **the Chapter's own mission tree** (six missions in three columns) and its two **special battalions**. The missions unlock the battalions, give them permanent bonuses, build up the **Chapter Traditions** national modifier and honour your **Primarch**:
+    | Chapter | Special battalions | Traditions (from the missions) |
+    |---|---|---|
+    | Ultramarines | Victrix Honour Guard (infantry), Codex Battle Company (Rhino-borne) | organisation, planning speed, attack, defense |
+    | Blood Angels | Sanguinary Guard, Death Company (jump infantry) | attack, breakthrough |
+    | Space Wolves | Wolf Guard (infantry), Thunderwolf Cavalry (bikes) | recovery rate, cold acclimatization, attack |
+    | Dark Angels | Deathwing (Terminators), Ravenwing (bikes) | defense, experience gain |
+    | Imperial Fists | Imperial Fists Veterans (infantry), Centurion Siege Company (Terminators, +40% attack on forts) | max entrenchment, entrenchment speed, defense |
+    | White Scars | Khan's Hunters (bikes), Stormspeeder Squadron (mechanized) | division speed, breakthrough |
+    | Raven Guard | Shadowstalkers (infantry, forest and jungle bonuses), Raptor Squad (jump infantry) | recon, night attack, breakthrough |
+
+    Each tree: *first battalion* (a technology + army experience) → *its honours* (3 battalions of it in your divisions: +10% to two of its stats); *a Chapter doctrine* (Traditions) → *second battalion* (a technology; also needs the first mission); *the Primarch* (a general appointed Primarch: +1 skill to him, plus experience, war support or stability); and the capstone (needs the honours, second-battalion and Primarch missions, 3 battalions of the second unit and 30-40 divisions) with +6 Space Marine special-forces cap, more Traditions and a bonus to the second battalion. The battalions are Space Marine special forces like the others and need Astartes Wargear (bikes and Rhinos for the mobile ones).
   - **Declare the Imperium of Mankind** (bottom of the window): needs *The God-Emperor Enthroned* and *One Imperium*, 90 Devotion, 24 months since founding and 150 PP. Your country becomes the *Imperium of Mankind* (new name and flag), gets the *Imperium of Mankind* national spirit, and your leader becomes *Master of Mankind*. Every country gets a news event, and the **High Lords of Terra** become available as political advisors (150 PP each): the Ecclesiarch (stability, war support), the Master of the Administratum (political power), the Fabricator General (factory output, research), the Lord Commander Militant (organisation, conscription) and the Inquisitorial Representative (resistance, counter-subversion).
   - **Age of the Imperium** (fourth mission column, after the declaration): *The Imperial Truth* → *The Banner of the Aquila* (lead a faction of 3+) → *Vassals of Terra* (2+ subjects) → *Ten Thousand Years* (also needs *The Great Crusade*; 40 states, 120 factories, 100 Devotion), which upgrades the national spirit to *The Imperium Eternal*. *The Imperial Truth* also unlocks **Demand Fealty** in the decisions screen: a weaker neighbour (not a major) must become your subject; if they refuse, you get the *Imperial Crusade* war goal against them.
-- **Chapter Command**: a separate window (button in the cult window and in the decision category, needs Gene-Seed Implantation) with the five great offices of the Chapter. Each office is held by **one of your existing generals**, and a general holds at most one office. You pick the general yourself: the left side lists the offices (with the current holder's name), the right side lists all your generals with their skill, attack, defense, planning and logistics. **Select** an office, then press **Appoint** next to the general you want; the button is enabled (with a green tick) when that general has the required skill, holds no other office and the office is vacant. **Relieve** frees an office so you can give it to someone else. The holder also gets the office as a trait, and the nation gets a bonus while the office is held. If the general dies or is dismissed the office falls vacant.
+- **Chapter Command**: a separate window (button in the cult window and in the decision category, needs Gene-Seed Implantation) with the six great offices of the Chapter. Each office is held by **one of your existing generals**, and a general holds at most one office. You pick the general yourself: the left side lists the offices (with the current holder's name), the right side lists all your generals with their skill, attack, defense, planning and logistics. **Select** an office, then press **Appoint** next to the general you want; the button is enabled (with a green tick) when that general has the required skill, holds no other office and the office is vacant. **Relieve** frees an office so you can give it to someone else. The holder also gets the office as a trait, and the nation gets a bonus while the office is held. If the general dies or is dismissed the office falls vacant.
   | Office | Needs a general with | General gets | Nation gets |
   |---|---|---|---|
   | Chapter Master | skill 4+ | +1 attack and defense, +5% organisation | +3% division attack and defense |
@@ -58,6 +71,9 @@ A Hearts of Iron IV mod that adds **Space Marines**. Install it like any other m
   | Chief Librarian | planning 3+ | +1 planning, +5% max planning | +10% planning speed |
   | Master of the Forge | logistics 3+ | +1 logistics, −5% supply use | +3% max factory output |
   | Chief Apothecary | defense 3+ | +1 defense, +3% defense | −15% experience loss |
+  | Primarch | skill 3+, and a chosen Chapter | the Primarch of your Chapter (below) | +5% stability, +10% army experience gain |
+
+  The **Primarch** office makes the general the returned Primarch of your Chapter: he gets that Primarch's trait (Roboute Guilliman: +2 planning and logistics, +1 defense, +10% organisation and max planning; Sanguinius: +3 attack, +15% breakthrough, +10% attack; Leman Russ: +2 attack, +1 defense, +15% recovery rate, +5% attack; Lion El'Jonson: +2 defense, +1 attack and planning, +15% defense; Rogal Dorn: +3 defense, +10% defense, +25% entrenchment speed; Jaghatai Khan: +1 attack, logistics and planning, +15% speed, +10% breakthrough; Corvus Corax: +2 planning, +1 attack, +30% recon, +5% attack). The Chapter tab shows who your Primarch is, and one Chapter mission needs one.
 - **Adeptus Mechanicus (Götterdämmerung special research)**: a second new specialization with its own facility, the **Forge World**, and the **Request a Magos from Mars** decision for its scientists. Its projects build Imperial Knights and Titans:
   | Project | Grants | Needs |
   |---|---|---|
@@ -193,7 +209,8 @@ The launcher lists a mod from its `.mod` file, but can only enable it if `path=`
 2. Open the production screen. Under the armour/tank equipment, create a new design using the **Astartes Wargear** pattern and fit armour, weapons and wargear. This uses army experience like tank design does.
 3. Add **Space Marines** battalions to a division template and produce your design.
 4. **Adeptus Mechanicus:** research Pact of Mars, build a **Forge World** and run its projects for Knights and Titans (without the DLC, research them in the Mechanicus columns).
-5. **Chapter Command:** open it from the cult window or the Imperial Cult decision category and **Select** an office, then **Appoint** one of the generals listed on the right who has the skill it needs.
+5. **Chapter Command:** open it from the cult window or the Imperial Cult decision category and **Select** an office, then **Appoint** one of the generals listed on the right who has the skill it needs. Once you have chosen a Chapter, appoint one general as its **Primarch**.
+   **Chapter missions:** after choosing a Chapter, its Chapter tab lists the missions that unlock its special battalions; add those to a division template like the Space Marines.
 6. **Imperial Cult:** run the **Lectitio Divinitatus** special project in a Fortress-Monastery (without the DLC, research Gene-Seed Implantation instead). Then open the decisions screen, find **The Imperial Cult**, click **Open the Imperial Cult** and take **Found the Imperial Cult** in the Decisions tab.
 
 ### Debug mode
@@ -202,7 +219,7 @@ For testing, the **Goys40K Debug** decision category (player countries only, nev
 
 - sets every Goys40K technology (Space Marines and Adeptus Mechanicus) and unlocks the Imperial Cult;
 - gives 1000 political power and 500 army experience;
-- makes every button pressable regardless of requirements, costs and cooldowns: missions, decisions, Chapters (you can switch Chapter), Chapter Command offices (any general without an office can be appointed, whatever his skill), **Declare the Imperium of Mankind**, and Demand Fealty (any country not at war with you).
+- makes every button pressable regardless of requirements, costs and cooldowns: missions, decisions, Chapters (you can switch Chapter with the **All Chapters** button of the Chapter tab), Chapter missions, Chapter Command offices (any general without an office can be appointed, whatever his skill), **Declare the Imperium of Mankind**, and Demand Fealty (any country not at war with you).
 
 A few guards stay so the game state doesn't break: a mission can't be completed twice, one-time decisions stay one-time, the Imperium can only be declared once, and Raise the Banner needs you outside a faction. **Disable Debug Mode** turns it off again (the technologies stay).
 
@@ -229,6 +246,7 @@ Everything the game loads is inside `goys40k/`; `tools/` is only for modders.
 |---|---|
 | `descriptor.mod` | Mod descriptor (the launcher also needs `../goys40k.mod`) |
 | `common/units/goys40k_space_marines.txt` | The five Space Marine battalions |
+| `common/units/goys40k_chapter_units.txt` | Generated: the 14 special battalions of the Chapters |
 | `common/units/equipment/goys40k_astartes_dreadnought.txt` | Designable Dreadnought: slots, defaults, three patterns |
 | `common/units/equipment/modules/goys40k_astartes_dreadnought_modules.txt` | The 22 Dreadnought modules |
 | `common/units/equipment/goys40k_astartes_vehicles.txt` | Rhino/Razorback, Land Raider, bikes |
@@ -243,7 +261,7 @@ Everything the game loads is inside `goys40k/`; `tools/` is only for modders.
 | `common/decisions/` | Request Techmarines / a Magos from Mars; the Imperial Cult category; Demand Fealty; debug mode (generated) |
 | `common/scripted_guis/`, `interface/goys40k_imperial_cult.gui`, `common/scripted_triggers/`, `common/scripted_effects/`, `common/scripted_localisation/`, `localisation/english/goys40k_imperial_cult_l_english.yml` | Generated: the Imperial Cult window, missions and decisions |
 | `common/ideas/`, `common/country_leader/`, `common/dynamic_modifiers/`, `common/on_actions/`, `events/`, `common/wargoals/` | Imperial Cult national spirits, leader traits, the Devotion modifier, monthly growth, the declaration news event, fealty events, the Imperial Crusade war goal |
-| `common/ideas/goys40k_chapters.txt`, `common/units/names_divisions/`, `common/unit_leader/`, `common/characters/` | Generated: Chapter spirits and company names, Chapter Command office traits, the High Lords of Terra |
+| `common/ideas/goys40k_chapters.txt`, `common/units/names_divisions/`, `common/unit_leader/`, `common/characters/` | Generated: Chapter spirits and company names, Chapter Command office and Primarch traits, the Chapter Traditions modifier, the High Lords of Terra |
 | `gfx/flags/GOYS40K_IMPERIUM.tga` (+ `medium/`, `small/`) | Generated: flag of the Imperium of Mankind |
 | `common/technology_tags/goys40k_technology_tags.txt` | Research folder and category |
 | `interface/goys40k_astartes_techtree.gui` | Research item templates for the new tab |
@@ -259,7 +277,7 @@ Playing the mod doesn't need any of these. They are for changing it. All tools n
 
 - `python3 tools/validate.py` parses every file and cross-checks all references: slots and categories, tech unlocks, tech layout, localisation, sprites and textures. Run it after any change.
 - `python3 tools/generate_art.py` redraws all icons, the research tab, the equipment pictures, the designer blueprint and `thumbnail.png`. It writes `interface/goys40k_astartes.gfx` and the designer `.gui`. Run it after adding a module or a tech, and add a glyph for it in `MODULE_GLYPHS` / `TECH_GLYPHS`.
-- `python3 tools/build_imperial_cult.py` writes the Imperial Cult and Chapter Command windows from the `MISSIONS` / `DECISIONS` / `CHAPTERS` / `ROLES` / `HIGH_LORDS` tables at its top (plus the Chapter spirits, company names, office traits and High Lords): the scripted GUI, the window layout, scripted triggers, effects and localisation, and the English text. Edit the tables and re-run it to change a mission or decision. Its art (window, icons, spirits, news picture, flag) comes from `tools/cult_art.py`, which `generate_art.py` runs.
+- `python3 tools/build_imperial_cult.py` writes the Imperial Cult and Chapter Command windows from the `MISSIONS` / `DECISIONS` / `CHAPTERS` / `ROLES` / `HIGH_LORDS` tables at its top and the Chapter missions, battalions and Primarchs in `tools/chapter_content.py` (plus the Chapter spirits, company names, office traits and High Lords): the scripted GUI, the window layout, scripted triggers, effects and localisation, and the English text. Edit the tables and re-run it to change a mission or decision. Its art (window, icons, spirits, news picture, flag) comes from `tools/cult_art.py`, which `generate_art.py` runs.
 - `python3 tools/build_techtree_gui.py [game folder or .gui file]` re-adds the Astartes tab to a different `countrytechtreeview.gui` (see above).
 
 ## Official-artwork build (personal use)

@@ -400,18 +400,8 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	spriteType = {
-		name = "GFX_trait_goys40k_role_chapter_master"
-		textureFile = "gfx/interface/goys40k/imperial_cult/trait_role_chapter_master.dds"
-		legacy_lazy_load = no
-	}
-	spriteType = {
 		name = "GFX_goys40k_role_chaplain"
 		textureFile = "gfx/interface/goys40k/imperial_cult/role_chaplain.dds"
-		legacy_lazy_load = no
-	}
-	spriteType = {
-		name = "GFX_trait_goys40k_role_chaplain"
-		textureFile = "gfx/interface/goys40k/imperial_cult/trait_role_chaplain.dds"
 		legacy_lazy_load = no
 	}
 	spriteType = {
@@ -420,18 +410,8 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	spriteType = {
-		name = "GFX_trait_goys40k_role_librarian"
-		textureFile = "gfx/interface/goys40k/imperial_cult/trait_role_librarian.dds"
-		legacy_lazy_load = no
-	}
-	spriteType = {
 		name = "GFX_goys40k_role_techmarine"
 		textureFile = "gfx/interface/goys40k/imperial_cult/role_techmarine.dds"
-		legacy_lazy_load = no
-	}
-	spriteType = {
-		name = "GFX_trait_goys40k_role_techmarine"
-		textureFile = "gfx/interface/goys40k/imperial_cult/trait_role_techmarine.dds"
 		legacy_lazy_load = no
 	}
 	spriteType = {
@@ -440,8 +420,435 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	spriteType = {
+		name = "GFX_goys40k_role_primarch"
+		textureFile = "gfx/interface/goys40k/imperial_cult/role_primarch.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_trait_goys40k_role_chapter_master"
+		textureFile = "gfx/interface/goys40k/imperial_cult/trait_role_chapter_master.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_trait_goys40k_role_chaplain"
+		textureFile = "gfx/interface/goys40k/imperial_cult/trait_role_chaplain.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_trait_goys40k_role_librarian"
+		textureFile = "gfx/interface/goys40k/imperial_cult/trait_role_librarian.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_trait_goys40k_role_techmarine"
+		textureFile = "gfx/interface/goys40k/imperial_cult/trait_role_techmarine.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
 		name = "GFX_trait_goys40k_role_apothecary"
 		textureFile = "gfx/interface/goys40k/imperial_cult/trait_role_apothecary.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_chapter_unit_bg"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_unit_bg.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_idea_goys40k_chapter_traditions"
+		textureFile = "gfx/interface/goys40k/imperial_cult/idea_goys40k_chapter_traditions.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_primarch_ultramarines"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/primarch_ultramarines.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_trait_goys40k_primarch_ultramarines"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/trait_primarch_ultramarines.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_unit_goys40k_victrix_guard"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/unit_goys40k_victrix_guard.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_unit_goys40k_codex_company"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/unit_goys40k_codex_company.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_ultramarines_1"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_ultramarines_1.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_ultramarines_2"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_ultramarines_2.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_ultramarines_3"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_ultramarines_3.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_ultramarines_4"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_ultramarines_4.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_ultramarines_5"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_ultramarines_5.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_ultramarines_6"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_ultramarines_6.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_primarch_blood_angels"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/primarch_blood_angels.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_trait_goys40k_primarch_blood_angels"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/trait_primarch_blood_angels.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_unit_goys40k_sanguinary_guard"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/unit_goys40k_sanguinary_guard.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_unit_goys40k_death_company"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/unit_goys40k_death_company.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_blood_angels_1"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_blood_angels_1.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_blood_angels_2"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_blood_angels_2.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_blood_angels_3"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_blood_angels_3.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_blood_angels_4"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_blood_angels_4.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_blood_angels_5"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_blood_angels_5.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_blood_angels_6"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_blood_angels_6.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_primarch_space_wolves"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/primarch_space_wolves.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_trait_goys40k_primarch_space_wolves"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/trait_primarch_space_wolves.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_unit_goys40k_wolf_guard"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/unit_goys40k_wolf_guard.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_unit_goys40k_thunderwolf_cavalry"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/unit_goys40k_thunderwolf_cavalry.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_space_wolves_1"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_space_wolves_1.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_space_wolves_2"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_space_wolves_2.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_space_wolves_3"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_space_wolves_3.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_space_wolves_4"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_space_wolves_4.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_space_wolves_5"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_space_wolves_5.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_space_wolves_6"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_space_wolves_6.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_primarch_dark_angels"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/primarch_dark_angels.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_trait_goys40k_primarch_dark_angels"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/trait_primarch_dark_angels.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_unit_goys40k_deathwing"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/unit_goys40k_deathwing.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_unit_goys40k_ravenwing"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/unit_goys40k_ravenwing.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_dark_angels_1"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_dark_angels_1.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_dark_angels_2"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_dark_angels_2.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_dark_angels_3"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_dark_angels_3.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_dark_angels_4"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_dark_angels_4.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_dark_angels_5"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_dark_angels_5.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_dark_angels_6"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_dark_angels_6.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_primarch_imperial_fists"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/primarch_imperial_fists.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_trait_goys40k_primarch_imperial_fists"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/trait_primarch_imperial_fists.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_unit_goys40k_fist_veterans"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/unit_goys40k_fist_veterans.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_unit_goys40k_centurion_siege"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/unit_goys40k_centurion_siege.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_imperial_fists_1"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_imperial_fists_1.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_imperial_fists_2"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_imperial_fists_2.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_imperial_fists_3"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_imperial_fists_3.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_imperial_fists_4"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_imperial_fists_4.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_imperial_fists_5"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_imperial_fists_5.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_imperial_fists_6"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_imperial_fists_6.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_primarch_white_scars"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/primarch_white_scars.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_trait_goys40k_primarch_white_scars"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/trait_primarch_white_scars.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_unit_goys40k_khans_hunters"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/unit_goys40k_khans_hunters.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_unit_goys40k_stormspeeders"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/unit_goys40k_stormspeeders.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_white_scars_1"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_white_scars_1.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_white_scars_2"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_white_scars_2.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_white_scars_3"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_white_scars_3.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_white_scars_4"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_white_scars_4.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_white_scars_5"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_white_scars_5.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_white_scars_6"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_white_scars_6.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_primarch_raven_guard"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/primarch_raven_guard.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_trait_goys40k_primarch_raven_guard"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/trait_primarch_raven_guard.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_unit_goys40k_shadowstalkers"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/unit_goys40k_shadowstalkers.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_unit_goys40k_raptor_squad"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/unit_goys40k_raptor_squad.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_raven_guard_1"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_raven_guard_1.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_raven_guard_2"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_raven_guard_2.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_raven_guard_3"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_raven_guard_3.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_raven_guard_4"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_raven_guard_4.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_raven_guard_5"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_raven_guard_5.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_cm_raven_guard_6"
+		textureFile = "gfx/interface/goys40k/imperial_cult/chapter_missions/mission_raven_guard_6.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
 		legacy_lazy_load = no
 	}
 	spriteType = {

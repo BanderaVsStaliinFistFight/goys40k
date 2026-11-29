@@ -467,7 +467,605 @@ goys40k_role_apothecary_can_appoint = {
 	OR = { defense_skill_level > 2 owner = { has_country_flag = goys40k_debug } }
 }
 
+# Primarch
+goys40k_role_primarch_held = {
+	any_army_leader = { OR = { has_trait = goys40k_primarch_ultramarines has_trait = goys40k_primarch_blood_angels has_trait = goys40k_primarch_space_wolves has_trait = goys40k_primarch_dark_angels has_trait = goys40k_primarch_imperial_fists has_trait = goys40k_primarch_white_scars has_trait = goys40k_primarch_raven_guard } }
+}
+# character scope
+goys40k_role_primarch_candidate = {
+	NOT = { has_character_flag = goys40k_role_holder }
+	skill > 2
+}
+goys40k_role_primarch_has_candidate = {
+	NOT = { goys40k_role_primarch_held = yes }
+	any_army_leader = { goys40k_role_primarch_candidate = yes }
+	has_country_flag = goys40k_chapter_chosen
+}
+goys40k_role_primarch_selected = {
+	check_variable = { goys40k_cmd_selected = 6 }
+}
+# character scope: this general can take the office now (debug mode: any skill)
+goys40k_role_primarch_can_appoint = {
+	owner = { goys40k_command_unlocked = yes NOT = { goys40k_role_primarch_held = yes } has_country_flag = goys40k_chapter_chosen }
+	NOT = { has_character_flag = goys40k_role_holder }
+	OR = { skill > 2 owner = { has_country_flag = goys40k_debug } }
+}
+
 # character scope: the general can take the office selected in the window
 goys40k_command_can_appoint_selected = {
-	OR = { AND = { owner = { goys40k_role_chapter_master_selected = yes } goys40k_role_chapter_master_can_appoint = yes } AND = { owner = { goys40k_role_chaplain_selected = yes } goys40k_role_chaplain_can_appoint = yes } AND = { owner = { goys40k_role_librarian_selected = yes } goys40k_role_librarian_can_appoint = yes } AND = { owner = { goys40k_role_techmarine_selected = yes } goys40k_role_techmarine_can_appoint = yes } AND = { owner = { goys40k_role_apothecary_selected = yes } goys40k_role_apothecary_can_appoint = yes } }
+	OR = { AND = { owner = { goys40k_role_chapter_master_selected = yes } goys40k_role_chapter_master_can_appoint = yes } AND = { owner = { goys40k_role_chaplain_selected = yes } goys40k_role_chaplain_can_appoint = yes } AND = { owner = { goys40k_role_librarian_selected = yes } goys40k_role_librarian_can_appoint = yes } AND = { owner = { goys40k_role_techmarine_selected = yes } goys40k_role_techmarine_can_appoint = yes } AND = { owner = { goys40k_role_apothecary_selected = yes } goys40k_role_apothecary_can_appoint = yes } AND = { owner = { goys40k_role_primarch_selected = yes } goys40k_role_primarch_can_appoint = yes } }
+}
+
+# ---- Chapter missions (Chapter tab, once the Chapter is chosen) --------------
+# the Chapter tab shows our Chapter's mission tree (debug mode can browse the cards instead)
+goys40k_cult_ch_tree = {
+	has_country_flag = goys40k_chapter_chosen
+	NOT = { has_country_flag = goys40k_cult_ch_browse }
+}
+
+# Ultramarines: The Honour Guard of Macragge
+goys40k_cm_ultramarines_1_open = {
+	has_country_flag = goys40k_chapter_ultramarines
+}
+goys40k_cm_ultramarines_1_met = {
+	has_tech = astartes_codex_astartes
+	has_army_experience > 24
+}
+goys40k_cm_ultramarines_1_ready = {
+	NOT = { has_country_flag = goys40k_cm_ultramarines_1_done }
+	has_country_flag = goys40k_chapter_ultramarines
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_ultramarines_1_open = yes goys40k_cm_ultramarines_1_met = yes } }
+}
+# Ultramarines: Victrix Honours
+goys40k_cm_ultramarines_2_open = {
+	has_country_flag = goys40k_chapter_ultramarines
+	has_country_flag = goys40k_cm_ultramarines_1_done
+}
+goys40k_cm_ultramarines_2_met = {
+	check_variable = { num_battalions_with_type@goys40k_victrix_guard > 2.99 }
+}
+goys40k_cm_ultramarines_2_ready = {
+	NOT = { has_country_flag = goys40k_cm_ultramarines_2_done }
+	has_country_flag = goys40k_chapter_ultramarines
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_ultramarines_2_open = yes goys40k_cm_ultramarines_2_met = yes } }
+}
+# Ultramarines: The Realm of Ultramar
+goys40k_cm_ultramarines_3_open = {
+	has_country_flag = goys40k_chapter_ultramarines
+}
+goys40k_cm_ultramarines_3_met = {
+	num_of_controlled_states > 11
+	has_stability > 0.599
+}
+goys40k_cm_ultramarines_3_ready = {
+	NOT = { has_country_flag = goys40k_cm_ultramarines_3_done }
+	has_country_flag = goys40k_chapter_ultramarines
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_ultramarines_3_open = yes goys40k_cm_ultramarines_3_met = yes } }
+}
+# Ultramarines: The Codex Battle Companies
+goys40k_cm_ultramarines_4_open = {
+	has_country_flag = goys40k_chapter_ultramarines
+	has_country_flag = goys40k_cm_ultramarines_3_done
+	has_country_flag = goys40k_cm_ultramarines_1_done
+}
+goys40k_cm_ultramarines_4_met = {
+	has_tech = astartes_rhino_chassis
+	has_army_size = { size > 23 }
+}
+goys40k_cm_ultramarines_4_ready = {
+	NOT = { has_country_flag = goys40k_cm_ultramarines_4_done }
+	has_country_flag = goys40k_chapter_ultramarines
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_ultramarines_4_open = yes goys40k_cm_ultramarines_4_met = yes } }
+}
+# Ultramarines: The Avenging Son
+goys40k_cm_ultramarines_5_open = {
+	has_country_flag = goys40k_chapter_ultramarines
+}
+goys40k_cm_ultramarines_5_met = {
+	goys40k_role_primarch_held = yes
+}
+goys40k_cm_ultramarines_5_ready = {
+	NOT = { has_country_flag = goys40k_cm_ultramarines_5_done }
+	has_country_flag = goys40k_chapter_ultramarines
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_ultramarines_5_open = yes goys40k_cm_ultramarines_5_met = yes } }
+}
+# Ultramarines: The Codex Perfected
+goys40k_cm_ultramarines_6_open = {
+	has_country_flag = goys40k_chapter_ultramarines
+	has_country_flag = goys40k_cm_ultramarines_2_done
+	has_country_flag = goys40k_cm_ultramarines_4_done
+	has_country_flag = goys40k_cm_ultramarines_5_done
+}
+goys40k_cm_ultramarines_6_met = {
+	check_variable = { num_battalions_with_type@goys40k_codex_company > 3.99 }
+	has_army_size = { size > 39 }
+}
+goys40k_cm_ultramarines_6_ready = {
+	NOT = { has_country_flag = goys40k_cm_ultramarines_6_done }
+	has_country_flag = goys40k_chapter_ultramarines
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_ultramarines_6_open = yes goys40k_cm_ultramarines_6_met = yes } }
+}
+# Blood Angels: The Sanguinary Guard
+goys40k_cm_blood_angels_1_open = {
+	has_country_flag = goys40k_chapter_blood_angels
+}
+goys40k_cm_blood_angels_1_met = {
+	has_tech = astartes_jump_packs
+	has_army_experience > 24
+}
+goys40k_cm_blood_angels_1_ready = {
+	NOT = { has_country_flag = goys40k_cm_blood_angels_1_done }
+	has_country_flag = goys40k_chapter_blood_angels
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_blood_angels_1_open = yes goys40k_cm_blood_angels_1_met = yes } }
+}
+# Blood Angels: Angels of the Blood
+goys40k_cm_blood_angels_2_open = {
+	has_country_flag = goys40k_chapter_blood_angels
+	has_country_flag = goys40k_cm_blood_angels_1_done
+}
+goys40k_cm_blood_angels_2_met = {
+	check_variable = { num_battalions_with_type@goys40k_sanguinary_guard > 2.99 }
+}
+goys40k_cm_blood_angels_2_ready = {
+	NOT = { has_country_flag = goys40k_cm_blood_angels_2_done }
+	has_country_flag = goys40k_chapter_blood_angels
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_blood_angels_2_open = yes goys40k_cm_blood_angels_2_met = yes } }
+}
+# Blood Angels: The Red Thirst
+goys40k_cm_blood_angels_3_open = {
+	has_country_flag = goys40k_chapter_blood_angels
+}
+goys40k_cm_blood_angels_3_met = {
+	has_war_support > 0.499
+	OR = { has_war = yes has_army_experience > 74 }
+}
+goys40k_cm_blood_angels_3_ready = {
+	NOT = { has_country_flag = goys40k_cm_blood_angels_3_done }
+	has_country_flag = goys40k_chapter_blood_angels
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_blood_angels_3_open = yes goys40k_cm_blood_angels_3_met = yes } }
+}
+# Blood Angels: The Death Company
+goys40k_cm_blood_angels_4_open = {
+	has_country_flag = goys40k_chapter_blood_angels
+	has_country_flag = goys40k_cm_blood_angels_3_done
+	has_country_flag = goys40k_cm_blood_angels_1_done
+}
+goys40k_cm_blood_angels_4_met = {
+	has_tech = astartes_power_weapons
+}
+goys40k_cm_blood_angels_4_ready = {
+	NOT = { has_country_flag = goys40k_cm_blood_angels_4_done }
+	has_country_flag = goys40k_chapter_blood_angels
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_blood_angels_4_open = yes goys40k_cm_blood_angels_4_met = yes } }
+}
+# Blood Angels: The Angel Returns
+goys40k_cm_blood_angels_5_open = {
+	has_country_flag = goys40k_chapter_blood_angels
+}
+goys40k_cm_blood_angels_5_met = {
+	goys40k_role_primarch_held = yes
+}
+goys40k_cm_blood_angels_5_ready = {
+	NOT = { has_country_flag = goys40k_cm_blood_angels_5_done }
+	has_country_flag = goys40k_chapter_blood_angels
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_blood_angels_5_open = yes goys40k_cm_blood_angels_5_met = yes } }
+}
+# Blood Angels: The Host of Baal
+goys40k_cm_blood_angels_6_open = {
+	has_country_flag = goys40k_chapter_blood_angels
+	has_country_flag = goys40k_cm_blood_angels_2_done
+	has_country_flag = goys40k_cm_blood_angels_4_done
+	has_country_flag = goys40k_cm_blood_angels_5_done
+}
+goys40k_cm_blood_angels_6_met = {
+	check_variable = { num_battalions_with_type@goys40k_death_company > 2.99 }
+	has_army_size = { size > 29 }
+}
+goys40k_cm_blood_angels_6_ready = {
+	NOT = { has_country_flag = goys40k_cm_blood_angels_6_done }
+	has_country_flag = goys40k_chapter_blood_angels
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_blood_angels_6_open = yes goys40k_cm_blood_angels_6_met = yes } }
+}
+# Space Wolves: The Wolf Guard
+goys40k_cm_space_wolves_1_open = {
+	has_country_flag = goys40k_chapter_space_wolves
+}
+goys40k_cm_space_wolves_1_met = {
+	has_tech = astartes_chain_weapons
+	has_army_experience > 24
+}
+goys40k_cm_space_wolves_1_ready = {
+	NOT = { has_country_flag = goys40k_cm_space_wolves_1_done }
+	has_country_flag = goys40k_chapter_space_wolves
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_space_wolves_1_open = yes goys40k_cm_space_wolves_1_met = yes } }
+}
+# Space Wolves: Sagas of Fenris
+goys40k_cm_space_wolves_2_open = {
+	has_country_flag = goys40k_chapter_space_wolves
+	has_country_flag = goys40k_cm_space_wolves_1_done
+}
+goys40k_cm_space_wolves_2_met = {
+	check_variable = { num_battalions_with_type@goys40k_wolf_guard > 2.99 }
+}
+goys40k_cm_space_wolves_2_ready = {
+	NOT = { has_country_flag = goys40k_cm_space_wolves_2_done }
+	has_country_flag = goys40k_chapter_space_wolves
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_space_wolves_2_open = yes goys40k_cm_space_wolves_2_met = yes } }
+}
+# Space Wolves: The Great Hunt
+goys40k_cm_space_wolves_3_open = {
+	has_country_flag = goys40k_chapter_space_wolves
+}
+goys40k_cm_space_wolves_3_met = {
+	has_army_experience > 49
+	has_army_size = { size > 23 }
+}
+goys40k_cm_space_wolves_3_ready = {
+	NOT = { has_country_flag = goys40k_cm_space_wolves_3_done }
+	has_country_flag = goys40k_chapter_space_wolves
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_space_wolves_3_open = yes goys40k_cm_space_wolves_3_met = yes } }
+}
+# Space Wolves: Thunderwolf Cavalry
+goys40k_cm_space_wolves_4_open = {
+	has_country_flag = goys40k_chapter_space_wolves
+	has_country_flag = goys40k_cm_space_wolves_3_done
+	has_country_flag = goys40k_cm_space_wolves_1_done
+}
+goys40k_cm_space_wolves_4_met = {
+	has_tech = astartes_bike_squadrons
+}
+goys40k_cm_space_wolves_4_ready = {
+	NOT = { has_country_flag = goys40k_cm_space_wolves_4_done }
+	has_country_flag = goys40k_chapter_space_wolves
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_space_wolves_4_open = yes goys40k_cm_space_wolves_4_met = yes } }
+}
+# Space Wolves: The Wolf King
+goys40k_cm_space_wolves_5_open = {
+	has_country_flag = goys40k_chapter_space_wolves
+}
+goys40k_cm_space_wolves_5_met = {
+	goys40k_role_primarch_held = yes
+}
+goys40k_cm_space_wolves_5_ready = {
+	NOT = { has_country_flag = goys40k_cm_space_wolves_5_done }
+	has_country_flag = goys40k_chapter_space_wolves
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_space_wolves_5_open = yes goys40k_cm_space_wolves_5_met = yes } }
+}
+# Space Wolves: The Thirteenth Company
+goys40k_cm_space_wolves_6_open = {
+	has_country_flag = goys40k_chapter_space_wolves
+	has_country_flag = goys40k_cm_space_wolves_2_done
+	has_country_flag = goys40k_cm_space_wolves_4_done
+	has_country_flag = goys40k_cm_space_wolves_5_done
+}
+goys40k_cm_space_wolves_6_met = {
+	check_variable = { num_battalions_with_type@goys40k_thunderwolf_cavalry > 2.99 }
+	has_army_size = { size > 29 }
+}
+goys40k_cm_space_wolves_6_ready = {
+	NOT = { has_country_flag = goys40k_cm_space_wolves_6_done }
+	has_country_flag = goys40k_chapter_space_wolves
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_space_wolves_6_open = yes goys40k_cm_space_wolves_6_met = yes } }
+}
+# Dark Angels: The Deathwing
+goys40k_cm_dark_angels_1_open = {
+	has_country_flag = goys40k_chapter_dark_angels
+}
+goys40k_cm_dark_angels_1_met = {
+	has_tech = astartes_tactical_dreadnought
+	has_army_experience > 24
+}
+goys40k_cm_dark_angels_1_ready = {
+	NOT = { has_country_flag = goys40k_cm_dark_angels_1_done }
+	has_country_flag = goys40k_chapter_dark_angels
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_dark_angels_1_open = yes goys40k_cm_dark_angels_1_met = yes } }
+}
+# Dark Angels: The Inner Circle
+goys40k_cm_dark_angels_2_open = {
+	has_country_flag = goys40k_chapter_dark_angels
+	has_country_flag = goys40k_cm_dark_angels_1_done
+}
+goys40k_cm_dark_angels_2_met = {
+	check_variable = { num_battalions_with_type@goys40k_deathwing > 2.99 }
+}
+goys40k_cm_dark_angels_2_ready = {
+	NOT = { has_country_flag = goys40k_cm_dark_angels_2_done }
+	has_country_flag = goys40k_chapter_dark_angels
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_dark_angels_2_open = yes goys40k_cm_dark_angels_2_met = yes } }
+}
+# Dark Angels: The Hunt for the Fallen
+goys40k_cm_dark_angels_3_open = {
+	has_country_flag = goys40k_chapter_dark_angels
+}
+goys40k_cm_dark_angels_3_met = {
+	has_army_experience > 49
+	has_stability > 0.499
+}
+goys40k_cm_dark_angels_3_ready = {
+	NOT = { has_country_flag = goys40k_cm_dark_angels_3_done }
+	has_country_flag = goys40k_chapter_dark_angels
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_dark_angels_3_open = yes goys40k_cm_dark_angels_3_met = yes } }
+}
+# Dark Angels: The Ravenwing
+goys40k_cm_dark_angels_4_open = {
+	has_country_flag = goys40k_chapter_dark_angels
+	has_country_flag = goys40k_cm_dark_angels_3_done
+	has_country_flag = goys40k_cm_dark_angels_1_done
+}
+goys40k_cm_dark_angels_4_met = {
+	has_tech = astartes_bike_squadrons
+}
+goys40k_cm_dark_angels_4_ready = {
+	NOT = { has_country_flag = goys40k_cm_dark_angels_4_done }
+	has_country_flag = goys40k_chapter_dark_angels
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_dark_angels_4_open = yes goys40k_cm_dark_angels_4_met = yes } }
+}
+# Dark Angels: The Lion Awakens
+goys40k_cm_dark_angels_5_open = {
+	has_country_flag = goys40k_chapter_dark_angels
+}
+goys40k_cm_dark_angels_5_met = {
+	goys40k_role_primarch_held = yes
+}
+goys40k_cm_dark_angels_5_ready = {
+	NOT = { has_country_flag = goys40k_cm_dark_angels_5_done }
+	has_country_flag = goys40k_chapter_dark_angels
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_dark_angels_5_open = yes goys40k_cm_dark_angels_5_met = yes } }
+}
+# Dark Angels: The Unforgiven
+goys40k_cm_dark_angels_6_open = {
+	has_country_flag = goys40k_chapter_dark_angels
+	has_country_flag = goys40k_cm_dark_angels_2_done
+	has_country_flag = goys40k_cm_dark_angels_4_done
+	has_country_flag = goys40k_cm_dark_angels_5_done
+}
+goys40k_cm_dark_angels_6_met = {
+	check_variable = { num_battalions_with_type@goys40k_ravenwing > 2.99 }
+	has_army_size = { size > 29 }
+}
+goys40k_cm_dark_angels_6_ready = {
+	NOT = { has_country_flag = goys40k_cm_dark_angels_6_done }
+	has_country_flag = goys40k_chapter_dark_angels
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_dark_angels_6_open = yes goys40k_cm_dark_angels_6_met = yes } }
+}
+# Imperial Fists: The Siege Veterans
+goys40k_cm_imperial_fists_1_open = {
+	has_country_flag = goys40k_chapter_imperial_fists
+}
+goys40k_cm_imperial_fists_1_met = {
+	has_tech = astartes_armorium
+	has_army_experience > 24
+}
+goys40k_cm_imperial_fists_1_ready = {
+	NOT = { has_country_flag = goys40k_cm_imperial_fists_1_done }
+	has_country_flag = goys40k_chapter_imperial_fists
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_imperial_fists_1_open = yes goys40k_cm_imperial_fists_1_met = yes } }
+}
+# Imperial Fists: The Phalanx
+goys40k_cm_imperial_fists_2_open = {
+	has_country_flag = goys40k_chapter_imperial_fists
+	has_country_flag = goys40k_cm_imperial_fists_1_done
+}
+goys40k_cm_imperial_fists_2_met = {
+	check_variable = { num_battalions_with_type@goys40k_fist_veterans > 2.99 }
+}
+goys40k_cm_imperial_fists_2_ready = {
+	NOT = { has_country_flag = goys40k_cm_imperial_fists_2_done }
+	has_country_flag = goys40k_chapter_imperial_fists
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_imperial_fists_2_open = yes goys40k_cm_imperial_fists_2_met = yes } }
+}
+# Imperial Fists: Walls of Terra
+goys40k_cm_imperial_fists_3_open = {
+	has_country_flag = goys40k_chapter_imperial_fists
+}
+goys40k_cm_imperial_fists_3_met = {
+	any_owned_state = { goys40k_bastion > 0 }
+}
+goys40k_cm_imperial_fists_3_ready = {
+	NOT = { has_country_flag = goys40k_cm_imperial_fists_3_done }
+	has_country_flag = goys40k_chapter_imperial_fists
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_imperial_fists_3_open = yes goys40k_cm_imperial_fists_3_met = yes } }
+}
+# Imperial Fists: The Centurion Company
+goys40k_cm_imperial_fists_4_open = {
+	has_country_flag = goys40k_chapter_imperial_fists
+	has_country_flag = goys40k_cm_imperial_fists_3_done
+	has_country_flag = goys40k_cm_imperial_fists_1_done
+}
+goys40k_cm_imperial_fists_4_met = {
+	has_tech = astartes_heavy_ordnance
+}
+goys40k_cm_imperial_fists_4_ready = {
+	NOT = { has_country_flag = goys40k_cm_imperial_fists_4_done }
+	has_country_flag = goys40k_chapter_imperial_fists
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_imperial_fists_4_open = yes goys40k_cm_imperial_fists_4_met = yes } }
+}
+# Imperial Fists: The Praetorian
+goys40k_cm_imperial_fists_5_open = {
+	has_country_flag = goys40k_chapter_imperial_fists
+}
+goys40k_cm_imperial_fists_5_met = {
+	goys40k_role_primarch_held = yes
+}
+goys40k_cm_imperial_fists_5_ready = {
+	NOT = { has_country_flag = goys40k_cm_imperial_fists_5_done }
+	has_country_flag = goys40k_chapter_imperial_fists
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_imperial_fists_5_open = yes goys40k_cm_imperial_fists_5_met = yes } }
+}
+# Imperial Fists: The Last Wall
+goys40k_cm_imperial_fists_6_open = {
+	has_country_flag = goys40k_chapter_imperial_fists
+	has_country_flag = goys40k_cm_imperial_fists_2_done
+	has_country_flag = goys40k_cm_imperial_fists_4_done
+	has_country_flag = goys40k_cm_imperial_fists_5_done
+}
+goys40k_cm_imperial_fists_6_met = {
+	check_variable = { num_battalions_with_type@goys40k_centurion_siege > 2.99 }
+	has_army_size = { size > 29 }
+}
+goys40k_cm_imperial_fists_6_ready = {
+	NOT = { has_country_flag = goys40k_cm_imperial_fists_6_done }
+	has_country_flag = goys40k_chapter_imperial_fists
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_imperial_fists_6_open = yes goys40k_cm_imperial_fists_6_met = yes } }
+}
+# White Scars: Khan's Hunters
+goys40k_cm_white_scars_1_open = {
+	has_country_flag = goys40k_chapter_white_scars
+}
+goys40k_cm_white_scars_1_met = {
+	has_tech = astartes_bike_squadrons
+	has_army_experience > 24
+}
+goys40k_cm_white_scars_1_ready = {
+	NOT = { has_country_flag = goys40k_cm_white_scars_1_done }
+	has_country_flag = goys40k_chapter_white_scars
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_white_scars_1_open = yes goys40k_cm_white_scars_1_met = yes } }
+}
+# White Scars: The Brotherhoods of Chogoris
+goys40k_cm_white_scars_2_open = {
+	has_country_flag = goys40k_chapter_white_scars
+	has_country_flag = goys40k_cm_white_scars_1_done
+}
+goys40k_cm_white_scars_2_met = {
+	check_variable = { num_battalions_with_type@goys40k_khans_hunters > 2.99 }
+}
+goys40k_cm_white_scars_2_ready = {
+	NOT = { has_country_flag = goys40k_cm_white_scars_2_done }
+	has_country_flag = goys40k_chapter_white_scars
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_white_scars_2_open = yes goys40k_cm_white_scars_2_met = yes } }
+}
+# White Scars: The Endless Hunt
+goys40k_cm_white_scars_3_open = {
+	has_country_flag = goys40k_chapter_white_scars
+}
+goys40k_cm_white_scars_3_met = {
+	has_army_experience > 49
+	has_army_size = { size > 19 }
+}
+goys40k_cm_white_scars_3_ready = {
+	NOT = { has_country_flag = goys40k_cm_white_scars_3_done }
+	has_country_flag = goys40k_chapter_white_scars
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_white_scars_3_open = yes goys40k_cm_white_scars_3_met = yes } }
+}
+# White Scars: The Stormspeeders
+goys40k_cm_white_scars_4_open = {
+	has_country_flag = goys40k_chapter_white_scars
+	has_country_flag = goys40k_cm_white_scars_3_done
+	has_country_flag = goys40k_cm_white_scars_1_done
+}
+goys40k_cm_white_scars_4_met = {
+	has_tech = astartes_razorback
+}
+goys40k_cm_white_scars_4_ready = {
+	NOT = { has_country_flag = goys40k_cm_white_scars_4_done }
+	has_country_flag = goys40k_chapter_white_scars
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_white_scars_4_open = yes goys40k_cm_white_scars_4_met = yes } }
+}
+# White Scars: The Warhawk
+goys40k_cm_white_scars_5_open = {
+	has_country_flag = goys40k_chapter_white_scars
+}
+goys40k_cm_white_scars_5_met = {
+	goys40k_role_primarch_held = yes
+}
+goys40k_cm_white_scars_5_ready = {
+	NOT = { has_country_flag = goys40k_cm_white_scars_5_done }
+	has_country_flag = goys40k_chapter_white_scars
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_white_scars_5_open = yes goys40k_cm_white_scars_5_met = yes } }
+}
+# White Scars: The Great Khan's Horde
+goys40k_cm_white_scars_6_open = {
+	has_country_flag = goys40k_chapter_white_scars
+	has_country_flag = goys40k_cm_white_scars_2_done
+	has_country_flag = goys40k_cm_white_scars_4_done
+	has_country_flag = goys40k_cm_white_scars_5_done
+}
+goys40k_cm_white_scars_6_met = {
+	check_variable = { num_battalions_with_type@goys40k_stormspeeders > 2.99 }
+	has_army_size = { size > 29 }
+}
+goys40k_cm_white_scars_6_ready = {
+	NOT = { has_country_flag = goys40k_cm_white_scars_6_done }
+	has_country_flag = goys40k_chapter_white_scars
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_white_scars_6_open = yes goys40k_cm_white_scars_6_met = yes } }
+}
+# Raven Guard: The Shadowstalkers
+goys40k_cm_raven_guard_1_open = {
+	has_country_flag = goys40k_chapter_raven_guard
+}
+goys40k_cm_raven_guard_1_met = {
+	has_tech = astartes_scout_company
+	has_army_experience > 24
+}
+goys40k_cm_raven_guard_1_ready = {
+	NOT = { has_country_flag = goys40k_cm_raven_guard_1_done }
+	has_country_flag = goys40k_chapter_raven_guard
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_raven_guard_1_open = yes goys40k_cm_raven_guard_1_met = yes } }
+}
+# Raven Guard: Masters of Shadow
+goys40k_cm_raven_guard_2_open = {
+	has_country_flag = goys40k_chapter_raven_guard
+	has_country_flag = goys40k_cm_raven_guard_1_done
+}
+goys40k_cm_raven_guard_2_met = {
+	check_variable = { num_battalions_with_type@goys40k_shadowstalkers > 2.99 }
+}
+goys40k_cm_raven_guard_2_ready = {
+	NOT = { has_country_flag = goys40k_cm_raven_guard_2_done }
+	has_country_flag = goys40k_chapter_raven_guard
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_raven_guard_2_open = yes goys40k_cm_raven_guard_2_met = yes } }
+}
+# Raven Guard: Deliverance
+goys40k_cm_raven_guard_3_open = {
+	has_country_flag = goys40k_chapter_raven_guard
+}
+goys40k_cm_raven_guard_3_met = {
+	has_army_experience > 49
+}
+goys40k_cm_raven_guard_3_ready = {
+	NOT = { has_country_flag = goys40k_cm_raven_guard_3_done }
+	has_country_flag = goys40k_chapter_raven_guard
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_raven_guard_3_open = yes goys40k_cm_raven_guard_3_met = yes } }
+}
+# Raven Guard: The Raptors
+goys40k_cm_raven_guard_4_open = {
+	has_country_flag = goys40k_chapter_raven_guard
+	has_country_flag = goys40k_cm_raven_guard_3_done
+	has_country_flag = goys40k_cm_raven_guard_1_done
+}
+goys40k_cm_raven_guard_4_met = {
+	has_tech = astartes_jump_packs
+}
+goys40k_cm_raven_guard_4_ready = {
+	NOT = { has_country_flag = goys40k_cm_raven_guard_4_done }
+	has_country_flag = goys40k_chapter_raven_guard
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_raven_guard_4_open = yes goys40k_cm_raven_guard_4_met = yes } }
+}
+# Raven Guard: The Raven Lord
+goys40k_cm_raven_guard_5_open = {
+	has_country_flag = goys40k_chapter_raven_guard
+}
+goys40k_cm_raven_guard_5_met = {
+	goys40k_role_primarch_held = yes
+}
+goys40k_cm_raven_guard_5_ready = {
+	NOT = { has_country_flag = goys40k_cm_raven_guard_5_done }
+	has_country_flag = goys40k_chapter_raven_guard
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_raven_guard_5_open = yes goys40k_cm_raven_guard_5_met = yes } }
+}
+# Raven Guard: Strike from the Shadows
+goys40k_cm_raven_guard_6_open = {
+	has_country_flag = goys40k_chapter_raven_guard
+	has_country_flag = goys40k_cm_raven_guard_2_done
+	has_country_flag = goys40k_cm_raven_guard_4_done
+	has_country_flag = goys40k_cm_raven_guard_5_done
+}
+goys40k_cm_raven_guard_6_met = {
+	check_variable = { num_battalions_with_type@goys40k_raptor_squad > 2.99 }
+	has_army_size = { size > 29 }
+}
+goys40k_cm_raven_guard_6_ready = {
+	NOT = { has_country_flag = goys40k_cm_raven_guard_6_done }
+	has_country_flag = goys40k_chapter_raven_guard
+	OR = { has_country_flag = goys40k_debug AND = { goys40k_cm_raven_guard_6_open = yes goys40k_cm_raven_guard_6_met = yes } }
 }

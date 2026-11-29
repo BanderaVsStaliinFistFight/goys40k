@@ -320,6 +320,8 @@ goys40k_ch_ultramarines_choose = {
 	set_country_flag = goys40k_chapter_chosen
 	set_country_flag = goys40k_chapter_ultramarines
 	add_ideas = goys40k_chapter_ultramarines
+	clr_country_flag = goys40k_cult_ch_browse
+	if = { limit = { NOT = { has_dynamic_modifier = { modifier = goys40k_chapter_traditions_modifier } } } add_dynamic_modifier = { modifier = goys40k_chapter_traditions_modifier } }
 }
 goys40k_ch_blood_angels_choose = {
 	if = { limit = { has_idea = goys40k_chapter_ultramarines } remove_ideas = goys40k_chapter_ultramarines }
@@ -338,6 +340,8 @@ goys40k_ch_blood_angels_choose = {
 	set_country_flag = goys40k_chapter_chosen
 	set_country_flag = goys40k_chapter_blood_angels
 	add_ideas = goys40k_chapter_blood_angels
+	clr_country_flag = goys40k_cult_ch_browse
+	if = { limit = { NOT = { has_dynamic_modifier = { modifier = goys40k_chapter_traditions_modifier } } } add_dynamic_modifier = { modifier = goys40k_chapter_traditions_modifier } }
 }
 goys40k_ch_space_wolves_choose = {
 	if = { limit = { has_idea = goys40k_chapter_ultramarines } remove_ideas = goys40k_chapter_ultramarines }
@@ -356,6 +360,8 @@ goys40k_ch_space_wolves_choose = {
 	set_country_flag = goys40k_chapter_chosen
 	set_country_flag = goys40k_chapter_space_wolves
 	add_ideas = goys40k_chapter_space_wolves
+	clr_country_flag = goys40k_cult_ch_browse
+	if = { limit = { NOT = { has_dynamic_modifier = { modifier = goys40k_chapter_traditions_modifier } } } add_dynamic_modifier = { modifier = goys40k_chapter_traditions_modifier } }
 }
 goys40k_ch_dark_angels_choose = {
 	if = { limit = { has_idea = goys40k_chapter_ultramarines } remove_ideas = goys40k_chapter_ultramarines }
@@ -374,6 +380,8 @@ goys40k_ch_dark_angels_choose = {
 	set_country_flag = goys40k_chapter_chosen
 	set_country_flag = goys40k_chapter_dark_angels
 	add_ideas = goys40k_chapter_dark_angels
+	clr_country_flag = goys40k_cult_ch_browse
+	if = { limit = { NOT = { has_dynamic_modifier = { modifier = goys40k_chapter_traditions_modifier } } } add_dynamic_modifier = { modifier = goys40k_chapter_traditions_modifier } }
 }
 goys40k_ch_imperial_fists_choose = {
 	if = { limit = { has_idea = goys40k_chapter_ultramarines } remove_ideas = goys40k_chapter_ultramarines }
@@ -392,6 +400,8 @@ goys40k_ch_imperial_fists_choose = {
 	set_country_flag = goys40k_chapter_chosen
 	set_country_flag = goys40k_chapter_imperial_fists
 	add_ideas = goys40k_chapter_imperial_fists
+	clr_country_flag = goys40k_cult_ch_browse
+	if = { limit = { NOT = { has_dynamic_modifier = { modifier = goys40k_chapter_traditions_modifier } } } add_dynamic_modifier = { modifier = goys40k_chapter_traditions_modifier } }
 }
 goys40k_ch_white_scars_choose = {
 	if = { limit = { has_idea = goys40k_chapter_ultramarines } remove_ideas = goys40k_chapter_ultramarines }
@@ -410,6 +420,8 @@ goys40k_ch_white_scars_choose = {
 	set_country_flag = goys40k_chapter_chosen
 	set_country_flag = goys40k_chapter_white_scars
 	add_ideas = goys40k_chapter_white_scars
+	clr_country_flag = goys40k_cult_ch_browse
+	if = { limit = { NOT = { has_dynamic_modifier = { modifier = goys40k_chapter_traditions_modifier } } } add_dynamic_modifier = { modifier = goys40k_chapter_traditions_modifier } }
 }
 goys40k_ch_raven_guard_choose = {
 	if = { limit = { has_idea = goys40k_chapter_ultramarines } remove_ideas = goys40k_chapter_ultramarines }
@@ -428,6 +440,8 @@ goys40k_ch_raven_guard_choose = {
 	set_country_flag = goys40k_chapter_chosen
 	set_country_flag = goys40k_chapter_raven_guard
 	add_ideas = goys40k_chapter_raven_guard
+	clr_country_flag = goys40k_cult_ch_browse
+	if = { limit = { NOT = { has_dynamic_modifier = { modifier = goys40k_chapter_traditions_modifier } } } add_dynamic_modifier = { modifier = goys40k_chapter_traditions_modifier } }
 }
 
 # ---- Chapter Command --------------------------------------------------------
@@ -449,13 +463,16 @@ goys40k_command_refresh = {
 	else = { set_variable = { goys40k_cmd_efficiency = 0 } }
 	if = { limit = { goys40k_role_apothecary_held = yes } set_variable = { goys40k_cmd_xp_loss = -0.15 } }
 	else = { set_variable = { goys40k_cmd_xp_loss = 0 } }
+	if = { limit = { goys40k_role_primarch_held = yes } set_variable = { goys40k_cmd_stability = 0.05 } set_variable = { goys40k_cmd_xp_gain = 0.1 } }
+	else = { set_variable = { goys40k_cmd_stability = 0 } set_variable = { goys40k_cmd_xp_gain = 0 } }
 	if = { limit = { NOT = { goys40k_role_chapter_master_held = yes } } clear_variable = goys40k_role_chapter_master_holder }
 	if = { limit = { NOT = { goys40k_role_chaplain_held = yes } } clear_variable = goys40k_role_chaplain_holder }
 	if = { limit = { NOT = { goys40k_role_librarian_held = yes } } clear_variable = goys40k_role_librarian_holder }
 	if = { limit = { NOT = { goys40k_role_techmarine_held = yes } } clear_variable = goys40k_role_techmarine_holder }
 	if = { limit = { NOT = { goys40k_role_apothecary_held = yes } } clear_variable = goys40k_role_apothecary_holder }
+	if = { limit = { NOT = { goys40k_role_primarch_held = yes } } clear_variable = goys40k_role_primarch_holder }
 	every_army_leader = {
-		limit = { has_character_flag = goys40k_role_holder NOT = { OR = { has_trait = goys40k_role_chapter_master has_trait = goys40k_role_chaplain has_trait = goys40k_role_librarian has_trait = goys40k_role_techmarine has_trait = goys40k_role_apothecary } } }
+		limit = { has_character_flag = goys40k_role_holder NOT = { OR = { has_trait = goys40k_role_chapter_master has_trait = goys40k_role_chaplain has_trait = goys40k_role_librarian has_trait = goys40k_role_techmarine has_trait = goys40k_role_apothecary has_trait = goys40k_primarch_ultramarines has_trait = goys40k_primarch_blood_angels has_trait = goys40k_primarch_space_wolves has_trait = goys40k_primarch_dark_angels has_trait = goys40k_primarch_imperial_fists has_trait = goys40k_primarch_white_scars has_trait = goys40k_primarch_raven_guard } } }
 		clr_character_flag = goys40k_role_holder
 	}
 }
@@ -467,7 +484,7 @@ goys40k_role_chapter_master_appoint = {
 	owner = { set_variable = { goys40k_role_chapter_master_holder = PREV } }
 }
 goys40k_role_chapter_master_relieve = {
-	every_army_leader = { limit = { has_trait = goys40k_role_chapter_master } remove_unit_leader_trait = goys40k_role_chapter_master clr_character_flag = goys40k_role_holder }
+	every_army_leader = { limit = { has_trait = goys40k_role_chapter_master } if = { limit = { has_trait = goys40k_role_chapter_master } remove_unit_leader_trait = goys40k_role_chapter_master } clr_character_flag = goys40k_role_holder }
 	clear_variable = goys40k_role_chapter_master_holder
 	goys40k_command_refresh = yes
 }
@@ -479,7 +496,7 @@ goys40k_role_chaplain_appoint = {
 	owner = { set_variable = { goys40k_role_chaplain_holder = PREV } }
 }
 goys40k_role_chaplain_relieve = {
-	every_army_leader = { limit = { has_trait = goys40k_role_chaplain } remove_unit_leader_trait = goys40k_role_chaplain clr_character_flag = goys40k_role_holder }
+	every_army_leader = { limit = { has_trait = goys40k_role_chaplain } if = { limit = { has_trait = goys40k_role_chaplain } remove_unit_leader_trait = goys40k_role_chaplain } clr_character_flag = goys40k_role_holder }
 	clear_variable = goys40k_role_chaplain_holder
 	goys40k_command_refresh = yes
 }
@@ -491,7 +508,7 @@ goys40k_role_librarian_appoint = {
 	owner = { set_variable = { goys40k_role_librarian_holder = PREV } }
 }
 goys40k_role_librarian_relieve = {
-	every_army_leader = { limit = { has_trait = goys40k_role_librarian } remove_unit_leader_trait = goys40k_role_librarian clr_character_flag = goys40k_role_holder }
+	every_army_leader = { limit = { has_trait = goys40k_role_librarian } if = { limit = { has_trait = goys40k_role_librarian } remove_unit_leader_trait = goys40k_role_librarian } clr_character_flag = goys40k_role_holder }
 	clear_variable = goys40k_role_librarian_holder
 	goys40k_command_refresh = yes
 }
@@ -503,7 +520,7 @@ goys40k_role_techmarine_appoint = {
 	owner = { set_variable = { goys40k_role_techmarine_holder = PREV } }
 }
 goys40k_role_techmarine_relieve = {
-	every_army_leader = { limit = { has_trait = goys40k_role_techmarine } remove_unit_leader_trait = goys40k_role_techmarine clr_character_flag = goys40k_role_holder }
+	every_army_leader = { limit = { has_trait = goys40k_role_techmarine } if = { limit = { has_trait = goys40k_role_techmarine } remove_unit_leader_trait = goys40k_role_techmarine } clr_character_flag = goys40k_role_holder }
 	clear_variable = goys40k_role_techmarine_holder
 	goys40k_command_refresh = yes
 }
@@ -515,8 +532,26 @@ goys40k_role_apothecary_appoint = {
 	owner = { set_variable = { goys40k_role_apothecary_holder = PREV } }
 }
 goys40k_role_apothecary_relieve = {
-	every_army_leader = { limit = { has_trait = goys40k_role_apothecary } remove_unit_leader_trait = goys40k_role_apothecary clr_character_flag = goys40k_role_holder }
+	every_army_leader = { limit = { has_trait = goys40k_role_apothecary } if = { limit = { has_trait = goys40k_role_apothecary } remove_unit_leader_trait = goys40k_role_apothecary } clr_character_flag = goys40k_role_holder }
 	clear_variable = goys40k_role_apothecary_holder
+	goys40k_command_refresh = yes
+}
+
+# Primarch: character scope
+goys40k_role_primarch_appoint = {
+	if = { limit = { owner = { has_country_flag = goys40k_chapter_ultramarines } } add_unit_leader_trait = goys40k_primarch_ultramarines }
+	else_if = { limit = { owner = { has_country_flag = goys40k_chapter_blood_angels } } add_unit_leader_trait = goys40k_primarch_blood_angels }
+	else_if = { limit = { owner = { has_country_flag = goys40k_chapter_space_wolves } } add_unit_leader_trait = goys40k_primarch_space_wolves }
+	else_if = { limit = { owner = { has_country_flag = goys40k_chapter_dark_angels } } add_unit_leader_trait = goys40k_primarch_dark_angels }
+	else_if = { limit = { owner = { has_country_flag = goys40k_chapter_imperial_fists } } add_unit_leader_trait = goys40k_primarch_imperial_fists }
+	else_if = { limit = { owner = { has_country_flag = goys40k_chapter_white_scars } } add_unit_leader_trait = goys40k_primarch_white_scars }
+	else_if = { limit = { owner = { has_country_flag = goys40k_chapter_raven_guard } } add_unit_leader_trait = goys40k_primarch_raven_guard }
+	set_character_flag = goys40k_role_holder
+	owner = { set_variable = { goys40k_role_primarch_holder = PREV } }
+}
+goys40k_role_primarch_relieve = {
+	every_army_leader = { limit = { OR = { has_trait = goys40k_primarch_ultramarines has_trait = goys40k_primarch_blood_angels has_trait = goys40k_primarch_space_wolves has_trait = goys40k_primarch_dark_angels has_trait = goys40k_primarch_imperial_fists has_trait = goys40k_primarch_white_scars has_trait = goys40k_primarch_raven_guard } } if = { limit = { has_trait = goys40k_primarch_ultramarines } remove_unit_leader_trait = goys40k_primarch_ultramarines } if = { limit = { has_trait = goys40k_primarch_blood_angels } remove_unit_leader_trait = goys40k_primarch_blood_angels } if = { limit = { has_trait = goys40k_primarch_space_wolves } remove_unit_leader_trait = goys40k_primarch_space_wolves } if = { limit = { has_trait = goys40k_primarch_dark_angels } remove_unit_leader_trait = goys40k_primarch_dark_angels } if = { limit = { has_trait = goys40k_primarch_imperial_fists } remove_unit_leader_trait = goys40k_primarch_imperial_fists } if = { limit = { has_trait = goys40k_primarch_white_scars } remove_unit_leader_trait = goys40k_primarch_white_scars } if = { limit = { has_trait = goys40k_primarch_raven_guard } remove_unit_leader_trait = goys40k_primarch_raven_guard } clr_character_flag = goys40k_role_holder }
+	clear_variable = goys40k_role_primarch_holder
 	goys40k_command_refresh = yes
 }
 
@@ -527,6 +562,7 @@ goys40k_command_appoint_selected = {
 	else_if = { limit = { owner = { goys40k_role_librarian_selected = yes } goys40k_role_librarian_can_appoint = yes } goys40k_role_librarian_appoint = yes }
 	else_if = { limit = { owner = { goys40k_role_techmarine_selected = yes } goys40k_role_techmarine_can_appoint = yes } goys40k_role_techmarine_appoint = yes }
 	else_if = { limit = { owner = { goys40k_role_apothecary_selected = yes } goys40k_role_apothecary_can_appoint = yes } goys40k_role_apothecary_appoint = yes }
+	else_if = { limit = { owner = { goys40k_role_primarch_selected = yes } goys40k_role_primarch_can_appoint = yes } goys40k_role_primarch_appoint = yes }
 	owner = { goys40k_command_refresh = yes }
 }
 
@@ -541,4 +577,244 @@ goys40k_recruit_high_lords = {
 		recruit_character = goys40k_hl_militant
 		recruit_character = goys40k_hl_inquisitor
 	}
+}
+
+# ---- Chapter missions -------------------------------------------------------
+# Ultramarines: The Honour Guard of Macragge
+goys40k_cm_ultramarines_1_complete = {
+	set_country_flag = goys40k_cm_ultramarines_1_done
+	unlock_subunit = goys40k_victrix_guard
+}
+# Ultramarines: Victrix Honours
+goys40k_cm_ultramarines_2_complete = {
+	set_country_flag = goys40k_cm_ultramarines_2_done
+	add_unit_bonus = { goys40k_victrix_guard = { soft_attack = 0.1 defense = 0.1 } }
+}
+# Ultramarines: The Realm of Ultramar
+goys40k_cm_ultramarines_3_complete = {
+	set_country_flag = goys40k_cm_ultramarines_3_done
+	add_to_variable = { goys40k_trad_army_org_factor = 0.05 }
+	add_to_variable = { goys40k_trad_planning_speed = 0.1 }
+}
+# Ultramarines: The Codex Battle Companies
+goys40k_cm_ultramarines_4_complete = {
+	set_country_flag = goys40k_cm_ultramarines_4_done
+	unlock_subunit = goys40k_codex_company
+}
+# Ultramarines: The Avenging Son
+goys40k_cm_ultramarines_5_complete = {
+	set_country_flag = goys40k_cm_ultramarines_5_done
+	every_army_leader = { limit = { OR = { has_trait = goys40k_primarch_ultramarines has_trait = goys40k_primarch_blood_angels has_trait = goys40k_primarch_space_wolves has_trait = goys40k_primarch_dark_angels has_trait = goys40k_primarch_imperial_fists has_trait = goys40k_primarch_white_scars has_trait = goys40k_primarch_raven_guard } } add_skill_level = 1 }
+	army_experience = 50
+}
+# Ultramarines: The Codex Perfected
+goys40k_cm_ultramarines_6_complete = {
+	set_country_flag = goys40k_cm_ultramarines_6_done
+	add_to_variable = { goys40k_trad_special_forces_cap_flat = 6 }
+	add_to_variable = { goys40k_trad_army_attack_factor = 0.05 }
+	add_to_variable = { goys40k_trad_army_defence_factor = 0.05 }
+	add_unit_bonus = { goys40k_codex_company = { soft_attack = 0.1 breakthrough = 0.1 } }
+}
+# Blood Angels: The Sanguinary Guard
+goys40k_cm_blood_angels_1_complete = {
+	set_country_flag = goys40k_cm_blood_angels_1_done
+	unlock_subunit = goys40k_sanguinary_guard
+}
+# Blood Angels: Angels of the Blood
+goys40k_cm_blood_angels_2_complete = {
+	set_country_flag = goys40k_cm_blood_angels_2_done
+	add_unit_bonus = { goys40k_sanguinary_guard = { soft_attack = 0.1 breakthrough = 0.1 } }
+}
+# Blood Angels: The Red Thirst
+goys40k_cm_blood_angels_3_complete = {
+	set_country_flag = goys40k_cm_blood_angels_3_done
+	add_to_variable = { goys40k_trad_army_attack_factor = 0.05 }
+	add_to_variable = { goys40k_trad_breakthrough_factor = 0.05 }
+}
+# Blood Angels: The Death Company
+goys40k_cm_blood_angels_4_complete = {
+	set_country_flag = goys40k_cm_blood_angels_4_done
+	unlock_subunit = goys40k_death_company
+}
+# Blood Angels: The Angel Returns
+goys40k_cm_blood_angels_5_complete = {
+	set_country_flag = goys40k_cm_blood_angels_5_done
+	every_army_leader = { limit = { OR = { has_trait = goys40k_primarch_ultramarines has_trait = goys40k_primarch_blood_angels has_trait = goys40k_primarch_space_wolves has_trait = goys40k_primarch_dark_angels has_trait = goys40k_primarch_imperial_fists has_trait = goys40k_primarch_white_scars has_trait = goys40k_primarch_raven_guard } } add_skill_level = 1 }
+	add_war_support = 0.05
+}
+# Blood Angels: The Host of Baal
+goys40k_cm_blood_angels_6_complete = {
+	set_country_flag = goys40k_cm_blood_angels_6_done
+	add_to_variable = { goys40k_trad_special_forces_cap_flat = 6 }
+	add_to_variable = { goys40k_trad_army_attack_factor = 0.05 }
+	add_unit_bonus = { goys40k_death_company = { soft_attack = 0.1 defense = 0.1 } }
+}
+# Space Wolves: The Wolf Guard
+goys40k_cm_space_wolves_1_complete = {
+	set_country_flag = goys40k_cm_space_wolves_1_done
+	unlock_subunit = goys40k_wolf_guard
+}
+# Space Wolves: Sagas of Fenris
+goys40k_cm_space_wolves_2_complete = {
+	set_country_flag = goys40k_cm_space_wolves_2_done
+	add_unit_bonus = { goys40k_wolf_guard = { soft_attack = 0.1 defense = 0.1 } }
+}
+# Space Wolves: The Great Hunt
+goys40k_cm_space_wolves_3_complete = {
+	set_country_flag = goys40k_cm_space_wolves_3_done
+	add_to_variable = { goys40k_trad_army_morale_factor = 0.1 }
+	add_to_variable = { goys40k_trad_acclimatization_cold_climate_gain_factor = 0.5 }
+}
+# Space Wolves: Thunderwolf Cavalry
+goys40k_cm_space_wolves_4_complete = {
+	set_country_flag = goys40k_cm_space_wolves_4_done
+	unlock_subunit = goys40k_thunderwolf_cavalry
+}
+# Space Wolves: The Wolf King
+goys40k_cm_space_wolves_5_complete = {
+	set_country_flag = goys40k_cm_space_wolves_5_done
+	every_army_leader = { limit = { OR = { has_trait = goys40k_primarch_ultramarines has_trait = goys40k_primarch_blood_angels has_trait = goys40k_primarch_space_wolves has_trait = goys40k_primarch_dark_angels has_trait = goys40k_primarch_imperial_fists has_trait = goys40k_primarch_white_scars has_trait = goys40k_primarch_raven_guard } } add_skill_level = 1 }
+	army_experience = 50
+}
+# Space Wolves: The Thirteenth Company
+goys40k_cm_space_wolves_6_complete = {
+	set_country_flag = goys40k_cm_space_wolves_6_done
+	add_to_variable = { goys40k_trad_special_forces_cap_flat = 6 }
+	add_to_variable = { goys40k_trad_army_attack_factor = 0.05 }
+	add_unit_bonus = { goys40k_thunderwolf_cavalry = { breakthrough = 0.1 soft_attack = 0.1 } }
+}
+# Dark Angels: The Deathwing
+goys40k_cm_dark_angels_1_complete = {
+	set_country_flag = goys40k_cm_dark_angels_1_done
+	unlock_subunit = goys40k_deathwing
+}
+# Dark Angels: The Inner Circle
+goys40k_cm_dark_angels_2_complete = {
+	set_country_flag = goys40k_cm_dark_angels_2_done
+	add_unit_bonus = { goys40k_deathwing = { defense = 0.1 soft_attack = 0.1 } }
+}
+# Dark Angels: The Hunt for the Fallen
+goys40k_cm_dark_angels_3_complete = {
+	set_country_flag = goys40k_cm_dark_angels_3_done
+	add_to_variable = { goys40k_trad_army_defence_factor = 0.05 }
+	add_to_variable = { goys40k_trad_experience_gain_army_factor = 0.1 }
+}
+# Dark Angels: The Ravenwing
+goys40k_cm_dark_angels_4_complete = {
+	set_country_flag = goys40k_cm_dark_angels_4_done
+	unlock_subunit = goys40k_ravenwing
+}
+# Dark Angels: The Lion Awakens
+goys40k_cm_dark_angels_5_complete = {
+	set_country_flag = goys40k_cm_dark_angels_5_done
+	every_army_leader = { limit = { OR = { has_trait = goys40k_primarch_ultramarines has_trait = goys40k_primarch_blood_angels has_trait = goys40k_primarch_space_wolves has_trait = goys40k_primarch_dark_angels has_trait = goys40k_primarch_imperial_fists has_trait = goys40k_primarch_white_scars has_trait = goys40k_primarch_raven_guard } } add_skill_level = 1 }
+	add_stability = 0.05
+}
+# Dark Angels: The Unforgiven
+goys40k_cm_dark_angels_6_complete = {
+	set_country_flag = goys40k_cm_dark_angels_6_done
+	add_to_variable = { goys40k_trad_special_forces_cap_flat = 6 }
+	add_to_variable = { goys40k_trad_army_defence_factor = 0.05 }
+	add_unit_bonus = { goys40k_ravenwing = { breakthrough = 0.1 soft_attack = 0.1 } }
+}
+# Imperial Fists: The Siege Veterans
+goys40k_cm_imperial_fists_1_complete = {
+	set_country_flag = goys40k_cm_imperial_fists_1_done
+	unlock_subunit = goys40k_fist_veterans
+}
+# Imperial Fists: The Phalanx
+goys40k_cm_imperial_fists_2_complete = {
+	set_country_flag = goys40k_cm_imperial_fists_2_done
+	add_unit_bonus = { goys40k_fist_veterans = { defense = 0.1 soft_attack = 0.1 } }
+}
+# Imperial Fists: Walls of Terra
+goys40k_cm_imperial_fists_3_complete = {
+	set_country_flag = goys40k_cm_imperial_fists_3_done
+	add_to_variable = { goys40k_trad_max_dig_in = 2 }
+	add_to_variable = { goys40k_trad_dig_in_speed_factor = 0.25 }
+}
+# Imperial Fists: The Centurion Company
+goys40k_cm_imperial_fists_4_complete = {
+	set_country_flag = goys40k_cm_imperial_fists_4_done
+	unlock_subunit = goys40k_centurion_siege
+}
+# Imperial Fists: The Praetorian
+goys40k_cm_imperial_fists_5_complete = {
+	set_country_flag = goys40k_cm_imperial_fists_5_done
+	every_army_leader = { limit = { OR = { has_trait = goys40k_primarch_ultramarines has_trait = goys40k_primarch_blood_angels has_trait = goys40k_primarch_space_wolves has_trait = goys40k_primarch_dark_angels has_trait = goys40k_primarch_imperial_fists has_trait = goys40k_primarch_white_scars has_trait = goys40k_primarch_raven_guard } } add_skill_level = 1 }
+	add_stability = 0.05
+}
+# Imperial Fists: The Last Wall
+goys40k_cm_imperial_fists_6_complete = {
+	set_country_flag = goys40k_cm_imperial_fists_6_done
+	add_to_variable = { goys40k_trad_special_forces_cap_flat = 6 }
+	add_to_variable = { goys40k_trad_army_defence_factor = 0.05 }
+	add_unit_bonus = { goys40k_centurion_siege = { hard_attack = 0.1 defense = 0.1 } }
+}
+# White Scars: Khan's Hunters
+goys40k_cm_white_scars_1_complete = {
+	set_country_flag = goys40k_cm_white_scars_1_done
+	unlock_subunit = goys40k_khans_hunters
+}
+# White Scars: The Brotherhoods of Chogoris
+goys40k_cm_white_scars_2_complete = {
+	set_country_flag = goys40k_cm_white_scars_2_done
+	add_unit_bonus = { goys40k_khans_hunters = { breakthrough = 0.1 soft_attack = 0.1 } }
+}
+# White Scars: The Endless Hunt
+goys40k_cm_white_scars_3_complete = {
+	set_country_flag = goys40k_cm_white_scars_3_done
+	add_to_variable = { goys40k_trad_army_speed_factor = 0.1 }
+}
+# White Scars: The Stormspeeders
+goys40k_cm_white_scars_4_complete = {
+	set_country_flag = goys40k_cm_white_scars_4_done
+	unlock_subunit = goys40k_stormspeeders
+}
+# White Scars: The Warhawk
+goys40k_cm_white_scars_5_complete = {
+	set_country_flag = goys40k_cm_white_scars_5_done
+	every_army_leader = { limit = { OR = { has_trait = goys40k_primarch_ultramarines has_trait = goys40k_primarch_blood_angels has_trait = goys40k_primarch_space_wolves has_trait = goys40k_primarch_dark_angels has_trait = goys40k_primarch_imperial_fists has_trait = goys40k_primarch_white_scars has_trait = goys40k_primarch_raven_guard } } add_skill_level = 1 }
+	army_experience = 50
+}
+# White Scars: The Great Khan's Horde
+goys40k_cm_white_scars_6_complete = {
+	set_country_flag = goys40k_cm_white_scars_6_done
+	add_to_variable = { goys40k_trad_special_forces_cap_flat = 6 }
+	add_to_variable = { goys40k_trad_breakthrough_factor = 0.05 }
+	add_unit_bonus = { goys40k_stormspeeders = { soft_attack = 0.1 breakthrough = 0.1 } }
+}
+# Raven Guard: The Shadowstalkers
+goys40k_cm_raven_guard_1_complete = {
+	set_country_flag = goys40k_cm_raven_guard_1_done
+	unlock_subunit = goys40k_shadowstalkers
+}
+# Raven Guard: Masters of Shadow
+goys40k_cm_raven_guard_2_complete = {
+	set_country_flag = goys40k_cm_raven_guard_2_done
+	add_unit_bonus = { goys40k_shadowstalkers = { breakthrough = 0.1 soft_attack = 0.1 } }
+}
+# Raven Guard: Deliverance
+goys40k_cm_raven_guard_3_complete = {
+	set_country_flag = goys40k_cm_raven_guard_3_done
+	add_to_variable = { goys40k_trad_recon_factor = 0.25 }
+	add_to_variable = { goys40k_trad_land_night_attack = 0.1 }
+}
+# Raven Guard: The Raptors
+goys40k_cm_raven_guard_4_complete = {
+	set_country_flag = goys40k_cm_raven_guard_4_done
+	unlock_subunit = goys40k_raptor_squad
+}
+# Raven Guard: The Raven Lord
+goys40k_cm_raven_guard_5_complete = {
+	set_country_flag = goys40k_cm_raven_guard_5_done
+	every_army_leader = { limit = { OR = { has_trait = goys40k_primarch_ultramarines has_trait = goys40k_primarch_blood_angels has_trait = goys40k_primarch_space_wolves has_trait = goys40k_primarch_dark_angels has_trait = goys40k_primarch_imperial_fists has_trait = goys40k_primarch_white_scars has_trait = goys40k_primarch_raven_guard } } add_skill_level = 1 }
+	army_experience = 50
+}
+# Raven Guard: Strike from the Shadows
+goys40k_cm_raven_guard_6_complete = {
+	set_country_flag = goys40k_cm_raven_guard_6_done
+	add_to_variable = { goys40k_trad_special_forces_cap_flat = 6 }
+	add_to_variable = { goys40k_trad_breakthrough_factor = 0.05 }
+	add_unit_bonus = { goys40k_raptor_squad = { soft_attack = 0.1 breakthrough = 0.1 } }
 }

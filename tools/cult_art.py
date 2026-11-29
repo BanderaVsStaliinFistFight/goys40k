@@ -35,11 +35,30 @@ MISSIONS = [m["id"] for m in spec.MISSIONS]
 DECISIONS = [d["id"] for d in spec.DECISIONS]
 CHAPTERS = [c["id"] for c in spec.CHAPTERS]
 ROLES = [r["id"] for r in spec.ROLES]
+ROLE_TRAITS = [r["id"] for r in spec.ROLES if not r.get("per_chapter")]  # the Primarch has a trait per Chapter
 HIGH_LORDS = [h["id"] for h in spec.HIGH_LORDS]
+CHAPTER_UNITS = [u["id"] for c in spec.CHAPTERS for u in c["units"]]
 PURPOSES = ([f"m_{m}" for m in MISSIONS] + [f"d_{d}" for d in DECISIONS] +
             [f"ch_{c}" for c in CHAPTERS] + [f"role_{r}" for r in ROLES] + [f"hl_{h}" for h in HIGH_LORDS] +
+            [f"primarch_{c}" for c in CHAPTERS] + [f"unit_{u}" for u in CHAPTER_UNITS] +
             ["declare", "idea_cult", "idea_sororitas", "idea_imperium", "idea_eternal", "idea_command",
-             "banner", "category", "command_banner", "news", "fealty", "project", "flag_emblem"])
+             "idea_traditions", "banner", "category", "command_banner", "news", "fealty", "project",
+             "flag_emblem"])
+
+
+def chapter_mission_picture(chapter, m):
+    """(purpose, honours badge) of a Chapter mission icon: the battalion it unlocks, the Primarch,
+    the battalion it honours (with a badge) or the Chapter emblem."""
+    rewards = m["rewards"]
+    for rw in rewards:
+        if rw[0] == "unit":
+            return f"unit_{rw[1]}", False
+    if any(rw[0] == "primarch_skill" for rw in rewards):
+        return f"primarch_{chapter['id']}", False
+    for rw in rewards:
+        if rw[0] == "unit_bonus":
+            return f"unit_{rw[1]}", True
+    return f"ch_{chapter['id']}", False
 
 # the special project drawn here (generate_art.py skips it)
 PROJECTS = ["sp_astartes_lectitio_divinitatus"]
@@ -320,6 +339,22 @@ def chapter_card(state, w=230, h=192):
     return img
 
 
+def honours_badge(img):
+    """A small gold star roundel in the lower right corner (missions that honour a battalion)."""
+    w = 22
+    big = Image.new("RGBA", (w * SS, w * SS), (0, 0, 0, 0))
+    d = ImageDraw.Draw(big)
+    d.ellipse([SS, SS, (w - 1) * SS, (w - 1) * SS], fill=(40, 26, 8, 255))
+    d.ellipse([2 * SS, 2 * SS, (w - 2) * SS, (w - 2) * SS], fill=GOLD, outline=(80, 56, 16, 255), width=SS)
+    c, r1, r2 = w * SS / 2, 7.5 * SS, 3.2 * SS
+    pts = [(c + (r1 if k % 2 == 0 else r2) * math.sin(k * math.pi / 5),
+            c - (r1 if k % 2 == 0 else r2) * math.cos(k * math.pi / 5)) for k in range(10)]
+    d.polygon(pts, fill=GOLD_LIGHT, outline=(90, 60, 14, 255))
+    out = img.copy()
+    out.alpha_composite(big.resize((w, w), Image.Resampling.LANCZOS), (img.width - w - 1, img.height - w - 1))
+    return out
+
+
 def trait_icon(pic, w=23, h=33):
     """General trait icon (the game's trait icons are 23 x 33)."""
     return framed(pic, w, h, r=3, width=1, pad=1)
@@ -475,13 +510,33 @@ def build(mod_root, pictures):
     sprite("GFX_goys40k_cult_command_button", command_button(), "command_button", kind="textSpriteType",
            effect=BUTTON)
     sprite("GFX_goys40k_command_banner", banner(pictures["command_banner"], 976, 90), "command_banner")
-    sprite("GFX_goys40k_command_row_bg", row_bg(476, 88), "command_row_bg")
+    sprite("GFX_goys40k_command_row_bg", row_bg(476, spec.CMD_ROW - 4), "command_row_bg")
     sprite("GFX_goys40k_command_entry_bg", row_bg(440, 38), "command_entry_bg")
     sprite("GFX_idea_goys40k_chapter_command", framed(pictures["idea_command"], 64, 64, r=8),
            "idea_goys40k_chapter_command")
     for r in ROLES:
         sprite(f"GFX_goys40k_role_{r}", framed(pictures[f"role_{r}"], 64, 64, r=8), f"role_{r}")
+    for r in ROLE_TRAITS:
         sprite(f"GFX_trait_goys40k_role_{r}", trait_icon(pictures[f"role_{r}"]), f"trait_role_{r}")
+
+    # Chapter missions (Chapter tab once the Chapter is chosen), battalions and Primarchs
+    sprite("GFX_goys40k_chapter_unit_bg", row_bg(spec.UNIT_BOX_W, spec.UNIT_BOX_H), "chapter_unit_bg")
+    sprite("GFX_idea_goys40k_chapter_traditions", framed(pictures["idea_traditions"], 64, 64, r=8),
+           "idea_goys40k_chapter_traditions")
+    for c in spec.CHAPTERS:
+        i = c["id"]
+        sprite(f"GFX_goys40k_primarch_{i}", framed(pictures[f"primarch_{i}"], 64, 64, r=8, border=GOLD_LIGHT),
+               f"chapter_missions/primarch_{i}")
+        sprite(f"GFX_trait_goys40k_primarch_{i}", trait_icon(pictures[f"primarch_{i}"]),
+               f"chapter_missions/trait_primarch_{i}")
+        for u in c["units"]:
+            sprite(f"GFX_goys40k_unit_{u['id']}", framed(pictures[f"unit_{u['id']}"], 64, 64, r=8),
+                   f"chapter_missions/unit_{u['id']}")
+        for n, m in enumerate(c["missions"], 1):
+            purpose, badge = chapter_mission_picture(c, m)
+            img = framed(pictures[purpose], 64, 64, r=8, border=(20, 14, 10, 255), width=1)
+            sprite(f"GFX_goys40k_cm_{i}_{n}", honours_badge(img) if badge else img,
+                   f"chapter_missions/mission_{i}_{n}", effect=BUTTON)
 
     # High Lords of Terra (advisors)
     for h in HIGH_LORDS:

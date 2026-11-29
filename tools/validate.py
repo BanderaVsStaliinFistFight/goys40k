@@ -635,6 +635,16 @@ def main():
     for e in equipment:
         if e not in archetypes and e not in unlocked_eq:
             err(f"equipment {e} is never unlocked")
+    # battalions can also be unlocked by script (e.g. the Chapter missions)
+    script = "".join(open(p, encoding="utf-8").read()
+                     for p in glob.glob(os.path.join(ROOT, "common", "**", "*.txt"), recursive=True))
+    for u in set(re.findall(r"\bunlock_subunit = (\w+)", script)):
+        if u not in units:
+            err(f"unlock_subunit: unknown sub-unit {u}")
+        unlocked_units.add(u)
+    for target in set(re.findall(r"\badd_unit_bonus = \{ (\w+) = \{", script)):
+        if target not in units and not target.startswith("category_"):
+            err(f"add_unit_bonus: unknown sub-unit {target}")
     for u in units:
         if u not in unlocked_units:
             err(f"sub-unit {u} is never unlocked")
@@ -864,6 +874,9 @@ def main():
         if icon and icon not in sprites:
             err(f"building {b}: unknown special_icon {icon}")
     for u in units:
+        for key in (u, u + "_desc"):
+            if key not in loc:
+                err(f"sub-unit {u}: missing localisation {key}")
         for suffix in ("_icon_medium", "_icon_medium_white"):
             if f"GFX_unit_{u}{suffix}" not in sprites:
                 err(f"sub-unit {u} has no GFX_unit_{u}{suffix} sprite")

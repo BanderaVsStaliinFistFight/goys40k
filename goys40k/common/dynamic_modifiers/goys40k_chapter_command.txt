@@ -14,4 +14,6 @@ goys40k_chapter_command_modifier = {
 	planning_speed = goys40k_cmd_planning
 	production_factory_max_efficiency_factor = goys40k_cmd_efficiency
 	experience_loss_factor = goys40k_cmd_xp_loss
+	stability_factor = goys40k_cmd_stability
+	experience_gain_army_factor = goys40k_cmd_xp_gain
 }

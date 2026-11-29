@@ -47,6 +47,7 @@ scripted_gui = {
 			goys40k_cult_tab_chapters_click = {
 				set_country_flag = goys40k_cult_tab_chapters
 				clr_country_flag = goys40k_cult_tab_decisions
+				clr_country_flag = goys40k_cult_ch_browse
 			}
 		}
 
@@ -400,7 +401,7 @@ scripted_gui = {
 		ai_enabled = { always = no }
 	}
 
-	# Chapter tab: choose the Chapter of our Space Marines.
+	# Chapter tab: choose the Chapter of our Space Marines (until one is chosen).
 	goys40k_cult_chapters_ui = {
 		context_type = player_context
 		window_name = "goys40k_cult_chapters_panel"
@@ -411,6 +412,7 @@ scripted_gui = {
 			goys40k_cult_unlocked = yes
 			has_country_flag = goys40k_cult_tab_chapters
 			NOT = { has_country_flag = goys40k_cult_tab_decisions }
+			NOT = { goys40k_cult_ch_tree = yes }
 		}
 
 		properties = {
@@ -488,6 +490,867 @@ scripted_gui = {
 		ai_enabled = { always = no }
 	}
 
+	# Chapter tab, Ultramarines: the Chapter's mission tree and battalions.
+	goys40k_cult_ch_ultramarines_ui = {
+		context_type = player_context
+		window_name = "goys40k_cult_ch_ultramarines_panel"
+		parent_scripted_gui = goys40k_cult_window_ui
+
+		visible = {
+			has_country_flag = goys40k_cult_gui_open
+			goys40k_cult_unlocked = yes
+			has_country_flag = goys40k_cult_tab_chapters
+			NOT = { has_country_flag = goys40k_cult_tab_decisions }
+			goys40k_cult_ch_tree = yes
+			has_country_flag = goys40k_chapter_ultramarines
+			NOT = { has_country_flag = goys40k_chapter_blood_angels }
+			NOT = { has_country_flag = goys40k_chapter_space_wolves }
+			NOT = { has_country_flag = goys40k_chapter_dark_angels }
+			NOT = { has_country_flag = goys40k_chapter_imperial_fists }
+			NOT = { has_country_flag = goys40k_chapter_white_scars }
+			NOT = { has_country_flag = goys40k_chapter_raven_guard }
+		}
+
+		properties = {
+			goys40k_cm_ultramarines_1_link = {
+				image = "[goys40k_cm_ultramarines_1_link_sprite]"
+			}
+			goys40k_cm_ultramarines_1_frame = {
+				image = "[goys40k_cm_ultramarines_1_frame_sprite]"
+			}
+			goys40k_cm_ultramarines_1_tick = {
+				image = "[goys40k_cm_ultramarines_1_tick_sprite]"
+			}
+			goys40k_cm_ultramarines_2_frame = {
+				image = "[goys40k_cm_ultramarines_2_frame_sprite]"
+			}
+			goys40k_cm_ultramarines_2_tick = {
+				image = "[goys40k_cm_ultramarines_2_tick_sprite]"
+			}
+			goys40k_cm_ultramarines_3_link = {
+				image = "[goys40k_cm_ultramarines_3_link_sprite]"
+			}
+			goys40k_cm_ultramarines_3_frame = {
+				image = "[goys40k_cm_ultramarines_3_frame_sprite]"
+			}
+			goys40k_cm_ultramarines_3_tick = {
+				image = "[goys40k_cm_ultramarines_3_tick_sprite]"
+			}
+			goys40k_cm_ultramarines_4_frame = {
+				image = "[goys40k_cm_ultramarines_4_frame_sprite]"
+			}
+			goys40k_cm_ultramarines_4_tick = {
+				image = "[goys40k_cm_ultramarines_4_tick_sprite]"
+			}
+			goys40k_cm_ultramarines_5_link = {
+				image = "[goys40k_cm_ultramarines_5_link_sprite]"
+			}
+			goys40k_cm_ultramarines_5_frame = {
+				image = "[goys40k_cm_ultramarines_5_frame_sprite]"
+			}
+			goys40k_cm_ultramarines_5_tick = {
+				image = "[goys40k_cm_ultramarines_5_tick_sprite]"
+			}
+			goys40k_cm_ultramarines_6_frame = {
+				image = "[goys40k_cm_ultramarines_6_frame_sprite]"
+			}
+			goys40k_cm_ultramarines_6_tick = {
+				image = "[goys40k_cm_ultramarines_6_tick_sprite]"
+			}
+		}
+
+		effects = {
+			goys40k_cm_ultramarines_1_click = {
+				if = { limit = { goys40k_cm_ultramarines_1_ready = yes } goys40k_cm_ultramarines_1_complete = yes }
+			}
+			goys40k_cm_ultramarines_2_click = {
+				if = { limit = { goys40k_cm_ultramarines_2_ready = yes } goys40k_cm_ultramarines_2_complete = yes }
+			}
+			goys40k_cm_ultramarines_3_click = {
+				if = { limit = { goys40k_cm_ultramarines_3_ready = yes } goys40k_cm_ultramarines_3_complete = yes }
+			}
+			goys40k_cm_ultramarines_4_click = {
+				if = { limit = { goys40k_cm_ultramarines_4_ready = yes } goys40k_cm_ultramarines_4_complete = yes }
+			}
+			goys40k_cm_ultramarines_5_click = {
+				if = { limit = { goys40k_cm_ultramarines_5_ready = yes } goys40k_cm_ultramarines_5_complete = yes }
+			}
+			goys40k_cm_ultramarines_6_click = {
+				if = { limit = { goys40k_cm_ultramarines_6_ready = yes } goys40k_cm_ultramarines_6_complete = yes }
+			}
+			goys40k_cm_ultramarines_browse_click = {
+				if = { limit = { has_country_flag = goys40k_debug } set_country_flag = goys40k_cult_ch_browse }
+			}
+		}
+
+		triggers = {
+			goys40k_cm_ultramarines_1_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_ultramarines_1_done goys40k_cm_ultramarines_1_ready = yes }
+			}
+			goys40k_cm_ultramarines_2_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_ultramarines_2_done goys40k_cm_ultramarines_2_ready = yes }
+			}
+			goys40k_cm_ultramarines_3_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_ultramarines_3_done goys40k_cm_ultramarines_3_ready = yes }
+			}
+			goys40k_cm_ultramarines_4_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_ultramarines_4_done goys40k_cm_ultramarines_4_ready = yes }
+			}
+			goys40k_cm_ultramarines_5_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_ultramarines_5_done goys40k_cm_ultramarines_5_ready = yes }
+			}
+			goys40k_cm_ultramarines_6_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_ultramarines_6_done goys40k_cm_ultramarines_6_ready = yes }
+			}
+			goys40k_cm_ultramarines_browse_click_enabled = {
+				has_country_flag = goys40k_debug
+			}
+			goys40k_cm_ultramarines_browse_visible = {
+				has_country_flag = goys40k_debug
+			}
+		}
+
+		ai_enabled = { always = no }
+	}
+
+	# Chapter tab, Blood Angels: the Chapter's mission tree and battalions.
+	goys40k_cult_ch_blood_angels_ui = {
+		context_type = player_context
+		window_name = "goys40k_cult_ch_blood_angels_panel"
+		parent_scripted_gui = goys40k_cult_window_ui
+
+		visible = {
+			has_country_flag = goys40k_cult_gui_open
+			goys40k_cult_unlocked = yes
+			has_country_flag = goys40k_cult_tab_chapters
+			NOT = { has_country_flag = goys40k_cult_tab_decisions }
+			goys40k_cult_ch_tree = yes
+			has_country_flag = goys40k_chapter_blood_angels
+			NOT = { has_country_flag = goys40k_chapter_ultramarines }
+			NOT = { has_country_flag = goys40k_chapter_space_wolves }
+			NOT = { has_country_flag = goys40k_chapter_dark_angels }
+			NOT = { has_country_flag = goys40k_chapter_imperial_fists }
+			NOT = { has_country_flag = goys40k_chapter_white_scars }
+			NOT = { has_country_flag = goys40k_chapter_raven_guard }
+		}
+
+		properties = {
+			goys40k_cm_blood_angels_1_link = {
+				image = "[goys40k_cm_blood_angels_1_link_sprite]"
+			}
+			goys40k_cm_blood_angels_1_frame = {
+				image = "[goys40k_cm_blood_angels_1_frame_sprite]"
+			}
+			goys40k_cm_blood_angels_1_tick = {
+				image = "[goys40k_cm_blood_angels_1_tick_sprite]"
+			}
+			goys40k_cm_blood_angels_2_frame = {
+				image = "[goys40k_cm_blood_angels_2_frame_sprite]"
+			}
+			goys40k_cm_blood_angels_2_tick = {
+				image = "[goys40k_cm_blood_angels_2_tick_sprite]"
+			}
+			goys40k_cm_blood_angels_3_link = {
+				image = "[goys40k_cm_blood_angels_3_link_sprite]"
+			}
+			goys40k_cm_blood_angels_3_frame = {
+				image = "[goys40k_cm_blood_angels_3_frame_sprite]"
+			}
+			goys40k_cm_blood_angels_3_tick = {
+				image = "[goys40k_cm_blood_angels_3_tick_sprite]"
+			}
+			goys40k_cm_blood_angels_4_frame = {
+				image = "[goys40k_cm_blood_angels_4_frame_sprite]"
+			}
+			goys40k_cm_blood_angels_4_tick = {
+				image = "[goys40k_cm_blood_angels_4_tick_sprite]"
+			}
+			goys40k_cm_blood_angels_5_link = {
+				image = "[goys40k_cm_blood_angels_5_link_sprite]"
+			}
+			goys40k_cm_blood_angels_5_frame = {
+				image = "[goys40k_cm_blood_angels_5_frame_sprite]"
+			}
+			goys40k_cm_blood_angels_5_tick = {
+				image = "[goys40k_cm_blood_angels_5_tick_sprite]"
+			}
+			goys40k_cm_blood_angels_6_frame = {
+				image = "[goys40k_cm_blood_angels_6_frame_sprite]"
+			}
+			goys40k_cm_blood_angels_6_tick = {
+				image = "[goys40k_cm_blood_angels_6_tick_sprite]"
+			}
+		}
+
+		effects = {
+			goys40k_cm_blood_angels_1_click = {
+				if = { limit = { goys40k_cm_blood_angels_1_ready = yes } goys40k_cm_blood_angels_1_complete = yes }
+			}
+			goys40k_cm_blood_angels_2_click = {
+				if = { limit = { goys40k_cm_blood_angels_2_ready = yes } goys40k_cm_blood_angels_2_complete = yes }
+			}
+			goys40k_cm_blood_angels_3_click = {
+				if = { limit = { goys40k_cm_blood_angels_3_ready = yes } goys40k_cm_blood_angels_3_complete = yes }
+			}
+			goys40k_cm_blood_angels_4_click = {
+				if = { limit = { goys40k_cm_blood_angels_4_ready = yes } goys40k_cm_blood_angels_4_complete = yes }
+			}
+			goys40k_cm_blood_angels_5_click = {
+				if = { limit = { goys40k_cm_blood_angels_5_ready = yes } goys40k_cm_blood_angels_5_complete = yes }
+			}
+			goys40k_cm_blood_angels_6_click = {
+				if = { limit = { goys40k_cm_blood_angels_6_ready = yes } goys40k_cm_blood_angels_6_complete = yes }
+			}
+			goys40k_cm_blood_angels_browse_click = {
+				if = { limit = { has_country_flag = goys40k_debug } set_country_flag = goys40k_cult_ch_browse }
+			}
+		}
+
+		triggers = {
+			goys40k_cm_blood_angels_1_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_blood_angels_1_done goys40k_cm_blood_angels_1_ready = yes }
+			}
+			goys40k_cm_blood_angels_2_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_blood_angels_2_done goys40k_cm_blood_angels_2_ready = yes }
+			}
+			goys40k_cm_blood_angels_3_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_blood_angels_3_done goys40k_cm_blood_angels_3_ready = yes }
+			}
+			goys40k_cm_blood_angels_4_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_blood_angels_4_done goys40k_cm_blood_angels_4_ready = yes }
+			}
+			goys40k_cm_blood_angels_5_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_blood_angels_5_done goys40k_cm_blood_angels_5_ready = yes }
+			}
+			goys40k_cm_blood_angels_6_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_blood_angels_6_done goys40k_cm_blood_angels_6_ready = yes }
+			}
+			goys40k_cm_blood_angels_browse_click_enabled = {
+				has_country_flag = goys40k_debug
+			}
+			goys40k_cm_blood_angels_browse_visible = {
+				has_country_flag = goys40k_debug
+			}
+		}
+
+		ai_enabled = { always = no }
+	}
+
+	# Chapter tab, Space Wolves: the Chapter's mission tree and battalions.
+	goys40k_cult_ch_space_wolves_ui = {
+		context_type = player_context
+		window_name = "goys40k_cult_ch_space_wolves_panel"
+		parent_scripted_gui = goys40k_cult_window_ui
+
+		visible = {
+			has_country_flag = goys40k_cult_gui_open
+			goys40k_cult_unlocked = yes
+			has_country_flag = goys40k_cult_tab_chapters
+			NOT = { has_country_flag = goys40k_cult_tab_decisions }
+			goys40k_cult_ch_tree = yes
+			has_country_flag = goys40k_chapter_space_wolves
+			NOT = { has_country_flag = goys40k_chapter_ultramarines }
+			NOT = { has_country_flag = goys40k_chapter_blood_angels }
+			NOT = { has_country_flag = goys40k_chapter_dark_angels }
+			NOT = { has_country_flag = goys40k_chapter_imperial_fists }
+			NOT = { has_country_flag = goys40k_chapter_white_scars }
+			NOT = { has_country_flag = goys40k_chapter_raven_guard }
+		}
+
+		properties = {
+			goys40k_cm_space_wolves_1_link = {
+				image = "[goys40k_cm_space_wolves_1_link_sprite]"
+			}
+			goys40k_cm_space_wolves_1_frame = {
+				image = "[goys40k_cm_space_wolves_1_frame_sprite]"
+			}
+			goys40k_cm_space_wolves_1_tick = {
+				image = "[goys40k_cm_space_wolves_1_tick_sprite]"
+			}
+			goys40k_cm_space_wolves_2_frame = {
+				image = "[goys40k_cm_space_wolves_2_frame_sprite]"
+			}
+			goys40k_cm_space_wolves_2_tick = {
+				image = "[goys40k_cm_space_wolves_2_tick_sprite]"
+			}
+			goys40k_cm_space_wolves_3_link = {
+				image = "[goys40k_cm_space_wolves_3_link_sprite]"
+			}
+			goys40k_cm_space_wolves_3_frame = {
+				image = "[goys40k_cm_space_wolves_3_frame_sprite]"
+			}
+			goys40k_cm_space_wolves_3_tick = {
+				image = "[goys40k_cm_space_wolves_3_tick_sprite]"
+			}
+			goys40k_cm_space_wolves_4_frame = {
+				image = "[goys40k_cm_space_wolves_4_frame_sprite]"
+			}
+			goys40k_cm_space_wolves_4_tick = {
+				image = "[goys40k_cm_space_wolves_4_tick_sprite]"
+			}
+			goys40k_cm_space_wolves_5_link = {
+				image = "[goys40k_cm_space_wolves_5_link_sprite]"
+			}
+			goys40k_cm_space_wolves_5_frame = {
+				image = "[goys40k_cm_space_wolves_5_frame_sprite]"
+			}
+			goys40k_cm_space_wolves_5_tick = {
+				image = "[goys40k_cm_space_wolves_5_tick_sprite]"
+			}
+			goys40k_cm_space_wolves_6_frame = {
+				image = "[goys40k_cm_space_wolves_6_frame_sprite]"
+			}
+			goys40k_cm_space_wolves_6_tick = {
+				image = "[goys40k_cm_space_wolves_6_tick_sprite]"
+			}
+		}
+
+		effects = {
+			goys40k_cm_space_wolves_1_click = {
+				if = { limit = { goys40k_cm_space_wolves_1_ready = yes } goys40k_cm_space_wolves_1_complete = yes }
+			}
+			goys40k_cm_space_wolves_2_click = {
+				if = { limit = { goys40k_cm_space_wolves_2_ready = yes } goys40k_cm_space_wolves_2_complete = yes }
+			}
+			goys40k_cm_space_wolves_3_click = {
+				if = { limit = { goys40k_cm_space_wolves_3_ready = yes } goys40k_cm_space_wolves_3_complete = yes }
+			}
+			goys40k_cm_space_wolves_4_click = {
+				if = { limit = { goys40k_cm_space_wolves_4_ready = yes } goys40k_cm_space_wolves_4_complete = yes }
+			}
+			goys40k_cm_space_wolves_5_click = {
+				if = { limit = { goys40k_cm_space_wolves_5_ready = yes } goys40k_cm_space_wolves_5_complete = yes }
+			}
+			goys40k_cm_space_wolves_6_click = {
+				if = { limit = { goys40k_cm_space_wolves_6_ready = yes } goys40k_cm_space_wolves_6_complete = yes }
+			}
+			goys40k_cm_space_wolves_browse_click = {
+				if = { limit = { has_country_flag = goys40k_debug } set_country_flag = goys40k_cult_ch_browse }
+			}
+		}
+
+		triggers = {
+			goys40k_cm_space_wolves_1_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_space_wolves_1_done goys40k_cm_space_wolves_1_ready = yes }
+			}
+			goys40k_cm_space_wolves_2_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_space_wolves_2_done goys40k_cm_space_wolves_2_ready = yes }
+			}
+			goys40k_cm_space_wolves_3_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_space_wolves_3_done goys40k_cm_space_wolves_3_ready = yes }
+			}
+			goys40k_cm_space_wolves_4_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_space_wolves_4_done goys40k_cm_space_wolves_4_ready = yes }
+			}
+			goys40k_cm_space_wolves_5_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_space_wolves_5_done goys40k_cm_space_wolves_5_ready = yes }
+			}
+			goys40k_cm_space_wolves_6_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_space_wolves_6_done goys40k_cm_space_wolves_6_ready = yes }
+			}
+			goys40k_cm_space_wolves_browse_click_enabled = {
+				has_country_flag = goys40k_debug
+			}
+			goys40k_cm_space_wolves_browse_visible = {
+				has_country_flag = goys40k_debug
+			}
+		}
+
+		ai_enabled = { always = no }
+	}
+
+	# Chapter tab, Dark Angels: the Chapter's mission tree and battalions.
+	goys40k_cult_ch_dark_angels_ui = {
+		context_type = player_context
+		window_name = "goys40k_cult_ch_dark_angels_panel"
+		parent_scripted_gui = goys40k_cult_window_ui
+
+		visible = {
+			has_country_flag = goys40k_cult_gui_open
+			goys40k_cult_unlocked = yes
+			has_country_flag = goys40k_cult_tab_chapters
+			NOT = { has_country_flag = goys40k_cult_tab_decisions }
+			goys40k_cult_ch_tree = yes
+			has_country_flag = goys40k_chapter_dark_angels
+			NOT = { has_country_flag = goys40k_chapter_ultramarines }
+			NOT = { has_country_flag = goys40k_chapter_blood_angels }
+			NOT = { has_country_flag = goys40k_chapter_space_wolves }
+			NOT = { has_country_flag = goys40k_chapter_imperial_fists }
+			NOT = { has_country_flag = goys40k_chapter_white_scars }
+			NOT = { has_country_flag = goys40k_chapter_raven_guard }
+		}
+
+		properties = {
+			goys40k_cm_dark_angels_1_link = {
+				image = "[goys40k_cm_dark_angels_1_link_sprite]"
+			}
+			goys40k_cm_dark_angels_1_frame = {
+				image = "[goys40k_cm_dark_angels_1_frame_sprite]"
+			}
+			goys40k_cm_dark_angels_1_tick = {
+				image = "[goys40k_cm_dark_angels_1_tick_sprite]"
+			}
+			goys40k_cm_dark_angels_2_frame = {
+				image = "[goys40k_cm_dark_angels_2_frame_sprite]"
+			}
+			goys40k_cm_dark_angels_2_tick = {
+				image = "[goys40k_cm_dark_angels_2_tick_sprite]"
+			}
+			goys40k_cm_dark_angels_3_link = {
+				image = "[goys40k_cm_dark_angels_3_link_sprite]"
+			}
+			goys40k_cm_dark_angels_3_frame = {
+				image = "[goys40k_cm_dark_angels_3_frame_sprite]"
+			}
+			goys40k_cm_dark_angels_3_tick = {
+				image = "[goys40k_cm_dark_angels_3_tick_sprite]"
+			}
+			goys40k_cm_dark_angels_4_frame = {
+				image = "[goys40k_cm_dark_angels_4_frame_sprite]"
+			}
+			goys40k_cm_dark_angels_4_tick = {
+				image = "[goys40k_cm_dark_angels_4_tick_sprite]"
+			}
+			goys40k_cm_dark_angels_5_link = {
+				image = "[goys40k_cm_dark_angels_5_link_sprite]"
+			}
+			goys40k_cm_dark_angels_5_frame = {
+				image = "[goys40k_cm_dark_angels_5_frame_sprite]"
+			}
+			goys40k_cm_dark_angels_5_tick = {
+				image = "[goys40k_cm_dark_angels_5_tick_sprite]"
+			}
+			goys40k_cm_dark_angels_6_frame = {
+				image = "[goys40k_cm_dark_angels_6_frame_sprite]"
+			}
+			goys40k_cm_dark_angels_6_tick = {
+				image = "[goys40k_cm_dark_angels_6_tick_sprite]"
+			}
+		}
+
+		effects = {
+			goys40k_cm_dark_angels_1_click = {
+				if = { limit = { goys40k_cm_dark_angels_1_ready = yes } goys40k_cm_dark_angels_1_complete = yes }
+			}
+			goys40k_cm_dark_angels_2_click = {
+				if = { limit = { goys40k_cm_dark_angels_2_ready = yes } goys40k_cm_dark_angels_2_complete = yes }
+			}
+			goys40k_cm_dark_angels_3_click = {
+				if = { limit = { goys40k_cm_dark_angels_3_ready = yes } goys40k_cm_dark_angels_3_complete = yes }
+			}
+			goys40k_cm_dark_angels_4_click = {
+				if = { limit = { goys40k_cm_dark_angels_4_ready = yes } goys40k_cm_dark_angels_4_complete = yes }
+			}
+			goys40k_cm_dark_angels_5_click = {
+				if = { limit = { goys40k_cm_dark_angels_5_ready = yes } goys40k_cm_dark_angels_5_complete = yes }
+			}
+			goys40k_cm_dark_angels_6_click = {
+				if = { limit = { goys40k_cm_dark_angels_6_ready = yes } goys40k_cm_dark_angels_6_complete = yes }
+			}
+			goys40k_cm_dark_angels_browse_click = {
+				if = { limit = { has_country_flag = goys40k_debug } set_country_flag = goys40k_cult_ch_browse }
+			}
+		}
+
+		triggers = {
+			goys40k_cm_dark_angels_1_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_dark_angels_1_done goys40k_cm_dark_angels_1_ready = yes }
+			}
+			goys40k_cm_dark_angels_2_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_dark_angels_2_done goys40k_cm_dark_angels_2_ready = yes }
+			}
+			goys40k_cm_dark_angels_3_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_dark_angels_3_done goys40k_cm_dark_angels_3_ready = yes }
+			}
+			goys40k_cm_dark_angels_4_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_dark_angels_4_done goys40k_cm_dark_angels_4_ready = yes }
+			}
+			goys40k_cm_dark_angels_5_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_dark_angels_5_done goys40k_cm_dark_angels_5_ready = yes }
+			}
+			goys40k_cm_dark_angels_6_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_dark_angels_6_done goys40k_cm_dark_angels_6_ready = yes }
+			}
+			goys40k_cm_dark_angels_browse_click_enabled = {
+				has_country_flag = goys40k_debug
+			}
+			goys40k_cm_dark_angels_browse_visible = {
+				has_country_flag = goys40k_debug
+			}
+		}
+
+		ai_enabled = { always = no }
+	}
+
+	# Chapter tab, Imperial Fists: the Chapter's mission tree and battalions.
+	goys40k_cult_ch_imperial_fists_ui = {
+		context_type = player_context
+		window_name = "goys40k_cult_ch_imperial_fists_panel"
+		parent_scripted_gui = goys40k_cult_window_ui
+
+		visible = {
+			has_country_flag = goys40k_cult_gui_open
+			goys40k_cult_unlocked = yes
+			has_country_flag = goys40k_cult_tab_chapters
+			NOT = { has_country_flag = goys40k_cult_tab_decisions }
+			goys40k_cult_ch_tree = yes
+			has_country_flag = goys40k_chapter_imperial_fists
+			NOT = { has_country_flag = goys40k_chapter_ultramarines }
+			NOT = { has_country_flag = goys40k_chapter_blood_angels }
+			NOT = { has_country_flag = goys40k_chapter_space_wolves }
+			NOT = { has_country_flag = goys40k_chapter_dark_angels }
+			NOT = { has_country_flag = goys40k_chapter_white_scars }
+			NOT = { has_country_flag = goys40k_chapter_raven_guard }
+		}
+
+		properties = {
+			goys40k_cm_imperial_fists_1_link = {
+				image = "[goys40k_cm_imperial_fists_1_link_sprite]"
+			}
+			goys40k_cm_imperial_fists_1_frame = {
+				image = "[goys40k_cm_imperial_fists_1_frame_sprite]"
+			}
+			goys40k_cm_imperial_fists_1_tick = {
+				image = "[goys40k_cm_imperial_fists_1_tick_sprite]"
+			}
+			goys40k_cm_imperial_fists_2_frame = {
+				image = "[goys40k_cm_imperial_fists_2_frame_sprite]"
+			}
+			goys40k_cm_imperial_fists_2_tick = {
+				image = "[goys40k_cm_imperial_fists_2_tick_sprite]"
+			}
+			goys40k_cm_imperial_fists_3_link = {
+				image = "[goys40k_cm_imperial_fists_3_link_sprite]"
+			}
+			goys40k_cm_imperial_fists_3_frame = {
+				image = "[goys40k_cm_imperial_fists_3_frame_sprite]"
+			}
+			goys40k_cm_imperial_fists_3_tick = {
+				image = "[goys40k_cm_imperial_fists_3_tick_sprite]"
+			}
+			goys40k_cm_imperial_fists_4_frame = {
+				image = "[goys40k_cm_imperial_fists_4_frame_sprite]"
+			}
+			goys40k_cm_imperial_fists_4_tick = {
+				image = "[goys40k_cm_imperial_fists_4_tick_sprite]"
+			}
+			goys40k_cm_imperial_fists_5_link = {
+				image = "[goys40k_cm_imperial_fists_5_link_sprite]"
+			}
+			goys40k_cm_imperial_fists_5_frame = {
+				image = "[goys40k_cm_imperial_fists_5_frame_sprite]"
+			}
+			goys40k_cm_imperial_fists_5_tick = {
+				image = "[goys40k_cm_imperial_fists_5_tick_sprite]"
+			}
+			goys40k_cm_imperial_fists_6_frame = {
+				image = "[goys40k_cm_imperial_fists_6_frame_sprite]"
+			}
+			goys40k_cm_imperial_fists_6_tick = {
+				image = "[goys40k_cm_imperial_fists_6_tick_sprite]"
+			}
+		}
+
+		effects = {
+			goys40k_cm_imperial_fists_1_click = {
+				if = { limit = { goys40k_cm_imperial_fists_1_ready = yes } goys40k_cm_imperial_fists_1_complete = yes }
+			}
+			goys40k_cm_imperial_fists_2_click = {
+				if = { limit = { goys40k_cm_imperial_fists_2_ready = yes } goys40k_cm_imperial_fists_2_complete = yes }
+			}
+			goys40k_cm_imperial_fists_3_click = {
+				if = { limit = { goys40k_cm_imperial_fists_3_ready = yes } goys40k_cm_imperial_fists_3_complete = yes }
+			}
+			goys40k_cm_imperial_fists_4_click = {
+				if = { limit = { goys40k_cm_imperial_fists_4_ready = yes } goys40k_cm_imperial_fists_4_complete = yes }
+			}
+			goys40k_cm_imperial_fists_5_click = {
+				if = { limit = { goys40k_cm_imperial_fists_5_ready = yes } goys40k_cm_imperial_fists_5_complete = yes }
+			}
+			goys40k_cm_imperial_fists_6_click = {
+				if = { limit = { goys40k_cm_imperial_fists_6_ready = yes } goys40k_cm_imperial_fists_6_complete = yes }
+			}
+			goys40k_cm_imperial_fists_browse_click = {
+				if = { limit = { has_country_flag = goys40k_debug } set_country_flag = goys40k_cult_ch_browse }
+			}
+		}
+
+		triggers = {
+			goys40k_cm_imperial_fists_1_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_imperial_fists_1_done goys40k_cm_imperial_fists_1_ready = yes }
+			}
+			goys40k_cm_imperial_fists_2_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_imperial_fists_2_done goys40k_cm_imperial_fists_2_ready = yes }
+			}
+			goys40k_cm_imperial_fists_3_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_imperial_fists_3_done goys40k_cm_imperial_fists_3_ready = yes }
+			}
+			goys40k_cm_imperial_fists_4_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_imperial_fists_4_done goys40k_cm_imperial_fists_4_ready = yes }
+			}
+			goys40k_cm_imperial_fists_5_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_imperial_fists_5_done goys40k_cm_imperial_fists_5_ready = yes }
+			}
+			goys40k_cm_imperial_fists_6_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_imperial_fists_6_done goys40k_cm_imperial_fists_6_ready = yes }
+			}
+			goys40k_cm_imperial_fists_browse_click_enabled = {
+				has_country_flag = goys40k_debug
+			}
+			goys40k_cm_imperial_fists_browse_visible = {
+				has_country_flag = goys40k_debug
+			}
+		}
+
+		ai_enabled = { always = no }
+	}
+
+	# Chapter tab, White Scars: the Chapter's mission tree and battalions.
+	goys40k_cult_ch_white_scars_ui = {
+		context_type = player_context
+		window_name = "goys40k_cult_ch_white_scars_panel"
+		parent_scripted_gui = goys40k_cult_window_ui
+
+		visible = {
+			has_country_flag = goys40k_cult_gui_open
+			goys40k_cult_unlocked = yes
+			has_country_flag = goys40k_cult_tab_chapters
+			NOT = { has_country_flag = goys40k_cult_tab_decisions }
+			goys40k_cult_ch_tree = yes
+			has_country_flag = goys40k_chapter_white_scars
+			NOT = { has_country_flag = goys40k_chapter_ultramarines }
+			NOT = { has_country_flag = goys40k_chapter_blood_angels }
+			NOT = { has_country_flag = goys40k_chapter_space_wolves }
+			NOT = { has_country_flag = goys40k_chapter_dark_angels }
+			NOT = { has_country_flag = goys40k_chapter_imperial_fists }
+			NOT = { has_country_flag = goys40k_chapter_raven_guard }
+		}
+
+		properties = {
+			goys40k_cm_white_scars_1_link = {
+				image = "[goys40k_cm_white_scars_1_link_sprite]"
+			}
+			goys40k_cm_white_scars_1_frame = {
+				image = "[goys40k_cm_white_scars_1_frame_sprite]"
+			}
+			goys40k_cm_white_scars_1_tick = {
+				image = "[goys40k_cm_white_scars_1_tick_sprite]"
+			}
+			goys40k_cm_white_scars_2_frame = {
+				image = "[goys40k_cm_white_scars_2_frame_sprite]"
+			}
+			goys40k_cm_white_scars_2_tick = {
+				image = "[goys40k_cm_white_scars_2_tick_sprite]"
+			}
+			goys40k_cm_white_scars_3_link = {
+				image = "[goys40k_cm_white_scars_3_link_sprite]"
+			}
+			goys40k_cm_white_scars_3_frame = {
+				image = "[goys40k_cm_white_scars_3_frame_sprite]"
+			}
+			goys40k_cm_white_scars_3_tick = {
+				image = "[goys40k_cm_white_scars_3_tick_sprite]"
+			}
+			goys40k_cm_white_scars_4_frame = {
+				image = "[goys40k_cm_white_scars_4_frame_sprite]"
+			}
+			goys40k_cm_white_scars_4_tick = {
+				image = "[goys40k_cm_white_scars_4_tick_sprite]"
+			}
+			goys40k_cm_white_scars_5_link = {
+				image = "[goys40k_cm_white_scars_5_link_sprite]"
+			}
+			goys40k_cm_white_scars_5_frame = {
+				image = "[goys40k_cm_white_scars_5_frame_sprite]"
+			}
+			goys40k_cm_white_scars_5_tick = {
+				image = "[goys40k_cm_white_scars_5_tick_sprite]"
+			}
+			goys40k_cm_white_scars_6_frame = {
+				image = "[goys40k_cm_white_scars_6_frame_sprite]"
+			}
+			goys40k_cm_white_scars_6_tick = {
+				image = "[goys40k_cm_white_scars_6_tick_sprite]"
+			}
+		}
+
+		effects = {
+			goys40k_cm_white_scars_1_click = {
+				if = { limit = { goys40k_cm_white_scars_1_ready = yes } goys40k_cm_white_scars_1_complete = yes }
+			}
+			goys40k_cm_white_scars_2_click = {
+				if = { limit = { goys40k_cm_white_scars_2_ready = yes } goys40k_cm_white_scars_2_complete = yes }
+			}
+			goys40k_cm_white_scars_3_click = {
+				if = { limit = { goys40k_cm_white_scars_3_ready = yes } goys40k_cm_white_scars_3_complete = yes }
+			}
+			goys40k_cm_white_scars_4_click = {
+				if = { limit = { goys40k_cm_white_scars_4_ready = yes } goys40k_cm_white_scars_4_complete = yes }
+			}
+			goys40k_cm_white_scars_5_click = {
+				if = { limit = { goys40k_cm_white_scars_5_ready = yes } goys40k_cm_white_scars_5_complete = yes }
+			}
+			goys40k_cm_white_scars_6_click = {
+				if = { limit = { goys40k_cm_white_scars_6_ready = yes } goys40k_cm_white_scars_6_complete = yes }
+			}
+			goys40k_cm_white_scars_browse_click = {
+				if = { limit = { has_country_flag = goys40k_debug } set_country_flag = goys40k_cult_ch_browse }
+			}
+		}
+
+		triggers = {
+			goys40k_cm_white_scars_1_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_white_scars_1_done goys40k_cm_white_scars_1_ready = yes }
+			}
+			goys40k_cm_white_scars_2_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_white_scars_2_done goys40k_cm_white_scars_2_ready = yes }
+			}
+			goys40k_cm_white_scars_3_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_white_scars_3_done goys40k_cm_white_scars_3_ready = yes }
+			}
+			goys40k_cm_white_scars_4_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_white_scars_4_done goys40k_cm_white_scars_4_ready = yes }
+			}
+			goys40k_cm_white_scars_5_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_white_scars_5_done goys40k_cm_white_scars_5_ready = yes }
+			}
+			goys40k_cm_white_scars_6_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_white_scars_6_done goys40k_cm_white_scars_6_ready = yes }
+			}
+			goys40k_cm_white_scars_browse_click_enabled = {
+				has_country_flag = goys40k_debug
+			}
+			goys40k_cm_white_scars_browse_visible = {
+				has_country_flag = goys40k_debug
+			}
+		}
+
+		ai_enabled = { always = no }
+	}
+
+	# Chapter tab, Raven Guard: the Chapter's mission tree and battalions.
+	goys40k_cult_ch_raven_guard_ui = {
+		context_type = player_context
+		window_name = "goys40k_cult_ch_raven_guard_panel"
+		parent_scripted_gui = goys40k_cult_window_ui
+
+		visible = {
+			has_country_flag = goys40k_cult_gui_open
+			goys40k_cult_unlocked = yes
+			has_country_flag = goys40k_cult_tab_chapters
+			NOT = { has_country_flag = goys40k_cult_tab_decisions }
+			goys40k_cult_ch_tree = yes
+			has_country_flag = goys40k_chapter_raven_guard
+			NOT = { has_country_flag = goys40k_chapter_ultramarines }
+			NOT = { has_country_flag = goys40k_chapter_blood_angels }
+			NOT = { has_country_flag = goys40k_chapter_space_wolves }
+			NOT = { has_country_flag = goys40k_chapter_dark_angels }
+			NOT = { has_country_flag = goys40k_chapter_imperial_fists }
+			NOT = { has_country_flag = goys40k_chapter_white_scars }
+		}
+
+		properties = {
+			goys40k_cm_raven_guard_1_link = {
+				image = "[goys40k_cm_raven_guard_1_link_sprite]"
+			}
+			goys40k_cm_raven_guard_1_frame = {
+				image = "[goys40k_cm_raven_guard_1_frame_sprite]"
+			}
+			goys40k_cm_raven_guard_1_tick = {
+				image = "[goys40k_cm_raven_guard_1_tick_sprite]"
+			}
+			goys40k_cm_raven_guard_2_frame = {
+				image = "[goys40k_cm_raven_guard_2_frame_sprite]"
+			}
+			goys40k_cm_raven_guard_2_tick = {
+				image = "[goys40k_cm_raven_guard_2_tick_sprite]"
+			}
+			goys40k_cm_raven_guard_3_link = {
+				image = "[goys40k_cm_raven_guard_3_link_sprite]"
+			}
+			goys40k_cm_raven_guard_3_frame = {
+				image = "[goys40k_cm_raven_guard_3_frame_sprite]"
+			}
+			goys40k_cm_raven_guard_3_tick = {
+				image = "[goys40k_cm_raven_guard_3_tick_sprite]"
+			}
+			goys40k_cm_raven_guard_4_frame = {
+				image = "[goys40k_cm_raven_guard_4_frame_sprite]"
+			}
+			goys40k_cm_raven_guard_4_tick = {
+				image = "[goys40k_cm_raven_guard_4_tick_sprite]"
+			}
+			goys40k_cm_raven_guard_5_link = {
+				image = "[goys40k_cm_raven_guard_5_link_sprite]"
+			}
+			goys40k_cm_raven_guard_5_frame = {
+				image = "[goys40k_cm_raven_guard_5_frame_sprite]"
+			}
+			goys40k_cm_raven_guard_5_tick = {
+				image = "[goys40k_cm_raven_guard_5_tick_sprite]"
+			}
+			goys40k_cm_raven_guard_6_frame = {
+				image = "[goys40k_cm_raven_guard_6_frame_sprite]"
+			}
+			goys40k_cm_raven_guard_6_tick = {
+				image = "[goys40k_cm_raven_guard_6_tick_sprite]"
+			}
+		}
+
+		effects = {
+			goys40k_cm_raven_guard_1_click = {
+				if = { limit = { goys40k_cm_raven_guard_1_ready = yes } goys40k_cm_raven_guard_1_complete = yes }
+			}
+			goys40k_cm_raven_guard_2_click = {
+				if = { limit = { goys40k_cm_raven_guard_2_ready = yes } goys40k_cm_raven_guard_2_complete = yes }
+			}
+			goys40k_cm_raven_guard_3_click = {
+				if = { limit = { goys40k_cm_raven_guard_3_ready = yes } goys40k_cm_raven_guard_3_complete = yes }
+			}
+			goys40k_cm_raven_guard_4_click = {
+				if = { limit = { goys40k_cm_raven_guard_4_ready = yes } goys40k_cm_raven_guard_4_complete = yes }
+			}
+			goys40k_cm_raven_guard_5_click = {
+				if = { limit = { goys40k_cm_raven_guard_5_ready = yes } goys40k_cm_raven_guard_5_complete = yes }
+			}
+			goys40k_cm_raven_guard_6_click = {
+				if = { limit = { goys40k_cm_raven_guard_6_ready = yes } goys40k_cm_raven_guard_6_complete = yes }
+			}
+			goys40k_cm_raven_guard_browse_click = {
+				if = { limit = { has_country_flag = goys40k_debug } set_country_flag = goys40k_cult_ch_browse }
+			}
+		}
+
+		triggers = {
+			goys40k_cm_raven_guard_1_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_raven_guard_1_done goys40k_cm_raven_guard_1_ready = yes }
+			}
+			goys40k_cm_raven_guard_2_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_raven_guard_2_done goys40k_cm_raven_guard_2_ready = yes }
+			}
+			goys40k_cm_raven_guard_3_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_raven_guard_3_done goys40k_cm_raven_guard_3_ready = yes }
+			}
+			goys40k_cm_raven_guard_4_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_raven_guard_4_done goys40k_cm_raven_guard_4_ready = yes }
+			}
+			goys40k_cm_raven_guard_5_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_raven_guard_5_done goys40k_cm_raven_guard_5_ready = yes }
+			}
+			goys40k_cm_raven_guard_6_click_enabled = {
+				OR = { has_country_flag = goys40k_cm_raven_guard_6_done goys40k_cm_raven_guard_6_ready = yes }
+			}
+			goys40k_cm_raven_guard_browse_click_enabled = {
+				has_country_flag = goys40k_debug
+			}
+			goys40k_cm_raven_guard_browse_visible = {
+				has_country_flag = goys40k_debug
+			}
+		}
+
+		ai_enabled = { always = no }
+	}
+
 	# Declare the Imperium of Mankind (until it has been declared).
 	goys40k_cult_footer_ui = {
 		context_type = player_context
@@ -551,6 +1414,9 @@ scripted_gui = {
 			goys40k_role_apothecary_frame = {
 				image = "[goys40k_role_apothecary_frame_sprite]"
 			}
+			goys40k_role_primarch_frame = {
+				image = "[goys40k_role_primarch_frame_sprite]"
+			}
 		}
 
 		effects = {
@@ -591,6 +1457,12 @@ scripted_gui = {
 			goys40k_role_apothecary_relieve_click = {
 				if = { limit = { goys40k_role_apothecary_held = yes } goys40k_role_apothecary_relieve = yes }
 			}
+			goys40k_role_primarch_select_click = {
+				set_variable = { goys40k_cmd_selected = 6 }
+			}
+			goys40k_role_primarch_relieve_click = {
+				if = { limit = { goys40k_role_primarch_held = yes } goys40k_role_primarch_relieve = yes }
+			}
 			goys40k_cmd_gen_appoint_click = {
 				if = { limit = { goys40k_command_can_appoint_selected = yes } goys40k_command_appoint_selected = yes }
 			}
@@ -614,6 +1486,9 @@ scripted_gui = {
 			}
 			goys40k_role_apothecary_relieve_click_enabled = {
 				goys40k_role_apothecary_held = yes
+			}
+			goys40k_role_primarch_relieve_click_enabled = {
+				goys40k_role_primarch_held = yes
 			}
 			goys40k_cmd_gen_appoint_click_enabled = {
 				goys40k_command_can_appoint_selected = yes
