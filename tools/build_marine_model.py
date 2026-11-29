@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """Build the Space Marine 3D unit model (map units of the Space Marine battalions).
 
-Needs Blender as a Python module:  pip install bpy numpy pillow   (then run this file with that
-Python; about ten minutes).  Writes, inside goys40k/gfx/models/units/goys40k/:
+Needs Blender as a Python module:  pip install bpy numpy pillow scikit-image   (then run this file
+with that Python; about fifteen minutes).  Writes, inside goys40k/gfx/models/units/goys40k/:
   space_marine.mesh                      the power-armoured Space Marine
   space_marine_bolter.mesh               his boltgun (muzzle and cartridge locators)
   space_marine[_bolter]_{diffuse,normal,specular}.dds
 
 How it is made, like a game artist's asset:
-  * tools/marine_geometry.py describes every armour piece as a parametric surface.  Evaluated
-    coarsely it is the game mesh; evaluated finely and displaced by its detail function it is a
-    1.8 million triangle sculpt with panel seams, rivets, grilles, fibre bundles, knuckle plates
-    and relief decals (the Aquila on the breastplate, the skull on the buckle).
+  * tools/marine_geometry.py models every armour piece as a signed distance field: rounded
+    boxes, superellipsoids and tubes combined with booleans and smooth blends, plates as shells
+    with a real thickness and chamfered edges, panel lines, vents and grilles cut into them, rims,
+    ridges, layered plates, rivets and relief decals raised from them.  Marching cubes on a fine
+    grid make the sculpt (about 9 million triangles); on a coarse grid, reduced by Blender's
+    decimation to a budget per part, the game mesh.
   * The game mesh is skinned to the base game's infantry skeleton (tools/data/
     infantry_skeleton.json), so it plays the base game's infantry animations and holds its weapon
     on the same hand node, and UV unwrapped.
@@ -159,15 +161,15 @@ def build_object(surfs, name, high):
             mats.append(s.material)
         mi = mats.index(s.material)
         verts.append(v)
-        faces += [tuple(i + off for i in face) for face in f]
-        fmat += [mi] * len(f)
+        faces.append(np.asarray(f, np.int64) + off)
+        fmat.append(np.full(len(f), mi, np.int32))
         if not high:
             for bone, w in geo.weights_for(s.weight, v).items():
                 weights.setdefault(bone, []).append((np.arange(off, off + len(v)), w))
         off += len(v)
     P = np.vstack(verts)
-    me = bpy.data.meshes.new(name)
-    me.from_pydata(P.tolist(), [], faces)
+    faces, fmat = np.vstack(faces), np.concatenate(fmat)
+    me = geo.mesh_from_arrays(name, P, faces)
     attr = me.attributes.new("orig", "FLOAT_VECTOR", "POINT")
     attr.data.foreach_set("vector", P.astype(np.float32).ravel())
     ga = me.attributes.new("gouge", "FLOAT", "POINT")
@@ -319,13 +321,12 @@ def setup_materials(ob, imgs, dust_on=True):
         color = col
         if name == "armour":
             sep = sh.sep.outputs
-            aq = sh.projected(imgs["aquila"], 0, -0.92, 0.92, 2, 5.3, 6.12, 1, -1)
-            ch = sh.math("MULTIPLY", sh.projected(imgs["chapter"], 1, 0.44, -0.44, 2, 5.78, 6.62, 0, 1),
+            aq = sh.projected(imgs["aquila"], *geo.AQUILA)
+            ch = sh.math("MULTIPLY", sh.projected(imgs["chapter"], *geo.CHAPTER_PAULDRON),
                          sh.math("GREATER_THAN", sep[0], 1.0))
-            kx, kz = BONES["LeftLeg"].x + 0.01, BONES["LeftLeg"].z + 0.06
-            kn = sh.math("MULTIPLY", sh.projected(imgs["chapter"], 0, kx - 0.3, kx + 0.3, 2, kz - 0.3, kz + 0.3, 1, -1),
+            kn = sh.math("MULTIPLY", sh.projected(imgs["chapter"], *geo.CHAPTER_KNEE),
                          sh.math("LESS_THAN", sep[2], 2.7))
-            ar = sh.math("MULTIPLY", sh.projected(imgs["arrow"], 1, -0.28, 0.28, 2, 5.9, 6.46, 0, -1),
+            ar = sh.math("MULTIPLY", sh.projected(imgs["arrow"], *geo.ARROW_PAULDRON),
                          sh.math("LESS_THAN", sep[0], -1.0))
             ax = sh.math("ABSOLUTE", sep[0])
             top = sh.math("MULTIPLY", sh.math("GREATER_THAN", sep[2], 6.8), sh.math("LESS_THAN", sep[1], 0.42))
