@@ -1,0 +1,876 @@
+#!/usr/bin/env python3
+"""Build the Space Marine 3D unit model (map units of the Space Marine battalions).
+
+Needs Blender as a Python module:  pip install bpy numpy pillow   (then run this file with that
+Python; about ten minutes).  Writes, inside goys40k/gfx/models/units/goys40k/:
+  space_marine.mesh                      the power-armoured Space Marine
+  space_marine_bolter.mesh               his boltgun (muzzle and cartridge locators)
+  space_marine[_bolter]_{diffuse,normal,specular}.dds
+
+How it is made, like a game artist's asset:
+  * tools/marine_geometry.py describes every armour piece as a parametric surface.  Evaluated
+    coarsely it is the game mesh; evaluated finely and displaced by its detail function it is a
+    1.8 million triangle sculpt with panel seams, rivets, grilles, fibre bundles, knuckle plates
+    and relief decals (the Aquila on the breastplate, the skull on the buckle).
+  * The game mesh is skinned to the base game's infantry skeleton (tools/data/
+    infantry_skeleton.json), so it plays the base game's infantry animations and holds its weapon
+    on the same hand node, and UV unwrapped.
+  * Cycles bakes the sculpt onto it: tangent-space normals, ambient occlusion, curvature, paint
+    colours and decals, material masks, and wear masks (chipped edges, scratches, dust).
+  * The textures are composed from those: chipped paint showing steel, lighter worn edges,
+    scratches, grime in the recesses, dust on the legs, tarnished gold; gloss and metalness
+    follow.  They use the base game's packing: diffuse RGB; normal map with X in alpha and Y in
+    green; specular map with specular in green, metalness in blue and gloss in alpha.
+
+Coordinates: the game's space is left-handed, Y up, units face -Z; Blender's is right-handed, Z
+up.  A game point (x, y, z) is Blender (x, z, y) (the model faces -Y, his left is +X); the mirror
+flips the triangle winding, texture V is flipped and so is the normal map's green channel.
+"""
+
+import io
+import math
+import os
+import struct
+import sys
+
+import bpy
+import numpy as np
+from mathutils import Matrix, Vector
+from PIL import Image, ImageDraw
+
+TOOLS = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(TOOLS)
+sys.path.insert(0, TOOLS)
+import marine_geometry as geo  # noqa: E402
+import pdx_mesh  # noqa: E402
+from marine_geometry import BONE_INDEX, BONES as _BONES_NP, SKELETON  # noqa: E402
+
+OUT_DIR = os.path.join(REPO, "goys40k", "gfx/models/units/goys40k")
+PREVIEW_DIR = os.environ.get("GOYS40K_PREVIEW_DIR")          # optional: render previews here
+TEX = int(os.environ.get("GOYS40K_MARINE_TEX", "1024"))      # body texture size (baked at twice that)
+BONES = {k: Vector(v) for k, v in _BONES_NP.items()}
+
+# ---- paint and materials (sRGB values as they end up in the diffuse map) --------------------------
+STEEL = (0.52, 0.53, 0.55)
+DUST = (0.46, 0.41, 0.33)
+GRIME = (0.10, 0.08, 0.06)
+# name -> (colour, specular, metalness, gloss, painted: can chip to steel)
+MATERIALS = {
+    "armour": ((0.15, 0.27, 0.58), 0.42, 0.10, 0.58, True),
+    "trim": ((0.80, 0.60, 0.23), 0.75, 0.90, 0.68, True),
+    "joint": ((0.055, 0.055, 0.06), 0.30, 0.05, 0.38, False),
+    "metal": ((0.48, 0.49, 0.51), 0.70, 0.90, 0.62, False),
+    "lens": ((0.92, 0.10, 0.06), 0.95, 0.10, 0.95, False),
+    "wax": ((0.45, 0.05, 0.05), 0.45, 0.00, 0.55, False),
+    "parchment": ((0.80, 0.74, 0.58), 0.12, 0.00, 0.15, False),
+    "leather": ((0.27, 0.16, 0.09), 0.22, 0.00, 0.32, False),
+    "white": ((0.86, 0.86, 0.82), 0.42, 0.10, 0.55, True),
+    "gun_casing": ((0.085, 0.085, 0.095), 0.45, 0.35, 0.50, True),
+}
+GOLD = MATERIALS["trim"][0]
+WHITE = MATERIALS["white"][0]
+
+
+# --------------------------------------------------------------------------------------------
+# decals
+# --------------------------------------------------------------------------------------------
+
+def _alpha(img, size):
+    """Alpha of the image, cropped to its drawing and fitted (aspect kept) in size (w, h)."""
+    img = img.convert("RGBA")
+    img = img.crop(img.getchannel("A").getbbox())
+    w, h = (size, size) if isinstance(size, int) else size
+    img.thumbnail((w, h), Image.Resampling.LANCZOS)
+    canvas = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    canvas.alpha_composite(img, ((w - img.width) // 2, (h - img.height) // 2))
+    return np.asarray(canvas)[..., 3].astype(np.float32) / 255
+
+
+def decal_alphas():
+    """Alpha arrays (rows top-down) of the decals: the Aquila, a skull, the Chapter mark and the
+    tactical arrow."""
+    import generate_art
+    white = (255, 255, 255, 255)
+    skull = generate_art.glyph_picture("skull", 400, 400, line=(0, 0, 0, 255), fill=white)
+    mark = Image.new("RGBA", (400, 400), (0, 0, 0, 0))
+    d = ImageDraw.Draw(mark)
+    d.ellipse([110, 110, 290, 290], outline=white, width=34)
+    d.ellipse([170, 170, 230, 230], fill=white)
+    for side in (-1, 1):
+        d.polygon([(200 + side * 100, 200), (200 + side * 190, 120), (200 + side * 170, 190), (200 + side * 195, 215),
+                   (200 + side * 160, 250)], fill=white)
+    arrow = Image.new("RGBA", (400, 400), (0, 0, 0, 0))
+    ImageDraw.Draw(arrow).polygon([(200, 50), (350, 210), (275, 210), (275, 350), (125, 350), (125, 210), (50, 210)],
+                                  fill=white)
+    return {"aquila": _alpha(_aquila_decal(), (704, 320)), "skull": _alpha(skull, 256), "mark": _alpha(mark, 256),
+            "arrow": _alpha(arrow, 256)}
+
+
+def bl_image(name, alpha):
+    img = bpy.data.images.new(name, alpha.shape[1], alpha.shape[0], alpha=True)
+    img.colorspace_settings.name = "Non-Color"     # before the pixels: changing it reloads the image
+    rgba = np.dstack([np.ones_like(alpha)] * 3 + [alpha])
+    img.pixels = np.flipud(rgba).ravel()
+    img.pack()
+    return img
+
+
+# --------------------------------------------------------------------------------------------
+# Blender objects from the surfaces
+# --------------------------------------------------------------------------------------------
+
+def reset_scene():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+
+
+def make_material(name):
+    mat = bpy.data.materials.get(name) or bpy.data.materials.new(name)
+    mat.use_nodes = True
+    return mat
+
+
+def build_object(surfs, name, high):
+    """Join the surfaces (game mesh or sculpt) into one object.  The game mesh gets bone vertex
+    groups and sharp edges above 40 degrees.  Every vertex keeps its position in the attribute
+    "orig" (the paint is evaluated there) and an exploded position: each group of surfaces is moved
+    to its own spot so that the bake rays only find that group's sculpt.  Returns
+    (object, positions, exploded positions)."""
+    verts, faces, fmat, weights, shifts = [], [], [], {}, []
+    mats = []
+    groups = list(dict.fromkeys(s.group for s in surfs))
+    off = 0
+    for s in surfs:
+        if s.lod not in ("both", "high" if high else "low"):
+            continue
+        v, f = s.mesh(high)
+        k = groups.index(s.group)
+        shifts.append(np.tile([40.0 * (k % 12 + 1), 40.0 * (k // 12 + 1), 0.0], (len(v), 1)))
+        if s.material not in mats:
+            mats.append(s.material)
+        mi = mats.index(s.material)
+        verts.append(v)
+        faces += [tuple(i + off for i in face) for face in f]
+        fmat += [mi] * len(f)
+        if not high:
+            for bone, w in geo.weights_for(s.weight, v).items():
+                weights.setdefault(bone, []).append((np.arange(off, off + len(v)), w))
+        off += len(v)
+    P = np.vstack(verts)
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(P.tolist(), [], faces)
+    attr = me.attributes.new("orig", "FLOAT_VECTOR", "POINT")
+    attr.data.foreach_set("vector", P.astype(np.float32).ravel())
+    me.polygons.foreach_set("material_index", fmat)
+    me.polygons.foreach_set("use_smooth", [True] * len(faces))
+    if not high:
+        me.set_sharp_from_angle(angle=math.radians(40))
+    me.validate()
+    ob = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(ob)
+    for m in mats:
+        me.materials.append(make_material(m))
+    if not high:
+        for bone, lists in weights.items():
+            idx = np.concatenate([i for i, _ in lists])
+            w = np.round(np.concatenate([w for _, w in lists]), 3)
+            keep = w > 1e-3
+            g = ob.vertex_groups.new(name=bone)
+            for val in np.unique(w[keep]):
+                g.add(idx[keep & (w == val)].tolist(), float(val), "REPLACE")
+    return ob, P, P + np.vstack(shifts)
+
+
+def set_positions(ob, P):
+    ob.data.vertices.foreach_set("co", np.asarray(P, np.float32).ravel())
+    ob.data.update()
+
+
+def select_only(*obs, active=None):
+    for o in bpy.context.scene.objects:
+        o.select_set(False)
+    for o in obs:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = active or obs[0]
+
+
+def unwrap(ob, margin=0.003):
+    select_only(ob)
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.uv.smart_project(angle_limit=math.radians(60), island_margin=margin, area_weight=0.0,
+                             scale_to_bounds=False)
+    bpy.ops.uv.pack_islands(margin=margin, rotate=True)
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+
+# --------------------------------------------------------------------------------------------
+# bake materials: every material has named Emission nodes for the passes
+# --------------------------------------------------------------------------------------------
+
+class Shader:
+    def __init__(self, mat):
+        self.nt = mat.node_tree
+        self.attr = self.node("ShaderNodeAttribute")
+        self.attr.attribute_name = "orig"
+        self.pos = self.attr.outputs["Vector"]
+        self.sep = self.node("ShaderNodeSeparateXYZ")
+        self.link(self.pos, self.sep.inputs[0])
+        self.geo = self.node("ShaderNodeNewGeometry")
+        self.nsep = self.node("ShaderNodeSeparateXYZ")
+        self.link(self.geo.outputs["Normal"], self.nsep.inputs[0])
+
+    def node(self, kind):
+        return self.nt.nodes.new(kind)
+
+    def link(self, a, b):
+        self.nt.links.new(a, b)
+
+    def val(self, x, sock):
+        if isinstance(x, (int, float)):
+            sock.default_value = x
+        elif isinstance(x, tuple):
+            sock.default_value = (*x, 1) if len(x) == 3 else x
+        else:
+            self.link(x, sock)
+
+    def math(self, op, a, b=None, clamp=False):
+        n = self.node("ShaderNodeMath")
+        n.operation = op
+        n.use_clamp = clamp
+        for i, x in enumerate((a, b)):
+            if x is not None:
+                self.val(x, n.inputs[i])
+        return n.outputs[0]
+
+    def mix(self, a, b, fac, blend="MIX"):
+        n = self.node("ShaderNodeMix")
+        n.data_type = "RGBA"
+        n.blend_type = blend
+        ins = {i.identifier: i for i in n.inputs}
+        self.val(a, ins["A_Color"])
+        self.val(b, ins["B_Color"])
+        self.val(fac, ins["Factor_Float"])
+        return next(o for o in n.outputs if o.identifier == "Result_Color")
+
+    def noise(self, scale, detail=4.0, vector=None):
+        n = self.node("ShaderNodeTexNoise")
+        n.inputs["Scale"].default_value = scale
+        n.inputs["Detail"].default_value = detail
+        self.link(vector if vector is not None else self.pos, n.inputs["Vector"])
+        return n.outputs["Fac"]
+
+    def smooth(self, e0, e1, x):
+        n = self.node("ShaderNodeMapRange")
+        n.interpolation_type = "SMOOTHSTEP"
+        n.inputs["From Min"].default_value = e0
+        n.inputs["From Max"].default_value = e1
+        self.link(x, n.inputs["Value"])
+        return n.outputs["Result"]
+
+    def projected(self, img, axis_u, u0, u1, axis_v, v0, v1, facing, sign):
+        u = self.math("DIVIDE", self.math("SUBTRACT", self.sep.outputs[axis_u], u0), u1 - u0)
+        v = self.math("DIVIDE", self.math("SUBTRACT", self.sep.outputs[axis_v], v0), v1 - v0)
+        comb = self.node("ShaderNodeCombineXYZ")
+        self.link(u, comb.inputs[0])
+        self.link(v, comb.inputs[1])
+        tex = self.node("ShaderNodeTexImage")
+        tex.image = img
+        tex.extension = "CLIP"
+        tex.interpolation = "Cubic"
+        self.link(comb.outputs[0], tex.inputs[0])
+        face = self.math("MULTIPLY", self.nsep.outputs[facing], sign)
+        face = self.math("MULTIPLY", self.math("SUBTRACT", face, 0.3), 3.0, clamp=True)
+        return self.math("MULTIPLY", tex.outputs["Alpha"], face)
+
+    def emit(self, name, value):
+        em = self.node("ShaderNodeEmission")
+        em.name = name
+        self.val(value if not isinstance(value, (int, float)) else (value, value, value), em.inputs["Color"])
+
+    def rgb(self, r, g, b):
+        c = self.node("ShaderNodeCombineColor")
+        for k, x in enumerate((r, g, b)):
+            self.val(x, c.inputs[k])
+        return c.outputs[0]
+
+
+def setup_materials(ob, imgs, dust_on=True):
+    """Bake outputs of every material: bake_color (paint with decals and variation), bake_mask
+    (specular, metalness, gloss), bake_wear (chips, scratches, dust), bake_curv (curvature)."""
+    for slot in ob.material_slots:
+        mat = slot.material
+        if mat.node_tree.nodes.get("bake_color"):
+            continue
+        name = mat.name.split(".")[0]
+        col, spec, metal, gloss, painted = MATERIALS[name]
+        sh = Shader(mat)
+        color = col
+        if name == "armour":
+            sep = sh.sep.outputs
+            aq = sh.projected(imgs["aquila"], 0, -0.82, 0.82, 2, 5.3, 6.05, 1, -1)
+            mk = sh.math("MULTIPLY", sh.projected(imgs["mark"], 1, 0.42, -0.42, 2, 5.72, 6.56, 0, 1),
+                         sh.math("GREATER_THAN", sep[0], 0.95))
+            ar = sh.math("MULTIPLY", sh.projected(imgs["arrow"], 1, -0.36, 0.36, 2, 5.78, 6.42, 0, -1),
+                         sh.math("LESS_THAN", sep[0], -0.95))
+            color = sh.mix(sh.mix(sh.mix(col, GOLD, aq), WHITE, mk), WHITE, ar)
+            gold = aq
+        else:
+            gold = None
+        # paint variation: large soft blotches and a fine mottle
+        var = sh.math("ADD", sh.math("MULTIPLY", sh.noise(3.0, 3.0), 0.16),
+                      sh.math("MULTIPLY", sh.noise(40.0, 2.0), 0.08))
+        var = sh.math("ADD", var, 0.88)
+        color = sh.mix(color, sh.rgb(var, var, var), 1.0, "MULTIPLY")
+        if name == "parchment":
+            lines = sh.math("MULTIPLY", sh.math("GREATER_THAN", sh.math("SINE", sh.math("MULTIPLY", sh.sep.outputs[2],
+                                                                                         260)), 0.6),
+                            sh.math("GREATER_THAN", sh.noise(30.0, 2.0), 0.45))
+            color = sh.mix(color, (0.22, 0.17, 0.12), sh.math("MULTIPLY", lines, 0.8))
+        sh.emit("bake_color", color)
+        mask = sh.rgb(spec, metal, gloss)
+        if gold is not None:
+            mask = sh.mix(mask, (0.75, 0.9, 0.7), gold)
+        sh.emit("bake_mask", mask)
+        # wear: chipped edges (painted materials), scratches, dust from the ground up
+        curv = sh.smooth(0.47, 0.58, sh.geo.outputs["Pointiness"])
+        if painted:
+            chips = sh.math("MULTIPLY", sh.smooth(0.55, 0.85, curv),
+                            sh.math("GREATER_THAN", sh.noise(18.0, 6.0), 0.5))
+            spots = sh.math("GREATER_THAN", sh.noise(55.0, 3.0), 0.74)
+            chips = sh.math("MAXIMUM", chips, sh.math("MULTIPLY", spots, 0.8))
+            vor = sh.node("ShaderNodeTexVoronoi")
+            vor.feature = "DISTANCE_TO_EDGE"
+            vor.inputs["Scale"].default_value = 14.0
+            sh.link(sh.pos, vor.inputs["Vector"])
+            scr = sh.math("MULTIPLY", sh.math("LESS_THAN", vor.outputs["Distance"], 0.012),
+                          sh.math("GREATER_THAN", sh.noise(6.0, 2.0), 0.55))
+        else:
+            chips, scr = 0.0, 0.0
+        z = sh.sep.outputs[2]
+        dust = sh.math("MULTIPLY", sh.smooth(1.5, 0.05, z), sh.math("ADD", sh.math("MULTIPLY", sh.noise(8.0, 4.0), 0.7),
+                                                                      0.3))
+        up = sh.math("MULTIPLY", sh.smooth(0.4, 0.9, sh.nsep.outputs[2]), sh.math("MULTIPLY", sh.noise(12.0, 3.0), 0.5))
+        dust = sh.math("MINIMUM", sh.math("ADD", dust, up), 1.0)
+        if name in ("lens",) or not dust_on:
+            dust = 0.0
+        sh.emit("bake_wear", sh.rgb(chips, scr, dust))
+        sh.emit("bake_curv", sh.rgb(curv, curv, curv))
+
+
+def bake(low, highs, kind, size, samples=1):
+    """Bake one pass from the sculpt onto the game mesh; returns a float array (rows top-down)."""
+    img = bpy.data.images.new(f"bake_{kind}", size, size, alpha=True, float_buffer=True)
+    img.colorspace_settings.name = "Non-Color"
+    for ob in [low] + list(highs):
+        for slot in ob.material_slots:
+            nt = slot.material.node_tree
+            out = nt.nodes.get("Material Output") or nt.nodes.new("ShaderNodeOutputMaterial")
+            if kind in ("color", "mask", "wear", "curv"):
+                nt.links.new(nt.nodes[f"bake_{kind}"].outputs[0], out.inputs["Surface"])
+            elif kind in ("normal", "ao"):
+                bsdf = nt.nodes.get("Principled BSDF") or nt.nodes.new("ShaderNodeBsdfPrincipled")
+                nt.links.new(bsdf.outputs[0], out.inputs["Surface"])
+            tex = nt.nodes.get("bake_target") or nt.nodes.new("ShaderNodeTexImage")
+            tex.name = "bake_target"
+            tex.image = img
+            nt.nodes.active = tex
+    sc = bpy.context.scene
+    sc.cycles.samples = samples
+    select_only(*highs, low, active=low)
+    kw = dict(use_selected_to_active=True, cage_extrusion=0.06, max_ray_distance=0.15, margin=12,
+              use_clear=True)
+    if kind == "normal":
+        bpy.ops.object.bake(type="NORMAL", normal_space="TANGENT", **kw)
+    elif kind == "ao":
+        sc.world.light_settings.distance = 0.5
+        bpy.ops.object.bake(type="AO", **kw)
+    else:
+        bpy.ops.object.bake(type="EMIT", **kw)
+    a = np.array(img.pixels[:], dtype=np.float32).reshape(size, size, 4)
+    return np.flipud(a)
+
+
+def downsample(a, size):
+    if a.shape[0] == size:
+        return a
+    f = a.shape[0] // size
+    return a.reshape(size, f, size, f, -1).mean((1, 3))
+
+
+def compose(p, lighten=1.0):
+    """Diffuse, normal and specular maps (uint8 RGBA) from the baked passes."""
+    col = p["color"][..., :3]
+    ao = np.clip(p["ao"][..., :1], 0, 1)
+    curv = np.clip(p["curv"][..., :1], 0, 1)
+    chips, scr, dust = (np.clip(p["wear"][..., k:k + 1], 0, 1) for k in range(3))
+    mask = p["mask"][..., :3]
+    convex = np.clip((curv - 0.55) / 0.3, 0, 1)
+    cavity = np.clip((0.5 - curv) / 0.25, 0, 1)
+    # worn edges: the paint lightens before it chips; chips and scratches show bare steel
+    paint = col * (1 + 0.45 * convex) + 0.05 * convex
+    steel = np.array(STEEL) * (0.75 + 0.25 * np.clip(curv * 1.4, 0, 1))
+    d = paint * (1 - chips) + steel * chips
+    d = d * (1 - 0.6 * scr) + (steel * 1.1) * 0.6 * scr
+    # grime in the recesses, dust on the legs and upper faces, occlusion
+    grime = np.clip(cavity * 0.45 + (1 - ao) * 0.2, 0, 0.6)
+    d = d * (1 - grime) + np.array(GRIME) * grime
+    d = d * (1 - 0.4 * dust) + np.array(DUST) * 0.4 * dust
+    d = d * (0.55 + 0.45 * ao) * lighten
+    diffuse = np.dstack([np.clip(d, 0, 1), np.ones(d.shape[:2])])
+    # normal map: Blender bakes +Y along +V (up the image); the game's +Y runs down the image
+    n = p["normal"][..., :3] * 2 - 1
+    n /= np.linalg.norm(n, axis=-1, keepdims=True) + 1e-9
+    nx, ny = n[..., 0], -n[..., 1]
+    normal = np.dstack([ny * 0.5 + 0.5, ny * 0.5 + 0.5, np.zeros_like(nx), nx * 0.5 + 0.5])
+    # specular map: chips are bare metal, dust and grime are matte
+    spec = mask[..., 0:1] * (1 - chips) + 0.75 * chips
+    metal = mask[..., 1:2] * (1 - chips) + 0.9 * chips
+    gl = mask[..., 2:3] * (1 - chips) + 0.7 * chips
+    rough = np.clip(dust * 0.8 + grime * 0.5, 0, 1)
+    spec = spec * (1 - 0.7 * rough) * (0.55 + 0.45 * ao)
+    gl = gl * (1 - 0.75 * rough) + 0.1 * convex
+    specular = np.dstack([np.zeros(d.shape[:2]), np.clip(spec[..., 0], 0, 1), np.clip(metal[..., 0], 0, 1),
+                          np.clip(gl[..., 0], 0, 1)])
+    to8 = lambda x: (np.clip(x, 0, 1) * 255 + 0.5).astype(np.uint8)  # noqa: E731
+    return to8(diffuse), to8(normal), to8(specular)
+
+
+def bake_all(low, high, size, name, lighten=1.0):
+    """Bake the passes at twice the texture size, downsample, compose and save the DDS files.
+    low and high are (object, positions, exploded positions): the surface passes are baked
+    exploded, the occlusion assembled."""
+    (lo, lp, lx), (hi, hp, hx) = low, high
+    passes = {}
+    set_positions(lo, lx)
+    set_positions(hi, hx)
+    for kind in ("normal", "color", "mask", "wear", "curv"):
+        passes[kind] = downsample(bake(lo, [hi], kind, size * 2, 1), size)
+        print(f"  baked {name} {kind}", flush=True)
+    set_positions(lo, lp)
+    set_positions(hi, hp)
+    passes["ao"] = bake(lo, [hi], "ao", size, 32)
+    print(f"  baked {name} ao", flush=True)
+    d, n, s = compose(passes, lighten)
+    for kind, arr in (("diffuse", d), ("normal", n), ("specular", s)):
+        save_dds_dxt5(arr, os.path.join(OUT_DIR, f"{name}_{kind}.dds"))
+    return passes, d, s
+
+
+# --------------------------------------------------------------------------------------------
+# the build
+# --------------------------------------------------------------------------------------------
+
+def build():
+    reset_scene()
+    setup_render()
+    sc = bpy.context.scene
+    sc.cycles.device = "CPU"
+    alphas = decal_alphas()
+    imgs = {k: bl_image(k, a) for k, a in alphas.items()}
+
+    surfs = geo.marine(alphas)
+    lowt = build_object(surfs, "space_marine", high=False)
+    hight = build_object(surfs, "space_marine_sculpt", high=True)
+    low, high = lowt[0], hight[0]
+    print(f"marine: game mesh {len(low.data.polygons)} faces, sculpt {len(high.data.polygons)} faces", flush=True)
+    unwrap(low)
+    setup_materials(low, imgs)
+    passes, d, s = bake_all(lowt, hight, TEX, "space_marine")
+    buf = mesh_buffers(low, skinned=True)
+    write_mesh(os.path.join(OUT_DIR, "space_marine.mesh"),
+               [mesh_shape("space_marine", buf, "space_marine", True), collision_shape(buf)],
+               locator_nodes(SKELETON["locators"]))
+    print(f"space_marine.mesh: {len(buf['p'])} vertices, {len(buf['tri'])} triangles", flush=True)
+
+    gsurfs = geo.bolter(alphas)
+    glowt = build_object(gsurfs, "space_marine_bolter", high=False)
+    ghight = build_object(gsurfs, "space_marine_bolter_sculpt", high=True)
+    glow, ghigh = glowt[0], ghight[0]
+    unwrap(glow, margin=0.005)
+    setup_materials(glow, imgs, dust_on=False)
+    gpasses, gd, gs = bake_all(glowt, ghight, TEX // 2, "space_marine_bolter", lighten=1.15)
+    gbuf = mesh_buffers(glow, skinned=False)
+    write_mesh(os.path.join(OUT_DIR, "space_marine_bolter.mesh"),
+               [mesh_shape("space_marine_bolter", gbuf, "space_marine_bolter", False)],
+               locator_nodes(weapon_locators((0.0, 0.3, -2.58), (0.0, 0.95, -0.55))))
+    print(f"space_marine_bolter.mesh: {len(gbuf['p'])} vertices, {len(gbuf['tri'])} triangles", flush=True)
+
+    if PREVIEW_DIR:
+        high.hide_render = ghigh.hide_render = True
+        preview_material(low, passes, d, s, "body")
+        preview_material(glow, gpasses, gd, gs, "gun")
+        render_previews(low, glow)
+
+
+def preview_material(ob, passes, diffuse, specular, name):
+    """The baked textures on the game mesh (Blender's own normal bake, gloss as roughness)."""
+    def img(arr, key, color=True):
+        im = bpy.data.images.new(f"{name}_{key}", arr.shape[1], arr.shape[0], alpha=True, float_buffer=not color)
+        if not color:
+            im.colorspace_settings.name = "Non-Color"
+        a = arr.astype(np.float32)
+        if a.max() > 1.5:
+            a = a / 255
+        im.pixels = np.flipud(a).ravel()
+        im.pack()
+        return im
+    mat = bpy.data.materials.new(f"{name}_preview")
+    mat.use_nodes = True
+    nt = mat.node_tree
+    bsdf = nt.nodes["Principled BSDF"]
+    t = nt.nodes.new("ShaderNodeTexImage")
+    t.image = img(diffuse, "diff")
+    nt.links.new(t.outputs["Color"], bsdf.inputs["Base Color"])
+    tn = nt.nodes.new("ShaderNodeTexImage")
+    tn.image = img(passes["normal"], "nrm", color=False)
+    nm = nt.nodes.new("ShaderNodeNormalMap")
+    nt.links.new(tn.outputs["Color"], nm.inputs["Color"])
+    nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
+    ts = nt.nodes.new("ShaderNodeTexImage")
+    ts.image = img(specular, "spec", color=False)
+    sep = nt.nodes.new("ShaderNodeSeparateColor")
+    nt.links.new(ts.outputs["Color"], sep.inputs[0])
+    nt.links.new(sep.outputs[2], bsdf.inputs["Metallic"])
+    inv = nt.nodes.new("ShaderNodeMath")
+    inv.operation = "SUBTRACT"
+    inv.inputs[0].default_value = 1.0
+    nt.links.new(ts.outputs["Alpha"], inv.inputs[1])
+    nt.links.new(inv.outputs[0], bsdf.inputs["Roughness"])
+    ob.data.materials.clear()
+    ob.data.materials.append(mat)
+
+
+def render_previews(body, gun):
+    """Bind pose, a test pose through an armature with the base game skeleton (checks the weights,
+    the boltgun on the right hand node), close-ups and a map-sized view."""
+    sc = bpy.context.scene
+    arm = bpy.data.armatures.new("rig")
+    rig = bpy.data.objects.new("rig", arm)
+    sc.collection.objects.link(rig)
+    select_only(rig)
+    bpy.ops.object.mode_set(mode="EDIT")
+    children = {}
+    for b in SKELETON["bones"]:
+        if b["pa"] is not None:
+            children.setdefault(b["pa"], []).append(b)
+    ebones = {}
+    for b in SKELETON["bones"]:
+        eb = arm.edit_bones.new(b["name"])
+        head = BONES[b["name"]]
+        kids = children.get(b["ix"], [])
+        tail = BONES[kids[0]["name"]] if kids else head + Vector((0, 0, 0.2))
+        if (tail - head).length < 0.05:
+            tail = head + Vector((0, 0, 0.2))
+        eb.head, eb.tail = head, tail
+        ebones[b["ix"]] = eb
+    for b in SKELETON["bones"]:
+        if b["pa"] is not None:
+            ebones[b["ix"]].parent = ebones[b["pa"]]
+    bpy.ops.object.mode_set(mode="OBJECT")
+    mod = body.modifiers.new("rig", "ARMATURE")
+    mod.object = rig
+    gun.parent = rig
+    gun.parent_type = "BONE"
+    gun.parent_bone = "Right_Hand_node"
+    gun.matrix_world = node_matrix_blender("Right_Hand_node")
+    target = Vector((0, 0, 3.8))
+    sc.cycles.samples = 48
+    render_views(os.path.join(PREVIEW_DIR, "marine_bind.png"), [(0, 8), (35, 18), (160, 15)], target)
+    render_views(os.path.join(PREVIEW_DIR, "marine_close.png"), [(20, 10), (-35, 5)], Vector((0, 0, 5.7)),
+                 dist=6.5)
+    pb = rig.pose.bones
+    for n, r in (("LeftUpLeg", (-30, 0, 0)), ("RightUpLeg", (25, 0, 0)), ("LeftLeg", (40, 0, 0)),
+                 ("RightArm", (0, 0, -45)), ("back_mid", (8, 0, 10))):
+        pb[n].rotation_mode = "XYZ"
+        pb[n].rotation_euler = tuple(math.radians(x) for x in r)
+    render_views(os.path.join(PREVIEW_DIR, "marine_pose.png"), [(25, 15), (-60, 15)], target)
+    sc.render.resolution_x, sc.render.resolution_y = 160, 200
+    render_views(os.path.join(PREVIEW_DIR, "marine_map.png"), [(20, 55), (-40, 55), (160, 55)], target, dist=24)
+
+
+# --------------------------------------------------------------------------------------------
+# helpers shared with the export
+# --------------------------------------------------------------------------------------------
+
+def _node(name, depth, props=(), children=()):
+    n = pdx_mesh.Node(name, depth)
+    n.props = list(props)
+    n.children = list(children)
+    return n
+
+
+def mesh_buffers(ob, skinned):
+    """Vertex buffer of the object in game space: positions, normals, tangents, UVs, triangles and
+    (if skinned) 4 bone indices and weights per vertex."""
+    me = ob.data
+    me.calc_loop_triangles()
+    uv = me.uv_layers.active.data
+    cn = me.corner_normals
+    group_bone = {g.index: BONE_INDEX[g.name] for g in ob.vertex_groups}
+    keys, verts, tris = {}, [], []
+    for lt in me.loop_triangles:
+        idx = []
+        for li in lt.loops:
+            vi = me.loops[li].vertex_index
+            n = cn[li].vector
+            u = uv[li].uv
+            key = (vi, round(u.x, 5), round(u.y, 5), round(n.x, 3), round(n.y, 3), round(n.z, 3))
+            if key not in keys:
+                keys[key] = len(verts)
+                verts.append((vi, (u.x, u.y), (n.x, n.y, n.z)))
+            idx.append(keys[key])
+        tris.append((idx[0], idx[2], idx[1]))      # the mirror to game space flips the winding
+    co = np.array([me.vertices[v[0]].co[:] for v in verts], np.float64)
+    P = co[:, [0, 2, 1]]
+    N = np.array([v[2] for v in verts])[:, [0, 2, 1]]
+    N /= np.linalg.norm(N, axis=1, keepdims=True)
+    U = np.array([(v[1][0], 1 - v[1][1]) for v in verts])
+    T = np.array(tris, np.int64)
+    # tangents along +U, bitangent cross(N, T) * w along +V (the base game's convention)
+    e1, e2 = P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]
+    d1, d2 = U[T[:, 1]] - U[T[:, 0]], U[T[:, 2]] - U[T[:, 0]]
+    r = d1[:, 0] * d2[:, 1] - d2[:, 0] * d1[:, 1]
+    r = np.where(np.abs(r) < 1e-12, 1e-12, r)
+    tg = (e1 * d2[:, 1:2] - e2 * d1[:, 1:2]) / r[:, None]
+    bg = (e2 * d1[:, 0:1] - e1 * d2[:, 0:1]) / r[:, None]
+    tan, bit = np.zeros_like(P), np.zeros_like(P)
+    for k in range(3):
+        np.add.at(tan, T[:, k], tg)
+        np.add.at(bit, T[:, k], bg)
+    tan -= N * np.einsum("ij,ij->i", tan, N)[:, None]
+    bad = np.linalg.norm(tan, axis=1) < 1e-9
+    tan[bad] = np.cross(N[bad], [0, 1, 0]) + 1e-6
+    tan /= np.linalg.norm(tan, axis=1, keepdims=True)
+    w = np.where(np.einsum("ij,ij->i", np.cross(N, tan), bit) < 0, -1.0, 1.0)
+    TA = np.hstack([tan, w[:, None]])
+    out = dict(p=P, n=N, ta=TA, u0=U, tri=T)
+    if skinned:
+        IX = np.full((len(verts), 4), -1, np.int64)
+        W = np.zeros((len(verts), 4))
+        for k, v in enumerate(verts):
+            gw = sorted(((group_bone[g.group], g.weight) for g in me.vertices[v[0]].groups if g.weight > 1e-4),
+                        key=lambda x: -x[1])[:4]
+            if not gw:
+                gw = [(BONE_INDEX["back_mid"], 1.0)]
+            tot = sum(x[1] for x in gw)
+            for j, (b, wt) in enumerate(gw):
+                IX[k, j], W[k, j] = b, wt / tot
+        out.update(ix=IX, w=W)
+    return out
+
+
+def mesh_shape(name, buf, texture_base, skinned):
+    fl = lambda a: [float(x) for x in np.asarray(a).ravel()]  # noqa: E731
+    it = lambda a: [int(x) for x in np.asarray(a).ravel()]   # noqa: E731
+    material = _node("material", 4, [("shader", "s", ["PdxMeshAdvanced"]),
+                                     ("diff", "s", [f"{texture_base}_diffuse.dds"]),
+                                     ("n", "s", [f"{texture_base}_normal.dds"]),
+                                     ("spec", "s", [f"{texture_base}_specular.dds"])])
+    aabb = _node("aabb", 4, [("min", "f", fl(buf["p"].min(0))), ("max", "f", fl(buf["p"].max(0)))])
+    children = [aabb, material]
+    if skinned:
+        children.append(_node("skin", 4, [("bones", "i", [4]), ("ix", "i", it(buf["ix"])), ("w", "f", fl(buf["w"]))]))
+    mesh = _node("mesh", 3, [("p", "f", fl(buf["p"])), ("n", "f", fl(buf["n"])), ("ta", "f", fl(buf["ta"])),
+                             ("u0", "f", fl(buf["u0"])), ("tri", "i", it(buf["tri"]))], children)
+    shape_children = [mesh]
+    if skinned:
+        shape_children.append(skeleton_node(zero=False))
+    return _node(f"{name}:MeshShape", 2, [], shape_children)
+
+
+def skeleton_node(zero):
+    bones = []
+    for b in SKELETON["bones"]:
+        props = [("ix", "i", [b["ix"]])]
+        if b["pa"] is not None:
+            props.append(("pa", "i", [b["pa"]]))
+        props.append(("tx", "f", [0.0] * 12 if zero else [float(x) for x in b["tx"]]))
+        bones.append(_node(b["name"], 4, props))
+    return _node("skeleton", 3, [], bones)
+
+
+def collision_shape(buf):
+    lo, hi = buf["p"].min(0), buf["p"].max(0)
+    lo = [lo[0] * 0.55, 0.0, lo[2] * 0.7]
+    hi = [hi[0] * 0.55, hi[1] * 0.95, hi[2] * 0.7]
+    x0, y0, z0 = lo
+    x1, y1, z1 = hi
+    p = [x0, y0, z0, x1, y0, z0, x0, y1, z0, x1, y1, z0, x0, y1, z1, x1, y1, z1, x0, y0, z1, x1, y0, z1]
+    tri = [0, 2, 1, 2, 3, 1, 2, 4, 3, 4, 5, 3, 4, 6, 5, 6, 7, 5, 6, 0, 7, 0, 1, 7, 1, 3, 7, 3, 5, 7, 6, 4, 0, 4, 2, 0]
+    mesh = _node("mesh", 3, [("p", "f", [float(v) for v in p]), ("tri", "i", tri)],
+                 [_node("aabb", 4, [("min", "f", [float(v) for v in lo]), ("max", "f", [float(v) for v in hi])]),
+                  _node("material", 4, [("shader", "s", ["Collision"])])])
+    return _node("collisionShape", 2, [], [mesh, skeleton_node(zero=True)])
+
+
+def locator_nodes(locs):
+    out = []
+    for loc in locs:
+        out.append(_node(loc["name"], 2, [(n, t, v) for n, t, v in loc["props"]]))
+    return _node("locator", 1, [], out)
+
+
+def write_mesh(path, shapes, locators=None):
+    root = _node("", 0, [("pdxasset", "i", [1, 0])], [_node("object", 1, [], shapes)])
+    if locators is not None:
+        root.children.append(locators)
+    data = pdx_mesh.write(root)
+    assert pdx_mesh.write(pdx_mesh.read(data)) == data
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "wb") as f:
+        f.write(data)
+    return root
+
+
+
+
+def save_dds_dxt5(arr, path):
+    img = Image.fromarray(arr, "RGBA")
+    levels, payload = 0, bytearray()
+    w, h = img.size
+    while True:
+        import io
+        buf = io.BytesIO()
+        img.resize((w, h), Image.Resampling.LANCZOS if levels else Image.Resampling.NEAREST).save(
+            buf, "DDS", pixel_format="DXT5")
+        data = buf.getvalue()
+        payload += data[128:]
+        levels += 1
+        if w == 1 and h == 1:
+            break
+        w, h = max(1, w // 2), max(1, h // 2)
+    W, H = img.size
+    flags = 0x1 | 0x2 | 0x4 | 0x1000 | 0x20000 | 0x80000      # caps height width pixelformat mipmapcount linearsize
+    header = struct.pack("<4sIIIIIII44sIIIIIIIIIIIII", b"DDS ", 124, flags, H, W, max(1, (W + 3) // 4) * 16 * max(1, (H + 3) // 4),
+                         0, levels, b"\0" * 44, 32, 0x4, 0x35545844, 0, 0, 0, 0, 0,
+                         0x1000 | 0x8 | 0x400000, 0, 0, 0, 0)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "wb") as f:
+        f.write(header + payload)
+
+
+
+
+def setup_render(res=(520, 640)):
+    sc = bpy.context.scene
+    sc.render.engine = "CYCLES"
+    sc.cycles.device = "CPU"
+    sc.cycles.samples = 24
+    sc.render.resolution_x, sc.render.resolution_y = res
+    sc.render.film_transparent = False
+    world = bpy.data.worlds.new("w")
+    sc.world = world
+    world.use_nodes = True
+    world.node_tree.nodes["Background"].inputs[0].default_value = (0.32, 0.34, 0.38, 1)
+    world.node_tree.nodes["Background"].inputs[1].default_value = 0.8
+    sun = bpy.data.lights.new("sun", "SUN")
+    sun.energy = 3.5
+    so = bpy.data.objects.new("sun", sun)
+    sc.collection.objects.link(so)
+    so.rotation_euler = (math.radians(45), math.radians(10), math.radians(-30))
+    cam = bpy.data.cameras.new("cam")
+    co = bpy.data.objects.new("cam", cam)
+    sc.collection.objects.link(co)
+    sc.camera = co
+    return co
+
+
+def render_views(path, views, target=Vector((0, 0, 3.7)), dist=15.5, lens=55):
+    """views: [(azimuth degrees, elevation degrees)] - renders them side by side into path."""
+    sc = bpy.context.scene
+    co = sc.camera
+    co.data.lens = lens
+    imgs = []
+    for k, (az, el) in enumerate(views):
+        a, e = math.radians(az), math.radians(el)
+        co.location = target + Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e))) * dist
+        direction = target - co.location
+        co.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
+        tmp = path + f".{k}.png"
+        sc.render.filepath = tmp
+        bpy.ops.render.render(write_still=True)
+        imgs.append(Image.open(tmp).convert("RGB"))
+        os.remove(tmp)
+    sheet = Image.new("RGB", (sum(i.width for i in imgs), imgs[0].height))
+    x = 0
+    for i in imgs:
+        sheet.paste(i, (x, 0))
+        x += i.width
+    sheet.save(path)
+
+
+
+
+def weapon_locators(muzzle, cartridge):
+    """The base game rifle's locators (rotation and particle scale) moved to the boltgun."""
+    out = []
+    for loc in SKELETON["weapon_locators"]:
+        props = {n: (t, list(v)) for n, t, v in loc["props"]}
+        p = muzzle if loc["name"] == "muzzle" else cartridge
+        tx = np.array(props["tx"][1]).reshape(4, 4)
+        scale = np.linalg.norm(tx[0, :3])
+        tx[3, :3] = np.array(p) * scale
+        props["p"] = ("f", [float(x) for x in p])
+        props["tx"] = ("f", [float(x) for x in tx.ravel()])
+        out.append(dict(name=loc["name"], props=[[n, props[n][0], props[n][1]] for n in ("p", "q", "tx")]))
+    return out
+
+
+
+
+def node_matrix_blender(name):
+    """World matrix (Blender space) of a skeleton node in bind pose, from its inverse bind
+    transform (v_local = v_world @ R + T in game space)."""
+    b = next(b for b in SKELETON["bones"] if b["name"] == name)
+    m = np.array(b["tx"]).reshape(4, 3)
+    A = np.linalg.inv(m[:3]).T                 # v_world = A @ (v_local - T)
+    bvec = -A @ m[3]
+    S = np.array([[1, 0, 0], [0, 0, 1], [0, 1, 0]], float)
+    Ab, bb = S @ A @ S, S @ bvec
+    M = Matrix.Identity(4)
+    for i in range(3):
+        for j in range(3):
+            M[i][j] = Ab[i, j]
+        M[i][3] = bb[i]
+    return M
+
+
+
+
+def _aquila_decal(size=(880, 400)):
+    """The Imperial Aquila of the breastplate: a double-headed eagle with broad fanned wings (the
+    image has the aspect of the area it is projected on)."""
+    W, H = size
+    S = 2
+    img = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    cx, cy = W * S / 2, H * S * 0.42
+    white = (255, 255, 255, 255)
+    for side in (-1, 1):
+        for k in range(8):                       # feathers: long and level at the top, short and low below
+            t = k / 7
+            root = (cx + side * S * (34 + 10 * t), cy + S * (6 + 70 * t))
+            ang = math.radians(14 - 62 * t)
+            length = S * (W * 0.47 - 150 * t)
+            tip = (root[0] + side * length * math.cos(ang), root[1] - length * math.sin(ang))
+            w = S * (30 - 14 * t)
+            nx, ny = -(tip[1] - root[1]), tip[0] - root[0]
+            nl = math.hypot(nx, ny) or 1
+            nx, ny = nx / nl * w, ny / nl * w
+            mid = ((root[0] + tip[0]) / 2, (root[1] + tip[1]) / 2)
+            d.polygon([(root[0] + nx, root[1] + ny), (mid[0] + nx * 0.8, mid[1] + ny * 0.8), tip,
+                       (mid[0] - nx * 0.6, mid[1] - ny * 0.6), (root[0] - nx, root[1] - ny)], fill=white)
+        hx, hy = cx + side * S * 40, cy - S * 52                     # the two heads, looking outward
+        d.ellipse([hx - S * 30, hy - S * 30, hx + S * 30, hy + S * 30], fill=white)
+        d.polygon([(hx + side * S * 18, hy - S * 14), (hx + side * S * 62, hy + S * 4), (hx + side * S * 14, hy + S * 20)],
+                  fill=white)
+        d.polygon([(cx + side * S * 10, cy + S * 120), (cx + side * S * 60, cy + S * 175),   # talons
+                   (cx + side * S * 22, cy + S * 150)], fill=white)
+    d.rounded_rectangle([cx - S * 34, cy - S * 40, cx + S * 34, cy + S * 150], radius=S * 26, fill=white)
+    return img.resize(size, Image.Resampling.LANCZOS)
+
+
+
+
+if __name__ == "__main__":
+    build()

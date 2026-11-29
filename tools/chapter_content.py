@@ -63,15 +63,15 @@ BASTION = ("any_owned_state = { goys40k_bastion > 0 }", "Built a §YBastion-Fort
 # base: infantry | jump | terminator | bike | mechanized
 
 UNIT_BASES = {
-    "infantry": dict(type="infantry", group="infantry", sprite="infantry", kind="infantry",
+    "infantry": dict(type="infantry", group="infantry", sprite="goys40k_space_marine", kind="infantry",
                      categories=["category_front_line", "category_all_infantry", "category_army"],
                      strength=40, org=80, manpower=100, training=180, weight=0.6, supply=0.12, suppression=2,
                      parachute=True),
-    "jump": dict(type="infantry", group="infantry", sprite="infantry", kind="infantry",
+    "jump": dict(type="infantry", group="infantry", sprite="goys40k_space_marine", kind="infantry",
                  categories=["category_front_line", "category_all_infantry", "category_army"],
                  strength=36, org=80, manpower=80, training=190, weight=0.6, supply=0.13, suppression=2,
                  parachute=True),
-    "terminator": dict(type="infantry", group="infantry", sprite="infantry", kind="infantry",
+    "terminator": dict(type="infantry", group="infantry", sprite="goys40k_space_marine", kind="infantry",
                        categories=["category_front_line", "category_all_infantry", "category_army"],
                        strength=55, org=70, manpower=60, training=220, weight=0.9, supply=0.16, suppression=2.5,
                        parachute=False),

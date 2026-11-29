@@ -9,7 +9,7 @@ sub_units = {
 	goys40k_victrix_guard = {
 		abbreviation = "VHG"
 		special_forces = yes
-		sprite = infantry
+		sprite = goys40k_space_marine
 		map_icon_category = infantry
 
 		priority = 701
@@ -104,7 +104,7 @@ sub_units = {
 	goys40k_sanguinary_guard = {
 		abbreviation = "SGU"
 		special_forces = yes
-		sprite = infantry
+		sprite = goys40k_space_marine
 		map_icon_category = infantry
 
 		priority = 703
@@ -147,7 +147,7 @@ sub_units = {
 	goys40k_death_company = {
 		abbreviation = "DCO"
 		special_forces = yes
-		sprite = infantry
+		sprite = goys40k_space_marine
 		map_icon_category = infantry
 
 		priority = 704
@@ -191,7 +191,7 @@ sub_units = {
 	goys40k_wolf_guard = {
 		abbreviation = "WGU"
 		special_forces = yes
-		sprite = infantry
+		sprite = goys40k_space_marine
 		map_icon_category = infantry
 
 		priority = 705
@@ -281,7 +281,7 @@ sub_units = {
 	goys40k_deathwing = {
 		abbreviation = "DWT"
 		special_forces = yes
-		sprite = infantry
+		sprite = goys40k_space_marine
 		map_icon_category = infantry
 
 		priority = 707
@@ -370,7 +370,7 @@ sub_units = {
 	goys40k_fist_veterans = {
 		abbreviation = "IFV"
 		special_forces = yes
-		sprite = infantry
+		sprite = goys40k_space_marine
 		map_icon_category = infantry
 
 		priority = 709
@@ -413,7 +413,7 @@ sub_units = {
 	goys40k_centurion_siege = {
 		abbreviation = "CSC"
 		special_forces = yes
-		sprite = infantry
+		sprite = goys40k_space_marine
 		map_icon_category = infantry
 
 		priority = 710
@@ -557,7 +557,7 @@ sub_units = {
 	goys40k_shadowstalkers = {
 		abbreviation = "SHS"
 		special_forces = yes
-		sprite = infantry
+		sprite = goys40k_space_marine
 		map_icon_category = infantry
 
 		priority = 713
@@ -608,7 +608,7 @@ sub_units = {
 	goys40k_raptor_squad = {
 		abbreviation = "RAP"
 		special_forces = yes
-		sprite = infantry
+		sprite = goys40k_space_marine
 		map_icon_category = infantry
 
 		priority = 714
@@ -655,7 +655,7 @@ sub_units = {
 	# Primarch Roboute Guilliman (infantry)
 	goys40k_hero_ultramarines = {
 		abbreviation = "PRI"
-		sprite = infantry
+		sprite = goys40k_primarch
 		map_icon_category = infantry
 
 		priority = 800
@@ -699,7 +699,7 @@ sub_units = {
 	# Primarch Sanguinius (jump)
 	goys40k_hero_blood_angels = {
 		abbreviation = "PRI"
-		sprite = infantry
+		sprite = goys40k_primarch
 		map_icon_category = infantry
 
 		priority = 801
@@ -743,7 +743,7 @@ sub_units = {
 	# Primarch Leman Russ (infantry)
 	goys40k_hero_space_wolves = {
 		abbreviation = "PRI"
-		sprite = infantry
+		sprite = goys40k_primarch
 		map_icon_category = infantry
 
 		priority = 802
@@ -793,7 +793,7 @@ sub_units = {
 	# Primarch Lion El'Jonson (infantry)
 	goys40k_hero_dark_angels = {
 		abbreviation = "PRI"
-		sprite = infantry
+		sprite = goys40k_primarch
 		map_icon_category = infantry
 
 		priority = 803
@@ -837,7 +837,7 @@ sub_units = {
 	# Primarch Rogal Dorn (infantry)
 	goys40k_hero_imperial_fists = {
 		abbreviation = "PRI"
-		sprite = infantry
+		sprite = goys40k_primarch
 		map_icon_category = infantry
 
 		priority = 804
@@ -935,7 +935,7 @@ sub_units = {
 	# Primarch Corvus Corax (jump)
 	goys40k_hero_raven_guard = {
 		abbreviation = "PRI"
-		sprite = infantry
+		sprite = goys40k_primarch
 		map_icon_category = infantry
 
 		priority = 806

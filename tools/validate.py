@@ -480,6 +480,61 @@ def check_imperial_cult(loc, sprites):
     return len(elements)
 
 
+def check_unit_models(units):
+    """3D unit models: a sub-unit with a goys40k_ sprite needs <sprite>_entity; entities, their
+    meshes and attachments must exist, and every .mesh must parse and find its textures.  Skinned
+    meshes must use the base game infantry skeleton (tools/data/infantry_skeleton.json)."""
+    import json
+    sys.path.insert(0, os.path.join(REPO, "tools"))
+    import pdx_mesh
+    entities, meshes = {}, {}
+    for f in glob.glob(os.path.join(ROOT, "gfx/entities/*.asset")):
+        for k, _, body in load(os.path.relpath(f, ROOT)):
+            if k == "entity":
+                entities[first(body, "name")] = body
+    for f in glob.glob(os.path.join(ROOT, "gfx/entities/*.gfx")):
+        for k, _, body in load(os.path.relpath(f, ROOT)):
+            if k == "objectTypes":
+                for kk, _, mb in body:
+                    if kk == "pdxmesh":
+                        meshes[first(mb, "name")] = first(mb, "file")
+    for u, body in units.items():
+        sprite = first(body, "sprite")
+        if sprite and sprite.startswith("goys40k_") and f"{sprite}_entity" not in entities:
+            err(f"sub-unit {u}: no entity {sprite}_entity for its sprite")
+    skeleton = [b["name"] for b in json.load(open(os.path.join(REPO, "tools/data/infantry_skeleton.json")))["bones"]]
+    for name, body in entities.items():
+        mesh = first(body, "pdxmesh")
+        if mesh not in meshes:
+            err(f"entity {name}: unknown pdxmesh {mesh}")
+        for a in get(body, "attach"):
+            for k, _, target in a:
+                if k != "name" and target not in entities:
+                    err(f"entity {name}: attaches unknown entity {target}")
+    for mname, rel in meshes.items():
+        path = os.path.join(ROOT, rel)
+        if not os.path.exists(path):
+            err(f"pdxmesh {mname}: missing file {rel}")
+            continue
+        tree = pdx_mesh.read(open(path, "rb").read())
+        for n in tree.walk():
+            mat = n.child("material")
+            if mat is None:
+                continue
+            for key in ("diff", "n", "spec"):
+                tex = mat.prop(key)
+                if tex and not os.path.exists(os.path.join(os.path.dirname(path), tex[0])):
+                    err(f"{rel}: missing texture {tex[0]}")
+            skin = n.child("skin")
+            if skin is not None:
+                sk = next((c for c in tree.walk() if c.name == "skeleton"), None)
+                if sk is None or [b.name for b in sk.children] != skeleton:
+                    err(f"{rel}: skinned mesh without the base game infantry skeleton")
+                ix = skin.prop("ix")
+                if ix and max(ix) >= len(skeleton):
+                    err(f"{rel}: bone index out of range")
+
+
 def main():
     check_launcher_files()
 
@@ -894,6 +949,7 @@ def main():
         for suffix in ("_icon_medium", "_icon_medium_white"):
             if f"GFX_unit_{u}{suffix}" not in sprites:
                 err(f"sub-unit {u} has no GFX_unit_{u}{suffix} sprite")
+    check_unit_models(units)
     gui_files = glob.glob(os.path.join(ROOT, "interface", "**", "*.gui"), recursive=True)
     gui_files.append(os.path.join(REPO, "tools", "techtree_patch", "astartes_folder.gui"))
     gui_files.append(os.path.join(REPO, "tools", "techtree_patch", "astartes_folder_tab.gui"))

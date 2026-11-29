@@ -109,6 +109,7 @@ A Hearts of Iron IV mod that adds **Space Marines**. Install it like any other m
   | Land Raiders | 20 Land Raiders | Super-heavy armour |
 
   All of them use very little manpower but need expensive equipment, and they train slowly.
+- **A 3D Space Marine on the map**: the Space Marine battalions on foot (Space Marines, the Chapters' infantry, jump and Terminator battalions) show a power-armoured Space Marine with a boltgun instead of a soldier, and the Primarchs' hero battalions a larger one. He is skinned to the base game's infantry skeleton, so he plays all its infantry animations (idle, march, charge, firing, retreat, death, training) and carries his boltgun the way soldiers carry their rifles, with muzzle flashes and ejected cases. Mk VII armour in an Ultramarines-style blue and gold: the Aquila on the breastplate, skull buckle, rivet-studded pauldrons with the Chapter mark and tactical arrow, a purity seal, fibre-bundle abdomen, backpack with exhaust stacks and vents; about 8,600 triangles with 1024 × 1024 textures baked, like a game artist's asset, from a 1.7 million triangle sculpt (panel seams, rivets, grilles, fibre bundles, a relief Aquila and skull) and weathered with chipped paint showing steel, worn edges, scratches, grime and dust. The mechanized and bike battalions keep the base game's vehicles.
 - **Customisable wargear in the equipment designer**: "Astartes Wargear" is a designable equipment type that opens in the No Step Back designer. You choose:
   | Slot | Options |
   |---|---|
@@ -251,6 +252,7 @@ Everything the game loads is inside `goys40k/`; `tools/` is only for modders.
 |---|---|
 | `descriptor.mod` | Mod descriptor (the launcher also needs `../goys40k.mod`) |
 | `common/units/goys40k_space_marines.txt` | The five Space Marine battalions |
+| `gfx/models/units/goys40k/`, `gfx/entities/goys40k_space_marine.*` | Generated: the 3D Space Marine and his boltgun (mesh, textures) and their entities |
 | `common/units/goys40k_chapter_units.txt` | Generated: the 14 special battalions of the Chapters and the 7 Primarch hero battalions |
 | `common/units/equipment/goys40k_astartes_dreadnought.txt` | Designable Dreadnought: slots, defaults, three patterns |
 | `common/units/equipment/modules/goys40k_astartes_dreadnought_modules.txt` | The 22 Dreadnought modules |
@@ -285,6 +287,7 @@ Playing the mod doesn't need any of these. They are for changing it. All tools n
 - `python3 tools/generate_art.py` redraws all icons, the research tab, the equipment pictures, the designer blueprint and `thumbnail.png`. It writes `interface/goys40k_astartes.gfx` and the designer `.gui`. Run it after adding a module or a tech, and add a glyph for it in `MODULE_GLYPHS` / `TECH_GLYPHS`.
 - `python3 tools/build_imperial_cult.py` writes the Imperial Cult and Chapter Command windows from the `MISSIONS` / `DECISIONS` / `CHAPTERS` / `ROLES` / `HIGH_LORDS` tables at its top and the Chapter missions, battalions and Primarchs in `tools/chapter_content.py` (plus the Chapter spirits, company names, office traits and High Lords): the scripted GUI, the window layout, scripted triggers, effects and localisation, and the English text. Edit the tables and re-run it to change a mission or decision. Its art (window, icons, spirits, news picture, flag) comes from `tools/cult_art.py`, which `generate_art.py` runs.
 - `python3 tools/build_techtree_gui.py [game folder or .gui file]` re-adds the Astartes tab to a different `countrytechtreeview.gui` (see above).
+- `python tools/build_marine_model.py` (with Blender as a Python module: `pip install bpy numpy pillow`; about ten minutes) rebuilds the Space Marine model, his boltgun and their textures in `gfx/models/units/goys40k/`. The armour pieces and their sculpted detail are described in `tools/marine_geometry.py`; the skeleton the model is skinned to is in `tools/data/infantry_skeleton.json`; `tools/pdx_mesh.py` reads and writes the game's binary `.mesh` format. Set `GOYS40K_PREVIEW_DIR` to also render preview pictures.
 
 ## Official-artwork build (personal use)
 

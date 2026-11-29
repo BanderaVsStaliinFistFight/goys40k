@@ -1722,7 +1722,9 @@ def hero_units_lines():
         b = UNIT_BASES[h["base"]]
         need = hero_need(c)
         out += ["", f"\t# {c['primarch']['name']} ({h['base']})", f"\t{hero_id(c)} = {{",
-                '\t\tabbreviation = "PRI"', f"\t\tsprite = {b['sprite']}", "\t\tmap_icon_category = infantry", "",
+                '\t\tabbreviation = "PRI"',
+                "\t\tsprite = " + ("goys40k_primarch" if b["sprite"] == "goys40k_space_marine" else b["sprite"]),
+                "\t\tmap_icon_category = infantry", "",
                 f"\t\tpriority = {800 + n}", "\t\tai_priority = 0", "\t\tactive = no", "",
                 "\t\ttype = {", f"\t\t\t{b['type']}", "\t\t}", "", f"\t\tgroup = {b['group']}", "",
                 "\t\tcategories = {"] + [f"\t\t\t{x}" for x in b["categories"]] + ["\t\t}", ""]

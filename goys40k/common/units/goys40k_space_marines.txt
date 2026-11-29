@@ -13,7 +13,7 @@ sub_units = {
 	space_marine = {
 		abbreviation = "ASM"
 		special_forces = yes # capped; Gene-Seed Vaults raise the cap
-		sprite = infantry
+		sprite = goys40k_space_marine # 3D model: gfx/entities/goys40k_space_marine.asset
 		map_icon_category = infantry
 
 		priority = 650
