@@ -16,8 +16,8 @@ import numpy as np
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 SKELETON = json.load(open(os.path.join(TOOLS, "data", "infantry_skeleton.json")))
-HI_EDGE = float(os.environ.get("GOYS40K_MARINE_HI_EDGE", "0.012"))   # sculpt resolution (units)
-LOW_RES = float(os.environ.get("GOYS40K_MARINE_LOW_RES", "0.8"))     # game mesh resolution factor
+HI_EDGE = float(os.environ.get("GOYS40K_MARINE_HI_EDGE", "0.0085"))   # sculpt resolution (units)
+LOW_RES = float(os.environ.get("GOYS40K_MARINE_LOW_RES", "0.85"))     # game mesh resolution factor
 
 
 def _bones():
@@ -337,10 +337,19 @@ def weights_for(spec, P):
 # the Space Marine: Mk X Tacticus power armour, Ultramarines (after Space Marine 2)
 # --------------------------------------------------------------------------------------------
 
+def panel(N, axis, inner=0.9, depth=0.008, lip=0.006, width=0.018):
+    """Hard-surface plate look from the surface normal: an inset panel line running parallel to the
+    edge of the plate's face (where the normal turns `inner` away from `axis`) and a raised lip
+    along the plate's bevel."""
+    dot = N @ (np.asarray(axis, float) / np.linalg.norm(axis))
+    return -depth * bump(dot, inner, width) + lip * bump(dot, 0.7, 0.07)
+
+
 def marine(decals):
     """All surfaces of the marine.  decals: alpha arrays 'aquila', 'skull', 'chapter', 'arrow'.
     The joints are the base game infantry skeleton's; the bulk is armour around them: a small
-    helmet sunk between huge pauldrons, a very broad chest, massive limbs."""
+    helmet sunk between huge pauldrons, a very broad chest, massive limbs.  Every plate gets a
+    panel line, a raised lip and its own details (see panel())."""
     S = []
 
     def add(name, mat, fnloc, nu, nv, weight, detail=None, kind="sphere", lod="both", caps=True, group=None,
@@ -350,26 +359,30 @@ def marine(decals):
 
     def with_gouges(detail, *masks, depth=0.014):
         """A detail function plus claw marks (and their paint mask)."""
-        def d(P, N, U, Vv, L):
-            base = detail(P, N, U, Vv, L) if detail else 0.0
-            return base - depth * sum_masks(P)
-
-        def sum_masks(P):
-            m = np.zeros(len(P))
+        def m(P):
+            out = np.zeros(len(P))
             for f in masks:
-                m = np.maximum(m, f(P))
-            return m
-        return d, lambda P, N, U, Vv, L: sum_masks(P)
+                out = np.maximum(out, f(P))
+            return out
 
-    # ---- helmet ---------------------------------------------------------------------------------
+        def d(P, N, U, Vv, L):
+            return (detail(P, N, U, Vv, L) if detail else 0.0) - depth * m(P)
+        return d, lambda P, N, U, Vv, L: m(P)
+
+    none = lambda P: np.zeros(len(P))  # noqa: E731
+    FRONT, BACK, UP = V(0, -1, 0), V(0, 1, 0), V(0, 0, 1)
+
+    # ---- helmet (Mk X) -----------------------------------------------------------------------------
     head = rigid("head")
     lens_c = [V(0.125 * s, -0.385, 6.665) for s in (1, -1)]
 
     def dome_detail(P, N, U, Vv, L):
-        d = -0.006 * bump(L[:, 2], -0.06, 0.006) * (L[:, 1] > -0.05)
-        d -= 0.006 * (bump(np.abs(L[:, 0]), 0.12, 0.005)) * (L[:, 2] > 0.12)      # edges of the crest stripe
+        d = -0.006 * bump(L[:, 2], -0.06, 0.006) * (L[:, 1] > -0.05)                 # rear seam
+        d += 0.012 * bump(np.abs(L[:, 0]), 0.0, 0.035) * (L[:, 2] > 0.02) * (L[:, 1] < 0.32)   # crest ridge
+        d -= 0.006 * bump(np.abs(L[:, 0]), 0.12, 0.005) * (L[:, 2] > 0.12)          # edges of the stripe
+        d -= 0.006 * bump(L[:, 2] + 0.35 * L[:, 1], -0.02, 0.006) * (np.abs(L[:, 0]) > 0.2)   # side panel lines
         return d
-    add("helmet", "armour", superellipsoid(V(0, 0.08, 6.72), (0.31, 0.37, 0.34), 0.8, 0.9), 22, 14, head,
+    add("helmet", "armour", superellipsoid(V(0, 0.08, 6.72), (0.31, 0.37, 0.34), 0.8, 0.9), 24, 16, head,
         dome_detail)
 
     def mask_detail(P, N, U, Vv, L):
@@ -380,17 +393,21 @@ def marine(decals):
             q = np.stack([q[:, 0], q[:, 1], q[:, 2] - 0.3 * s * q[:, 0]], 1)
             r = np.linalg.norm(q * [1, 0.6, 1.9], axis=1)
             d -= 0.03 * (1 - smooth(0.085, 0.11, r))
+        d += 0.01 * bump(np.abs(L[:, 0]), 0.0, 0.02) * (L[:, 1] < -0.12) * (L[:, 2] > -0.08)   # nose ridge
         d -= 0.006 * bump(L[:, 2], -0.12, 0.007) * (L[:, 1] < 0)
         return d
-    add("mask", "armour", superellipsoid(V(0, -0.19, 6.6), (0.26, 0.21, 0.24), 0.55, 0.5), 16, 10, head, mask_detail)
+    add("mask", "armour", superellipsoid(V(0, -0.19, 6.6), (0.26, 0.21, 0.24), 0.5, 0.48), 18, 12, head, mask_detail)
     for s in (1, -1):
-        add(f"brow{s}", "armour", superellipsoid(V(0.125 * s, -0.37, 6.735), (0.14, 0.055, 0.032), 0.4, 0.5,
-                                                 rot=look_rot((1, 0, 0.32 * s), (0, -0.4, 1))), 10, 6, head)
+        brot = look_rot((1, 0, 0.32 * s), (0, -0.4, 1))
+        add(f"brow{s}", "armour", superellipsoid(V(0.125 * s, -0.37, 6.735), (0.145, 0.055, 0.032), 0.35, 0.45,
+                                                 rot=brot), 10, 6, head)
         add(f"lens{s}", "lens", superellipsoid(lens_c[0 if s > 0 else 1], (0.085, 0.022, 0.04), 0.7, 0.7,
                                                rot=look_rot((1, 0, 0.3 * s), (0, -0.25, 1))), 12, 8, head)
-        add(f"cheek{s}", "armour", superellipsoid(V(0.235 * s, -0.22, 6.5), (0.09, 0.17, 0.15), 0.45, 0.5), 10, 6,
-            head, lambda P, N, U, Vv, L: -0.01 * slots(L[:, 2], 0.04, 0.018) * box_mask(L, (None, -0.12, -0.08),
-                                                                                         (None, 0.06, 0.08)))
+        crot = look_rot((0.3 * s, -1, 0), (0, 0, 1))
+        add(f"cheek{s}", "armour", superellipsoid(V(0.235 * s, -0.22, 6.5), (0.17, 0.09, 0.15), 0.4, 0.45, rot=crot),
+            12, 8, head, lambda P, N, U, Vv, L: (-0.01 * slots(L[:, 2], 0.04, 0.018) *
+                                                 box_mask(L, (-0.1, None, -0.08), (0.08, None, 0.08)) +
+                                                 panel(N, crot[:, 1] * -1, 0.88, 0.006, 0.004)))
         add(f"vox{s}", "armour", superellipsoid(V(0.31 * s, 0.06, 6.62), (0.045, 0.14, 0.14), 0.35, 0.9,
                                                 rot=look_rot((s, 0, 0), (0, 0, 1))), 12, 6, head,
             lambda P, N, U, Vv, L: -0.008 * (np.sin(np.linalg.norm(L[:, 1:], axis=1) * 140) > 0.2))
@@ -399,57 +416,65 @@ def marine(decals):
     def jaw_detail(P, N, U, Vv, L):
         front = box_mask(L, (-0.12, None, -0.09), (0.12, -0.06, 0.07), 0.008)
         center = box_mask(L, (-0.035, None, -0.1), (0.035, -0.05, 0.08), 0.006)
-        return -0.02 * front * slots(L[:, 2] + 0.6 * np.abs(L[:, 0]), 0.032, 0.014) * (1 - center) - 0.01 * center
-    add("jaw", "armour", superellipsoid(V(0, -0.36, 6.44), (0.165, 0.14, 0.13), 0.5, 0.45, rot=jaw_rot), 14, 8,
+        return (-0.02 * front * slots(L[:, 2] + 0.6 * np.abs(L[:, 0]), 0.032, 0.014) * (1 - center) - 0.01 * center +
+                panel(N, jaw_rot[:, 1] * -1, 0.93, 0.005, 0.004))
+    add("jaw", "armour", superellipsoid(V(0, -0.36, 6.44), (0.165, 0.14, 0.13), 0.45, 0.42, rot=jaw_rot), 16, 10,
         head, jaw_detail)
     add("neck", "joint", tube([V(0, 0.06, 5.95), V(0, 0.06, 6.45)], (0.36, 0.3), hint=(1, 0, 0), flat=0.95),
         14, 3, blend("back_mid", "head", V(0, 0, 6.0), V(0, 0, 6.45)),
         lambda P, N, U, Vv, L: -0.01 * (np.sin(P[:, 2] * 140) > 0.3), kind="tube", caps=False)
-    add("collar", "armour", superellipsoid(V(0, 0.22, 6.28), (0.64, 0.45, 0.34), 0.5, 0.6), 18, 10, rigid("back_mid"),
-        lambda P, N, U, Vv, L: -0.007 * bump(L[:, 2], 0.14, 0.007))
+    add("collar", "armour", superellipsoid(V(0, 0.22, 6.28), (0.64, 0.45, 0.34), 0.45, 0.55), 20, 10,
+        rigid("back_mid"), lambda P, N, U, Vv, L: (-0.007 * bump(L[:, 2], 0.14, 0.007) + panel(N, BACK, 0.9) +
+                                                    0.008 * bump(np.abs(L[:, 0]), 0.0, 0.03) * (L[:, 2] > 0.1)))
 
-    # ---- torso ------------------------------------------------------------------------------------
+    # ---- torso ----------------------------------------------------------------------------------------
     spine = rigid("back_mid")
     aquila = Decal(decals["aquila"], 0, -0.92, 0.92, 2, 5.3, 6.12, 1, -1)
-    chest_gouge = gouge_at(superellipsoid(V(0.42, -0.5, 5.62), (0.47, 0.26, 0.39), 0.5, 0.45), 0.72, 0.38, -30,
-                           length=0.2, spacing=0.04)
-    chest_gouge2 = gouge_at(superellipsoid(V(-0.42, -0.5, 5.62), (0.47, 0.26, 0.39), 0.5, 0.45), 0.8, 0.3, 55,
-                            length=0.16, spacing=0.035, n=2)
-    d_chest, p_chest = with_gouges(lambda P, N, U, Vv, L: 0.045 * aquila(P, N), chest_gouge, chest_gouge2)
-    add("chest", "armour", superellipsoid(V(0, 0.04, 5.52), (1.02, 0.72, 0.68), 0.45, 0.5), 24, 12, spine,
-        lambda P, N, U, Vv, L: 0.045 * aquila(P, N) - 0.008 * bump(L[:, 2], -0.4, 0.008) * (L[:, 1] < 0.2))
+    pec_fn = {s: superellipsoid(V(0.42 * s, -0.5, 5.62), (0.47, 0.26, 0.39), 0.4, 0.38,
+                                rot=look_rot((1, -0.15 * s, 0), (0, 0.18, 1))) for s in (1, -1)}
+    gouges = {1: gouge_at(pec_fn[1], 0.72, 0.38, -30, length=0.2, spacing=0.04),
+              -1: gouge_at(pec_fn[-1], 0.8, 0.3, 55, length=0.16, spacing=0.035, n=2)}
+    add("chest", "armour", superellipsoid(V(0, 0.04, 5.52), (1.02, 0.72, 0.68), 0.42, 0.48), 26, 14, spine,
+        lambda P, N, U, Vv, L: (0.045 * aquila(P, N) - 0.008 * bump(L[:, 2], -0.4, 0.008) * (L[:, 1] < 0.2) +
+                                panel(N, UP, 0.92, 0.007, 0.0)))
     for s in (1, -1):
-        add(f"pec{s}", "armour", superellipsoid(V(0.42 * s, -0.5, 5.62), (0.47, 0.26, 0.39), 0.5, 0.45,
-                                                rot=look_rot((1, -0.15 * s, 0), (0, 0.18, 1))), 18, 10, spine,
-            d_chest, paint=p_chest)
+        prot = pec_fn[s]
+        d_p, p_p = with_gouges(lambda P, N, U, Vv, L, s=s: (0.045 * aquila(P, N) +
+                                                            panel(N, look_rot((1, -0.15 * s, 0), (0, 0.18, 1))[:, 1] * -1,
+                                                                  0.86, 0.009, 0.007)), gouges[s])
+        add(f"pec{s}", "armour", prot, 20, 12, spine, d_p, paint=p_p)
     skull = Decal(decals["skull"], 0, -0.15, 0.15, 2, 5.56, 5.88, 1, -1)
     add("chest_skull", "trim", superellipsoid(V(0, -0.8, 5.72), (0.13, 0.08, 0.15), 0.7, 0.7), 12, 8, spine,
         lambda P, N, U, Vv, L: 0.025 * skull(P, N))
 
     def lower_detail(P, N, U, Vv, L):
-        vent = box_mask(np.abs(L) * [1, 1, 1], (0.32, None, None), (0.72, None, 0.16), 0.01) * (L[:, 1] < -0.25) * \
-            (L[:, 2] > -0.12)
+        vent = box_mask(np.abs(L), (0.32, None, None), (0.72, None, 0.16), 0.01) * (L[:, 1] < -0.25) * (L[:, 2] > -0.12)
         d = -0.025 * vent * slots(L[:, 2] - 0.45 * np.abs(L[:, 0]), 0.055, 0.026)
-        return d - 0.008 * (bump(L[:, 2], -0.18, 0.007)) * (L[:, 1] < 0)
-    add("lower_torso", "armour", superellipsoid(V(0, 0.06, 4.92), (0.84, 0.62, 0.5), 0.5, 0.55), 18, 10,
+        return d - 0.008 * bump(L[:, 2], -0.18, 0.007) * (L[:, 1] < 0) + panel(N, FRONT, 0.9, 0.006, 0.005)
+    add("lower_torso", "armour", superellipsoid(V(0, 0.06, 4.92), (0.84, 0.62, 0.5), 0.45, 0.5), 20, 10,
         blend("Hip", "back_mid", V(0, 0, 4.5), V(0, 0, 5.2), 0.6), lower_detail)
-    for k, z in enumerate((4.56, 4.71)):
-        add(f"abplate{k}", "armour", superellipsoid(V(0, -0.52, z), (0.3 - 0.03 * k, 0.1, 0.075), 0.3, 0.5),
-            10, 6, blend("Hip", "back_mid", V(0, 0, 4.3), V(0, 0, 4.9), 0.9))
-    add("abdomen", "joint", tube([V(0, 0.05, 4.28), V(0, 0.05, 4.92)], 0.62, flat=0.74, hint=(1, 0, 0)), 18, 3,
+    abw = blend("Hip", "back_mid", V(0, 0, 4.3), V(0, 0, 4.9), 0.9)
+    for k, z in enumerate((4.48, 4.62, 4.76)):          # segmented abdominal plates
+        add(f"abplate{k}", "armour", superellipsoid(V(0, -0.53 - 0.01 * k, z), (0.36 - 0.03 * k, 0.1, 0.075),
+                                                    0.3, 0.4), 12, 6, abw,
+            lambda P, N, U, Vv, L: panel(N, FRONT, 0.94, 0.005, 0.004))
+    add("abdomen", "joint", tube([V(0, 0.05, 4.28), V(0, 0.05, 4.92)], 0.62, flat=0.74, hint=(1, 0, 0)), 20, 3,
         blend("Hip", "back_mid", V(0, 0, 4.3), V(0, 0, 4.95), 0.9), kind="tube", caps=False, lod="low")
-    for k in range(28):
-        a = 2 * math.pi * k / 28
+    for k in range(32):
+        a = 2 * math.pi * k / 32
         base = V(0.62 * math.cos(a), 0.05 + 0.46 * math.sin(a), 0)
         add(f"fibre{k}", "joint", tube([base + V(0, 0, 4.28), base * [1.06, 1.06, 0] + V(0, 0.003, 4.6),
-                                        base + V(0, 0, 4.92)], 0.048, hint=(0, 0, 1)), 8, 4, spine,
+                                        base + V(0, 0, 4.92)], 0.044, hint=(0, 0, 1)), 8, 4, spine,
             lambda P, N, U, Vv, L: -0.004 * (np.sin(P[:, 2] * 90) > 0.4), kind="tube", lod="high", group="abdomen")
 
-    # leather belt with gold skulls, pouches, the tabard
+    # belt, buckle, hip skull, pouches, grenades, tabard, pelvis plates
     hipw = rigid("Hip")
+
+    def belt_detail(P, N, U, Vv, L):
+        stitch = (bump(Vv, 0.18, 0.04) + bump(Vv, 0.82, 0.04)) * slots(U, 1 / 160, 1 / 420)
+        return -0.006 * (bump(P[:, 2], 4.11, 0.006) + bump(P[:, 2], 4.31, 0.006)) - 0.003 * stitch
     add("belt", "leather", tube([V(0, 0.04, 4.08), V(0, 0.04, 4.34)], 0.76, ex=0.85, flat=0.73, hint=(1, 0, 0)),
-        22, 2, hipw, lambda P, N, U, Vv, L: -0.006 * (bump(P[:, 2], 4.11, 0.006) + bump(P[:, 2], 4.31, 0.006)),
-        kind="tube")
+        24, 2, hipw, belt_detail, kind="tube")
     bskull = Decal(decals["skull"], 0, -0.17, 0.17, 2, 4.06, 4.38, 1, -1)
     add("buckle", "trim", superellipsoid(V(0, -0.58, 4.21), (0.2, 0.07, 0.16), 0.35, 0.4), 12, 8, hipw,
         lambda P, N, U, Vv, L: 0.03 * bskull(P, N) - 0.006 * bump(np.abs(L[:, 0]), 0.16, 0.006))
@@ -457,45 +482,63 @@ def marine(decals):
     add("hipskull", "trim", superellipsoid(V(0.63, -0.42, 4.2), (0.12, 0.06, 0.12), 0.6, 0.6), 10, 6, hipw,
         lambda P, N, U, Vv, L: 0.02 * hskull(P, N))
     for s in (1, -1):
-        add(f"pouch{s}", "leather", superellipsoid(V(0.45 * s, 0.6, 4.1), (0.19, 0.11, 0.17), 0.3, 0.3), 10, 6, hipw,
-            lambda P, N, U, Vv, L: -0.006 * bump(L[:, 2], 0.07, 0.006))
+        pc = V(0.45 * s, 0.6, 4.1)
+        add(f"pouch{s}", "leather", superellipsoid(pc, (0.19, 0.11, 0.17), 0.3, 0.3), 10, 6, hipw,
+            lambda P, N, U, Vv, L: -0.004 * slots(L[:, 0], 0.02, 0.006) * bump(L[:, 2], -0.12, 0.01))
+        add(f"flap{s}", "leather", superellipsoid(pc + V(0, 0.03, 0.08), (0.2, 0.12, 0.08), 0.3, 0.3), 10, 6, hipw,
+            lambda P, N, U, Vv, L: -0.004 * bump(L[:, 2], -0.05, 0.006))
         add(f"grenade{s}", "metal", tube([V(0.74 * s, -0.12, 3.98), V(0.74 * s, -0.12, 4.3)], 0.075, hint=(1, 0, 0)),
             10, 2, hipw, lambda P, N, U, Vv, L: -0.006 * (np.sin(P[:, 2] * 110) > 0.5), kind="tube")
     tab = [V(0, -0.62, 4.12), V(0.01, -0.66, 3.6), V(0.03, -0.64, 3.1), V(0.04, -0.6, 2.82)]
-    add("tabard", "cloth", tube(tab, (0.22, 0.2), ex=0.15, flat=0.1, hint=(1, 0, 0)), 8, 6,
-        blend("Hip", "Hip", tab[0], tab[-1]),
-        lambda P, N, U, Vv, L: 0.006 * np.sin(P[:, 0] * 45) - 0.004 * bump(P[:, 2], 3.95, 0.01), kind="tube")
-    add("pelvis", "armour", superellipsoid(V(0, 0.06, 3.9), (0.7, 0.5, 0.38), 0.5, 0.6), 16, 8, hipw)
 
-    # ---- backpack: power plant with two big rounded thrusters ---------------------------------------
+    def tabard_detail(P, N, U, Vv, L):
+        folds = 0.008 * np.sin(P[:, 0] * 38 + P[:, 2] * 4) + 0.004 * np.sin(P[:, 0] * 95)
+        weave = 0.0012 * np.sin(P[:, 0] * 900) * np.sin(P[:, 2] * 900)
+        fringe = -0.012 * (Vv > 0.94) * slots(P[:, 0], 0.025, 0.012)
+        return folds + weave + fringe - 0.004 * bump(P[:, 2], 3.95, 0.01)
+    add("tabard", "cloth", tube(tab, (0.22, 0.2), ex=0.15, flat=0.1, hint=(1, 0, 0)), 10, 8, hipw, tabard_detail,
+        kind="tube")
+    add("pelvis", "armour", superellipsoid(V(0, 0.06, 3.9), (0.7, 0.5, 0.38), 0.5, 0.6), 18, 8, hipw)
+    add("groin", "armour", superellipsoid(V(0, -0.47, 3.83), (0.3, 0.1, 0.22), 0.3, 0.4), 10, 6, hipw,
+        lambda P, N, U, Vv, L: panel(N, FRONT, 0.92, 0.006, 0.005))
+    add("rearplate", "armour", superellipsoid(V(0, 0.52, 3.92), (0.55, 0.12, 0.3), 0.3, 0.45), 12, 6, hipw,
+        lambda P, N, U, Vv, L: panel(N, BACK, 0.92, 0.006, 0.005))
+
+    # ---- backpack ---------------------------------------------------------------------------------------
     def pack_detail(P, N, U, Vv, L):
         d = -0.009 * (bump(L[:, 2], 0.25, 0.007) + bump(L[:, 2], -0.45, 0.007))
         vent = box_mask(L, (-0.34, 0.25, -0.38), (0.34, None, 0.12), 0.012)
         d -= 0.03 * vent * slots(L[:, 2], 0.05, 0.024)
+        d += panel(N, BACK, 0.94, 0.007, 0.005)
         return d + rivets(P, [V(0.62 * s, 1.22, z) for s in (1, -1) for z in (5.1, 6.05)], 0.024, 0.014)
-    add("backpack", "armour", superellipsoid(V(0, 0.86, 5.62), (0.8, 0.38, 0.8), 0.3, 0.35), 18, 12, spine,
+    add("backpack", "armour", superellipsoid(V(0, 0.86, 5.62), (0.8, 0.38, 0.8), 0.28, 0.32), 20, 12, spine,
         pack_detail)
-    add("pack_cowl", "armour", superellipsoid(V(0, 0.78, 6.36), (0.6, 0.32, 0.16), 0.4, 0.5), 14, 6, spine)
+    add("pack_cowl", "armour", superellipsoid(V(0, 0.78, 6.36), (0.6, 0.32, 0.16), 0.35, 0.45), 16, 6, spine,
+        lambda P, N, U, Vv, L: panel(N, UP, 0.92, 0.006, 0.004))
     for s in (1, -1):
         tc = V(0.5 * s, 0.98, 6.22)
-        add(f"thruster{s}", "armour", superellipsoid(tc, (0.33, 0.3, 0.37), 0.85, 0.9), 18, 12, spine,
-            lambda P, N, U, Vv, L: -0.016 * slots(L[:, 2], 0.05, 0.024) * box_mask(L, (-0.22, 0.12, -0.25),
-                                                                                    (0.22, None, 0.12)))
+        add(f"thruster{s}", "armour", superellipsoid(tc, (0.33, 0.3, 0.37), 0.85, 0.9), 20, 12, spine,
+            lambda P, N, U, Vv, L: (-0.016 * slots(L[:, 2], 0.05, 0.024) * box_mask(L, (-0.22, 0.12, -0.25),
+                                                                                     (0.22, None, 0.12)) +
+                                    0.006 * bump(L[:, 2], -0.28, 0.01)))
+        add(f"thrusterring{s}", "metal", tube([tc + V(0, 0.2, -0.05), tc + V(0, 0.32, -0.08)], 0.2, hint=(1, 0, 0)),
+            16, 1, spine, lambda P, N, U, Vv, L: -0.006 * (np.sin(U * 2 * np.pi * 24) > 0.5), kind="tube", caps=False)
         add(f"exhaust{s}", "metal", tube([V(0.17 * s, 0.98, 6.3), V(0.18 * s, 1.02, 6.78)], (0.1, 0.09),
                                          hint=(1, 0, 0)), 12, 2, spine,
             lambda P, N, U, Vv, L: -0.007 * (np.sin(Vv * 40) > 0.55), kind="tube")
-        add(f"cable{s}", "joint", tube([V(0.58 * s, 0.7, 5.0), V(0.72 * s, 0.5, 4.7), V(0.62 * s, 0.28, 4.45)],
-                                       0.055, hint=(0, 0, 1)), 6, 4, spine,
-            lambda P, N, U, Vv, L: -0.005 * (np.sin(Vv * 80) > 0.3), kind="tube")
+        for k, dz in enumerate((0.0, 0.18)):
+            add(f"cable{s}{k}", "joint", tube([V(0.58 * s, 0.7, 5.0 - dz), V(0.72 * s, 0.5, 4.7 - dz),
+                                               V(0.62 * s, 0.28, 4.45 - dz * 0.4)], 0.05, hint=(0, 0, 1)), 6, 4, spine,
+                lambda P, N, U, Vv, L: -0.005 * (np.sin(Vv * 80) > 0.3), kind="tube")
 
-    # ---- arms -----------------------------------------------------------------------------------------
+    # ---- arms ---------------------------------------------------------------------------------------------
     for s in (1, -1):
         side = "Left" if s > 0 else "Right"
         arm, fore, hand = B(side + "Arm"), B(side + "ForeArm"), B(side + "Hand")
         hnode = B(side + "_Hand_node")
         pw = mix(**{side + "Arm": 0.8, side + "Shoulder": 0.2})
 
-        # pauldron: a huge dome over the shoulder, a thick braided gold rim
+        # pauldron: a tall bell over the shoulder, panelled face, rivets, braided gold rim at its edge
         zt = unit(V(0.35 * s, 0, 1))
         rot = look_rot((s, 0, 0), zt)
         c = arm + V(0.34 * s, 0.03, -0.06)
@@ -503,41 +546,49 @@ def marine(decals):
         icon = (Decal(decals["chapter"], 1, 0.44, -0.44, 2, 5.78, 6.62, 0, 1) if s > 0 else
                 Decal(decals["arrow"], 1, -0.28, 0.28, 2, 5.9, 6.46, 0, -1))
         gouge = gouge_at(dome, 0.5, 0.75, 40 * s) if s > 0 else gouge_at(dome, 0.62, 0.68, -25, length=0.18)
-        d_p, p_p = with_gouges(lambda P, N, U, Vv, L, icon=icon: 0.012 * icon(P, N), gouge)
-        add(side + "pauldron", "armour", dome, 28, 16, pw, d_p, paint=p_p)
         rim_c = c - zt * 0.035
+        studs = ring_points(rim_c + zt * 0.17, rot[:, 0], rot[:, 1], 0.7, 14, phase=0.2)
+        outward = rot[:, 0]
+        d_p, p_p = with_gouges(lambda P, N, U, Vv, L, icon=icon, studs=studs, outward=outward: (
+            0.012 * icon(P, N) + panel(N, outward, 0.8, 0.008, 0.006) + rivets(P, studs, 0.028, 0.02) -
+            0.006 * bump(L[:, 2], 0.62, 0.012)), gouge)
+        add(side + "pauldron", "armour", dome, 32, 18, pw, d_p, paint=p_p)
 
         def rim_detail(P, N, U, Vv, L):
             ang = np.arctan2(L[:, 1], L[:, 0])
             braid = np.sin(ang * 64 + np.abs(L[:, 2]) * 70) * (np.abs(L[:, 2]) < 0.09)
             return 0.008 * braid - 0.006 * bump(np.abs(L[:, 2]), 0.11, 0.008)
-        add(side + "pauldron_rim", "trim", superellipsoid(rim_c, (0.8, 0.7, 0.13), 0.25, 0.78, rot=rot), 32, 6,
+        add(side + "pauldron_rim", "trim", superellipsoid(rim_c, (0.8, 0.7, 0.13), 0.25, 0.78, rot=rot), 36, 6,
             pw, rim_detail)
 
-        # upper arm, elbow, forearm, gauntlet
+        # upper arm (two overlapping bands), elbow, forearm, gauntlet
         d = unit(fore - arm)
         add(side + "upperarm", "joint", tube([arm, fore], (0.25, 0.23)), 12, 3, rigid(side + "Arm"),
             lambda P, N, U, Vv, L: -0.007 * (np.sin(Vv * 60) > 0.3), kind="tube")
-        add(side + "rerebrace", "armour", tube([arm + d * 0.4, fore - d * 0.12], (0.31, 0.29), ex=0.8,
-                                               profile=lambda t, a: 1 + 0.06 * bump(t, 0.05, 0.05)), 14, 3,
-            rigid(side + "Arm"), lambda P, N, U, Vv, L: -0.007 * bump(Vv, 0.15, 0.02), kind="tube")
+        for k, (a0, a1, r0) in enumerate(((0.38, 0.62, 0.3), (0.58, 0.88, 0.315))):
+            add(f"{side}rerebrace{k}", "armour", tube([arm + (fore - arm) * a0, arm + (fore - arm) * a1], (r0, r0 - 0.02),
+                                                     ex=0.8, profile=lambda t, a: 1 + 0.05 * bump(t, 0.1, 0.08)), 14, 3,
+                rigid(side + "Arm"), lambda P, N, U, Vv, L: -0.007 * bump(Vv, 0.2, 0.03), kind="tube")
         add(side + "elbow", "joint", superellipsoid(fore, (0.27, 0.27, 0.27), 1, 1), 12, 6,
             mix(**{side + "Arm": 0.5, side + "ForeArm": 0.5}), lambda P, N, U, Vv, L: -0.006 * (np.sin(Vv * 40) > 0.3))
-        add(side + "elbowcop", "armour", superellipsoid(fore + V(0, 0.17, 0.06), (0.21, 0.15, 0.19), 0.55, 0.6),
-            10, 6, rigid(side + "ForeArm"))
+        add(side + "elbowcop", "armour", superellipsoid(fore + V(0, 0.17, 0.06), (0.21, 0.15, 0.19), 0.5, 0.55),
+            12, 8, rigid(side + "ForeArm"), lambda P, N, U, Vv, L: panel(N, BACK, 0.88, 0.006, 0.005))
         d2 = unit(hand - fore)
         vam = tube([fore + d2 * 0.1, hand - d2 * 0.04], (0.37, 0.31), ex=0.7,
                    profile=lambda t, a: 1 + 0.06 * np.sin(np.pi * t))
         vg = (gouge_at(vam, 0.25, 0.5, 70, length=0.2, spacing=0.045) if s < 0 else
               gouge_at(vam, 0.7, 0.45, -50, length=0.16, spacing=0.04, n=2))
-        d_v, p_v = with_gouges(lambda P, N, U, Vv, L: -0.008 * (bump(Vv, 0.88, 0.015) + bump(Vv, 0.12, 0.015)), vg)
-        add(side + "vambrace", "armour", vam, 14, 4, blend(side + "ForeArm", side + "ForeArmRoll", fore, hand, 0.8),
+        d_v, p_v = with_gouges(lambda P, N, U, Vv, L: -0.008 * (bump(Vv, 0.88, 0.015) + bump(Vv, 0.12, 0.015)) -
+                               0.006 * bump(Vv, 0.5, 0.01), vg)
+        add(side + "vambrace", "armour", vam, 16, 5, blend(side + "ForeArm", side + "ForeArmRoll", fore, hand, 0.8),
             d_v, kind="tube", paint=p_v)
         out = unit(np.cross(d2, V(0, -1, 0))) * s
+        vrot = look_rot(d2, out + V(0, 0, 0.6))
         add(side + "vamplate", "armour", superellipsoid(fore * 0.5 + hand * 0.5 + out * 0.25 + V(0, 0, 0.14),
-                                                        (0.3, 0.17, 0.07), 0.4, 0.5,
-                                                        rot=look_rot(d2, out + V(0, 0, 0.6))), 10, 6,
-            rigid(side + "ForeArm"))
+                                                        (0.3, 0.17, 0.07), 0.35, 0.45, rot=vrot), 12, 6,
+            rigid(side + "ForeArm"), lambda P, N, U, Vv, L, vrot=vrot: panel(N, vrot[:, 2], 0.9, 0.006, 0.005) +
+            rivets(P, [fore * 0.5 + hand * 0.5 + out * 0.25 + V(0, 0, 0.14) + vrot @ V(x, 0, 0.065)
+                       for x in (-0.22, 0.22)], 0.022, 0.012))
         if s > 0:   # wrist device with a red light
             dc = fore * 0.35 + hand * 0.65 + V(0, -0.3, 0.05)
             add("wristbox", "joint", superellipsoid(dc, (0.12, 0.06, 0.05), 0.3, 0.3, rot=look_rot(d2, V(0, 0, 1))),
@@ -548,13 +599,17 @@ def marine(decals):
             rigid(side + "Hand"), lambda P, N, U, Vv, L: -0.006 * (np.sin(Vv * 30) > 0.3), kind="tube")
         g = unit(hnode - hand)
         grot = look_rot(g, V(0, -1, 0) + V(0, 0, 0.4))
-        add(side + "gauntlet", "armour", superellipsoid(hand + g * 0.26, (0.32, 0.24, 0.21), 0.45, 0.5, rot=grot),
-            14, 8, rigid(side + "Hand"), lambda P, N, U, Vv, L: -0.008 * bump(L[:, 0], 0.1, 0.008))
+        add(side + "gauntlet", "armour", superellipsoid(hand + g * 0.26, (0.32, 0.24, 0.21), 0.42, 0.48, rot=grot),
+            16, 10, rigid(side + "Hand"), lambda P, N, U, Vv, L, grot=grot: (-0.008 * bump(L[:, 0], 0.1, 0.008) +
+                                                                              panel(N, grot[:, 2], 0.9, 0.006, 0.004)))
         for k in range(4):
             off = (k - 1.5) * 0.105
             add(f"{side}knuckle{k}", "armour", superellipsoid(hand + g * 0.5 + grot @ V(0, off, 0.12),
-                                                              (0.075, 0.05, 0.05), 0.5, 0.5, rot=grot), 8, 6,
+                                                              (0.075, 0.05, 0.05), 0.45, 0.45, rot=grot), 8, 6,
                 rigid(side + "Hand"), lod="high", group=side + "gauntlet")
+            add(f"{side}finger{k}", "joint", tube([hand + g * 0.42 + grot @ V(0.0, off, -0.05),
+                                                   hand + g * 0.56 + grot @ V(0.0, off, -0.14)], 0.045, hint=(0, 0, 1)),
+                6, 2, rigid(side + "Hand"), kind="tube", lod="high", group=side + "gauntlet")
 
         # ---- legs
         upleg, leg, foot, toe = B(side + "UpLeg"), B(side + "Leg"), B(side + "Foot"), B(side + "ToeBase")
@@ -562,53 +617,77 @@ def marine(decals):
             mix(**{"Hip": 0.5, side + "UpLeg": 0.5}), lambda P, N, U, Vv, L: -0.006 * (np.sin(Vv * 40) > 0.3))
         t_axis = unit(leg - upleg)
         add(side + "thigh", "armour", tube([upleg + V(0, 0, 0.06), leg + V(0, 0, 0.1)], (0.54, 0.42), ex=0.72,
-                                           profile=lambda t, a: 1 + 0.1 * np.sin(np.pi * t)), 16, 4,
-            rigid(side + "UpLeg"), lambda P, N, U, Vv, L: -0.007 * bump(Vv, 0.2, 0.012), kind="tube")
-        tp = superellipsoid(upleg + (leg - upleg) * 0.42 + V(0.02 * s, -0.47, 0), (0.36, 0.13, 0.54), 0.35, 0.6,
-                            rot=look_rot((1, 0, 0), -t_axis))
-        tg = gouge_at(tp, 0.25, 0.55, 20, length=0.26) if s < 0 else (lambda P: np.zeros(len(P)))
-        d_t, p_t = with_gouges(lambda P, N, U, Vv, L: 0.012 * bump(L[:, 0], 0.0, 0.03) * (L[:, 1] < 0), tg)
-        add(side + "thighplate", "armour", tp, 14, 10, rigid(side + "UpLeg"), d_t, paint=p_t)
-        add(side + "tasset", "armour", superellipsoid(V(0.84 * s, 0.04, 3.8), (0.11, 0.42, 0.42), 0.3, 0.5), 12, 6,
-            mix(**{"Hip": 0.5, side + "UpLeg": 0.5}), lambda P, N, U, Vv, L: -0.007 * bump(L[:, 2], -0.26, 0.008))
+                                           profile=lambda t, a: 1 + 0.1 * np.sin(np.pi * t)), 18, 5,
+            rigid(side + "UpLeg"), lambda P, N, U, Vv, L: -0.007 * (bump(Vv, 0.2, 0.012) + bump(Vv, 0.75, 0.012)),
+            kind="tube")
+        trot = look_rot((1, 0, 0), -t_axis)
+        tp = superellipsoid(upleg + (leg - upleg) * 0.42 + V(0.02 * s, -0.47, 0), (0.36, 0.13, 0.54), 0.32, 0.5,
+                            rot=trot)
+        tg = gouge_at(tp, 0.25, 0.55, 20, length=0.26) if s < 0 else none
+        d_t, p_t = with_gouges(lambda P, N, U, Vv, L, trot=trot: (0.012 * bump(L[:, 0], 0.0, 0.03) * (L[:, 1] < 0) +
+                                                                   panel(N, -trot[:, 1], 0.88, 0.008, 0.006)), tg)
+        add(side + "thighplate", "armour", tp, 16, 12, rigid(side + "UpLeg"), d_t, paint=p_t)
+        srot = look_rot((0, 1, 0), -t_axis)
+        add(side + "thighside", "armour", superellipsoid(upleg + (leg - upleg) * 0.4 + V(0.46 * s, 0.02, 0),
+                                                         (0.34, 0.12, 0.5), 0.32, 0.5,
+                                                         rot=look_rot((0, 1, 0), -t_axis) @ np.diag([1, 1, 1])
+                                                         if s > 0 else srot), 14, 10, rigid(side + "UpLeg"),
+            lambda P, N, U, Vv, L, s=s: panel(N, V(s, 0, 0), 0.88, 0.007, 0.005))
+        add(side + "tasset", "armour", superellipsoid(V(0.84 * s, 0.04, 3.8), (0.11, 0.42, 0.42), 0.3, 0.45), 12, 8,
+            mix(**{"Hip": 0.5, side + "UpLeg": 0.5}),
+            lambda P, N, U, Vv, L, s=s: -0.007 * bump(L[:, 2], -0.26, 0.008) + panel(N, V(s, 0, 0), 0.9, 0.007, 0.005))
         add(side + "knee", "joint", superellipsoid(leg, (0.34, 0.34, 0.34), 1, 1), 12, 6,
             mix(**{side + "UpLeg": 0.4, side + "Leg": 0.6}), lambda P, N, U, Vv, L: -0.006 * (np.sin(Vv * 40) > 0.3))
         kp = leg + V(0.01 * s, -0.39, 0.06)
         kicon = Decal(decals["chapter"], 0, kp[0] - 0.3, kp[0] + 0.3, 2, kp[2] - 0.3, kp[2] + 0.3, 1, -1)
-        add(side + "kneepad", "armour", superellipsoid(kp, (0.41, 0.22, 0.47), 0.6, 0.6), 16, 12, rigid(side + "Leg"),
-            (lambda P, N, U, Vv, L, ki=kicon: 0.01 * ki(P, N) + 0.012 * bump(L[:, 0], 0.0, 0.04) * (L[:, 1] < 0) * 0)
-            if s > 0 else (lambda P, N, U, Vv, L: 0.012 * bump(L[:, 0], 0.0, 0.04) * (L[:, 1] < 0)))
+        add(side + "kneepad", "armour", superellipsoid(kp, (0.41, 0.22, 0.47), 0.5, 0.52), 18, 14, rigid(side + "Leg"),
+            lambda P, N, U, Vv, L, ki=(kicon if s > 0 else None): (
+                (0.01 * ki(P, N) if ki is not None else 0.012 * bump(L[:, 0], 0.0, 0.04) * (L[:, 1] < 0)) +
+                panel(N, FRONT, 0.86, 0.009, 0.007) +
+                rivets(P, [kp + V(0.3 * math.cos(a), -0.12, 0.36 * math.sin(a)) for a in (0.5, 2.6, 3.7, 5.7)],
+                       0.026, 0.016)))
         add(side + "greave", "armour", tube([leg - V(0, 0, 0.14), foot + V(0, 0, 0.08)], (0.45, 0.5), ex=0.55,
-                                            profile=lambda t, a: 1 + 0.08 * np.sin(np.pi * t)), 16, 4,
-            rigid(side + "Leg"), lambda P, N, U, Vv, L: -0.007 * bump(Vv, 0.85, 0.015), kind="tube")
+                                            profile=lambda t, a: 1 + 0.08 * np.sin(np.pi * t)), 18, 5,
+            rigid(side + "Leg"), lambda P, N, U, Vv, L: -0.007 * (bump(Vv, 0.85, 0.015) + bump(Vv, 0.15, 0.015)),
+            kind="tube")
+        shrot = look_rot((1, 0, 0), leg - foot)
         add(side + "shinplate", "armour", superellipsoid(leg * 0.55 + foot * 0.45 + V(0, -0.45, 0.05),
-                                                         (0.27, 0.11, 0.5), 0.35, 0.6, rot=look_rot((1, 0, 0), leg - foot)),
-            12, 8, rigid(side + "Leg"), lambda P, N, U, Vv, L: 0.012 * bump(L[:, 0], 0.0, 0.03) * (L[:, 1] < 0))
+                                                         (0.27, 0.11, 0.5), 0.32, 0.5, rot=shrot), 14, 10,
+            rigid(side + "Leg"), lambda P, N, U, Vv, L, shrot=shrot: (0.012 * bump(L[:, 0], 0.0, 0.03) * (L[:, 1] < 0) +
+                                                                       panel(N, -shrot[:, 1], 0.88, 0.007, 0.005)))
+        add(side + "calf", "armour", superellipsoid(leg * 0.55 + foot * 0.45 + V(0, 0.42, 0.1), (0.3, 0.12, 0.45),
+                                                    0.35, 0.5, rot=shrot), 12, 8, rigid(side + "Leg"),
+            lambda P, N, U, Vv, L: -0.01 * slots(L[:, 2], 0.08, 0.03) * (L[:, 1] > 0.02))
         f = unit(V(toe[0] - foot[0], toe[1] - foot[1], 0))
         heel, tip = foot - f * 0.36 + V(0, 0, -0.2), foot + f * 0.92 + V(0, 0, -0.3)
         brot = look_rot(f, V(0, 0, 1))
         bc = (heel + tip) / 2 + V(0, 0, 0.03)
         bw = blend(side + "Foot", side + "ToeBase", heel, tip, 0.5)
-        add(side + "boot", "armour", superellipsoid(bc, (0.86, 0.43, 0.36), 0.4, 0.45, rot=brot), 16, 10, bw,
-            lambda P, N, U, Vv, L: -0.008 * (bump(L[:, 0], 0.2, 0.008) + bump(L[:, 0], 0.42, 0.008)) * (L[:, 2] > -0.05))
-        add(side + "toecap", "armour", superellipsoid(bc + brot @ V(0.42, 0, 0.12), (0.36, 0.38, 0.2), 0.45, 0.5,
-                                                      rot=brot), 12, 8, bw)
+        add(side + "boot", "armour", superellipsoid(bc, (0.86, 0.43, 0.36), 0.38, 0.42, rot=brot), 18, 10, bw,
+            lambda P, N, U, Vv, L: (-0.008 * (bump(L[:, 0], 0.2, 0.008) + bump(L[:, 0], 0.42, 0.008)) * (L[:, 2] > -0.05) +
+                                    panel(N, UP, 0.93, 0.006, 0.004)))
+        for k, (dx, h) in enumerate(((0.42, 0.12), (0.62, 0.06))):     # layered toe plates
+            add(f"{side}toecap{k}", "armour", superellipsoid(bc + brot @ V(dx, 0, h), (0.36 - 0.08 * k, 0.4 - 0.03 * k,
+                                                                                     0.2 - 0.04 * k), 0.42, 0.5, rot=brot),
+                12, 8, bw, lambda P, N, U, Vv, L: panel(N, UP, 0.9, 0.006, 0.005))
         add(side + "sole", "joint", superellipsoid(bc + V(0, 0, -0.25), (0.88, 0.45, 0.08), 0.25, 0.4, rot=brot), 14, 4,
             bw, lambda P, N, U, Vv, L: -0.01 * slots(L[:, 0], 0.08, 0.035) * (L[:, 2] < -0.04))
-        add(side + "ankle", "armour", superellipsoid(foot + V(0, 0, 0.06), (0.5, 0.5, 0.27), 0.5, 0.6), 14, 6,
+        add(side + "ankle", "armour", superellipsoid(foot + V(0, 0, 0.06), (0.5, 0.5, 0.27), 0.5, 0.6), 16, 6,
             rigid(side + "Foot"), lambda P, N, U, Vv, L: -0.007 * bump(L[:, 2], 0.0, 0.01))
 
     # ---- purity seal on the right pauldron
     pw = mix(RightArm=0.8, RightShoulder=0.2)
     seal = B("RightArm") + V(-0.34, -0.66, 0.2)
     seal_decal = Decal(decals["aquila"], 0, seal[0] - 0.1, seal[0] + 0.1, 2, seal[2] - 0.05, seal[2] + 0.05, 1, -1)
-    add("seal", "wax", superellipsoid(seal, (0.12, 0.05, 0.12), 0.6, 0.6), 10, 6, pw,
+    add("seal", "wax", superellipsoid(seal, (0.12, 0.05, 0.12), 0.6, 0.6), 12, 8, pw,
         lambda P, N, U, Vv, L: 0.012 * seal_decal(P, N) - 0.008 * bump(np.linalg.norm(L[:, [0, 2]], axis=1), 0.09,
-                                                                      0.01))
+                                                                      0.01) + 0.004 * np.sin(np.arctan2(L[:, 2], L[:, 0]) * 14) *
+        (np.linalg.norm(L[:, [0, 2]], axis=1) > 0.1))
     for k, dx in enumerate((-0.05, 0.05)):
         top = seal + V(dx, -0.05, -0.07)
         add(f"strip{k}", "parchment", tube([top, top + V(dx * 0.5, -0.05, -0.22), top + V(dx * 0.8, -0.09, -0.45)],
-                                           0.05, ex=0.25, flat=0.2, hint=(1, 0, 0)), 4, 4, pw, kind="tube")
+                                           0.05, ex=0.25, flat=0.2, hint=(1, 0, 0)), 4, 6, pw,
+            lambda P, N, U, Vv, L: 0.003 * np.sin(P[:, 2] * 60), kind="tube")
     return S
 
 

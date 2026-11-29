@@ -47,7 +47,7 @@ from marine_geometry import BONE_INDEX, BONES as _BONES_NP, SKELETON  # noqa: E4
 
 OUT_DIR = os.path.join(REPO, "goys40k", "gfx/models/units/goys40k")
 PREVIEW_DIR = os.environ.get("GOYS40K_PREVIEW_DIR")          # optional: render previews here
-TEX = int(os.environ.get("GOYS40K_MARINE_TEX", "1024"))      # body texture size (baked at twice that)
+TEX = int(os.environ.get("GOYS40K_MARINE_TEX", "2048"))      # body texture size (baked at twice that)
 BONES = {k: Vector(v) for k, v in _BONES_NP.items()}
 
 # ---- paint and materials (sRGB values as they end up in the diffuse map) --------------------------
@@ -341,6 +341,17 @@ def setup_materials(ob, imgs, dust_on=True):
         var = sh.math("ADD", sh.math("MULTIPLY", sh.noise(3.0, 3.0), 0.16),
                       sh.math("MULTIPLY", sh.noise(40.0, 2.0), 0.08))
         var = sh.math("ADD", var, 0.88)
+        if name in ("armour", "white"):     # a little lighter towards the top, as painted from above
+            var = sh.math("MULTIPLY", var, sh.math("ADD", sh.math("MULTIPLY", sh.smooth(1.0, 7.0, sh.sep.outputs[2]),
+                                                                   0.12), 0.92))
+        if name == "leather":               # grain and worn, lighter patches
+            var = sh.math("ADD", sh.math("MULTIPLY", sh.noise(160.0, 2.0), 0.22),
+                          sh.math("ADD", sh.math("MULTIPLY", sh.noise(6.0, 3.0), 0.25), 0.62))
+        if name == "cloth":                 # weave and dirt soaking up from the hem
+            weave = sh.math("MULTIPLY", sh.math("SINE", sh.math("MULTIPLY", sh.sep.outputs[0], 900)),
+                            sh.math("SINE", sh.math("MULTIPLY", sh.sep.outputs[2], 900)))
+            var = sh.math("ADD", sh.math("MULTIPLY", weave, 0.05),
+                          sh.math("ADD", sh.math("MULTIPLY", sh.smooth(2.8, 3.6, sh.sep.outputs[2]), 0.22), 0.7))
         color = sh.mix(color, sh.rgb(var, var, var), 1.0, "MULTIPLY")
         if name == "parchment":
             lines = sh.math("MULTIPLY", sh.math("GREATER_THAN", sh.math("SINE", sh.math("MULTIPLY", sh.sep.outputs[2],
@@ -433,8 +444,11 @@ def compose(p, lighten=1.0):
     mask = p["mask"][..., :3]
     convex = np.clip((curv - 0.55) / 0.3, 0, 1)
     cavity = np.clip((0.5 - curv) / 0.25, 0, 1)
-    # worn edges: the paint lightens before it chips; chips and scratches show bare steel
-    paint = col * (1 + 0.45 * convex) + 0.05 * convex
+    metallic = np.clip((mask[..., 1:2] - 0.6) / 0.3, 0, 1)
+    # worn edges: the paint lightens before it chips; chips and scratches show bare steel; polished
+    # metal (the gold trim) gets bright edges and dark, tarnished recesses
+    paint = col * (1 + 0.45 * convex + 0.35 * metallic * convex) + 0.05 * convex
+    paint = paint * (1 - 0.45 * metallic * cavity) + np.array((0.16, 0.1, 0.03)) * 0.45 * metallic * cavity
     steel = np.array(STEEL) * (0.75 + 0.25 * np.clip(curv * 1.4, 0, 1))
     d = paint * (1 - chips) + steel * chips
     bare = np.array([0.72, 0.74, 0.76])
@@ -603,10 +617,13 @@ def render_previews(body, gun):
     gun.parent_bone = "Right_Hand_node"
     gun.matrix_world = node_matrix_blender("Right_Hand_node")
     target = Vector((0, 0, 3.8))
-    sc.cycles.samples = 48
+    sc.cycles.samples = 64
+    lighting("studio")
     render_views(os.path.join(PREVIEW_DIR, "marine_bind.png"), [(0, 8), (35, 18), (160, 15)], target)
     render_views(os.path.join(PREVIEW_DIR, "marine_close.png"), [(20, 10), (-35, 5)], Vector((0, 0, 5.7)),
                  dist=6.5)
+    render_views(os.path.join(PREVIEW_DIR, "marine_legs.png"), [(25, 5), (-150, 10)], Vector((0, 0, 2.2)),
+                 dist=8.0)
     pb = rig.pose.bones
     for n, r in (("LeftUpLeg", (-30, 0, 0)), ("RightUpLeg", (25, 0, 0)), ("LeftLeg", (40, 0, 0)),
                  ("RightArm", (0, 0, -45)), ("back_mid", (8, 0, 10))):
@@ -614,6 +631,7 @@ def render_previews(body, gun):
         pb[n].rotation_euler = tuple(math.radians(x) for x in r)
     render_views(os.path.join(PREVIEW_DIR, "marine_pose.png"), [(25, 15), (-60, 15)], target)
     sc.render.resolution_x, sc.render.resolution_y = 160, 200
+    lighting("map")
     render_views(os.path.join(PREVIEW_DIR, "marine_map.png"), [(20, 55), (-40, 55), (160, 55)], target, dist=24)
 
 
@@ -790,18 +808,38 @@ def setup_render(res=(520, 640)):
     world = bpy.data.worlds.new("w")
     sc.world = world
     world.use_nodes = True
-    world.node_tree.nodes["Background"].inputs[0].default_value = (0.32, 0.34, 0.38, 1)
-    world.node_tree.nodes["Background"].inputs[1].default_value = 0.8
-    sun = bpy.data.lights.new("sun", "SUN")
-    sun.energy = 3.5
-    so = bpy.data.objects.new("sun", sun)
-    sc.collection.objects.link(so)
-    so.rotation_euler = (math.radians(45), math.radians(10), math.radians(-30))
     cam = bpy.data.cameras.new("cam")
     co = bpy.data.objects.new("cam", cam)
     sc.collection.objects.link(co)
     sc.camera = co
+    # map lighting (like the game's: a high sun and a bright sky) and studio lighting (a dark
+    # backdrop, a key light and a rim light that move with the camera)
+    lights = {}
+    for key, energy, rot, parent in (("map_sun", 3.5, (45, 10, -30), None), ("key", 4.0, (-35, -40, 0), co),
+                                     ("fill", 0.6, (-10, 50, 0), co), ("rim", 6.0, (-150, -35, 0), co)):
+        sun = bpy.data.lights.new(key, "SUN")
+        sun.energy = energy
+        sun.angle = math.radians(8)
+        so = bpy.data.objects.new(key, sun)
+        sc.collection.objects.link(so)
+        so.parent = parent
+        so.rotation_euler = tuple(math.radians(x) for x in rot)
+        lights[key] = so
+    lights["rim"].data.color = (0.8, 0.88, 1.0)
+    sc["lights"] = list(lights)
+    lighting("map")
     return co
+
+
+def lighting(mode):
+    """'map' or 'studio' lighting for the previews."""
+    sc = bpy.context.scene
+    bg = sc.world.node_tree.nodes["Background"]
+    studio = mode == "studio"
+    bg.inputs[0].default_value = (0.035, 0.037, 0.045, 1) if studio else (0.32, 0.34, 0.38, 1)
+    bg.inputs[1].default_value = 1.0 if studio else 0.8
+    for name in sc["lights"]:
+        bpy.data.objects[name].hide_render = (name == "map_sun") == studio
 
 
 def render_views(path, views, target=Vector((0, 0, 3.7)), dist=15.5, lens=55):
