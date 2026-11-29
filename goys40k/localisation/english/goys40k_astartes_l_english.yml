@@ -208,7 +208,7 @@
  specialization_astartes:0 "Adeptus Astartes"
  specialization_astartes_short:0 "Astartes"
  specialization_astartes_desc:0 "Gene-craft, relic armour and the sacred vehicles of the Space Marine Chapters."
- specialization_astartes_speed_factor:0 "$specialization_astartes$ Special Projects Speed"
+ specialization_astartes_speed_factor:0 "Adeptus Astartes Special Projects Speed"
  astartes_facility:0 "Fortress-Monastery"
  astartes_facility_plural:0 "Fortress-Monasteries"
  astartes_facility_desc:0 "The fortified home of a Space Marine Chapter, with its own Apothecarion and Armorium. Allows research of §YAdeptus Astartes§! special projects such as Project Astartes and the Primaris Project. Only one special project facility can be built per state."

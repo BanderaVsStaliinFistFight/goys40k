@@ -348,8 +348,9 @@ def check_imperial_cult(loc, sprites):
     # localisation: nested $keys$, [scripted loc] and £icons
     for k, text in loc.items():
         for ref in re.findall(r"\$([A-Za-z0-9_\.]+)\$", text):
-            if ref not in loc:
-                err(f"localisation {k}: unknown nested key ${ref}$")
+            # nested keys aren't resolved in scripted GUI texts and tooltips: write the text instead
+            # ($PARAM|Y$-style engine parameters don't match this pattern)
+            err(f"localisation {k}: nested key ${ref}$ - write the text instead")
         for ref in re.findall(r"\[([A-Za-z0-9_\.?|]+)\]", text):
             if ref.startswith("?") or "." in ref:
                 continue

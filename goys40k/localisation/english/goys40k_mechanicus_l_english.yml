@@ -53,7 +53,7 @@
  specialization_mechanicus:0 "Adeptus Mechanicus"
  specialization_mechanicus_short:0 "Mechanicus"
  specialization_mechanicus_desc:0 "Imperial Knights and the god-engines of the Legio Titanicus, built in the forges of the Machine God."
- specialization_mechanicus_speed_factor:0 "$specialization_mechanicus$ Special Projects Speed"
+ specialization_mechanicus_speed_factor:0 "Adeptus Mechanicus Special Projects Speed"
  mechanicus_forge_world:0 "Forge World"
  mechanicus_forge_world_plural:0 "Forge Worlds"
  mechanicus_forge_world_desc:0 "A sprawling forge complex of the Adeptus Mechanicus. Allows research of §YAdeptus Mechanicus§! special projects: Imperial Knights and Titans. Only one special project facility can be built per state."
