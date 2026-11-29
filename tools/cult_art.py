@@ -576,6 +576,8 @@ def build(mod_root, pictures):
                f"chapter_missions/primarch_{i}")
         sprite(f"GFX_goys40k_primarch_portrait_{i}", laurel_portrait(pictures[f"ch_{i}"]),
                f"chapter_missions/primarch_portrait_{i}")
+        sprite(f"GFX_trait_goys40k_primarch_{i}", trait_icon(pictures[f"ch_{i}"]),
+               f"chapter_missions/trait_primarch_{i}")
         for u in c["units"]:
             sprite(f"GFX_goys40k_unit_{u['id']}", framed(pictures[f"unit_{u['id']}"], 64, 64, r=8),
                    f"chapter_missions/unit_{u['id']}")

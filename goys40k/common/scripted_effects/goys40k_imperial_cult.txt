@@ -469,7 +469,7 @@ goys40k_command_refresh = {
 	if = { limit = { NOT = { goys40k_role_techmarine_held = yes } } clear_variable = goys40k_role_techmarine_holder }
 	if = { limit = { NOT = { goys40k_role_apothecary_held = yes } } clear_variable = goys40k_role_apothecary_holder }
 	every_army_leader = {
-		limit = { has_character_flag = goys40k_role_holder NOT = { OR = { has_trait = goys40k_role_chapter_master has_trait = goys40k_role_chaplain has_trait = goys40k_role_librarian has_trait = goys40k_role_techmarine has_trait = goys40k_role_apothecary } } }
+		limit = { has_character_flag = goys40k_role_holder NOT = { has_character_flag = goys40k_primarch } NOT = { OR = { has_trait = goys40k_role_chapter_master has_trait = goys40k_role_chaplain has_trait = goys40k_role_librarian has_trait = goys40k_role_techmarine has_trait = goys40k_role_apothecary } } }
 		clr_character_flag = goys40k_role_holder
 	}
 }
@@ -799,8 +799,8 @@ goys40k_cm_raven_guard_6_complete = {
 
 # ---- The Primarch -------------------------------------------------------------
 # character scope: elevate this general as the Primarch.  His skills are kept in country
-# variables, then he loses his unit leader role (no more armies or HQ) and his hero
-# division appears.
+# variables (they scale the hero battalion), he gets the Primarch trait of our Chapter (one
+# division only; a field marshal is demoted) and his hero division appears.
 goys40k_primarch_elevate = {
 	owner = {
 		add_political_power = -100
@@ -851,8 +851,17 @@ goys40k_primarch_elevate = {
 	if = { limit = { logistics_skill_level > 7 } owner = { set_variable = { goys40k_primarch_logistics = 8 } } }
 	if = { limit = { logistics_skill_level > 8 } owner = { set_variable = { goys40k_primarch_logistics = 9 } } }
 	if = { limit = { logistics_skill_level > 9 } owner = { set_variable = { goys40k_primarch_logistics = 10 } } }
+	if = { limit = { is_field_marshal = yes } demote_leader = yes }
+	set_character_flag = goys40k_primarch
+	set_character_flag = goys40k_role_holder
+	if = { limit = { owner = { has_country_flag = goys40k_chapter_ultramarines } } add_unit_leader_trait = goys40k_primarch_ultramarines }
+	if = { limit = { owner = { has_country_flag = goys40k_chapter_blood_angels } } add_unit_leader_trait = goys40k_primarch_blood_angels }
+	if = { limit = { owner = { has_country_flag = goys40k_chapter_space_wolves } } add_unit_leader_trait = goys40k_primarch_space_wolves }
+	if = { limit = { owner = { has_country_flag = goys40k_chapter_dark_angels } } add_unit_leader_trait = goys40k_primarch_dark_angels }
+	if = { limit = { owner = { has_country_flag = goys40k_chapter_imperial_fists } } add_unit_leader_trait = goys40k_primarch_imperial_fists }
+	if = { limit = { owner = { has_country_flag = goys40k_chapter_white_scars } } add_unit_leader_trait = goys40k_primarch_white_scars }
+	if = { limit = { owner = { has_country_flag = goys40k_chapter_raven_guard } } add_unit_leader_trait = goys40k_primarch_raven_guard }
 	owner = { goys40k_primarch_setup = yes country_event = { id = goys40k_cult.7 } }
-	remove_unit_leader_role = yes
 }
 
 # The Primarch's own skills, his locked division template and the hero battalion's bonuses
@@ -1363,6 +1372,13 @@ goys40k_primarch_deploy = {
 # Monthly: the Primarch falls when his division is gone, and recovers after 6 months
 goys40k_primarch_monthly = {
 	if = {
+		limit = { has_country_flag = goys40k_primarch_elevated NOT = { goys40k_primarch_alive = yes } }
+		clr_country_flag = goys40k_primarch_elevated
+		clr_country_flag = goys40k_primarch_wounded
+		clear_variable = goys40k_primarch_char
+		country_event = { id = goys40k_cult.8 }
+	}
+	if = {
 		limit = { has_country_flag = goys40k_primarch_deployed NOT = { goys40k_primarch_in_field = yes } }
 		clr_country_flag = goys40k_primarch_deployed
 		set_country_flag = goys40k_primarch_wounded
@@ -1395,11 +1411,11 @@ goys40k_primarch_refresh = {
 	set_variable = { goys40k_pri_army_speed_factor = 0 }
 	set_variable = { goys40k_pri_recon_factor = 0 }
 	if = { limit = { has_country_flag = goys40k_primarch_elevated } set_variable = { goys40k_pri_stability_factor = 0.05 } set_variable = { goys40k_pri_experience_gain_army_factor = 0.1 } }
-	if = { limit = { has_country_flag = goys40k_chapter_ultramarines goys40k_primarch_in_field = yes } set_variable = { goys40k_pri_army_org_factor = 0.1 } set_variable = { goys40k_pri_planning_speed = 0.15 } }
-	if = { limit = { has_country_flag = goys40k_chapter_blood_angels goys40k_primarch_in_field = yes } set_variable = { goys40k_pri_breakthrough_factor = 0.15 } set_variable = { goys40k_pri_army_attack_factor = 0.1 } }
-	if = { limit = { has_country_flag = goys40k_chapter_space_wolves goys40k_primarch_in_field = yes } set_variable = { goys40k_pri_army_morale_factor = 0.15 } set_variable = { goys40k_pri_army_attack_factor = 0.05 } }
-	if = { limit = { has_country_flag = goys40k_chapter_dark_angels goys40k_primarch_in_field = yes } set_variable = { goys40k_pri_army_defence_factor = 0.15 } }
-	if = { limit = { has_country_flag = goys40k_chapter_imperial_fists goys40k_primarch_in_field = yes } set_variable = { goys40k_pri_army_defence_factor = 0.1 } set_variable = { goys40k_pri_dig_in_speed_factor = 0.25 } }
-	if = { limit = { has_country_flag = goys40k_chapter_white_scars goys40k_primarch_in_field = yes } set_variable = { goys40k_pri_army_speed_factor = 0.15 } set_variable = { goys40k_pri_breakthrough_factor = 0.1 } }
-	if = { limit = { has_country_flag = goys40k_chapter_raven_guard goys40k_primarch_in_field = yes } set_variable = { goys40k_pri_recon_factor = 0.3 } set_variable = { goys40k_pri_army_attack_factor = 0.05 } }
+	if = { limit = { has_country_flag = goys40k_chapter_ultramarines goys40k_primarch_leading = yes } set_variable = { goys40k_pri_army_org_factor = 0.1 } set_variable = { goys40k_pri_planning_speed = 0.15 } }
+	if = { limit = { has_country_flag = goys40k_chapter_blood_angels goys40k_primarch_leading = yes } set_variable = { goys40k_pri_breakthrough_factor = 0.15 } set_variable = { goys40k_pri_army_attack_factor = 0.1 } }
+	if = { limit = { has_country_flag = goys40k_chapter_space_wolves goys40k_primarch_leading = yes } set_variable = { goys40k_pri_army_morale_factor = 0.15 } set_variable = { goys40k_pri_army_attack_factor = 0.05 } }
+	if = { limit = { has_country_flag = goys40k_chapter_dark_angels goys40k_primarch_leading = yes } set_variable = { goys40k_pri_army_defence_factor = 0.15 } }
+	if = { limit = { has_country_flag = goys40k_chapter_imperial_fists goys40k_primarch_leading = yes } set_variable = { goys40k_pri_army_defence_factor = 0.1 } set_variable = { goys40k_pri_dig_in_speed_factor = 0.25 } }
+	if = { limit = { has_country_flag = goys40k_chapter_white_scars goys40k_primarch_leading = yes } set_variable = { goys40k_pri_army_speed_factor = 0.15 } set_variable = { goys40k_pri_breakthrough_factor = 0.1 } }
+	if = { limit = { has_country_flag = goys40k_chapter_raven_guard goys40k_primarch_leading = yes } set_variable = { goys40k_pri_recon_factor = 0.3 } set_variable = { goys40k_pri_army_attack_factor = 0.05 } }
 }

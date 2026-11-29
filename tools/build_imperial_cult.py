@@ -1054,7 +1054,8 @@ def build_extra_effects():
         out.append(f"\tif = {{ limit = {{ NOT = {{ goys40k_role_{r['id']}_held = yes }} }} "
                    f"clear_variable = goys40k_role_{r['id']}_holder }}")
     out += ["\tevery_army_leader = {",
-            f"\t\tlimit = {{ has_character_flag = {ROLE_HOLDER_FLAG} NOT = {{ OR = {{ {traits} }} }} }}",
+            f"\t\tlimit = {{ has_character_flag = {ROLE_HOLDER_FLAG} NOT = {{ has_character_flag = {PRI_FLAG} }} "
+            f"NOT = {{ OR = {{ {traits} }} }} }}",
             f"\t\tclr_character_flag = {ROLE_HOLDER_FLAG}",
             "\t}", "}", ""]
     for r in ROLES:
@@ -1167,8 +1168,10 @@ def build_extra_localisation(sl, loc):
             [f"Appoint §Y[THIS.GetName]§! as §Y{r['name']}§!:"] + refs + ["", "$goys40k_cult_effects$"] + r["text"])
     sl += multi_state("goys40k_cmd_header", sel_cases + [(None, "goys40k_cmd_header_none")])
     loc["goys40k_cmd_header_text"] = "[goys40k_cmd_header]"
+    loc["goys40k_cmd_office_primarch"] = "§Y(Primarch)§!"
     sl += multi_state("goys40k_cmd_gen_office", [(has_role_trait(r), f"goys40k_cmd_office_{r['id']}")
-                                                 for r in ROLES] + [(None, "goys40k_cult_empty")])
+                                                 for r in ROLES] +
+                      [(f"has_character_flag = {PRI_FLAG}", "goys40k_cmd_office_primarch"), (None, "goys40k_cult_empty")])
     sl += multi_state("goys40k_cmd_gen_mark", [("NOT = { owner = { check_variable = { " + SELECTED + " > 0 } } }",
                                                 "goys40k_cult_empty"),
                                                ("goys40k_command_can_appoint_selected = yes", "goys40k_cmd_mark_yes"),
@@ -1285,7 +1288,7 @@ def primarch_bonus_lines(c):
     pr = c["primarch"]
     return ([", ".join(f"§G+{v}§! {SKILL_LABELS[k]}" for k, v in pr["skills"].items()) +
              " added to the general's skills (they make the hero battalion stronger)"] +
-            ["While he fights: " + ", ".join(f"{fmt_bonus(k, v)} {LEADER_LABELS[k]}" for k, v in pr["modifier"].items())])
+            ["While he leads his division: " + ", ".join(f"{fmt_bonus(k, v)} {LEADER_LABELS[k]}" for k, v in pr["modifier"].items())])
 
 
 def build_chapter_triggers():
@@ -1334,8 +1337,8 @@ def build_chapter_localisation(sl, loc):
             "and honour our Primarch.")
         loc[f"goys40k_ch_{i}_primarch_tt"] = "\\n".join(
             [f"§YPrimarch of the {c['name']}§!", "", f"[goys40k_ch_{i}_primarch_state]", "",
-             "The general elevated as §YPrimarch§! leaves the general staff and fights as a hero at the "
-             "head of his own division:"] + [f"  {t}" for t in primarch_bonus_lines(c)] +
+             "The general elevated as §YPrimarch§! stays a general but leads only his own hero "
+             "division:"] + [f"  {t}" for t in primarch_bonus_lines(c)] +
             ["", "Click to open the §YPrimarch§! screen."])
         for u in c["units"]:
             uid = u["id"]
@@ -1504,19 +1507,21 @@ def scripted_gui_chapter_panels():
 
 
 # --------------------------------------------------------------------------
-# The Primarch (its own window).  A general elevated as the Primarch of our Chapter
-# leaves the general staff for good (his unit leader role is removed, so he can no
-# longer lead armies or be assigned as an HQ) and fights as a hero at the head of his
-# own division: one unique, locked division of the Chapter's hero battalion and two
-# battalions of its honour guard.  His skills, plus the Primarch's own, make the hero
-# battalion stronger.  If the division is destroyed he is gravely wounded and can be
-# deployed again after RECOVERY_MONTHS.
+# The Primarch (its own window).  A general elevated as the Primarch of our Chapter stays a
+# general, with the Chapter's Primarch trait: it cuts his army size to one division (like the
+# base game's expeditionary leader trait), so he leads only his own hero division, one unique,
+# locked division of the Chapter's hero battalion and two Space Marine battalions.  HOI4 has no
+# effect that puts a general in command of a unit, so the player assigns him to it.  His skills,
+# plus the Primarch's own, make the hero battalion stronger.  If the division is destroyed he is
+# gravely wounded and the division can be deployed again after RECOVERY_MONTHS.
 # --------------------------------------------------------------------------
 
 PRI_ELEVATED = "has_country_flag = goys40k_primarch_elevated"
 PRI_WOUNDED = "has_country_flag = goys40k_primarch_wounded"
 PRI_DEPLOYED = "has_country_flag = goys40k_primarch_deployed"
 PRI_IN_FIELD = "goys40k_primarch_in_field = yes"
+PRI_LEADING = "goys40k_primarch_leading = yes"
+PRI_FLAG = "goys40k_primarch"   # character flag of our Primarch
 PRIMARCH_COST = 100
 PRIMARCH_MIN_SKILL = 3
 RECOVERY_MONTHS = 6
@@ -1531,6 +1536,8 @@ HERO_SKILLS = [
 PRESENCE_BASE = {"stability_factor": 0.05, "experience_gain_army_factor": 0.10}   # while we have a Primarch
 PRESENCE_LABELS = dict(LEADER_LABELS, stability_factor="Stability")
 HERO_STRENGTH, HERO_ORG, HERO_MANPOWER = 60, 100, 40
+# like the base game's expeditionary_leader_trait: 24 - 23 = one division, no army group
+PRIMARCH_TRAIT_MODIFIER = {"max_commander_army_size": -23, "max_army_group_size": -4}
 
 
 def hero_id(c):
@@ -1572,6 +1579,12 @@ def build_primarch_triggers():
     out += block("goys40k_primarch_in_field", ["OR = {"] + [
         f"\tAND = {{ {chapter_flag(c)} check_variable = {{ num_battalions_with_type@{hero_id(c)} > 0 }} }}"
         for c in CHAPTERS] + ["}"])
+    out += ["# our Primarch is still among our generals"]
+    out += block("goys40k_primarch_alive", [f"any_army_leader = {{ has_character_flag = {PRI_FLAG} }}"])
+    out += ["# he commands his hero division"]
+    out += block("goys40k_primarch_leading", ["OR = {"] + [
+        f"\tAND = {{ {chapter_flag(c)} any_army_leader = {{ has_character_flag = {PRI_FLAG} "
+        f"check_variable = {{ num_battalions_with_type@{hero_id(c)} > 0 }} }} }}" for c in CHAPTERS] + ["}"])
     out += block("goys40k_primarch_can_deploy", [PRI_ELEVATED, f"NOT = {{ {PRI_IN_FIELD} }}",
                                                  f"OR = {{ {DEBUG} NOT = {{ {PRI_WOUNDED} }} }}"])
     out += ["# character scope: this general can be elevated as the Primarch (debug mode: any skill)"]
@@ -1586,16 +1599,19 @@ def build_primarch_triggers():
 def build_primarch_effects():
     out = ["", "# ---- The Primarch -------------------------------------------------------------",
            "# character scope: elevate this general as the Primarch.  His skills are kept in country",
-           "# variables, then he loses his unit leader role (no more armies or HQ) and his hero",
-           "# division appears."]
+           "# variables (they scale the hero battalion), he gets the Primarch trait of our Chapter (one",
+           "# division only; a field marshal is demoted) and his hero division appears."]
     lines = ["owner = {", f"\tadd_political_power = -{PRIMARCH_COST}", "\tset_country_flag = goys40k_primarch_elevated",
              "\tset_variable = { goys40k_primarch_char = PREV }"]
     lines += [f"\tset_variable = {{ goys40k_primarch_{k} = 0 }}" for k, _, _, _ in HERO_SKILLS] + ["}"]
     for k, trig, _, _ in HERO_SKILLS:
         lines += [f"if = {{ limit = {{ {trig} > {n - 1} }} owner = {{ set_variable = {{ goys40k_primarch_{k} = {n} }} }} }}"
                   for n in range(1, MAX_LEVEL + 1)]
-    lines += ["owner = { goys40k_primarch_setup = yes country_event = { id = goys40k_cult.7 } }",
-              "remove_unit_leader_role = yes"]
+    lines += ["if = { limit = { is_field_marshal = yes } demote_leader = yes }",
+              f"set_character_flag = {PRI_FLAG}", f"set_character_flag = {ROLE_HOLDER_FLAG}"]
+    lines += [f"if = {{ limit = {{ owner = {{ {chapter_flag(c)} }} }} add_unit_leader_trait = goys40k_primarch_{c['id']} }}"
+              for c in CHAPTERS]
+    lines += ["owner = { goys40k_primarch_setup = yes country_event = { id = goys40k_cult.7 } }"]
     out += block("goys40k_primarch_elevate", lines)
 
     out += ["", "# The Primarch's own skills, his locked division template and the hero battalion's bonuses"]
@@ -1646,6 +1662,10 @@ def build_primarch_effects():
             f"{RECOVERY_MONTHS} months"]
     out += block("goys40k_primarch_monthly", [
         f"if = {{",
+        f"\tlimit = {{ {PRI_ELEVATED} NOT = {{ goys40k_primarch_alive = yes }} }}",
+        "\tclr_country_flag = goys40k_primarch_elevated", "\tclr_country_flag = goys40k_primarch_wounded",
+        "\tclear_variable = goys40k_primarch_char", "\tcountry_event = { id = goys40k_cult.8 }", "}",
+        f"if = {{",
         f"\tlimit = {{ {PRI_DEPLOYED} NOT = {{ {PRI_IN_FIELD} }} }}",
         "\tclr_country_flag = goys40k_primarch_deployed", "\tset_country_flag = goys40k_primarch_wounded",
         f"\tset_variable = {{ goys40k_primarch_recovery = {RECOVERY_MONTHS} }}",
@@ -1661,7 +1681,7 @@ def build_primarch_effects():
     lines += [f"if = {{ limit = {{ {PRI_ELEVATED} }} " +
               " ".join(f"set_variable = {{ goys40k_pri_{k} = {fmt(v)} }}" for k, v in PRESENCE_BASE.items()) + " }"]
     for c in CHAPTERS:
-        lines.append(f"if = {{ limit = {{ {chapter_flag(c)} {PRI_IN_FIELD} }} " +
+        lines.append(f"if = {{ limit = {{ {chapter_flag(c)} {PRI_LEADING} }} " +
                      " ".join(f"set_variable = {{ goys40k_pri_{k} = {fmt(v)} }}"
                               for k, v in c["primarch"]["modifier"].items()) + " }")
     out += block("goys40k_primarch_refresh", lines)
@@ -1711,8 +1731,8 @@ def hero_units_lines():
 def build_primarch_localisation(sl, loc):
     flags = [(chapter_flag(c), c) for c in CHAPTERS]
     loc["goys40k_primarch_title"] = "The Primarch"
-    loc["goys40k_primarch_subtitle"] = ("Raise one of our generals as the Primarch of our Chapter. He leaves the "
-                                        "general staff and fights as a hero at the head of his own division.")
+    loc["goys40k_primarch_subtitle"] = ("Raise one of our generals as the Primarch of our Chapter. He stays a general, "
+                                        "but leads only his own hero division.")
     loc["goys40k_cult_primarch_button"] = "The Primarch"
     loc["goys40k_cult_primarch_button_tt"] = ("Open the §YPrimarch§! screen: elevate one of our generals as the "
                                               "Primarch of our Chapter, a hero who fights at the head of his own division.")
@@ -1724,13 +1744,16 @@ def build_primarch_localisation(sl, loc):
     loc["goys40k_primarch_name_yes"] = "§Y[?ROOT.goys40k_primarch_char.GetName]§!"
     loc["goys40k_primarch_name_no"] = "§gNo Primarch yet§!"
     loc["goys40k_primarch_chapter_none"] = "§gChoose our Chapter first (Chapter tab of the Imperial Cult).§!"
-    loc["goys40k_primarch_hailed_yes"] = "Once one of our generals, now a hero who fights at the head of his own division."
+    loc["goys40k_primarch_hailed_yes"] = "A hero who leads only his own division."
     loc["goys40k_primarch_hailed_no"] = "§gElevate one of our generals (list on the right).§!"
     loc["goys40k_primarch_status_field"] = "§GLeads his hero division in the field.§!"
+    loc["goys40k_primarch_status_unled"] = ("§YHis division is in the field: make him its general§! (select it, "
+                                            "create an army from it and assign him).")
     loc["goys40k_primarch_status_wounded"] = ("§RGravely wounded:§! he can fight again in "
                                               "§Y[?goys40k_primarch_recovery|0]§! months.")
     loc["goys40k_primarch_status_waiting"] = "§YReady to be deployed.§!"
-    loc["goys40k_primarch_short_field"] = "§G(in the field)§!"
+    loc["goys40k_primarch_short_field"] = "§G(leading his division)§!"
+    loc["goys40k_primarch_short_unled"] = "§Y(assign him to his division)§!"
     loc["goys40k_primarch_short_wounded"] = "§R(wounded)§!"
     loc["goys40k_primarch_short_waiting"] = "§Y(ready to deploy)§!"
     loc["goys40k_primarch_division_none"] = "Each Primarch fights at the head of his own hero division."
@@ -1748,10 +1771,11 @@ def build_primarch_localisation(sl, loc):
     loc["goys40k_primarch_elevate"] = "Elevate"
     loc["goys40k_primarch_generals"] = "§HOur generals§!"
     loc["goys40k_primarch_back"] = "Imperial Cult"
-    loc["goys40k_primarch_hint"] = (f"§gOnly one general can ever be our Primarch. If his division is destroyed he is "
-                                    f"gravely wounded, and can be deployed again after {RECOVERY_MONTHS} months.§!")
-    loc["goys40k_primarch_header_done"] = ("§YThe Primarch has returned.§! He no longer appears among our generals: "
-                                           "he fights at the head of his hero division.")
+    loc["goys40k_primarch_hint"] = (f"§gHOI4 can't assign a general by script: put the Primarch in command of his "
+                                    f"division yourself. If it is destroyed he is gravely wounded, and it can be "
+                                    f"deployed again after {RECOVERY_MONTHS} months.§!")
+    loc["goys40k_primarch_header_done"] = ("§YOur Primarch has been chosen.§! He can lead only his own hero division: "
+                                           "make him the general of the army it is in.")
     loc["goys40k_primarch_header_locked"] = "§RResearch Gene-Seed Implantation and choose our Chapter first.§!"
     loc["goys40k_primarch_mark_yes"] = "£trigger_yes "
     loc["goys40k_primarch_mark_no"] = "£trigger_no "
@@ -1759,11 +1783,13 @@ def build_primarch_localisation(sl, loc):
     sl += multi_state("goys40k_pri_chapter", [(f, f"goys40k_primarch_chapter_{c['id']}") for f, c in flags] +
                       [(None, "goys40k_primarch_chapter_none")])
     sl += two_state("goys40k_pri_hailed", PRI_ELEVATED, "goys40k_primarch_hailed_yes", "goys40k_primarch_hailed_no")
-    sl += multi_state("goys40k_pri_status", [(PRI_IN_FIELD, "goys40k_primarch_status_field"),
+    sl += multi_state("goys40k_pri_status", [(PRI_LEADING, "goys40k_primarch_status_field"),
+                                             (PRI_IN_FIELD, "goys40k_primarch_status_unled"),
                                              (PRI_WOUNDED, "goys40k_primarch_status_wounded"),
                                              (PRI_ELEVATED, "goys40k_primarch_status_waiting"),
                                              (None, "goys40k_cult_empty")])
-    sl += multi_state("goys40k_pri_short_status", [(PRI_IN_FIELD, "goys40k_primarch_short_field"),
+    sl += multi_state("goys40k_pri_short_status", [(PRI_LEADING, "goys40k_primarch_short_field"),
+                                                   (PRI_IN_FIELD, "goys40k_primarch_short_unled"),
                                                    (PRI_WOUNDED, "goys40k_primarch_short_wounded"),
                                                    (None, "goys40k_primarch_short_waiting")])
     sl += multi_state("goys40k_pri_division", [(f, f"goys40k_primarch_division_{c['id']}") for f, c in flags] +
@@ -1788,11 +1814,14 @@ def build_primarch_localisation(sl, loc):
             f"Unique: it cannot be trained or edited, and reinforces with Astartes Wargear.")
         loc[f"goys40k_primarch_presence_{i}"] = (
             ", ".join(f"{fmt_bonus(k, v)} {PRESENCE_LABELS[k]}" for k, v in pr["modifier"].items()) +
-            " while he fights; " + ", ".join(f"{fmt_bonus(k, v)} {PRESENCE_LABELS[k]}" for k, v in PRESENCE_BASE.items()) +
+            " while he leads his division; " + ", ".join(f"{fmt_bonus(k, v)} {PRESENCE_LABELS[k]}" for k, v in PRESENCE_BASE.items()) +
             " while we have a Primarch.")
         loc[f"goys40k_primarch_header_{i}"] = (
             f"Choose the general who becomes the Primarch of the §Y{c['name']}§!: skill §Y{PRIMARCH_MIN_SKILL}+§!, "
-            f"no Chapter Command office, §Y{PRIMARCH_COST}§! £pol_power. He leaves the general staff for good.")
+            f"no Chapter Command office, §Y{PRIMARCH_COST}§! £pol_power. He will lead only his hero division.")
+        loc[f"goys40k_primarch_{i}"] = f"Primarch of the {c['name']}"
+        loc[f"goys40k_primarch_{i}_desc"] = ("Our Primarch. He leads only his own hero division: his army can hold "
+                                            "one division without penalty, and he can't lead an army group.")
         loc[hero_id(c)] = f"Primarch of the {c['name']}"
         loc[hero_id(c) + "_desc"] = ("Our Primarch, the general we raised as gene-father of the Chapter, fights here "
                                      "with his honour guard. Only his own division has this battalion.")
@@ -1812,9 +1841,9 @@ def build_primarch_localisation(sl, loc):
     loc["goys40k_primarch_gen_tt"] = "\\n".join(
         ["Elevate §Y[THIS.GetName]§! as the Primarch of our Chapter:"] + refs +
         ["", "$goys40k_cult_effects$", f"Costs §Y{PRIMARCH_COST}§! £pol_power Political Power",
-         "§RHe leaves the general staff for good: he can no longer lead armies or be assigned as an HQ.§!",
-         "He becomes the hero of his own division, which appears at once. His skills make its hero battalion "
-         "stronger."])
+         f"He gets the trait §YPrimarch of our Chapter§!: §Rhe can lead only one division§! (his hero division) "
+         "and no army group; a field marshal is demoted to general.",
+         "His hero division appears at once: make him its general. His skills make its hero battalion stronger."])
     s_, l_, refs = req_lines("goys40k_pri_deploy", [
         (PRI_ELEVATED, "A general has been elevated as our Primarch"),
         (f"NOT = {{ {PRI_IN_FIELD} }}", "His division is not in the field"),
@@ -1837,6 +1866,10 @@ def build_primarch_localisation(sl, loc):
         "Our Primarch, [?ROOT.goys40k_primarch_char.GetName], has risen from his sickbed, his wounds healed. He is ready to lead his hero division once more: "
         "deploy him from the §YPrimarch§! screen.")
     loc["goys40k_cult.6.a"] = "Ave Imperator!"
+    loc["goys40k_cult.8.t"] = "The Primarch Is Lost"
+    loc["goys40k_cult.8.d"] = ("Our Primarch is no longer among our generals. The Chapter mourns its gene-father; "
+                               "one of our generals may be raised in his place.")
+    loc["goys40k_cult.8.a"] = "The Emperor protects."
     loc["goys40k_cult.7.t"] = "The Primarch Takes the Field"
     loc["goys40k_cult.7.d"] = "Hidden event: the Primarch's hero division appears."
 
@@ -1955,6 +1988,8 @@ def build_role_traits():
     out = [HEADER, "# General traits of the Chapter Command offices (granted by the Chapter Command window).", "",
            "leader_traits = {"]
     traits = [(f"goys40k_role_{r['id']}", r["skills"], r["leader_modifier"]) for r in ROLES]
+    # the Primarch (Primarch window): the Chapter's skills; he can lead only his own hero division
+    traits += [(f"goys40k_primarch_{c['id']}", c["primarch"]["skills"], PRIMARCH_TRAIT_MODIFIER) for c in CHAPTERS]
     for name, skills, modifier in traits:
         out += [f"\t{name} = {{", "\t\ttype = land", "\t\ttrait_type = status_trait"]
         out += [f"\t\t{k} = {v}" for k, v in skills.items()]

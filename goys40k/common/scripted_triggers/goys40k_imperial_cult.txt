@@ -1064,6 +1064,22 @@ goys40k_primarch_in_field = {
 		AND = { has_country_flag = goys40k_chapter_raven_guard check_variable = { num_battalions_with_type@goys40k_hero_raven_guard > 0 } }
 	}
 }
+# our Primarch is still among our generals
+goys40k_primarch_alive = {
+	any_army_leader = { has_character_flag = goys40k_primarch }
+}
+# he commands his hero division
+goys40k_primarch_leading = {
+	OR = {
+		AND = { has_country_flag = goys40k_chapter_ultramarines any_army_leader = { has_character_flag = goys40k_primarch check_variable = { num_battalions_with_type@goys40k_hero_ultramarines > 0 } } }
+		AND = { has_country_flag = goys40k_chapter_blood_angels any_army_leader = { has_character_flag = goys40k_primarch check_variable = { num_battalions_with_type@goys40k_hero_blood_angels > 0 } } }
+		AND = { has_country_flag = goys40k_chapter_space_wolves any_army_leader = { has_character_flag = goys40k_primarch check_variable = { num_battalions_with_type@goys40k_hero_space_wolves > 0 } } }
+		AND = { has_country_flag = goys40k_chapter_dark_angels any_army_leader = { has_character_flag = goys40k_primarch check_variable = { num_battalions_with_type@goys40k_hero_dark_angels > 0 } } }
+		AND = { has_country_flag = goys40k_chapter_imperial_fists any_army_leader = { has_character_flag = goys40k_primarch check_variable = { num_battalions_with_type@goys40k_hero_imperial_fists > 0 } } }
+		AND = { has_country_flag = goys40k_chapter_white_scars any_army_leader = { has_character_flag = goys40k_primarch check_variable = { num_battalions_with_type@goys40k_hero_white_scars > 0 } } }
+		AND = { has_country_flag = goys40k_chapter_raven_guard any_army_leader = { has_character_flag = goys40k_primarch check_variable = { num_battalions_with_type@goys40k_hero_raven_guard > 0 } } }
+	}
+}
 goys40k_primarch_can_deploy = {
 	has_country_flag = goys40k_primarch_elevated
 	NOT = { goys40k_primarch_in_field = yes }

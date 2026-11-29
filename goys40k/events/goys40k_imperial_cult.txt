@@ -120,6 +120,22 @@ country_event = {
 	hidden = yes
 
 	immediate = {
-		goys40k_primarch_deploy = yes
+		if = {
+			limit = { NOT = { goys40k_primarch_in_field = yes } }
+			goys40k_primarch_deploy = yes
+		}
+	}
+}
+
+# Our Primarch is no longer among our generals (goys40k_primarch_monthly).
+country_event = {
+	id = goys40k_cult.8
+	title = goys40k_cult.8.t
+	desc = goys40k_cult.8.d
+	picture = GFX_report_event_goys40k_primarch
+	is_triggered_only = yes
+
+	option = {
+		name = goys40k_cult.8.a
 	}
 }

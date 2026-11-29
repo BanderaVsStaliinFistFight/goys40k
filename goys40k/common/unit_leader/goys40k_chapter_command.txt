@@ -54,4 +54,89 @@ leader_traits = {
 		new_commander_weight = { factor = 0 }
 	}
 
+	goys40k_primarch_ultramarines = {
+		type = land
+		trait_type = status_trait
+		planning_skill = 2
+		logistics_skill = 2
+		defense_skill = 1
+		modifier = {
+			max_commander_army_size = -23
+			max_army_group_size = -4
+		}
+		new_commander_weight = { factor = 0 }
+	}
+
+	goys40k_primarch_blood_angels = {
+		type = land
+		trait_type = status_trait
+		attack_skill = 3
+		modifier = {
+			max_commander_army_size = -23
+			max_army_group_size = -4
+		}
+		new_commander_weight = { factor = 0 }
+	}
+
+	goys40k_primarch_space_wolves = {
+		type = land
+		trait_type = status_trait
+		attack_skill = 2
+		defense_skill = 1
+		modifier = {
+			max_commander_army_size = -23
+			max_army_group_size = -4
+		}
+		new_commander_weight = { factor = 0 }
+	}
+
+	goys40k_primarch_dark_angels = {
+		type = land
+		trait_type = status_trait
+		defense_skill = 2
+		attack_skill = 1
+		planning_skill = 1
+		modifier = {
+			max_commander_army_size = -23
+			max_army_group_size = -4
+		}
+		new_commander_weight = { factor = 0 }
+	}
+
+	goys40k_primarch_imperial_fists = {
+		type = land
+		trait_type = status_trait
+		defense_skill = 3
+		modifier = {
+			max_commander_army_size = -23
+			max_army_group_size = -4
+		}
+		new_commander_weight = { factor = 0 }
+	}
+
+	goys40k_primarch_white_scars = {
+		type = land
+		trait_type = status_trait
+		attack_skill = 1
+		logistics_skill = 1
+		planning_skill = 1
+		modifier = {
+			max_commander_army_size = -23
+			max_army_group_size = -4
+		}
+		new_commander_weight = { factor = 0 }
+	}
+
+	goys40k_primarch_raven_guard = {
+		type = land
+		trait_type = status_trait
+		planning_skill = 2
+		attack_skill = 1
+		modifier = {
+			max_commander_army_size = -23
+			max_army_group_size = -4
+		}
+		new_commander_weight = { factor = 0 }
+	}
+
 }

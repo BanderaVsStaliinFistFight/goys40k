@@ -3342,6 +3342,10 @@ defined_text = {
 		localization_key = goys40k_cmd_office_apothecary
 	}
 	text = {
+		trigger = { has_character_flag = goys40k_primarch }
+		localization_key = goys40k_cmd_office_primarch
+	}
+	text = {
 		localization_key = goys40k_cult_empty
 	}
 }
@@ -7112,8 +7116,12 @@ defined_text = {
 defined_text = {
 	name = goys40k_pri_status
 	text = {
-		trigger = { goys40k_primarch_in_field = yes }
+		trigger = { goys40k_primarch_leading = yes }
 		localization_key = goys40k_primarch_status_field
+	}
+	text = {
+		trigger = { goys40k_primarch_in_field = yes }
+		localization_key = goys40k_primarch_status_unled
 	}
 	text = {
 		trigger = { has_country_flag = goys40k_primarch_wounded }
@@ -7131,8 +7139,12 @@ defined_text = {
 defined_text = {
 	name = goys40k_pri_short_status
 	text = {
-		trigger = { goys40k_primarch_in_field = yes }
+		trigger = { goys40k_primarch_leading = yes }
 		localization_key = goys40k_primarch_short_field
+	}
+	text = {
+		trigger = { goys40k_primarch_in_field = yes }
+		localization_key = goys40k_primarch_short_unled
 	}
 	text = {
 		trigger = { has_country_flag = goys40k_primarch_wounded }
