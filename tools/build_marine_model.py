@@ -113,7 +113,8 @@ def decal_alphas():
     ImageDraw.Draw(arrow).polygon([(200, 50), (350, 210), (275, 210), (275, 350), (125, 350), (125, 210), (50, 210)],
                                   fill=white)
     chapter = generate_art.glyph_picture("ultramarines", 400, 400, line=(255, 255, 255, 255), fill=white)
-    return {"aquila": _alpha(_aquila_decal(), (704, 320)), "skull": _alpha(skull, 256, luminance=True),
+    winged = np.asarray(_winged_skull_decal().resize((704, 320), Image.Resampling.LANCZOS)).astype(np.float32) / 255
+    return {"aquila": winged, "skull": _alpha(skull, 256, luminance=True),
             "chapter": _alpha(chapter, 256), "arrow": _alpha(arrow, 256)}
 
 
@@ -146,7 +147,7 @@ def build_object(surfs, name, high):
     "orig" (the paint is evaluated there) and an exploded position: each group of surfaces is moved
     to its own spot so that the bake rays only find that group's sculpt.  Returns
     (object, positions, exploded positions)."""
-    verts, faces, fmat, weights, shifts, gouges = [], [], [], {}, [], []
+    verts, faces, fmat, weights, shifts, gouges, stances = [], [], [], {}, [], [], []
     mats = []
     groups = list(dict.fromkeys(s.group for s in surfs))
     off = 0
@@ -155,6 +156,8 @@ def build_object(surfs, name, high):
             continue
         v, f = s.mesh(high)
         gouges.append(s.paint_mask if high else np.zeros(len(v)))
+        side = getattr(s, "stance_side", None)
+        stances.append(geo.to_stance(np.asarray(v, np.float32), side) if side else np.zeros((len(v), 3)))
         k = groups.index(s.group)
         shifts.append(np.tile([40.0 * (k % 12 + 1), 40.0 * (k // 12 + 1), 0.0], (len(v), 1)))
         if s.material not in mats:
@@ -172,6 +175,8 @@ def build_object(surfs, name, high):
     me = geo.mesh_from_arrays(name, P, faces)
     attr = me.attributes.new("orig", "FLOAT_VECTOR", "POINT")
     attr.data.foreach_set("vector", P.astype(np.float32).ravel())
+    sa = me.attributes.new("stance", "FLOAT_VECTOR", "POINT")
+    sa.data.foreach_set("vector", np.vstack(stances).astype(np.float32).ravel())
     ga = me.attributes.new("gouge", "FLOAT", "POINT")
     ga.data.foreach_set("value", np.concatenate(gouges).astype(np.float32))
     me.polygons.foreach_set("material_index", fmat)
@@ -232,6 +237,10 @@ class Shader:
         self.geo = self.node("ShaderNodeNewGeometry")
         self.nsep = self.node("ShaderNodeSeparateXYZ")
         self.link(self.geo.outputs["Normal"], self.nsep.inputs[0])
+        st = self.node("ShaderNodeAttribute")          # the pauldrons' positions in the stance space
+        st.attribute_name = "stance"
+        self.ssep = self.node("ShaderNodeSeparateXYZ")
+        self.link(st.outputs["Vector"], self.ssep.inputs[0])
 
     def node(self, kind):
         return self.nt.nodes.new(kind)
@@ -281,9 +290,10 @@ class Shader:
         self.link(x, n.inputs["Value"])
         return n.outputs["Result"]
 
-    def projected(self, img, axis_u, u0, u1, axis_v, v0, v1, facing, sign):
-        u = self.math("DIVIDE", self.math("SUBTRACT", self.sep.outputs[axis_u], u0), u1 - u0)
-        v = self.math("DIVIDE", self.math("SUBTRACT", self.sep.outputs[axis_v], v0), v1 - v0)
+    def projected(self, img, axis_u, u0, u1, axis_v, v0, v1, facing, sign, sep=None):
+        sep = sep or self.sep
+        u = self.math("DIVIDE", self.math("SUBTRACT", sep.outputs[axis_u], u0), u1 - u0)
+        v = self.math("DIVIDE", self.math("SUBTRACT", sep.outputs[axis_v], v0), v1 - v0)
         comb = self.node("ShaderNodeCombineXYZ")
         self.link(u, comb.inputs[0])
         self.link(v, comb.inputs[1])
@@ -322,21 +332,22 @@ def setup_materials(ob, imgs, dust_on=True):
         if name == "armour":
             sep = sh.sep.outputs
             aq = sh.projected(imgs["aquila"], *geo.AQUILA)
-            ch = sh.math("MULTIPLY", sh.projected(imgs["chapter"], *geo.CHAPTER_PAULDRON),
-                         sh.math("GREATER_THAN", sep[0], 1.0))
+            outer = sh.math("GREATER_THAN", sh.ssep.outputs[0], 1.3)
+            ch = sh.math("MULTIPLY", sh.projected(imgs["chapter"], *geo.CHAPTER_PAULDRON, sep=sh.ssep),
+                         sh.math("MULTIPLY", outer, sh.math("GREATER_THAN", sep[0], 0.0)))
             kn = sh.math("MULTIPLY", sh.projected(imgs["chapter"], *geo.CHAPTER_KNEE),
                          sh.math("LESS_THAN", sep[2], 2.7))
-            ar = sh.math("MULTIPLY", sh.projected(imgs["arrow"], *geo.ARROW_PAULDRON),
-                         sh.math("LESS_THAN", sep[0], -1.0))
+            ar = sh.math("MULTIPLY", sh.projected(imgs["arrow"], *geo.ARROW_PAULDRON, sep=sh.ssep),
+                         sh.math("MULTIPLY", outer, sh.math("LESS_THAN", sep[0], 0.0)))
             ax = sh.math("ABSOLUTE", sep[0])
             hs, hp = geo.HELMET_SCALE, geo.HELMET_PIVOT        # the crest stripe of the (scaled) helmet
             top = sh.math("MULTIPLY", sh.math("GREATER_THAN", sep[2], hp[2] + (6.8 - hp[2]) * hs),
                           sh.math("LESS_THAN", sep[1], hp[1] + (0.42 - hp[1]) * hs))
-            stripe = sh.math("MULTIPLY", top, sh.math("LESS_THAN", ax, geo.STRIPE_HALF_WIDTH - 0.005 * hs))
-            line = sh.math("MULTIPLY", top, sh.math("LESS_THAN", ax, 0.028 * hs))
+            white = sh.math("MULTIPLY", top, sh.math("LESS_THAN", ax, geo.STRIPE_WHITE))
+            red = sh.math("MULTIPLY", top, sh.math("LESS_THAN", ax, geo.STRIPE_RED))
             color = sh.mix(sh.mix(sh.mix(sh.mix(col, GOLD, aq), WHITE, sh.math("MAXIMUM", ch, kn)), WHITE, ar),
-                           RED, stripe)
-            color = sh.mix(color, WHITE, line)
+                           WHITE, white)
+            color = sh.mix(color, RED, red)
             gold = aq
         else:
             gold = None
@@ -373,20 +384,9 @@ def setup_materials(ob, imgs, dust_on=True):
                             sh.math("GREATER_THAN", sh.noise(18.0, 6.0), 0.5))
             spots = sh.math("GREATER_THAN", sh.noise(55.0, 3.0), 0.74)
             chips = sh.math("MAXIMUM", chips, sh.math("MULTIPLY", spots, 0.8))
-            scr = 0.0
-            for scale, thr, keep in ((7.0, 0.0045, 0.62), (19.0, 0.006, 0.7)):
-                vor = sh.node("ShaderNodeTexVoronoi")
-                vor.feature = "DISTANCE_TO_EDGE"
-                vor.inputs["Scale"].default_value = scale
-                sh.link(sh.pos, vor.inputs["Vector"])
-                part = sh.math("MULTIPLY", sh.math("LESS_THAN", vor.outputs["Distance"], thr),
-                               sh.math("GREATER_THAN", sh.noise(5.0, 2.0), keep))
-                scr = part if scr == 0.0 else sh.math("MAXIMUM", scr, part)
             gat = sh.node("ShaderNodeAttribute")
             gat.attribute_name = "gouge"
-            # fine scratches at half strength (the composite lightens the paint), claw marks in full
-            scr = sh.math("MAXIMUM", sh.math("MULTIPLY", scr, 0.5),
-                          sh.math("MULTIPLY", gat.outputs["Fac"], 1.5, clamp=True))
+            scr = sh.math("MULTIPLY", gat.outputs["Fac"], 1.5, clamp=True)                  # claw marks
         else:
             chips, scr = 0.0, 0.0
         z = sh.sep.outputs[2]
@@ -397,7 +397,7 @@ def setup_materials(ob, imgs, dust_on=True):
         if name in ("lens",) or not dust_on:
             dust = 0.0
         sh.emit("bake_wear", sh.rgb(chips, scr, dust))
-        sh.emit("bake_curv", sh.rgb(curv, curv, curv))
+        sh.emit("bake_curv", sh.rgb(curv, 1.0 if painted else 0.0, curv))
 
 
 def bake(low, highs, kind, size, samples=1):
@@ -440,6 +440,26 @@ def downsample(a, size):
     return a.reshape(size, f, size, f, -1).mean((1, 3))
 
 
+def scratch_lines(size, seed=7):
+    """Fine scratches (texture space): thousands of thin straight lines of random length and
+    direction, denser in some areas than in others, and a few long ones."""
+    from PIL import ImageFilter
+    rng = np.random.default_rng(seed)
+    img = Image.new("L", (size, size), 0)
+    d = ImageDraw.Draw(img)
+    for _ in range(int(size * size / 230)):
+        x, y = rng.uniform(0, size, 2)
+        a = rng.uniform(0, math.pi)
+        length = size * rng.uniform(0.003, 0.022) * (3.0 if rng.random() < 0.08 else 1.0)
+        d.line([(x, y), (x + math.cos(a) * length, y + math.sin(a) * length)], fill=int(rng.uniform(70, 255)),
+               width=1)
+    lines = np.asarray(img).astype(np.float32) / 255
+    field = Image.fromarray((rng.random((32, 32)) * 255).astype(np.uint8)).resize((size, size),
+                                                                                    Image.Resampling.BICUBIC)
+    field = np.asarray(field.filter(ImageFilter.GaussianBlur(size / 64))).astype(np.float32) / 255
+    return lines * np.clip((field - 0.3) * 2.2, 0.15, 1.0)
+
+
 def compose(p, lighten=1.0):
     """Diffuse, normal and specular maps (uint8 RGBA) from the baked passes."""
     col = p["color"][..., :3]
@@ -462,6 +482,10 @@ def compose(p, lighten=1.0):
     gouge = np.clip(scr * 2 - 1, 0, 1)
     d = d * (1 - scuff) + (d * 1.6 + 0.05) * scuff
     d = d * (1 - 0.85 * gouge) + bare * 0.85 * gouge
+    # fine scratches through the clear coat: pale lines on the paint and the gold
+    painted = np.clip(p["curv"][..., 1:2], 0, 1)
+    lines = scratch_lines(col.shape[0])[..., None] * painted
+    d = d * (1 - 0.6 * lines) + (0.42 + 0.5 * d) * 0.6 * lines
     # grime in the recesses, dust on the legs and upper faces, occlusion
     grime = np.clip(cavity * 0.4 + (1 - ao) * 0.2, 0, 0.55)
     d = d * (1 - grime) + np.array(GRIME) * grime
@@ -478,6 +502,7 @@ def compose(p, lighten=1.0):
     metal = mask[..., 1:2] * (1 - chips) + 0.9 * chips
     gl = mask[..., 2:3] * (1 - chips) + 0.7 * chips
     gl = gl * (1 - 0.5 * scr) + 0.25 * scr
+    gl = gl * (1 - 0.3 * lines)
     rough = np.clip(dust * 0.8 + grime * 0.5, 0, 1)
     spec = spec * (1 - 0.7 * rough) * (0.55 + 0.45 * ao)
     gl = gl * (1 - 0.75 * rough) + 0.1 * convex
@@ -592,9 +617,8 @@ def preview_material(ob, passes, diffuse, specular, name):
     ob.data.materials.append(mat)
 
 
-def render_previews(body, gun):
-    """Bind pose, a test pose through an armature with the base game skeleton (checks the weights,
-    the boltgun on the right hand node), close-ups and a map-sized view."""
+def make_rig():
+    """An armature with the base game's infantry skeleton in its bind pose."""
     sc = bpy.context.scene
     arm = bpy.data.armatures.new("rig")
     rig = bpy.data.objects.new("rig", arm)
@@ -619,23 +643,48 @@ def render_previews(body, gun):
         if b["pa"] is not None:
             ebones[b["ix"]].parent = ebones[b["pa"]]
     bpy.ops.object.mode_set(mode="OBJECT")
+    return rig
+
+
+def pose_world(rig, name, axis, deg):
+    """Turn a bone (and its children) about a world axis through its head."""
+    pb = rig.pose.bones[name]
+    head = pb.matrix.to_translation()
+    R = Matrix.Rotation(math.radians(deg), 4, axis)
+    pb.matrix = Matrix.Translation(head) @ R @ Matrix.Translation(-head) @ pb.matrix
+    bpy.context.view_layer.update()
+
+
+def stance(rig):
+    """The arms lowered as in the base game's stances, the forearms forward."""
+    for side, sgn in (("Left", 1), ("Right", -1)):
+        pose_world(rig, side + "Arm", "Y", sgn * geo.STANCE)
+        pose_world(rig, side + "ForeArm", "X", -50)
+
+
+def render_previews(body, gun):
+    """Views in the base game's stance (arms lowered) through an armature with its skeleton (checks
+    the weights, the boltgun on the right hand node), close-ups, a marching pose and a map view."""
+    sc = bpy.context.scene
+    rig = make_rig()
     mod = body.modifiers.new("rig", "ARMATURE")
     mod.object = rig
     gun.parent = rig
     gun.parent_type = "BONE"
     gun.parent_bone = "Right_Hand_node"
     gun.matrix_world = node_matrix_blender("Right_Hand_node")
+    stance(rig)
     target = Vector((0, 0, 3.8))
     sc.cycles.samples = 64
     lighting("studio")
-    render_views(os.path.join(PREVIEW_DIR, "marine_bind.png"), [(0, 8), (35, 18), (160, 15)], target)
-    render_views(os.path.join(PREVIEW_DIR, "marine_close.png"), [(20, 10), (-35, 5)], Vector((0, 0, 5.7)),
-                 dist=6.5)
+    render_views(os.path.join(PREVIEW_DIR, "marine_stance.png"), [(0, 6), (35, 12), (160, 12)], target)
+    render_views(os.path.join(PREVIEW_DIR, "marine_close.png"), [(22, 8), (-35, 5)], Vector((0, 0, 5.6)),
+                 dist=6.8)
     render_views(os.path.join(PREVIEW_DIR, "marine_legs.png"), [(25, 5), (-150, 10)], Vector((0, 0, 2.2)),
                  dist=8.0)
     pb = rig.pose.bones
     for n, r in (("LeftUpLeg", (-30, 0, 0)), ("RightUpLeg", (25, 0, 0)), ("LeftLeg", (40, 0, 0)),
-                 ("RightArm", (0, 0, -45)), ("back_mid", (8, 0, 10))):
+                 ("back_mid", (8, 0, 10))):
         pb[n].rotation_mode = "XYZ"
         pb[n].rotation_euler = tuple(math.radians(x) for x in r)
     render_views(os.path.join(PREVIEW_DIR, "marine_pose.png"), [(25, 15), (-60, 15)], target)
@@ -911,6 +960,48 @@ def node_matrix_blender(name):
     return M
 
 
+
+
+def _winged_skull_decal(size=(880, 400)):
+    """The Ultramarines' winged skull of the breastplate (the skull itself is modelled): two wings
+    of long primaries rising outwards with a layer of coverts, from a horseshoe frame round the
+    skull.  Not cropped: its frame is centred where the modelled skull is (AQUILA)."""
+    W, H = size
+    S = 2
+    img = Image.new("L", (W * S, H * S), 0)
+    d = ImageDraw.Draw(img)
+    cx, cy = W / 2, H * 0.695
+
+    def feather(base, ang, length, w0, side):
+        a = math.radians(ang)
+        ux, uy = side * math.cos(a), -math.sin(a)
+        nx, ny = -uy, ux
+        pts_l, pts_r = [], []
+        for k in range(9):
+            t = k / 8
+            bend = 0.08 * length * t * t                      # the tips curl up a little
+            px = base[0] + ux * length * t + side * 0.0
+            py = base[1] + uy * length * t - bend
+            w = w0 * (1 - 0.75 * t) * (0.6 + 0.4 * math.sin(math.pi * min(1.0, t * 1.6 + 0.2)))
+            pts_l.append(((px + nx * w / 2) * S, (py + ny * w / 2) * S))
+            pts_r.append(((px - nx * w / 2) * S, (py - ny * w / 2) * S))
+        poly = pts_l + pts_r[::-1]
+        d.polygon(poly, fill=255)
+        d.line(pts_l + [pts_l[0]], fill=0, width=3 * S)        # a gap above each feather
+
+    for side in (-1, 1):
+        for k in reversed(range(7)):                           # primaries, highest first
+            base = (cx + side * (70 + 6 * k), 232 - 6 * k)
+            feather(base, 6 + 6 * k, 360 - 15 * k, 34, side)
+        for k in reversed(range(5)):                           # coverts over their roots
+            base = (cx + side * (62 + 8 * k), 246 - 5 * k)
+            feather(base, 12 + 7 * k, 175 - 12 * k, 30, side)
+    r = 86
+    d.arc([(cx - r) * S, (cy - r) * S, (cx + r) * S, (cy + r) * S], start=-35, end=215, fill=255, width=20 * S)
+    for a in (-35, 215):                                       # flared ends of the horseshoe
+        ex, ey = cx + (r - 10) * math.cos(math.radians(a)), cy + (r - 10) * math.sin(math.radians(a))
+        d.ellipse([(ex - 16) * S, (ey - 16) * S, (ex + 16) * S, (ey + 16) * S], fill=255)
+    return img.resize(size, Image.Resampling.LANCZOS)
 
 
 def _aquila_decal(size=(880, 400)):
