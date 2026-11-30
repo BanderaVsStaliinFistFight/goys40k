@@ -58,7 +58,7 @@ def from_stance(Ps, s=1):
 # proportions and decal placements (the build paints with the same projections)
 # --------------------------------------------------------------------------------------------
 
-HELMET_SCALE, HELMET_PIVOT = 1.25, V(0, 0.02, 6.6)
+HELMET_SCALE, HELMET_PIVOT = 1.3, V(0, 0.02, 6.6)
 
 
 def _hw(p):
@@ -1006,8 +1006,8 @@ def bolter(decals):
 # --------------------------------------------------------------------------------------------
 
 TORSO = (   # z, half width, depth to the front, depth to the back, centre y, superellipse exponent
-    (4.85, 0.58, 0.42, 0.44, 0.06, 2.6), (5.05, 0.68, 0.5, 0.5, 0.05, 2.7), (5.3, 0.8, 0.6, 0.56, 0.04, 2.8),
-    (5.55, 0.86, 0.66, 0.6, 0.04, 2.8), (5.8, 0.84, 0.64, 0.62, 0.08, 2.7), (6.0, 0.74, 0.56, 0.58, 0.12, 2.5),
+    (4.85, 0.58, 0.42, 0.44, 0.06, 3.0), (5.05, 0.68, 0.5, 0.5, 0.05, 3.2), (5.3, 0.8, 0.6, 0.56, 0.04, 3.4),
+    (5.55, 0.86, 0.66, 0.6, 0.04, 3.4), (5.8, 0.84, 0.64, 0.62, 0.08, 3.2), (6.0, 0.74, 0.56, 0.58, 0.12, 2.8),
     (6.15, 0.56, 0.44, 0.48, 0.14, 2.3))
 
 
@@ -1030,24 +1030,32 @@ def torso_sdf(P):
 # rising to the back and up the neck side (stance space of the left arm, local frame P2_F) ------------------
 P2_C = V(1.0, 0.12, 5.74)
 P2_F = frame(P2_C, (0.45, 0, 1), (1, 0, 0))          # z: the dome's pole (outward and up), x: out, y: back
-P2_R, P2_N, P2_H = (0.74, 0.8, 0.72), 2.7, 0.8
+
+
+P2_BOX, P2_ROUND, P2_DEPTH = (0.55, 0.65, 0.58), 0.4, 0.95
+
+
+def p2_sdf(L):
+    """The pauldron's form (local): a rounded box - a flat shield face, a flat top, a firm rounded edge
+    between them - whose walls flare a little going down."""
+    z = L[:, 2]
+    f = 1 + 0.13 * np.clip(-z / 0.8, 0, 1)
+    q = np.stack([L[:, 0] / f, L[:, 1] / f, z + (P2_DEPTH - P2_BOX[2]) / 2], 1).astype(F32)
+    return sd_box(q, (P2_BOX[0], P2_BOX[1], (P2_BOX[2] + P2_DEPTH) / 2), P2_ROUND) * f
 
 
 def p2_local(th, t):
-    """The pauldron's outer surface: azimuth th (0 out, -pi/2 front, pi/2 back, pi towards the neck),
-    t from the pole (0) to the equator (1) and down its flaring walls (t > 1)."""
-    a, b, c = P2_R
-    n = P2_N
-    phi = np.minimum(t, 1.0) * np.pi / 2
-    d = np.stack([np.sin(phi) * np.cos(th), np.sin(phi) * np.sin(th), np.cos(phi)], 1)
-    r = 1 / (np.abs(d[:, 0] / a) ** n + np.abs(d[:, 1] / b) ** n + np.abs(d[:, 2] / c) ** n) ** (1 / n)
-    P = d * r[:, None]
-    wall = np.maximum(t - 1.0, 0) * P2_H
-    f = 1 + 0.14 * np.clip(wall / 0.8, 0, 1)
-    P[:, 0] *= f
-    P[:, 1] *= f
-    P[:, 2] -= wall
-    return P
+    """The pauldron's outer surface along rays from its centre: azimuth th (0 out, -pi/2 front, pi/2
+    back, pi towards the neck), t = polar angle / 90 degrees (0 the pole, 1 the equator, more below)."""
+    th, t = np.broadcast_arrays(np.asarray(th, float), np.asarray(t, float))
+    phi = t * np.pi / 2
+    d = np.stack([np.sin(phi) * np.cos(th), np.sin(phi) * np.sin(th), np.cos(phi)], -1).reshape(-1, 3)
+    lo, hi = np.zeros(len(d)), np.full(len(d), 2.5)
+    for _ in range(34):
+        mid = (lo + hi) / 2
+        inside = p2_sdf(d * mid[:, None]) < 0
+        lo, hi = np.where(inside, mid, lo), np.where(inside, hi, mid)
+    return (d * lo[:, None]).reshape(th.shape + (3,))
 
 
 def p2_edge(th):
@@ -1056,20 +1064,33 @@ def p2_edge(th):
 
 
 def p2_tedge(th):
-    z = p2_edge(th)
-    return np.where(z >= 0, (2 / np.pi) * np.arccos(np.clip(z / P2_R[2], -1, 1)), 1 + (-z) / P2_H)
+    """t where the rim crosses each azimuth."""
+    th = np.atleast_1d(np.asarray(th, float))
+    ts = np.linspace(0.0, 1.8, 181)
+    z = p2_local(th[:, None], ts[None, :])[..., 2]
+    ze = p2_edge(th)[:, None]
+    below = z <= ze
+    k = np.where(below.any(1), below.argmax(1), len(ts) - 1)
+    k0 = np.maximum(k - 1, 0)
+    z0, z1 = z[np.arange(len(th)), k0], z[np.arange(len(th)), k]
+    w = np.clip((z0 - ze[:, 0]) / np.maximum(z0 - z1, 1e-9), 0, 1)
+    return ts[k0] + w * (ts[k] - ts[k0])
 
 
 def p2_out(L):
-    n = np.stack([L[:, 0], L[:, 1], np.maximum(L[:, 2], 0)], 1)
-    return n / (np.linalg.norm(n, axis=1, keepdims=True) + 1e-9)
+    """Outward normals of the pauldron form (finite differences)."""
+    L = np.asarray(L, float)
+    e = 1e-3
+    g = np.stack([p2_sdf(L + [e, 0, 0]) - p2_sdf(L - [e, 0, 0]), p2_sdf(L + [0, e, 0]) - p2_sdf(L - [0, e, 0]),
+                  p2_sdf(L + [0, 0, e]) - p2_sdf(L - [0, 0, e])], 1)
+    return g / (np.linalg.norm(g, axis=1, keepdims=True) + 1e-12)
 
 
 def p2_to_stance(L):
     return np.asarray(L) @ P2_F.R.T + P2_F.o
 
 
-_face = p2_to_stance(p2_local(np.array([-0.45]), np.array([0.92])))[0]     # centre of the outer face
+_face = p2_to_stance(p2_local(np.array([-0.45]), np.array([0.95])))[0]     # centre of the outer face
 CHAPTER_PAULDRON = (1, _face[1] + 0.33, _face[1] - 0.33, 2, _face[2] - 0.3, _face[2] + 0.36, 0, 1)
 STAR_PAULDRON = (1, _face[1] - 0.32, _face[1] + 0.32, 2, _face[2] - 0.3, _face[2] + 0.34, 0, -1)
 SKULL_PAULDRON = (1, _face[1] - 0.17, _face[1] + 0.17, 2, _face[2] - 0.12, _face[2] + 0.22, 0, -1)
@@ -1106,8 +1127,8 @@ def subd_parts(decals):
             mid = (lo + hi) / 2
             inside = torso_sdf(base + D * mid[:, None]) < 0
             lo, hi = np.where(inside, mid, lo), np.where(inside, hi, mid)
-        pec = 0.075 * np.exp(-((np.abs(U) - 0.42) / 0.3) ** 2 - ((Vv - 0.58) / 0.36) ** 2)
-        keel = 0.03 * np.exp(-(U / 0.07) ** 2) * (Vv < 0.5)
+        pec = 0.05 * np.exp(-((np.abs(U) - 0.45) / 0.38) ** 4 - ((Vv - 0.6) / 0.42) ** 4)
+        keel = 0.045 * np.clip(1 - np.abs(U) / 0.06, 0, 1) * (Vv < 0.55)
         return base + D * (lo + 0.012 + pec + keel)[:, None]
 
     def breastplate():
@@ -1116,7 +1137,9 @@ def subd_parts(decals):
         return mm.to_object(bm, "breastplate", solidify=(0.075, 0.0), bevel=(0.014, 2, 35))
     aquila = Decal(decals["aquila"], *AQUILA)
     parts.append(mm.MeshPart("breastplate", "armour", breastplate, spine, hi_levels=3, lo_levels=1, budget=1.6,
-                             sym=True, relief=lambda P: 0.034 * aquila(P) * (P[:, 1] < -0.3)))
+                             sym=True, relief=lambda P: 0.034 * aquila(P) * (P[:, 1] < -0.3) - 0.01 * (
+                                 1 - smooth(0.006, 0.012, np.abs(P[:, 2] - 5.4 - 0.25 * (P[:, 0] / 0.8) ** 2))) *
+                             (np.abs(P[:, 0]) > 0.12) * (np.abs(P[:, 0]) < 0.75)))
 
     # ---- pauldrons ------------------------------------------------------------------------------------
     chapter_icon = Decal(decals["chapter"], *CHAPTER_PAULDRON)
@@ -1388,7 +1411,7 @@ def subd_parts(decals):
         def vamb_r(z):
             t = np.clip(z / lf, 0, 1)
             r = 0.32 + 0.035 * math.sin(math.pi * 0.85 * t) + 0.02 * t
-            return r * 1.08, r * 0.94, 3.2
+            return r * 1.08, r * 0.94, 4.0
 
         def rere_r(z):
             return 0.33, 0.32, 2.4
