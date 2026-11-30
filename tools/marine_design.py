@@ -135,7 +135,7 @@ def side_name(s):
 REPLACED = ("chest", "breastplate", "Leftpauldron", "Rightpauldron", "Leftpauldron_trim", "Rightpauldron_trim",
             "helmet", "Leftthigh", "Rightthigh", "Leftgreave", "Rightgreave", "Leftvambrace", "Rightvambrace",
             "Leftrerebrace", "Rightrerebrace", "Leftkneepad", "Rightkneepad", "Leftboot", "Rightboot", "lenses",
-            "rebreathers", "vet_skull", "scroll", "seal", "strips")
+            "rebreathers", "vet_skull", "scroll", "seal", "strips", "helmet_skull")
 
 
 def marine(decals):
@@ -265,17 +265,17 @@ def marine_details(decals):
     collar_rivets = []
     for k in range(22):
         a = math.pi * (0.06 + 0.88 * k / 21) - math.pi / 2
-        collar_rivets.append(C(0.575 * math.cos(a), 0.08 - 0.525 * math.sin(a), 0))
+        collar_rivets.append(C(0.69 * math.cos(a), 0.08 - 0.62 * math.sin(a), 0))
 
     def collar(P):
         Q = absx(P)
         y, z = Q[:, 1], Q[:, 2]
         rise = smooth(-0.45, 0.35, y) - 0.07 * bump(Q[:, 0], 0, 0.16) * (y < 0)
         L = Q - C(0, 0.08, 0)
-        outer = superellipse(L[:, 0], L[:, 1], 0.64, 0.57, 2.4)
-        mid = superellipse(L[:, 0], L[:, 1], 0.51, 0.48, 2.3)
-        inner = superellipse(L[:, 0], L[:, 1], 0.4, 0.4, 2.2)
-        top_low, top_high = 6.26 + 0.18 * rise, 6.36 + 0.24 * rise
+        outer = superellipse(L[:, 0], L[:, 1], 0.78, 0.68, 2.4)
+        mid = superellipse(L[:, 0], L[:, 1], 0.6, 0.56, 2.3)
+        inner = superellipse(L[:, 0], L[:, 1], 0.43, 0.43, 2.2)
+        top_low, top_high = 6.26 + 0.12 * rise, 6.36 + 0.18 * rise
         low = cmax(np.maximum(outer, -mid), inter(z - top_low, 5.95 - z), 0.035)
         high = cmax(np.maximum(mid + 0.012, -inner), inter(z - top_high, 5.95 - z), 0.03)
         d = np.minimum(low, high)
@@ -286,7 +286,7 @@ def marine_details(decals):
 
     def lining(P):
         L = absx(P) - C(0, 0.08, 0)
-        r = superellipse(L[:, 0], L[:, 1], 0.4, 0.4, 2.2)
+        r = superellipse(L[:, 0], L[:, 1], 0.43, 0.43, 2.2)
         d = cmax(np.abs(r + 0.03) - 0.03, slab(P[:, 2], 5.98, 6.42), 0.01)
         return cut(d, np.abs(rep(P[:, 2], 0.05)) - 0.01, 0.01)
     add("collar_lining", "joint", lining, ((-0.6, -0.5, 5.9), (0.6, 0.65, 6.5)), spine, sym=True, budget=0.5,
@@ -1028,11 +1028,11 @@ def torso_sdf(P):
 
 # ---- pauldrons: a rounded dome over the shoulder whose rim curves - low at the front and outside,
 # rising to the back and up the neck side (stance space of the left arm, local frame P2_F) ------------------
-P2_C = V(1.0, 0.12, 5.74)
+P2_C = V(1.0, 0.12, 5.85)
 P2_F = frame(P2_C, (0.45, 0, 1), (1, 0, 0))          # z: the dome's pole (outward and up), x: out, y: back
 
 
-P2_BOX, P2_ROUND, P2_DEPTH = (0.55, 0.65, 0.58), 0.4, 0.95
+P2_BOX, P2_ROUND, P2_DEPTH = (0.56, 0.66, 0.78), 0.42, 1.25
 
 
 def p2_sdf(L):
@@ -1060,7 +1060,7 @@ def p2_local(th, t):
 
 def p2_edge(th):
     """Height of the rim (local z) round the pauldron."""
-    return -0.5 + 0.12 * np.sin(th) + 0.95 * smooth(0.35, 0.97, np.cos(th + 2.25))      # rising at the front-inner side
+    return -0.74 + 0.12 * np.sin(th) + 1.2 * smooth(0.35, 0.97, np.cos(th + 2.25))      # rising at the front-inner side
 
 
 def p2_tedge(th):
@@ -1247,104 +1247,117 @@ def subd_parts(decals):
         return d
     parts.append(Part("strips", "parchment", strips, around(seal_c, pad=0.75), sw, voxel=0.004))
 
-    # ---- helmet: a round shell, a sculpted faceplate (a ridge, the halves angled back, a muzzle over a
-    # pointed chin) with almond eye sockets under a V brow and three vents a side; big rebreather coils ------
+    # ---- helmet (after the Space Marine 2 Lieutenant Titus figure): a smooth round dome with a raised
+    # crest band and a skull at its front, a narrow shield-shaped faceplate jutting forward like a visor
+    # with a nose ridge, dark angled eye slits under the dome's brow, stacked chevron vents at the mouth,
+    # round rebreather discs at the cheeks; sunk in the collar ---------------------------------------------
     Hs, Hp = HELMET_SCALE, HELMET_PIVOT
 
     def hw(P):
-        return Hp + (P - Hp) * Hs
+        return Hp + (np.asarray(P, float) - Hp) * Hs
+
+    def hspace32(P):
+        return (P - C(*Hp)) / F32(Hs) + C(*Hp)
 
     def shell_sdf(P):
         Q = np.abs(P) * [1, 0, 0] + P * [0, 1, 1]
-        d = sd_superq(Q - C(0, 0.08, 6.72), (0.31, 0.35, 0.28), 2.4)
-        d = smin(d, sd_box(Q - C(0, -0.05, 6.52), (0.26, 0.22, 0.15), 0.1), 0.08)
-        return smin(d, sd_box(Q - C(0, 0.13, 6.48), (0.25, 0.2, 0.1), 0.08), 0.06)
+        d = sd_superq(Q - C(0, 0.06, 6.74), (0.3, 0.34, 0.3), 2.4)                      # dome
+        d = smin(d, sd_box(Q - C(0, 0.0, 6.5), (0.25, 0.24, 0.14), 0.1), 0.08)          # jaw and cheeks
+        return smin(d, sd_box(Q - C(0, 0.14, 6.48), (0.25, 0.18, 0.1), 0.08), 0.06)    # nape
+
+    def shell_relief(P):
+        Q = hspace32(P)
+        x, y, z = np.abs(Q[:, 0]), Q[:, 1], Q[:, 2]
+        crest = (1 - smooth(0.068, 0.08, x)) * smooth(6.6, 6.64, z) * (1 - smooth(0.38, 0.42, y))
+        brow = (1 - smooth(0.008, 0.016, np.abs(z - 6.705 - 0.3 * x))) * (x < 0.24) * (y < -0.12)
+        return (0.026 * crest + 0.016 * brow) * F32(Hs)
 
     def helmet_shell():
-        bm = mm.quad_sphere(14)
+        bm = mm.quad_sphere(16)
         mm.project(bm, shell_sdf, (0, 0.04, 6.6))
         mm.place(bm, hw)
         return mm.to_object(bm, "helmet_shell", crease_boundary=False)
-    parts.append(mm.MeshPart("helmet", "armour", helmet_shell, head, hi_levels=3, lo_levels=1, budget=3.0, sym=True))
+    parts.append(mm.MeshPart("helmet", "armour", helmet_shell, head, hi_levels=3, lo_levels=1, budget=3.0, sym=True,
+                             relief=shell_relief))
 
-    face_f = euler(V(0, -0.25, 6.54), rx=-8)
-    poly = ((0, 0.1), (0.28, 0.2), (0.3, 0.02), (0.16, -0.15), (0, -0.23))
-    tan15 = math.tan(math.radians(15))
+    face_f = euler(V(0, -0.27, 6.53), rx=-4)
+    poly = ((0, 0.075), (0.2, 0.13), (0.215, -0.02), (0.12, -0.17), (0, -0.245))
+    tan30 = math.tan(math.radians(30))
 
     def depth(x, z):
-        """A broad mask with a gentle centre ridge, curving back at its sides and under the chin."""
+        """The faceplate's front: a nose ridge, the halves angled back, the lower face jutting forward."""
         ax = np.abs(x)
-        return -0.15 + tan15 * ax + 1.6 * ax ** 2.4 + 0.3 * np.maximum(-z - 0.1, 0) ** 2
+        jut = 0.1 * np.clip((0.04 - z) / 0.25, 0, 1)
+        return -0.12 - jut + tan30 * ax + 1.0 * ax * ax
 
     def brow(x):
-        return 0.1 + 0.37 * np.abs(x)
-
-    eye_xc = 0.14
-    eye_zc = float(brow(eye_xc)) - 0.045
-    eye_ang = math.atan(0.37)
-    vent_u = unit((-0.62, -0.78))
-    vent_c = [np.array([0.2, -0.03]), np.array([0.175, -0.075]), np.array([0.15, -0.12])]
+        return 0.075 + 0.275 * np.abs(x)
 
     def face_world(L):
-        return hw(np.asarray(L) @ face_f.R.T + face_f.o)
+        return hw(np.asarray(L, float) @ face_f.R.T + face_f.o)
 
     def rot_y(a):
         return np.array([[math.cos(a), 0, -math.sin(a)], [0, 1, 0], [math.sin(a), 0, math.cos(a)]])
 
+    eye_x = 0.11
+    eye_z = float(brow(eye_x)) - 0.036
+    eye_a = math.atan(0.275)
+
     def faceplate():
-        bm = mm.grid(18, 26)
-        mm.place(bm, lambda P: np.stack([P[:, 0] * 0.32, np.zeros(len(P)), -0.26 + P[:, 1] * 0.5], 1))
+        bm = mm.grid(16, 26)
+        mm.place(bm, lambda P: np.stack([P[:, 0] * 0.24, np.zeros(len(P)), -0.27 + P[:, 1] * 0.42], 1))
         for (x0, z0), (x1, z1) in zip(poly[:-1], poly[1:]):
             mm.cut(bm, (x0, 0, z0), unit((-(z1 - z0), 0, x1 - x0)))
         mm.place(bm, lambda P: face_world(np.stack([P[:, 0], depth(P[:, 0], P[:, 2]), P[:, 2]], 1)))
         cutters = []
         for side in (1, -1):
-            yd = float(depth(eye_xc, eye_zc))
-            c = face_world((side * eye_xc, yd, eye_zc))
-            R = face_f.R @ rot_y(eye_ang * side)
-            cutters.append(mm.ellipsoid_cutter(f"eye{side}", c, R, np.array([0.115, 0.045, 0.038]) * Hs))
-            for k, vc in enumerate(vent_c):
-                yd = float(depth(vc[0], vc[1]))
-                c = face_world((side * vc[0], yd, vc[1]))
-                R = face_f.R @ rot_y(math.atan2(vent_u[1], side * vent_u[0]))
-                cutters.append(mm.box_cutter(f"vent{side}{k}", c, R, np.array([0.055, 0.08, 0.0105]) * Hs))
-        return mm.to_object(bm, "faceplate", solidify=(0.045, 0.0), bevel=(0.01, 2, 35), mirror=True, cutters=cutters)
+            c = face_world((side * eye_x, float(depth(eye_x, eye_z)), eye_z))
+            cutters.append(mm.ellipsoid_cutter(f"eye{side}", c, face_f.R @ rot_y(eye_a * side),
+                                               np.array([0.085, 0.06, 0.021]) * Hs))
+            for k in range(3):                                 # chevron vents: two arms meeting at the ridge
+                zk = -0.04 - 0.045 * k
+                cx, cz = side * 0.042, zk - 0.026
+                c = face_world((cx, float(depth(cx, cz)), cz))
+                a = math.atan2(-0.052, side * 0.084)
+                cutters.append(mm.box_cutter(f"vent{side}{k}", c, face_f.R @ rot_y(a), np.array([0.05, 0.08, 0.0085]) * Hs))
+        return mm.to_object(bm, "faceplate", solidify=(0.045, 0.0), bevel=(0.009, 2, 35), mirror=True, cutters=cutters)
+
     def face_relief(P):
-        """A raised mouth grille between the vents and a lip along the brow."""
-        Q = (P - C(*Hp)) / F32(Hs) + C(*Hp)
-        L = face_f(Q)
-        x, z = np.abs(L[:, 0]), L[:, 2]
-        grille = (1 - smooth(0.06 - 0.25 * (-0.05 - z).clip(0), 0.075 - 0.25 * (-0.05 - z).clip(0), x)) * \
-            smooth(-0.225, -0.21, z) * (1 - smooth(-0.06, -0.045, z))
-        slots_ = (1 - smooth(0.006, 0.01, np.abs(rep(z + 0.06, 0.03)))) * grille * (x < 0.045)
-        lip = (1 - smooth(0.012, 0.022, np.abs(z - (brow(x) - 0.018)))) * (x < 0.27)
-        return (0.022 * grille - 0.012 * slots_ + 0.01 * lip) * F32(Hs)
+        L = face_f(hspace32(P))
+        return 0.008 * (1 - smooth(0.008, 0.016, np.abs(L[:, 0]))) * (L[:, 2] < 0.05) * (L[:, 2] > -0.22) * F32(Hs)
     parts.append(mm.MeshPart("faceplate", "armour", faceplate, head, hi_levels=3, lo_levels=1, budget=3.0, sym=True,
                              relief=face_relief))
 
     def lenses(P):
         d = None
         for side in (1, -1):
-            yd = float(depth(eye_xc, eye_zc)) + 0.03
-            c = face_world((side * eye_xc, yd, eye_zc))
-            R = face_f.R @ rot_y(eye_ang * side)
-            L = (P - C(*c)) @ R.astype(F32)
-            e = sd_superq(L, np.array([0.11, 0.014, 0.036]) * Hs, 2.0)
+            c = face_world((side * eye_x, float(depth(eye_x, eye_z)) + 0.03, eye_z))
+            L = (P - C(*c)) @ (face_f.R @ rot_y(eye_a * side)).astype(F32)
+            e = sd_superq(L, np.array([0.08, 0.012, 0.02]) * Hs, 2.0)
             d = e if d is None else np.minimum(d, e)
         return d
-    parts.append(Part("lenses", "lens", lenses, ((-0.4, -0.75, 6.5), (0.4, -0.2, 6.95)), head, voxel=0.0035,
+    parts.append(Part("lenses", "lens", lenses, ((-0.4, -0.75, 6.5), (0.4, -0.2, 6.95)), head, voxel=0.003,
                       budget=1.5, sym=True))
-    reb_f = frame(V(0.255, -0.12, 6.42), (0.8, -0.5, -0.33), (0, 0, 1))
+    disc_c = V(0.2, -0.235, 6.47)
+    disc_f = frame(disc_c, (0.55, -0.83, -0.1), (0, 0, 1))
 
-    def coils(P):
-        Q = absx((P - C(*Hp)) / F32(Hs) + C(*Hp))
-        L = reb_f(Q)
-        d = sd_tube(L, -0.09, 0.08, 0.105, round_=0.015)
-        d = cut(d, inter(np.abs(rep(L[:, 2], 0.021)) - 0.0055, L[:, 2] - 0.055), 0.014)
-        d = cut(d, inter(np.sqrt(L[:, 0] ** 2 + L[:, 1] ** 2) - 0.055, 0.065 - L[:, 2]), 0.018)
-        return d * F32(Hs)
-    parts.append(Part("rebreathers", "metal", coils, ((-0.7, -0.6, 6.05), (0.7, 0.25, 6.7)), head, voxel=0.0035,
+    def discs(P):
+        """Round rebreather units at the cheeks: a rim, concentric grilles, a hub."""
+        L = disc_f(absx(hspace32(P)))
+        rr = np.sqrt(L[:, 0] ** 2 + L[:, 1] ** 2)
+        d = cmax(rr - 0.085, np.abs(L[:, 2] + 0.0) - 0.03, 0.012)
+        d = cut(d, inter(np.abs(rep(rr, 0.022)) - 0.0055, rr - 0.065, -L[:, 2]), 0.01)
+        return np.minimum(d, cmax(rr - 0.025, np.abs(L[:, 2] - 0.02) - 0.02, 0.006)) * F32(Hs)
+    parts.append(Part("rebreathers", "metal", discs, ((-0.6, -0.65, 6.15), (0.6, 0.1, 6.75)), head, voxel=0.0035,
                       budget=2.0, sym=True))
+    skull = Decal(decals["skull"], 0, -0.045, 0.045, 2, 6.76, 6.86, 1, -1)
+
+    def crest_skull(P):
+        Q = hspace32(P)
+        d = sd_superq(Q - C(0, -0.29, 6.81), (0.04, 0.03, 0.045), 2.2)
+        return (d - 0.012 * skull(Q) * (Q[:, 1] < -0.3)) * F32(Hs)
+    parts.append(Part("helmet_skull", "metal", crest_skull, ((-0.15, -0.55, 6.6), (0.15, -0.15, 7.15)), head,
+                      voxel=0.003, budget=2.0))
 
     # ---- limbs ----------------------------------------------------------------------------------------
     A, F, H = B("LeftArm"), B("LeftForeArm"), B("LeftHand")
@@ -1405,8 +1418,9 @@ def subd_parts(decals):
 
         def shin_r(z):
             t = np.clip(z / ls, 0, 1)
-            calf = 0.05 * math.exp(-((t - 0.32) / 0.22) ** 2)
-            return 0.4 + 0.1 * smooth(0.85, 1.0, t) + calf * 0.5, 0.42 + calf + 0.1 * smooth(0.85, 1.0, t), 2.6
+            calf = 0.035 * math.exp(-((t - 0.3) / 0.22) ** 2)
+            bell = 0.14 * t ** 1.6
+            return 0.37 + bell + calf * 0.5, 0.39 + bell + calf, 2.6
 
         def vamb_r(z):
             t = np.clip(z / lf, 0, 1)
