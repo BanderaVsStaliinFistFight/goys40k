@@ -1030,7 +1030,7 @@ def torso_sdf(P):
 # rising to the back and up the neck side (stance space of the left arm, local frame P2_F) ------------------
 P2_C = V(1.0, 0.12, 5.74)
 P2_F = frame(P2_C, (0.45, 0, 1), (1, 0, 0))          # z: the dome's pole (outward and up), x: out, y: back
-P2_R, P2_N, P2_H = (0.74, 0.8, 0.72), 2.3, 0.8
+P2_R, P2_N, P2_H = (0.74, 0.8, 0.72), 2.7, 0.8
 
 
 def p2_local(th, t):
@@ -1145,6 +1145,18 @@ def subd_parts(decals):
         parts.append(mm.MeshPart(sn + "pauldron", "armour", shell, pw, hi_levels=3, lo_levels=1, budget=1.3,
                                  stance_side=s, relief=shell_relief))
 
+        def lining(s=s, to_bind=to_bind):
+            def fn(I, J):
+                th = -np.pi + 2 * np.pi * I
+                L = p2_local(th, 0.05 + (p2_tedge(th) - 0.07) * J)
+                return to_bind(L - p2_out(L) * 0.05)
+            bm = mm.param_shell(fn, 48, 12)
+            if s < 0:
+                reverse(bm)
+            return mm.to_object(bm, f"lining{s}", solidify=(0.012, 0.0))
+        parts.append(mm.MeshPart(sn + "pauldron_lining", "joint", lining, pw, hi_levels=2, lo_levels=0, budget=0.3,
+                                 stance_side=s))
+
         def trim(s=s, to_bind=to_bind):
             def fn(I, J):
                 th = -np.pi + 2 * np.pi * I
@@ -1233,22 +1245,22 @@ def subd_parts(decals):
     parts.append(mm.MeshPart("helmet", "armour", helmet_shell, head, hi_levels=3, lo_levels=1, budget=3.0, sym=True))
 
     face_f = euler(V(0, -0.25, 6.54), rx=-8)
-    poly = ((0, 0.1), (0.27, 0.2), (0.29, 0.02), (0.15, -0.15), (0, -0.235))
-    tan32 = math.tan(math.radians(32))
+    poly = ((0, 0.1), (0.28, 0.2), (0.3, 0.02), (0.16, -0.15), (0, -0.23))
+    tan15 = math.tan(math.radians(15))
 
     def depth(x, z):
+        """A broad mask with a gentle centre ridge, curving back at its sides and under the chin."""
         ax = np.abs(x)
-        muzzle = 0.05 * np.exp(-(ax / 0.12) ** 2 - ((z + 0.08) / 0.1) ** 2)
-        return -0.17 + tan32 * ax + 1.4 * ax * ax - muzzle + 0.3 * np.maximum(-z - 0.1, 0) ** 2
+        return -0.15 + tan15 * ax + 1.6 * ax ** 2.4 + 0.3 * np.maximum(-z - 0.1, 0) ** 2
 
     def brow(x):
         return 0.1 + 0.37 * np.abs(x)
 
-    eye_xc = 0.135
-    eye_zc = float(brow(eye_xc)) - 0.042
+    eye_xc = 0.14
+    eye_zc = float(brow(eye_xc)) - 0.045
     eye_ang = math.atan(0.37)
     vent_u = unit((-0.62, -0.78))
-    vent_c = [np.array([0.195, -0.015]), np.array([0.17, -0.06]), np.array([0.145, -0.105])]
+    vent_c = [np.array([0.2, -0.03]), np.array([0.175, -0.075]), np.array([0.15, -0.12])]
 
     def face_world(L):
         return hw(np.asarray(L) @ face_f.R.T + face_f.o)
@@ -1267,23 +1279,34 @@ def subd_parts(decals):
             yd = float(depth(eye_xc, eye_zc))
             c = face_world((side * eye_xc, yd, eye_zc))
             R = face_f.R @ rot_y(eye_ang * side)
-            cutters.append(mm.ellipsoid_cutter(f"eye{side}", c, R, np.array([0.115, 0.06, 0.04]) * Hs))
+            cutters.append(mm.ellipsoid_cutter(f"eye{side}", c, R, np.array([0.115, 0.045, 0.038]) * Hs))
             for k, vc in enumerate(vent_c):
                 yd = float(depth(vc[0], vc[1]))
                 c = face_world((side * vc[0], yd, vc[1]))
                 R = face_f.R @ rot_y(math.atan2(vent_u[1], side * vent_u[0]))
                 cutters.append(mm.box_cutter(f"vent{side}{k}", c, R, np.array([0.055, 0.08, 0.0105]) * Hs))
         return mm.to_object(bm, "faceplate", solidify=(0.045, 0.0), bevel=(0.01, 2, 35), mirror=True, cutters=cutters)
-    parts.append(mm.MeshPart("faceplate", "armour", faceplate, head, hi_levels=3, lo_levels=1, budget=3.0, sym=True))
+    def face_relief(P):
+        """A raised mouth grille between the vents and a lip along the brow."""
+        Q = (P - C(*Hp)) / F32(Hs) + C(*Hp)
+        L = face_f(Q)
+        x, z = np.abs(L[:, 0]), L[:, 2]
+        grille = (1 - smooth(0.06 - 0.25 * (-0.05 - z).clip(0), 0.075 - 0.25 * (-0.05 - z).clip(0), x)) * \
+            smooth(-0.225, -0.21, z) * (1 - smooth(-0.06, -0.045, z))
+        slots_ = (1 - smooth(0.006, 0.01, np.abs(rep(z + 0.06, 0.03)))) * grille * (x < 0.045)
+        lip = (1 - smooth(0.012, 0.022, np.abs(z - (brow(x) - 0.018)))) * (x < 0.27)
+        return (0.022 * grille - 0.012 * slots_ + 0.01 * lip) * F32(Hs)
+    parts.append(mm.MeshPart("faceplate", "armour", faceplate, head, hi_levels=3, lo_levels=1, budget=3.0, sym=True,
+                             relief=face_relief))
 
     def lenses(P):
         d = None
         for side in (1, -1):
-            yd = float(depth(eye_xc, eye_zc)) + 0.05
+            yd = float(depth(eye_xc, eye_zc)) + 0.03
             c = face_world((side * eye_xc, yd, eye_zc))
             R = face_f.R @ rot_y(eye_ang * side)
             L = (P - C(*c)) @ R.astype(F32)
-            e = sd_superq(L, np.array([0.112, 0.022, 0.038]) * Hs, 2.0)
+            e = sd_superq(L, np.array([0.11, 0.014, 0.036]) * Hs, 2.0)
             d = e if d is None else np.minimum(d, e)
         return d
     parts.append(Part("lenses", "lens", lenses, ((-0.4, -0.75, 6.5), (0.4, -0.2, 6.95)), head, voxel=0.0035,
