@@ -542,83 +542,100 @@ def marine(decals):
         return cut(d, np.abs(Q[:, 2] - 6.4) - 0.006, 0.008)
     add("collar", "armour", collar, ((-0.75, -0.5, 5.85), (0.75, 0.75, 6.65)), spine, sym=True)
 
-    # ---- torso ------------------------------------------------------------------------------------
-    def chest(P):
+    # ---- torso: a sculpted chest (rib cage, pectorals, upper back, tapering waist) under a curved
+    # breastplate that wraps round it, overlapping abdominal lames, power cables from the backpack ----
+    def chest_form(P):
         Q = absx(P)
-        d = sd_box(Q - C(0, 0.1, 5.5), (0.86, 0.6, 0.6), 0.3)
-        d = smin(d, sd_superq(Q - C(0, 0.3, 5.78), (0.8, 0.5, 0.42), 2.2), 0.1)
-        d = smin(d, sd_box(Q - C(0, 0.08, 4.98), (0.72, 0.5, 0.3), 0.2), 0.12)
-        return d
-    add("chest", "armour", chest, ((-1.0, -0.6, 4.6), (1.0, 0.9, 6.3)), spine, sym=True, budget=0.3, voxel=0.009)
+        d = sd_superq(Q - C(0, 0.06, 5.58), (0.88, 0.6, 0.58), 2.5)                       # rib cage
+        d = smin(d, sd_superq(Q - C(0.37, -0.36, 5.68), (0.42, 0.26, 0.3), 2.2), 0.16)   # pectorals
+        d = smin(d, sd_superq(Q - C(0, 0.3, 5.82), (0.8, 0.45, 0.4), 2.2), 0.12)        # upper back
+        d = smin(d, sd_superq(Q - C(0.62, 0.12, 5.35), (0.3, 0.42, 0.42), 2.2), 0.14)    # flanks (serratus)
+        return smin(d, sd_superq(Q - C(0, 0.06, 5.0), (0.64, 0.46, 0.34), 2.4), 0.14)    # waist
+    add("chest", "armour", chest_form, ((-1.05, -0.8, 4.55), (1.05, 0.95, 6.35)), spine, sym=True, budget=0.45,
+        voxel=0.008)
 
-    bf = euler(V(0, -0.53, 5.62), rx=-10)
-    a7 = math.radians(7)
+    def plate_region(Q):
+        """Where the breastplate covers the chest (negative inside): its edge arches up over the
+        abdomen and dips at the shoulders."""
+        x, y, z = Q[:, 0], Q[:, 1], Q[:, 2]
+        u = x / 0.86
+        return inter(x - 0.86, 5.1 + 0.3 * u * u - z, z - 6.14 + 0.16 * u * u, y + 0.02)
 
-    def breast_outline(L):
-        """The breastplate's outline in its plane (x, z) (negative inside)."""
-        Lm = absx(L)
-        Lm[:, 1] = -0.2
-        d = sd_box2(Lm[:, 0], Lm[:, 2], (0.86, 0.44), 0.05)
-        d = np.maximum(d, plane(Lm, (0.62, 0, 0.78), V(0.86, -0.2, 0.44), 0.16))
-        d = np.maximum(d, plane(Lm, (0.6, 0, -0.8), V(0.86, -0.2, -0.44), 0.2))
-        return np.maximum(d, plane(Lm, (0.28, 0, -0.96), V(0, -0.2, -0.44)))
-
-    g1 = claws(bf.world((0.42, -0.21, 0.2)), (1, 0, -0.6), (0.15, -1, 0.17))
-    g2 = claws(bf.world((-0.55, -0.2, -0.15)), (0.4, 0, 1), (-0.15, -1, 0.17), n=2, length=0.16)
+    g1 = claws(V(0.45, -0.7, 5.78), (1, 0, -0.6), (0.25, -1, 0.1))
+    g2 = claws(V(-0.55, -0.62, 5.38), (0.4, 0, 1), (-0.35, -1, 0), n=2, length=0.16)
 
     def breast_paint(P):
         return np.maximum(g1(P), g2(P))
 
     def breastplate(P):
-        L = bf(P)
-        y, z = L[:, 1], L[:, 2]
-        ax = np.abs(L[:, 0])
-        o = breast_outline(L)
-        d = smax(o, slab(y, -0.24, 0.22), 0.04)
-        d = smax(d, -y * math.cos(a7) + ax * math.sin(a7) - 0.205, 0.03)                  # angled pectorals
-        d = cut(d, inter(np.abs(o + 0.075) - 0.007, y + 0.05), 0.012)                       # inset panel line
-        d = cut(d, inter(np.abs(z + 0.27 - 0.25 * ax) - 0.006, ax - 0.75, 0.3 - ax, y + 0.05), 0.008)   # ribs
-        d = d - 0.04 * aquila(P) * (y < -0.05)
-        d = cut(d, inter(ax - 0.006, -0.2 - z, y + 0.05), 0.008)                            # split below the eagle
+        Q = absx(P)
+        x, y, z = Q[:, 0], Q[:, 1], Q[:, 2]
+        form = chest_form(P)
+        reg = plate_region(Q)
+        d = smax(np.abs(form - 0.042) - 0.042, reg, 0.025)                                  # plate on the form
+        d = cut(d, np.abs(reg + 0.075) - 0.007, 0.011)                                      # inset panel line
+        d = raise_(d, inter(x - 0.018, slab(z, 5.16, 5.5), y + 0.3), 0.012)                  # keel below the eagle
+        d = cut(d, inter(np.abs(z - 5.36 - 0.22 * (x / 0.86) ** 2) - 0.006, 0.3 - x, x - 0.78), 0.009)   # under the pecs
+        d = d - 0.036 * aquila(P) * (y < -0.3)
         return d + 0.016 * breast_paint(P)
-    add("breastplate", "armour", breastplate, ((-1.0, -0.95, 5.05), (1.0, -0.2, 6.2)), spine, voxel=0.0045,
-        budget=1.6, paint=breast_paint, sym=True)
+    add("breastplate", "armour", breastplate, ((-1.0, -0.95, 4.95), (1.0, 0.25, 6.3)), spine, voxel=0.0045,
+        budget=1.7, paint=breast_paint, sym=True)
+
+    skull_y = -0.75
+    for yy in np.linspace(-1.1, -0.3, 400):          # the front of the breastplate behind the skull
+        if breastplate(np.array([[0.0, yy, 5.73]], F32))[0] < 0:
+            skull_y = yy - 0.035
+            break
 
     def chest_skull(P):
-        d = sd_superq(P - C(0, -0.745, 5.73), (0.12, 0.07, 0.14), 2.3)
-        return d - 0.026 * skull_chest(P) * (P[:, 1] < -0.74)
-    add("chest_skull", "trim", chest_skull, ((-0.2, -0.9, 5.5), (0.2, -0.6, 5.95)), spine, voxel=0.004, budget=2.5,
-        sym=True)
+        d = sd_superq(P - C(0, skull_y, 5.73), (0.12, 0.07, 0.14), 2.3)
+        return d - 0.026 * skull_chest(P) * (P[:, 1] < skull_y)
+    add("chest_skull", "trim", chest_skull, ((-0.2, skull_y - 0.15, 5.5), (0.2, skull_y + 0.15, 5.95)), spine,
+        voxel=0.004, budget=2.5, sym=True)
 
     abd_w = blend("Hip", "back_mid", V(0, 0, 4.3), V(0, 0, 4.95), 0.9)
 
     def abdomen(P):
         L = P - C(0, 0.05, 0)
-        d = sd_tube(L, 4.2, 4.98, 0.6, 1.0, 0.76, 0.04)
+        d = sd_tube(L, 4.2, 4.98, 0.58, 1.0, 0.76, 0.04)
         d = cut(d, np.abs(rep(P[:, 2] - 4.2, 0.06)) - 0.013, 0.013)
         return cut(d, np.abs(rep(np.arctan2(L[:, 1], L[:, 0]) * 0.6, 0.055)) - 0.007, 0.01)
-    add("abdomen", "joint", abdomen, ((-0.75, -0.6, 4.1), (0.75, 0.65, 5.1)), abd_w, sym=True, budget=0.5, voxel=0.008, low_voxel=0.03)
+    add("abdomen", "joint", abdomen, ((-0.75, -0.6, 4.1), (0.75, 0.65, 5.1)), abd_w, sym=True, budget=0.5,
+        voxel=0.008, low_voxel=0.03)
 
-    ab_f = [euler(V(0.205, -0.47 + 0.004 * k, z), rz=12) for k, z in enumerate((4.5, 4.65, 4.8))]
-
-    def abplates(P):
+    def lames(P):
         Q = absx(P)
+        L = Q - C(0, 0.05, 0)
+        ang = np.arctan2(L[:, 0], -L[:, 1])
+        rad = sd_radial(L, 0.58, 1.0, 0.78)
         d = None
-        for k, f in enumerate(ab_f):
-            L = f(Q)
-            b = sd_box(L, (0.185 - 0.01 * k, 0.07, 0.062), 0.022)
-            b = smax(b, plane(L, (0, -0.6, 0.8), V(0, -0.07, 0.062), 0.03), 0.01)       # bevelled top edge
+        for z0, z1, off in ((4.88, 5.13, 0.09), (4.68, 4.93, 0.08), (4.48, 4.73, 0.07)):
+            b = smax(np.abs(rad - off) - 0.026, slab(Q[:, 2], z0, z1), 0.014)
+            b = smax(b, (np.abs(ang) - 1.1) * 0.55, 0.02)
+            b = raise_(b, inter(np.abs(Q[:, 2] - z0 - 0.025) - 0.012, off - rad), 0.008)    # rolled lower edge
             d = b if d is None else np.minimum(d, b)
-        return d
-    add("abplates", "armour", abplates, ((-0.5, -0.65, 4.35), (0.5, -0.3, 4.95)), abd_w, sym=True)
+        return raise_(d, inter(Q[:, 0] - 0.018, slab(Q[:, 2], 4.5, 5.1)), 0.008)
+    add("lames", "armour", lames, ((-0.85, -0.7, 4.35), (0.85, 0.4, 5.25)), abd_w, sym=True, budget=1.2)
 
     def flanks(P):
         L = P - C(0, 0.05, 0)
-        rad = sd_radial(L, 0.66, 1.0, 0.8)
-        d = smax(np.abs(rad - 0.02) - 0.035, slab(P[:, 2], 4.3, 4.95), 0.015)
-        d = smax(d, np.abs(L[:, 1]) - 0.33, 0.02)
-        return cut(d, np.abs(P[:, 2] - 4.62) - 0.006, 0.008)
-    add("flanks", "armour", flanks, ((-0.85, -0.5, 4.2), (0.85, 0.55, 5.05)), abd_w, sym=True)
+        rad = sd_radial(L, 0.64, 1.0, 0.8)
+        d = smax(np.abs(rad - 0.02) - 0.035, slab(P[:, 2], 4.3, 4.9), 0.015)
+        d = smax(d, np.abs(L[:, 1]) - 0.3, 0.02)
+        return cut(d, np.abs(P[:, 2] - 4.6) - 0.006, 0.008)
+    add("flanks", "armour", flanks, ((-0.85, -0.5, 4.2), (0.85, 0.55, 5.0)), abd_w, sym=True)
+
+    cable_segs = []
+    for dz in (0.0, 0.13):
+        a, b, c = V(0.52, 0.8, 4.98 - dz), V(0.76, 0.5, 4.8 - dz), V(0.68, 0.2, 4.6 - dz * 0.6)
+        pts = [(1 - t) ** 2 * a + 2 * (1 - t) * t * b + t * t * c for t in np.linspace(0, 1, 9)]
+        cable_segs += list(zip(pts[:-1], pts[1:]))
+
+    def cables(P):
+        Q = absx(P)
+        d = union(*(sd_capsule(Q, p0, p1, 0.048) for p0, p1 in cable_segs))
+        return cut(d, np.abs(rep(Q[:, 2] * 0.8 + Q[:, 1] * 0.6, 0.045)) - 0.009, 0.01)
+    add("cables", "joint", cables, ((-0.95, 0.0, 4.3), (0.95, 1.0, 5.15)), spine, sym=True, budget=0.8)
 
     def belt(P):
         d = smax(sd_radial(P - C(0, 0.05, 0), 0.78, 1.0, 0.8), slab(P[:, 2], 4.07, 4.33), 0.02)
@@ -676,8 +693,9 @@ def marine(decals):
     def tabard(P):
         x, y, z = P[:, 0], P[:, 1], P[:, 2]
         t = np.clip((t_top - z) / (t_top - t_bot), 0, 1)
-        yc = -0.65 - 0.06 * t + 0.03 * t * t + 0.012 * np.sin(x * 30 + z * 2.5) * t + 0.006 * np.sin(x * 70) * t
-        half_w = 0.19 + 0.025 * t
+        yc = (-0.65 - 0.06 * t + 0.03 * t * t + 0.022 * np.sin(x * 26 + z * 2.5) * t ** 0.7 +
+              0.008 * np.sin(x * 61 + 1.3) * t + 0.004 * np.sin(z * 19 + x * 9))
+        half_w = 0.17 + 0.03 * t + 0.008 * np.sin(z * 9)
         d = np.maximum(slab(z, t_bot, t_top), np.abs(x) - half_w)
         d = smax(d, np.abs(y - yc) - 0.013, 0.004)
         d = cut(d, np.abs(np.abs(x) - half_w + 0.045) - 0.004, 0.004)                     # hem lines
@@ -734,7 +752,7 @@ def marine(decals):
     Uj, K, Af, T = (B("Left" + k) for k in ("UpLeg", "Leg", "Foot", "ToeBase"))
     pcen = A + V(0.34, 0.03, -0.06)
     pfr = frame(pcen, (0.42, 0, 1), (1, 0, 0))          # local +y: back
-    PR, PN = (0.76, 0.66, 0.84), 2.5
+    PR, PN = (0.74, 0.64, 0.8), 2.6
     fa = frame(A, F - A, (0, 0, 1))
     la = float(np.linalg.norm(F - A))
     ff = frame(F, H - F, (0, 0, 1))
@@ -746,9 +764,20 @@ def marine(decals):
     ls = float(np.linalg.norm(Af - K))
     fwd = unit((T - Af) * [1, 1, 0])
     fb = frame(V(Af[0], Af[1], 0), (0, 0, 1), fwd)
-    vr = lambda zz: 0.31 + 0.06 * np.clip(zz / lf, 0, 1)                                          # noqa: E731
-    tr = lambda zz: 0.5 - 0.07 * zz / lt + 0.05 * np.sin(np.pi * np.clip(zz / lt, 0, 1))          # noqa: E731
-    gr = lambda zz: 0.42 + 0.1 * np.clip(zz / ls, 0, 1) + 0.05 * np.sin(np.pi * np.clip(zz / ls, 0, 1))   # noqa
+    vr = lambda zz: 0.32 + 0.04 * np.sin(np.pi * 0.85 * np.clip(zz / lf, 0, 1))                    # noqa: E731
+
+    def thigh_form(L):
+        """The thigh under its plates: tapering to the knee, quadriceps in front, hamstrings behind."""
+        d = sd_tube(L, -0.04, lt - 0.06, lambda zz: 0.45 - 0.09 * np.clip(zz / lt, 0, 1), 1.0, 0.94, 0.12)
+        d = smin(d, sd_superq(L - C(0.05, 0.13, 0.62), (0.36, 0.3, 0.62), 2.0), 0.16)
+        return smin(d, sd_superq(L - C(0.0, -0.13, 0.5), (0.34, 0.28, 0.55), 2.0), 0.16)
+
+    def shin_form(L):
+        """The shin: a calf muscle behind, narrowing over the ankle, flaring over the boot."""
+        r = lambda z: (0.39 + 0.05 * np.sin(np.pi * np.clip(z / 1.25, 0, 1)) - 0.05 * smooth(0.95, 1.4, z) +  # noqa
+                       0.12 * smooth(1.38, 1.62, z))
+        d = sd_tube(L, 0.06, ls - 0.02, r, 1.0, 1.06, 0.08)
+        return smin(d, sd_superq(L - C(0.0, -0.2, 0.5), (0.33, 0.28, 0.48), 2.0), 0.2)
 
     studs = []
     for k in range(16):
@@ -832,9 +861,9 @@ def marine(decals):
 
         def vambrace(P, s=s, vg=vg):
             L = ff(mirror(P, s))
-            d = sd_tube(L, 0.1, lf - 0.02, vr, 1.05, 0.95, 0.05)
-            d = smax(d, -sd_tube(L, lf - 0.06, lf + 0.2, lambda zz: vr(zz) - 0.06, 1.05, 0.95), 0.01)   # wrist lip
-            rad = sd_radial(L, vr, 1.05, 0.95)
+            d = sd_tube(L, 0.08, lf - 0.02, vr, 1.1, 0.92, 0.06)
+            d = smax(d, -sd_tube(L, lf - 0.06, lf + 0.2, lambda zz: vr(zz) - 0.06, 1.1, 0.92), 0.01)    # wrist lip
+            rad = sd_radial(L, vr, 1.1, 0.92)
             ang = np.arctan2(L[:, 1], L[:, 0])
             plate = smax(np.abs(rad - 0.03) - 0.032, slab(L[:, 2], 0.2, lf - 0.12), 0.015)
             plate = smax(plate, (np.abs(ang) - 0.85) * 0.34, 0.015)
@@ -860,16 +889,18 @@ def marine(decals):
 
         # gauntlet: a clenched fist (around the weapon grip at the hand node)
         def gauntlet(P, s=s):
-            L = fh(mirror(P, s))
+            L = fh(mirror(P, s)) / F32(1.2)               # designed at 1/1.2 scale
             x, y, z = L[:, 0], L[:, 1], L[:, 2]
             d = sd_box(L - C(0, 0, 0.24), (0.14, 0.17, 0.17), 0.06)
             for k in range(4):
                 yk = (k - 1.5) * 0.085
-                d = smin(d, sd_box(L - C(-0.05, yk, 0.41), (0.1, 0.036, 0.06), 0.03), 0.01)       # finger
+                d = smin(d, sd_box(L - C(-0.03, yk, 0.41), (0.09, 0.036, 0.06), 0.028), 0.008)    # proximal
+                d = np.minimum(d, sd_box(L - C(-0.13, yk, 0.37), (0.05, 0.034, 0.055), 0.025))    # curled tip
                 d = np.minimum(d, sd_box(L - C(0.115, yk, 0.37), (0.04, 0.034, 0.05), 0.018))     # knuckle
             d = np.minimum(d, sd_box(L - C(0.13, 0, 0.22), (0.035, 0.15, 0.09), 0.02))            # back plate
             d = smin(d, sd_capsule(L, (-0.06, -0.17, 0.12), (-0.12, -0.13, 0.32), 0.055), 0.02)    # thumb
-            return cut(d, inter(np.abs(rep(y + 0.0425, 0.085)) - 0.006, np.abs(y) - 0.17, 0.3 - z, x), 0.012)
+            d = cut(d, inter(np.abs(rep(y + 0.0425, 0.085)) - 0.006, np.abs(y) - 0.17, 0.3 - z, x), 0.012)
+            return d * F32(1.2)
         add(sn + "gauntlet", "armour", gauntlet, mirror_box(around(H, N, pad=0.45), s), rigid(sn + "Hand"),
             voxel=0.0045, budget=5.0)
 
@@ -889,18 +920,20 @@ def marine(decals):
         def thigh(P, s=s, tg=tg):
             L = ft(mirror(P, s))
             Lm = absx(L)
-            d = sd_tube(L, -0.02, lt - 0.1, tr, 1.0, 0.92, 0.08)
-            rad = sd_radial(L, tr, 1.0, 0.92)
+            form = thigh_form(L)
             ang = np.arctan2(L[:, 0], L[:, 1])                       # 0 at the front, + outwards
-            front = smax(np.abs(rad - 0.03) - 0.035, slab(L[:, 2], 0.1, lt - 0.22), 0.02)
-            front = smax(front, (np.abs(ang - 0.1) - 0.95) * 0.46, 0.02)
-            front = smax(front, plane(Lm, (0.3, 0, 0.95), V(0, 0, lt - 0.22)), 0.02)       # pointed lower edge
-            front = raise_(front, inter(np.abs(ang - 0.1) * 0.46 - 0.025, slab(L[:, 2], 0.15, lt - 0.3)), 0.012)
-            front = cut(front, inter(np.abs(np.abs(ang - 0.1) * 0.46 - 0.33) - 0.006, slab(L[:, 2], 0.18, lt - 0.3)),
+            shellp = np.abs(form - 0.035) - 0.035                    # plates lying on the form
+            front = smax(shellp, slab(L[:, 2], 0.08, lt - 0.16), 0.02)
+            front = smax(front, (np.abs(ang - 0.15) - 1.0) * 0.45, 0.02)
+            front = smax(front, plane(Lm, (0.35, 0, 0.94), V(0, 0, lt - 0.16)), 0.02)      # pointed lower edge
+            front = smax(front, plane(Lm, (0.3, 0, -0.95), V(0, 0, 0.08)), 0.02)           # pointed upper edge
+            front = raise_(front, inter(np.abs(ang - 0.15) * 0.45 - 0.02, slab(L[:, 2], 0.14, lt - 0.26)), 0.012)
+            front = cut(front, inter(np.abs(np.abs(ang - 0.15) * 0.45 - 0.36) - 0.006, slab(L[:, 2], 0.14, lt - 0.26)),
                         0.008)
-            side = smax(np.abs(rad - 0.035) - 0.035, slab(L[:, 2], 0.04, 0.95), 0.02)
-            side = smax(side, (np.abs(ang - 1.75) - 0.6) * 0.46, 0.02)
-            d = cut(union(d, front, side), np.abs(L[:, 2] - 0.12) - 0.008, 0.01)
+            side = smax(shellp, slab(L[:, 2], 0.0, 0.92), 0.02)
+            side = smax(side, (np.abs(ang - 1.8) - 0.55) * 0.45, 0.02)
+            side = smax(side, plane(L, (0, 0.35, 0.94), V(0, 0, 0.92)), 0.02)              # slanted lower edge
+            d = cut(union(form, front, side), inter(np.abs(L[:, 2] - 0.1) - 0.007, np.abs(ang) - 2.4), 0.01)
             return d + 0.016 * tg(P)
         add(sn + "thigh", "armour", thigh, mirror_box(around(Uj, K, pad=0.7), s), rigid(sn + "UpLeg"), paint=tg,
             budget=1.1)
@@ -929,37 +962,48 @@ def marine(decals):
         def greave(P, s=s):
             L = fs(mirror(P, s))
             Lm = absx(L)
-            d = sd_tube(L, 0.12, ls - 0.04, gr, 1.0, 1.1, 0.08)
-            rad = sd_radial(L, gr, 1.0, 1.1)
+            form = shin_form(L)
             ang = np.arctan2(L[:, 0], L[:, 1])
-            front = smax(np.abs(rad - 0.03) - 0.035, slab(L[:, 2], 0.36, ls - 0.12), 0.02)
-            front = smax(front, (np.abs(ang) - 0.8) * 0.5, 0.02)
-            front = smax(front, plane(Lm, (0.3, 0, -0.95), V(0, 0, 0.36)), 0.02)            # pointed upper edge
-            front = raise_(front, inter(np.abs(ang) * 0.5 - 0.025, slab(L[:, 2], 0.45, ls - 0.2)), 0.012)
-            d = np.minimum(d, front)
+            shellp = np.abs(form - 0.035) - 0.035
+            front = smax(shellp, slab(L[:, 2], 0.34, ls - 0.2), 0.02)
+            front = smax(front, (np.abs(ang) - 0.85) * 0.45, 0.02)
+            front = smax(front, plane(Lm, (0.3, 0, -0.95), V(0, 0, 0.34)), 0.02)            # pointed upper edge
+            front = smax(front, plane(Lm, (0.3, 0, 0.95), V(0, 0, ls - 0.2)), 0.02)         # pointed lower edge
+            front = raise_(front, inter(np.abs(ang) * 0.45 - 0.02, slab(L[:, 2], 0.42, ls - 0.3)), 0.012)   # keel
+            side = smax(shellp, slab(L[:, 2], 0.45, 1.2), 0.02)
+            side = smax(side, (np.abs(ang - 1.55) - 0.35) * 0.45, 0.02)
+            d = union(form, front, side)
             back = np.pi - np.abs(ang)
-            d = cut(d, inter(np.abs(rep(L[:, 2] - 0.6, 0.08)) - 0.024, slab(L[:, 2], 0.3, 0.95), back * 0.5 - 0.2), 0.03)
-            for zc in (0.25, ls - 0.22):
-                d = cut(d, np.abs(L[:, 2] - zc) - 0.007, 0.01)
-            return d
+            d = cut(d, inter(np.abs(rep(L[:, 2] - 0.55, 0.075)) - 0.022, slab(L[:, 2], 0.3, 0.85), back * 0.45 - 0.18),
+                    0.028)                                                                    # calf vents
+            return cut(d, np.abs(L[:, 2] - 0.2) - 0.007, 0.01)
         add(sn + "greave", "armour", greave, mirror_box(around(K, Af, pad=0.75), s), rigid(sn + "Leg"), budget=1.1)
 
         def ankle(P, s=s):
-            return sd_superq(mirror(P, s) - C(*Af), (0.46, 0.46, 0.26), 2.4)
+            return sd_superq(mirror(P, s) - C(*Af), (0.4, 0.42, 0.22), 2.4)
         add(sn + "ankle", "armour", ankle, mirror_box(around(Af, pad=0.6), s), rigid(sn + "Foot"))
 
         heel, tip = fb.world((-0.45, 0, 0.2)), fb.world((1.05, 0, 0.15))
         bw = blend(sn + "Foot", sn + "ToeBase", heel * M, tip * M, 0.5)
 
         def boot(P, s=s):
+            """An armoured sabaton: a wedge sloping down to a toe rounded in plan, layered toe plates
+            with a ridge, a heel plate and hinge discs at the ankle."""
             L = fb(mirror(P, s))
             x, y, z = L[:, 0], L[:, 1], L[:, 2]
-            d = sd_box(L - C(0.05, 0, 0.28), (0.5, 0.41, 0.2), 0.1)
-            d = smin(d, sd_superq(L - C(0.6, 0, 0.18), (0.5, 0.42, 0.17), 2.6), 0.12)
-            d = smax(d, plane(L, (0.32, 0, 1), V(0.45, 0, 0.44)), 0.05)
-            for x0, x1 in ((0.38, 0.7), (0.66, 1.0)):                                         # layered toe plates
-                d = raise_(d, inter(slab(x, x0, x1), np.abs(y) - 0.36, 0.12 - z), 0.022)
-            return cut(d, inter(np.abs(z - 0.2) - 0.006, x - 0.3), 0.008)
+            d = sd_box(L - C(0.25, 0, 0.27), (0.68, 0.38, 0.17), 0.06)
+            d = smax(d, plane(L, (0.3, 0, 1), V(0.3, 0, 0.42)), 0.03)
+            xp = np.maximum(x - 0.2, 0)
+            plan = ((xp / 0.74) ** 3.5 + (np.abs(y) / 0.39) ** 3.5) ** (1 / 3.5)
+            d = smax(d, (plan - 1) * 0.39, 0.03)
+            for x0, x1 in ((0.3, 0.62), (0.58, 0.96)):                                         # layered toe plates
+                d = raise_(d, inter(slab(x, x0, x1), np.abs(y) - 0.34, 0.16 - z), 0.024)
+            d = raise_(d, inter(np.abs(y) - 0.022, 0.32 - x, 0.16 - z), 0.012)                 # ridge
+            d = raise_(d, inter(-0.24 - x, slab(z, 0.14, 0.4), np.abs(y) - 0.3), 0.022)        # heel plate
+            d = cut(d, inter(np.abs(z - 0.2) - 0.006, x - 0.25, 0.3 - np.abs(y) * 0 - 1.0), 0.008)
+            hinge = smax(np.sqrt(x ** 2 + (z - 0.44) ** 2) - 0.13, np.abs(y) - 0.43, 0.02)
+            hinge = cut(hinge, inter(np.sqrt(x ** 2 + (z - 0.44) ** 2) - 0.05, 0.4 - np.abs(y)), 0.012)
+            return np.minimum(d, hinge)
         add(sn + "boot", "armour", boot, mirror_box(around(heel, tip, pad=0.6), s), bw, budget=1.1)
 
         def sole(P, s=s):
