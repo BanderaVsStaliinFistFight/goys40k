@@ -21,12 +21,18 @@ What it does:
     Marine is broader than the base game's soldier), the fingers closed into a grip for the
     boltgun; the weights of its 229 bones go to the skeleton's 33,
   * removes the faces nothing can see (the undersuit under the plates),
-  * reduces every piece to a game-mesh budget (about 18,000 triangles in all, more on the helmet
-    and hands),
+  * reduces every piece to a game-mesh budget (about 20,000 triangles in all, more on the helmet,
+    hands and ornaments),
+  * adds the model's own ornaments: the winged Aquila on the breastplate, a skull belt buckle, a
+    skull on the right knee pad, a laurel on the left greave and purity seals as geometry; the gold
+    trims of the knee pads, greaves and forearms and the helmet's laurel baked into the texture,
   * packs the model's own UV islands into one atlas and bakes the full model onto it with Cycles
-    (normals, occlusion, curvature, paint, wear) in Ultramarines colours - the model comes without its textures - with
-    the Chapter badge on the left pauldron and the tactical arrow on the right.
-Set GOYS40K_PREVIEW_DIR to render preview pictures (through the skeleton, holding the boltgun).
+    (normals, occlusion, curvature, paint, wear) in Ultramarines colours - the model comes without
+    its textures: blue ceramite, gold on the bands the model's artists unwrapped as long strips
+    (pauldron rims, gorget, cuffs, greave edges), gunmetal vents, black undersuit, red lenses, the
+    Chapter badge on the left pauldron and the tactical arrow on the right.
+Set GOYS40K_PREVIEW_DIR to render preview pictures (through the skeleton, holding the boltgun) and
+GOYS40K_SM2_BLEND to a .blend path to keep the scene; --clay renders untextured previews quickly.
 """
 
 import math
@@ -49,7 +55,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAR = os.path.join(REPO, "cc_sm_constructor_soldier.rar")
 OUT = os.path.join(REPO, "art_cache", "sm2_marine")
 SRC = os.path.join(OUT, "src")
-TARGET_TRIS = int(os.environ.get("GOYS40K_SM2_TRIS", "18000"))
+TARGET_TRIS = int(os.environ.get("GOYS40K_SM2_TRIS", "20000"))
 FINGER_CURL = (45, 55, 35)      # degrees at the three finger joints
 SCALE = 2.7                     # model metres -> skeleton units (helmet top ~7.05; the base game's soldier 7.06)
 
@@ -68,21 +74,119 @@ soldier_boot_L_01 soldier_boot_L_01.001 soldier_boot_R_01 soldier_boot_R_01.001
 soldier_backpack soldier_backpack_cap_01
 """.split()
 
-# triangles per area, relative: the helmet and hands get more, the undersuit less
+# the model's own ornaments, as geometry: the winged Aquila on the breastplate, the skull belt
+# buckle, a skull on the right knee pad, a laurel on the left greave and purity seals
+DECOR = """
+soldier_cuirasse_02.002 soldier_belt_badge_03 soldier_knee_R_01_vanity_01 soldier_shin_L_01_vanity_01
+soldier_cuirasse_01_seal_01 soldier_hand_L_01_seal_01 soldier_shin_L_01_seal_01 soldier_shin_R_01_seal_01
+soldier_backpack_seal_02
+""".split()
+SEALS = [n for n in DECOR if "_seal_" in n]
+
+# the gold trims that lie flat on the armour (knee pads, greaves, forearms, the helmet's winged
+# emblem): baked into their piece's texture (paint and relief), no geometry of their own.  The
+# right greave's trim is the left one mirrored.
+OVERLAYS = {"soldier_knee_L_02.001": "soldier_knee_L_01", "soldier_knee_R_02.001": "soldier_knee_R_01",
+            "soldier_shin_L_03.001": "soldier_shin_L_01", "soldier_hand_L_03.002": "soldier_hand_L_01.001",
+            "soldier_hand_R_03.002": "soldier_hand_R_01.001", "soldier_helmet_01_vanity_02": "soldier_helmet_01"}
+MIRRORED_OVERLAYS = {"soldier_shin_L_03.001": "soldier_shin_R_01"}
+
+# Blender numbers the meshes that share a name (.001, .002) differently from one import to the
+# next, so each piece above is found by its name without the number, its material and its
+# triangle count (the names above are those of one import)
+SIGNATURES = {
+    "soldier_torso_base": ('soldier_torso_base', 'default_ch_undersuit_v2', 24951),
+    "soldier_torso_base.001": ('soldier_torso_base', 'default_ch_soldier_torso_03', 1166),
+    "torso_chest1": ('torso_chest1', 'default_ch_soldier_torso_03', 516),
+    "torso_chest2": ('torso_chest2', 'default_ch_soldier_torso_03', 464),
+    "torso_chest3": ('torso_chest3', 'default_ch_soldier_torso_03', 386),
+    "torso_chest4": ('torso_chest4', 'default_ch_soldier_arms_01', 560),
+    "torso_l_gauntlet": ('torso_l_gauntlet', 'default_ch_soldier_arms_01', 998),
+    "torso_r_gauntlet": ('torso_r_gauntlet', 'default_ch_soldier_arms_01', 1014),
+    "torso_l_greave": ('torso_l_greave', 'default_ch_soldier_legs_01', 2166),
+    "torso_r_greave": ('torso_r_greave', 'default_ch_soldier_legs_01', 2146),
+    "torso_l_pauldron": ('torso_l_pauldron', 'default_ch_soldier_arms_01', 1704),
+    "torso_r_pauldron": ('torso_r_pauldron', 'default_ch_soldier_arms_01', 1708),
+    "soldier_cuirasse_02": ('soldier_cuirasse_02', 'default_ch_soldier_torso_03', 7074),
+    "soldier_cuirasse_02.001": ('soldier_cuirasse_02', 'default_ch_soldier_torso_02', 1082),
+    "soldier_neck_01": ('soldier_neck_01', 'default_ch_soldier_torso_01', 2368),
+    "soldier_helmet_01": ('soldier_helmet_01', 'default_ch_soldier_helmet_01', 15444),
+    "soldier_helmet_01.001": ('soldier_helmet_01', 'glass_ch_soldier_helmet_01', 270),
+    "soldier_helmet_01.002": ('soldier_helmet_01', 'default_ch_undersuit_v2', 1300),
+    "soldier_shoulder_L_01": ('soldier_shoulder_L_01', 'default_ch_soldier_shoulders_01', 3986),
+    "soldier_shoulder_R_01": ('soldier_shoulder_R_01', 'default_ch_soldier_shoulders_01', 3986),
+    "soldier_hand_L_01": ('soldier_hand_L_01', 'default_ch_undersuit_v2', 6840),
+    "soldier_hand_L_01.001": ('soldier_hand_L_01', 'default_ch_soldier_arms_02', 8506),
+    "soldier_hand_R_01": ('soldier_hand_R_01', 'default_ch_undersuit_v2', 10443),
+    "soldier_hand_R_01.001": ('soldier_hand_R_01', 'default_ch_soldier_arms_02', 8365),
+    "soldier_belt_base": ('soldier_belt_base', 'default_ch_soldier_belt_03', 1276),
+    "soldier_belt_base.001": ('soldier_belt_base', 'default_ch_soldier_belt_01', 1040),
+    "cmn_R_side_plate_01": ('cmn_R_side_plate_01', 'default_ch_soldier_belt_03', 454),
+    "cmn_R_side_plate_01.001": ('cmn_R_side_plate_01', 'default_ch_soldier_belt_03', 454),
+    "soldier_knee_L_01": ('soldier_knee_L_01', 'default_ch_soldier_legs_02', 880),
+    "soldier_knee_R_01": ('soldier_knee_R_01', 'default_ch_soldier_legs_02', 898),
+    "soldier_shin_L_01": ('soldier_shin_L_01', 'default_ch_soldier_legs_03', 2860),
+    "soldier_shin_L_01.001": ('soldier_shin_L_01', 'default_ch_soldier_legs_04', 488),
+    "soldier_shin_R_01": ('soldier_shin_R_01', 'default_ch_soldier_legs_03', 2848),
+    "soldier_shin_R_01.001": ('soldier_shin_R_01', 'default_ch_soldier_legs_04', 488),
+    "soldier_boot_L_01": ('soldier_boot_L_01', 'default_ch_undersuit_v2', 1121),
+    "soldier_boot_L_01.001": ('soldier_boot_L_01', 'default_ch_soldier_legs_04', 4314),
+    "soldier_boot_R_01": ('soldier_boot_R_01', 'default_ch_undersuit_v2', 1121),
+    "soldier_boot_R_01.001": ('soldier_boot_R_01', 'default_ch_soldier_legs_04', 4378),
+    "soldier_backpack": ('soldier_backpack', 'default_ch_soldier_jetpack_01', 13088),
+    "soldier_backpack_cap_01": ('soldier_backpack_cap_01', 'default_ch_soldier_jetpack_01', 710),
+    "soldier_cuirasse_02.002": ('soldier_cuirasse_02', 'default_ch_soldier_vanity_01', 3760),
+    "soldier_belt_badge_03": ('soldier_belt_badge_03', 'default_ch_belts_constructor_01', 2732),
+    "soldier_knee_R_01_vanity_01": ('soldier_knee_R_01_vanity_01', 'default_ch_all_classes_attach_01', 1137),
+    "soldier_shin_L_01_vanity_01": ('soldier_shin_L_01_vanity_01', 'default_ch_all_classes_attach_01', 4072),
+    "soldier_cuirasse_01_seal_01": ('soldier_cuirasse_01_seal_01', 'default_ch_purity_seals_01', 666),
+    "soldier_hand_L_01_seal_01": ('soldier_hand_L_01_seal_01', 'default_ch_purity_seals_01', 1052),
+    "soldier_shin_L_01_seal_01": ('soldier_shin_L_01_seal_01', 'default_ch_purity_seals_01', 782),
+    "soldier_shin_R_01_seal_01": ('soldier_shin_R_01_seal_01', 'default_ch_purity_seals_01', 804),
+    "soldier_backpack_seal_02": ('soldier_backpack_seal_02', 'default_ch_purity_seals_01', 714),
+    "soldier_knee_L_02.001": ('soldier_knee_L_02', 'default_ch_all_class_trims_01', 187),
+    "soldier_knee_R_02.001": ('soldier_knee_R_02', 'default_ch_all_class_trims_01', 160),
+    "soldier_shin_L_03.001": ('soldier_shin_L_03', 'default_ch_all_class_trims_01', 730),
+    "soldier_hand_L_03.002": ('soldier_hand_L_03', 'default_ch_all_class_trims_01', 812),
+    "soldier_hand_R_03.002": ('soldier_hand_R_03', 'default_ch_all_class_trims_01', 809),
+    "soldier_helmet_01_vanity_02": ('soldier_helmet_01_vanity_02', 'default_ch_vanity_for_helmets_01', 4462),
+}
+
+# triangles per area, relative: the helmet, hands and ornaments get more, the undersuit less
 BUDGET = {"soldier_helmet_01": 5.0, "soldier_helmet_01.001": 3.0, "soldier_neck_01": 2.0,
           "soldier_hand_L_01": 1.8, "soldier_hand_R_01": 1.8, "soldier_hand_L_01.001": 1.3,
           "soldier_hand_R_01.001": 1.3, "soldier_shoulder_L_01": 1.3, "soldier_shoulder_R_01": 1.3,
-          "soldier_cuirasse_02": 1.3, "soldier_torso_base": 0.6, "soldier_backpack": 0.8}
-
-# finish (specular, metalness, gloss): satin, battle-worn ceramite rather than polished paint
-FINISH = {"armour": (0.28, 0.04, 0.36), "joint": (0.16, 0.03, 0.22), "leather": (0.12, 0.0, 0.2),
-          "metal": (0.42, 0.65, 0.4), "lens": (0.6, 0.1, 0.7)}
+          "soldier_cuirasse_02": 1.3, "soldier_torso_base": 0.6, "soldier_backpack": 0.8,
+          "soldier_cuirasse_02.002": 2.5, "soldier_belt_badge_03": 2.0, "soldier_knee_R_01_vanity_01": 2.5,
+          "soldier_shin_L_01_vanity_01": 1.5, **{n: 1.5 for n in SEALS}}
 
 # paint: by the source material's name, then by the object's
 PAINT = [("glass", "lens"), ("undersuit", "joint"), ("belt_0", "leather"), ("caps", "metal")]
 PAINT_OBJECT = {"cmn_R_side_plate_01": "armour", "cmn_R_side_plate_01.001": "armour",
                 "soldier_shoulder_L_01": "pauldron_l", "soldier_shoulder_R_01": "pauldron_r",
-                "soldier_backpack_cap_01": "metal"}
+                "soldier_backpack_cap_01": "metal", "soldier_cuirasse_02.002": "gold",
+                "soldier_belt_badge_03": "gold", "soldier_knee_R_01_vanity_01": "bone",
+                "soldier_shin_L_01_vanity_01": "gold", **{n: "gold" for n in OVERLAYS}}
+# the bands the model's artists unwrapped as long UV strips: rims (gold) or vents (gunmetal)
+STRIPS = {"soldier_shoulder_L_01": "gold", "soldier_shoulder_R_01": "gold", "soldier_neck_01": "gold",
+          "soldier_hand_L_01.001": "gold", "soldier_hand_R_01.001": "gold", "soldier_shin_L_01": "gold",
+          "soldier_shin_R_01": "gold", "soldier_helmet_01": "gunmetal", "soldier_cuirasse_02": "gunmetal",
+          "soldier_backpack": "gunmetal"}
+
+# paint -> (colour, specular, metalness, gloss, painted: can chip to steel); the finish is satin,
+# battle-worn ceramite rather than polished paint
+PAINTS = {
+    "armour": (bm.MATERIALS["armour"][0], 0.28, 0.04, 0.36, True),
+    "joint": (bm.MATERIALS["joint"][0], 0.16, 0.03, 0.22, False),
+    "leather": (bm.MATERIALS["leather"][0], 0.12, 0.0, 0.2, False),
+    "metal": (bm.MATERIALS["metal"][0], 0.42, 0.65, 0.4, False),
+    "gunmetal": ((0.13, 0.13, 0.14), 0.4, 0.7, 0.38, False),
+    "lens": (bm.MATERIALS["lens"][0], 0.6, 0.1, 0.7, False),
+    "gold": (bm.MATERIALS["trim"][0], 0.6, 0.85, 0.5, True),
+    "bone": ((0.72, 0.68, 0.56), 0.22, 0.02, 0.3, False),
+    "wax": (bm.MATERIALS["wax"][0], 0.3, 0.0, 0.42, False),
+    "parchment": (bm.MATERIALS["parchment"][0], 0.08, 0.0, 0.12, False),
+}
 
 
 # --------------------------------------------------------------------------------------------
@@ -214,6 +318,30 @@ def paint_of(obj_name, mat_name):
     return "armour"
 
 
+def find_objects():
+    """The imported object of each piece, by SIGNATURES.  Pieces with the same signature (the two
+    hip plates) are told apart by side: the first named is the one on the left (+X)."""
+    import re
+    base = lambda n: re.sub(r"\.\d{3}$", "", n)              # noqa: E731
+    index = {}
+    for o in bpy.data.objects:
+        if o.type != "MESH":
+            continue
+        o.data.calc_loop_triangles()
+        m = o.material_slots[0].material.name if o.material_slots and o.material_slots[0].material else ""
+        index.setdefault((base(o.name), base(m), len(o.data.loop_triangles)), []).append(o)
+    found, taken = {}, {}
+    for name, sig in SIGNATURES.items():
+        obs = index.get(sig)
+        if not obs:
+            raise SystemExit(f"{name}: no mesh {sig} in the model")
+        obs = sorted(obs, key=lambda o: -np.mean([(o.matrix_world @ v.co).x for v in o.data.vertices]))
+        k = taken.get(sig, 0)
+        found[name] = obs[min(k, len(obs) - 1)]
+        taken[sig] = k + 1
+    return found
+
+
 class Piece:
     """One source mesh: vertices (game space), triangles, paint per triangle, game-bone weights."""
 
@@ -235,8 +363,9 @@ def read_model(path):
     keys = list(X)
     bones = [b["name"] for b in geo.SKELETON["bones"]]
     pieces = []
-    for name in PARTS:
-        ob = bpy.data.objects[name]
+    found = find_objects()
+    for name in PARTS + DECOR + list(OVERLAYS):
+        ob = found[name]
         me = ob.data
         W = np.array(ob.matrix_world) * 1.0
         co = np.empty(len(me.vertices) * 3, np.float32)
@@ -277,7 +406,7 @@ def read_model(path):
             Q += XW[:, k:k + 1] * (P @ M.T + t)
         p = Piece()
         p.name, p.v, p.f = name, Q, T.reshape(-1, 3).astype(np.int64)
-        p.paint = np.array([mats[min(i, len(mats) - 1)] for i in mi])
+        p.paint = np.array([mats[min(i, len(mats) - 1)] for i in mi], dtype="<U16")
         p.uv = uv.reshape(-1, 2)[L].reshape(-1, 3, 2)          # per triangle corner: the model's own UVs
         p.w = BW
         pieces.append(p)
@@ -296,6 +425,99 @@ def weld(p, eps=2e-4):
     p.f, p.paint, p.uv = f[ok], p.paint[ok], p.uv[ok]
 
 
+def union_find(n, pairs):
+    """Connected components: a root index for each of n items, joined by the (a, b) pairs."""
+    parent = np.arange(n)
+
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+    for a, b in pairs:
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[rb] = ra
+    return np.array([find(i) for i in range(n)])
+
+
+def uv_islands(p):
+    """The UV island of each triangle: triangles join across an edge whose corners carry the same
+    UVs on both sides."""
+    seen, pairs = {}, []
+    for i in range(len(p.f)):
+        for k in range(3):
+            a, b = int(p.f[i, k]), int(p.f[i, (k + 1) % 3])
+            ua, ub = tuple(np.round(p.uv[i, k], 4)), tuple(np.round(p.uv[i, (k + 1) % 3], 4))
+            key = (a, b, ua, ub) if a < b else (b, a, ub, ua)
+            if key in seen:
+                pairs.append((seen[key], i))
+            else:
+                seen[key] = i
+    return union_find(len(p.f), pairs)
+
+
+def paint_strips(pieces):
+    """The bands the model's artists unwrapped as long, thin UV strips - the pauldron rims, the
+    gorget ring, cuffs and greave edges, the vents - painted gold or gunmetal (STRIPS)."""
+    for p in pieces:
+        paint = STRIPS.get(p.name)
+        if not paint:
+            continue
+        isl = uv_islands(p)
+        n = 0
+        for r in np.unique(isl):
+            m = isl == r
+            if m.sum() < 3:
+                continue
+            uv = p.uv[m].reshape(-1, 2)
+            ext = uv.max(0) - uv.min(0)
+            if max(ext) > 5 * max(min(ext), 1e-4):
+                p.paint[m] = paint
+                n += int(m.sum())
+        print(f"  {p.name}: {n} of {len(p.f)} triangles {paint}", flush=True)
+
+
+def split_seals(pieces):
+    """Purity seals: the wax (the largest part) red; the parchment strips cream and two-sided (a
+    reversed copy on vertices of its own: the game draws no back faces)."""
+    for p in pieces:
+        if p.name not in SEALS:
+            continue
+        comp = union_find(len(p.v), [(a, b) for f in p.f for a, b in ((f[0], f[1]), (f[1], f[2]))])
+        roots, counts = np.unique(comp, return_counts=True)
+        par = comp[p.f[:, 0]] != roots[np.argmax(counts)]
+        p.paint[:] = "wax"
+        p.paint[par] = "parchment"
+        if par.any():
+            used = np.unique(p.f[par])
+            remap = np.full(len(p.v), -1)
+            remap[used] = len(p.v) + np.arange(len(used))
+            p.v, p.w = np.vstack([p.v, p.v[used]]), np.vstack([p.w, p.w[used]])
+            p.f = np.vstack([p.f, remap[p.f[par]][:, ::-1]])
+            p.uv = np.concatenate([p.uv, p.uv[par][:, ::-1]])
+            p.paint = np.concatenate([p.paint, p.paint[par]])
+
+
+def split_overlays(pieces):
+    """The overlays (OVERLAYS) taken out of the pieces: each goes to its host's bake group, and
+    MIRRORED_OVERLAYS get a mirrored copy for the other side."""
+    keep, over = [], []
+    for p in pieces:
+        if p.name not in OVERLAYS:
+            keep.append(p)
+            continue
+        p.group = OVERLAYS[p.name]
+        over.append(p)
+        if p.name in MIRRORED_OVERLAYS:
+            q = Piece()
+            q.name, q.group = p.name + "_mirrored", MIRRORED_OVERLAYS[p.name]
+            q.v, q.f, q.w = p.v * [-1.0, 1.0, 1.0], p.f[:, ::-1].copy(), p.w
+            q.uv, q.paint = p.uv[:, ::-1].copy(), p.paint.copy()
+            over.append(q)
+    return keep, over
+
+
 # --------------------------------------------------------------------------------------------
 # hidden faces, reduction
 # --------------------------------------------------------------------------------------------
@@ -310,11 +532,17 @@ def fibonacci(n):
 
 def visible_faces(pieces, n_dirs=160):
     """Per piece, a mask of the triangles a ray from outside can reach (from any of n_dirs
-    directions) - the rest (the undersuit under the plates, the insides) is dropped."""
+    directions) - the rest (the undersuit under the plates, the insides) is dropped.  The armour
+    is hidden only by armour: what lies under an ornament stays (no holes if it is reduced)."""
     V = np.vstack([p.v for p in pieces])
     offs = np.cumsum([0] + [len(p.v) for p in pieces])
     F = np.vstack([p.f + o for p, o in zip(pieces, offs[:-1])])
     tree = BVHTree.FromPolygons(V.tolist(), F.tolist(), epsilon=0.0)
+    base = [p for p in pieces if p.name not in DECOR]
+    bo = np.cumsum([0] + [len(p.v) for p in base])
+    btree = BVHTree.FromPolygons(np.vstack([p.v for p in base]).tolist(),
+                                 np.vstack([p.f + o for p, o in zip(base, bo[:-1])]).tolist(), epsilon=0.0)
+    is_base = np.concatenate([np.full(len(p.f), p.name not in DECOR) for p in pieces])
     a, b, c = V[F[:, 0]], V[F[:, 1]], V[F[:, 2]]
     n = np.cross(b - a, c - a)
     n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
@@ -328,7 +556,7 @@ def visible_faces(pieces, n_dirs=160):
         for j in np.argsort(-dots):
             if dots[j] <= 0.02:                 # only the front: the game draws no back faces
                 break
-            if tree.ray_cast(o, DV[j])[0] is None:
+            if (btree if is_base[i] else tree).ray_cast(o, DV[j])[0] is None:
                 vis[i] = True
                 break
     out, k = [], 0
@@ -417,13 +645,15 @@ def decimate_uv(p, target):
 # Blender objects, materials, bake
 # --------------------------------------------------------------------------------------------
 
-def to_object(pieces, name, bones, low):
+def to_object(pieces, name, bones, low, groups):
     """One object of the pieces; returns (object, positions, exploded positions) as
-    build_marine_model.bake_all wants.  Each piece is its own bake group."""
+    build_marine_model.bake_all wants.  Each bake group (groups: names; a piece's group is its
+    host's for an overlay, else its own) is moved to its own place for the bake."""
     paints = sorted({x for p in pieces for x in p.paint})
     V, F, MI, Wt, shifts = [], [], [], [], []
     off = 0
-    for k, p in enumerate(pieces):
+    for p in pieces:
+        k = groups.index(getattr(p, "group", p.name))
         V.append(p.v)
         F.append(p.f + off)
         MI.append(np.array([paints.index(x) for x in p.paint], np.int32))
@@ -488,7 +718,8 @@ def add_badges(pieces):
     """The pauldron badges: each pauldron gets a per-vertex "badge" attribute, its position in a frame
     on the pauldron's outward face (u, v in 0..1 over the badge) and how much its normal faces out;
     other pieces get -1.  The frame: the face's mean outward normal (the pauldrons are tilted, as the
-    model's arms are raised), centred on its flattest part, upright and read from outside."""
+    model's arms are raised), centred on the blue part of the face (above the gold rim), upright
+    and read from outside."""
     for p in pieces:
         p.badge = np.full((len(p.v), 3), -1.0)
         if p.name not in ("soldier_shoulder_L_01", "soldier_shoulder_R_01"):
@@ -502,13 +733,17 @@ def add_badges(pieces):
         outer = (n[:, 0] * sgn > 0.3) & (cen[:, 0] * sgn > np.percentile(cen[:, 0] * sgn, 50))
         A = (n[outer] * area[outer, None]).sum(0)
         A /= np.linalg.norm(A)
-        flat = outer & (n @ A > 0.9)
-        C = (cen[flat] * area[flat, None]).sum(0) / area[flat].sum()
         U = np.cross(-A, [0, 0, 1.0])
         U /= np.linalg.norm(U)
         V = np.cross(U, -A)
-        r = 0.3
-        d = p.v - (C + 0.06 * V)
+        # the middle of the blue face (above the gold rim) as seen along A, and a badge that fits it
+        blue = (n @ A > 0.2) & np.char.startswith(p.paint, "pauldron")
+        pu, pv = cen[blue] @ U, cen[blue] @ V
+        u0, u1 = np.percentile(pu, [3, 97])
+        v0, v1 = np.percentile(pv, [3, 97])
+        C = U * (u0 + u1) / 2 + V * (v0 + v1) / 2
+        r = min(0.3, 0.38 * (v1 - v0), 0.38 * (u1 - u0))
+        d = p.v - C
         vn = vertex_normals(p.v, p.f)
         p.badge = np.stack([d @ U / (2 * r) + 0.5, d @ V / (2 * r) + 0.5, vn @ A], 1)
         print(f"badge {p.name}: centre {np.round(C, 2)}, facing {np.round(A, 2)}", flush=True)
@@ -524,17 +759,15 @@ def vertex_normals(v, f):
 
 def setup_bake_materials(ob, imgs):
     """The bake outputs of every paint (as build_marine_model.setup_materials: colour, mask, wear,
-    curvature) - Ultramarines blue, black undersuit, red lenses, leather, steel; the badges are
-    projected onto the pauldrons."""
-    M = bm.MATERIALS
+    curvature) - Ultramarines blue, gold trims and ornaments, gunmetal vents, black undersuit, red
+    lenses, leather, bone, purity seals; the badges are projected onto the pauldrons."""
     for slot in ob.material_slots:
         mat = slot.material
         if mat.node_tree.nodes.get("bake_color"):
             continue
         name = mat.name.split(".")[0]
         base = "armour" if name.startswith("pauldron") else name
-        col, spec, metal, gloss, painted = M[base]
-        spec, metal, gloss = FINISH.get(base, (spec, metal, gloss))
+        col, spec, metal, gloss, painted = PAINTS[base]
         sh = bm.Shader(mat)
         color = col
         if name.startswith("pauldron"):
@@ -558,7 +791,7 @@ def setup_bake_materials(ob, imgs):
         if base == "armour":
             var = sh.math("MULTIPLY", var, sh.math("ADD", sh.math("MULTIPLY", sh.smooth(1.0, 7.0, sh.sep.outputs[2]),
                                                                    0.12), 0.92))
-        if base == "leather":
+        if base in ("leather", "parchment"):
             var = sh.math("ADD", sh.math("MULTIPLY", sh.noise(160.0, 2.0), 0.22),
                           sh.math("ADD", sh.math("MULTIPLY", sh.noise(6.0, 3.0), 0.25), 0.62))
         color = sh.mix(color, sh.rgb(var, var, var), 1.0, "MULTIPLY")
@@ -617,7 +850,7 @@ def clay_previews(low, high):
     high.hide_render = True
     for slot in low.material_slots:
         name = slot.material.name.split(".")[0]
-        col = bm.MATERIALS["armour" if name.startswith("pauldron") else name][0]
+        col = PAINTS["armour" if name.startswith("pauldron") else name][0]
         b = slot.material.node_tree.nodes["Principled BSDF"]
         b.inputs["Base Color"].default_value = (*col, 1)
         b.inputs["Roughness"].default_value = 0.35
@@ -636,6 +869,9 @@ def build():
     pieces, bones = read_model(find_fbx())
     for p in pieces:
         weld(p)
+    pieces, overlays = split_overlays(pieces)
+    paint_strips(pieces)
+    split_seals(pieces)
     vis = visible_faces(pieces)
     shown = []
     for p, m in zip(pieces, vis):
@@ -654,8 +890,9 @@ def build():
     alphas = bm.decal_alphas()
     imgs = {k: bm.bl_image(k, alphas[k]) for k in ("chapter", "arrow")}
     add_badges(shown)
-    lowt = to_object(low, "space_marine", bones, True)
-    hight = to_object(shown, "space_marine_sculpt", bones, False)
+    groups = [p.name for p in shown]
+    lowt = to_object(low, "space_marine", bones, True, groups)
+    hight = to_object(shown + overlays, "space_marine_sculpt", bones, False, groups)
     lo_ob, hi_ob = lowt[0], hight[0]
     if "--clay" in sys.argv:                   # a quick look at the game mesh through the skeleton
         clay_previews(lo_ob, hi_ob)
@@ -677,6 +914,8 @@ def build():
         bm.preview_material(lo_ob, passes, d, s, "body")
         bm.render_previews(lo_ob, bolter_object())
         side_views(lo_ob)
+    if os.environ.get("GOYS40K_SM2_BLEND"):            # keep the scene, to look into it
+        bpy.ops.wm.save_as_mainfile(filepath=os.environ["GOYS40K_SM2_BLEND"])
 
 
 if __name__ == "__main__":
