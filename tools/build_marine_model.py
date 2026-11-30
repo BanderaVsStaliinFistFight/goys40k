@@ -43,6 +43,7 @@ from PIL import Image, ImageDraw
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(TOOLS)
 sys.path.insert(0, TOOLS)
+import marine_design as design  # noqa: E402
 import marine_geometry as geo  # noqa: E402
 import pdx_mesh  # noqa: E402
 from marine_geometry import BONE_INDEX, BONES as _BONES_NP, SKELETON  # noqa: E402
@@ -67,7 +68,7 @@ MATERIALS = {
     "parchment": ((0.80, 0.74, 0.58), 0.12, 0.00, 0.15, False),
     "leather": ((0.17, 0.105, 0.06), 0.3, 0.00, 0.4, False),
     "cloth": ((0.52, 0.45, 0.33), 0.10, 0.00, 0.12, False),
-    "white": ((0.74, 0.74, 0.7), 0.42, 0.10, 0.55, True),
+    "white": ((0.72, 0.7, 0.62), 0.35, 0.05, 0.45, True),
     "gun_casing": ((0.075, 0.075, 0.085), 0.50, 0.45, 0.55, True),
 }
 GOLD = MATERIALS["trim"][0]
@@ -113,9 +114,34 @@ def decal_alphas():
     ImageDraw.Draw(arrow).polygon([(200, 50), (350, 210), (275, 210), (275, 350), (125, 350), (125, 210), (50, 210)],
                                   fill=white)
     chapter = generate_art.glyph_picture("ultramarines", 400, 400, line=(255, 255, 255, 255), fill=white)
+    star = Image.new("RGBA", (400, 400), (0, 0, 0, 0))
+    pts = []
+    for k in range(24):                                   # a twelve-pointed star with uneven rays
+        r = (190 if k % 4 == 0 else 150) if k % 2 == 0 else 78
+        a = math.pi * k / 12 + 0.13
+        pts.append((200 + r * math.cos(a), 200 + r * math.sin(a)))
+    ImageDraw.Draw(star).polygon(pts, fill=white)
+    scroll = Image.new("RGBA", (1000, 220), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(scroll)
+    for k, ch in enumerate("ULTRA"):                      # engraved block capitals
+        x0 = 140 + k * 150
+        if ch == "U":
+            sd.line([(x0, 40), (x0, 170), (x0 + 90, 170), (x0 + 90, 40)], fill=white, width=22)
+        elif ch == "L":
+            sd.line([(x0, 40), (x0, 170), (x0 + 90, 170)], fill=white, width=22)
+        elif ch == "T":
+            sd.line([(x0 - 10, 45), (x0 + 100, 45)], fill=white, width=22)
+            sd.line([(x0 + 45, 45), (x0 + 45, 175)], fill=white, width=22)
+        elif ch == "R":
+            sd.line([(x0, 175), (x0, 45), (x0 + 80, 45), (x0 + 90, 100), (x0, 105), (x0 + 95, 175)], fill=white,
+                    width=22)
+        else:
+            sd.line([(x0, 175), (x0 + 45, 40), (x0 + 90, 175)], fill=white, width=22)
+            sd.line([(x0 + 20, 125), (x0 + 70, 125)], fill=white, width=18)
     winged = np.asarray(_winged_skull_decal().resize((704, 320), Image.Resampling.LANCZOS)).astype(np.float32) / 255
     return {"aquila": winged, "skull": _alpha(skull, 256, luminance=True),
-            "chapter": _alpha(chapter, 256), "arrow": _alpha(arrow, 256)}
+            "chapter": _alpha(chapter, 256), "arrow": _alpha(arrow, 256), "star": _alpha(star, 256),
+            "scroll": np.asarray(scroll.resize((500, 110), Image.Resampling.LANCZOS))[..., 3].astype(np.float32) / 255}
 
 
 def bl_image(name, alpha):
@@ -157,7 +183,7 @@ def build_object(surfs, name, high):
         v, f = s.mesh(high)
         gouges.append(s.paint_mask if high else np.zeros(len(v)))
         side = getattr(s, "stance_side", None)
-        stances.append(geo.to_stance(np.asarray(v, np.float32), side) if side else np.zeros((len(v), 3)))
+        stances.append(design.to_stance(np.asarray(v, np.float32), side) if side else np.zeros((len(v), 3)))
         k = groups.index(s.group)
         shifts.append(np.tile([40.0 * (k % 12 + 1), 40.0 * (k // 12 + 1), 0.0], (len(v), 1)))
         if s.material not in mats:
@@ -331,23 +357,21 @@ def setup_materials(ob, imgs, dust_on=True):
         color = col
         if name == "armour":
             sep = sh.sep.outputs
-            aq = sh.projected(imgs["aquila"], *geo.AQUILA)
+            aq = sh.projected(imgs["aquila"], *design.AQUILA)
             outer = sh.math("GREATER_THAN", sh.ssep.outputs[0], 1.3)
-            ch = sh.math("MULTIPLY", sh.projected(imgs["chapter"], *geo.CHAPTER_PAULDRON, sep=sh.ssep),
+            ch = sh.math("MULTIPLY", sh.projected(imgs["chapter"], *design.CHAPTER_PAULDRON, sep=sh.ssep),
                          sh.math("MULTIPLY", outer, sh.math("GREATER_THAN", sep[0], 0.0)))
-            kn = sh.math("MULTIPLY", sh.projected(imgs["chapter"], *geo.CHAPTER_KNEE),
+            kn = sh.math("MULTIPLY", sh.projected(imgs["chapter"], *design.CHAPTER_KNEE),
                          sh.math("LESS_THAN", sep[2], 2.7))
-            ar = sh.math("MULTIPLY", sh.projected(imgs["arrow"], *geo.ARROW_PAULDRON, sep=sh.ssep),
+            ar = sh.math("MULTIPLY", sh.projected(imgs["star"], *design.STAR_PAULDRON, sep=sh.ssep),
                          sh.math("MULTIPLY", outer, sh.math("LESS_THAN", sep[0], 0.0)))
             ax = sh.math("ABSOLUTE", sep[0])
-            hs, hp = geo.HELMET_SCALE, geo.HELMET_PIVOT        # the crest stripe of the (scaled) helmet
-            top = sh.math("MULTIPLY", sh.math("GREATER_THAN", sep[2], hp[2] + (6.8 - hp[2]) * hs),
-                          sh.math("LESS_THAN", sep[1], hp[1] + (0.42 - hp[1]) * hs))
-            white = sh.math("MULTIPLY", top, sh.math("LESS_THAN", ax, geo.STRIPE_WHITE))
-            red = sh.math("MULTIPLY", top, sh.math("LESS_THAN", ax, geo.STRIPE_RED))
-            color = sh.mix(sh.mix(sh.mix(sh.mix(col, GOLD, aq), WHITE, sh.math("MAXIMUM", ch, kn)), WHITE, ar),
-                           WHITE, white)
-            color = sh.mix(color, RED, red)
+            top = sh.math("MULTIPLY", sh.math("GREATER_THAN", sep[2], design.STRIPE_TOP),
+                          sh.math("LESS_THAN", sep[1], design.STRIPE_BACK))
+            white = sh.math("MULTIPLY", top, sh.math("LESS_THAN", ax, design.STRIPE_WHITE))
+            red = sh.math("MULTIPLY", top, sh.math("LESS_THAN", ax, design.STRIPE_RED))
+            color = sh.mix(sh.mix(sh.mix(col, GOLD, aq), WHITE, sh.math("MAXIMUM", ch, kn)), WHITE, white)
+            color = sh.mix(sh.mix(color, RED, red), RED, ar)          # the veteran's red star
             gold = aq
         else:
             gold = None
@@ -545,7 +569,7 @@ def build():
     alphas = decal_alphas()
     imgs = {k: bl_image(k, a) for k, a in alphas.items()}
 
-    surfs = geo.marine(alphas)
+    surfs = design.marine(alphas)
     lowt = build_object(surfs, "space_marine", high=False)
     hight = build_object(surfs, "space_marine_sculpt", high=True)
     low, high = lowt[0], hight[0]
@@ -559,7 +583,7 @@ def build():
                locator_nodes(SKELETON["locators"]))
     print(f"space_marine.mesh: {len(buf['p'])} vertices, {len(buf['tri'])} triangles", flush=True)
 
-    gsurfs = geo.bolter(alphas)
+    gsurfs = design.bolter(alphas)
     glowt = build_object(gsurfs, "space_marine_bolter", high=False)
     ghight = build_object(gsurfs, "space_marine_bolter_sculpt", high=True)
     glow, ghigh = glowt[0], ghight[0]
@@ -658,7 +682,7 @@ def pose_world(rig, name, axis, deg):
 def stance(rig):
     """The arms lowered as in the base game's stances, the forearms forward."""
     for side, sgn in (("Left", 1), ("Right", -1)):
-        pose_world(rig, side + "Arm", "Y", sgn * geo.STANCE)
+        pose_world(rig, side + "Arm", "Y", sgn * design.STANCE)
         pose_world(rig, side + "ForeArm", "X", -50)
 
 
