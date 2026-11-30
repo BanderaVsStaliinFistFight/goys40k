@@ -675,13 +675,16 @@ def render_previews(body, gun):
     gun.matrix_world = node_matrix_blender("Right_Hand_node")
     stance(rig)
     target = Vector((0, 0, 3.8))
-    sc.cycles.samples = 64
+    sc.cycles.samples = 96
     lighting("studio")
+    gun.hide_render = True                 # the preview stance is not the game's rifle hold
     render_views(os.path.join(PREVIEW_DIR, "marine_stance.png"), [(0, 6), (35, 12), (160, 12)], target)
-    render_views(os.path.join(PREVIEW_DIR, "marine_close.png"), [(22, 8), (-35, 5)], Vector((0, 0, 5.6)),
-                 dist=6.8)
+    render_views(os.path.join(PREVIEW_DIR, "marine_close.png"), [(22, 8), (-35, 5)], Vector((0, 0, 5.75)),
+                 dist=6.0)
+    render_views(os.path.join(PREVIEW_DIR, "marine_head.png"), [(0, 4), (35, 8)], Vector((0, -0.1, 6.65)), dist=3.0)
     render_views(os.path.join(PREVIEW_DIR, "marine_legs.png"), [(25, 5), (-150, 10)], Vector((0, 0, 2.2)),
                  dist=8.0)
+    gun.hide_render = False
     pb = rig.pose.bones
     for n, r in (("LeftUpLeg", (-30, 0, 0)), ("RightUpLeg", (25, 0, 0)), ("LeftLeg", (40, 0, 0)),
                  ("back_mid", (8, 0, 10))):

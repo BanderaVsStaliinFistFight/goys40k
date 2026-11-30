@@ -24,7 +24,7 @@ import numpy as np
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 SKELETON = json.load(open(os.path.join(TOOLS, "data", "infantry_skeleton.json")))
-HI_VOXEL = float(os.environ.get("GOYS40K_MARINE_VOXEL", "0.007"))        # sculpt grid (units)
+HI_VOXEL = float(os.environ.get("GOYS40K_MARINE_VOXEL", "0.0078"))        # sculpt grid (units)
 LOW_VOXEL = float(os.environ.get("GOYS40K_MARINE_LOW_VOXEL", "0.016"))    # game mesh grid before reduction
 LOW_DENSITY = float(os.environ.get("GOYS40K_MARINE_DENSITY", "95"))      # game mesh triangles per unit^2
 F32 = np.float32
@@ -485,9 +485,9 @@ def superellipse(a, b, ra, rb, n):
 # proportions and decal placements (shared with the build's paint)
 # --------------------------------------------------------------------------------------------
 
-HELMET_SCALE, HELMET_PIVOT = 1.2, V(0, 0.02, 6.6)
+HELMET_SCALE, HELMET_PIVOT = 1.25, V(0, 0.02, 6.6)
 STRIPE_RED, STRIPE_WHITE = 0.1 * HELMET_SCALE, 0.145 * HELMET_SCALE   # the helmet's crest stripe (half widths)
-AQUILA = (0, -0.9, 0.9, 2, 5.34, 6.16, 1, -1)                  # the winged skull on the breastplate
+AQUILA = (0, -0.86, 0.86, 2, 5.37, 6.15, 1, -1)                 # the winged skull on the breastplate
 
 # The arms hang well below the bind pose's in the base game's stances (holding the rifle), so
 # the pauldrons are designed with the upper arm lowered by STANCE degrees about the shoulder
@@ -511,14 +511,14 @@ def to_stance(P, s=1):
     return ((Q - _A.astype(F32)) @ STANCE_R.T.astype(F32) + _A.astype(F32)).astype(F32)
 
 
-PAULDRON_C = V(1.02, 0.12, 5.8)                                # pauldron centre (stance space, left)
+PAULDRON_C = V(0.97, 0.12, 5.76)                               # pauldron centre (stance space, left)
 PAULDRON_F = frame(PAULDRON_C, (0.15, 0, 1), (1, 0, 0))        # its frame (local +y: back)
-PAULDRON_R, PAULDRON_N = (0.68, 0.8, 0.86), 2.3
-PAULDRON_FRONT = (unit((-0.92, -0.26, 0.3)), 0.42)             # its inner front edge: normal and offset
-PAULDRON_BOTTOM = (unit((0, 0.35, -1)), 0.56)                  # its lower edge, rising towards the back
-_pc = PAULDRON_F.world((0.72, 0.02, -0.12))                      # centre of its outer face (stance space)
-CHAPTER_PAULDRON = (1, _pc[1] + 0.36, _pc[1] - 0.36, 2, _pc[2] - 0.36, _pc[2] + 0.36, 0, 1)
-ARROW_PAULDRON = (1, _pc[1] - 0.24, _pc[1] + 0.24, 2, _pc[2] - 0.22, _pc[2] + 0.26, 0, -1)
+PAULDRON_R, PAULDRON_N = (0.6, 0.7, 0.76), 2.3
+PAULDRON_FRONT = (unit((-0.92, -0.26, 0.3)), 0.37)             # its inner front edge: normal and offset
+PAULDRON_BOTTOM = (unit((0, 0.35, -1)), 0.5)                   # its lower edge, rising towards the back
+_pc = PAULDRON_F.world((0.64, 0.02, -0.1))                      # centre of its outer face (stance space)
+CHAPTER_PAULDRON = (1, _pc[1] + 0.32, _pc[1] - 0.32, 2, _pc[2] - 0.32, _pc[2] + 0.32, 0, 1)
+ARROW_PAULDRON = (1, _pc[1] - 0.21, _pc[1] + 0.21, 2, _pc[2] - 0.19, _pc[2] + 0.23, 0, -1)
 
 
 def pauldron_dome(L):
@@ -561,12 +561,12 @@ def _pauldron_rivets():
         lo, hi = np.where(inside, mid, lo), np.where(inside, hi, mid)
     P = dirs * lo[:, None]
     ef, eb = pauldron_edges(P.astype(F32))
-    cand = P[(np.abs(ef - 0.07) < 0.006) & (eb > 0.17)]
+    cand = P[((np.abs(ef - 0.06) < 0.006) & (eb > 0.15)) | ((np.abs(eb - 0.1) < 0.006) & (ef > 0.3))]
     picked = []
     for p in cand[np.argsort(-cand[:, 2])]:
-        if all(np.linalg.norm(p - q) > 0.14 for q in picked):
+        if all(np.linalg.norm(p - q) > 0.13 for q in picked):
             picked.append(p)
-    return [C(*(p + unit(p) * 0.035)) for p in picked]
+    return [C(*(p + unit(p) * 0.032)) for p in picked]
 
 
 def marine(decals):
@@ -634,13 +634,19 @@ def marine(decals):
         plate_ = raise_(plate_, inter(np.abs(L[:, 0]) - 0.014, slab(L[:, 2], -0.16, 0.1), -0.06 - L[:, 1]), 0.008)
         top = 0.115 + 0.36 * np.abs(L[:, 0])
         eye = inter(slab(L[:, 2] - top, -0.07, -0.026), slab(np.abs(L[:, 0]), 0.034, 0.205))
+        plate_ = raise_(plate_, inter(np.abs(eye + 0.006) - 0.007, -0.06 - L[:, 1]), 0.007)  # lens frames
         plate_ = cut(plate_, eye, 0.04)                                                        # eye slits
         for c, u in vents:
             q = np.stack([np.abs(L[:, 0]), L[:, 2]], 1) - c
             nrm = np.array([-u[1], u[0]], F32)
             plate_ = cut(plate_, inter(np.abs(q @ nrm) - 0.011, np.abs(q @ u) - 0.062), 0.03)   # vents
         d = np.minimum(d, plate_)
-        d = cut(d, inter(np.abs(x - 0.145) - 0.005, 6.8 - z, y - 0.38), 0.006)               # stripe seams
+        d = raise_(d, inter(x - 0.148, 6.79 - z, y - 0.42), 0.008)                         # crest band
+        d = cut(d, inter(np.abs(x - 0.155) - 0.004, 6.79 - z, y - 0.42), 0.006)
+        ear = sd_box2(Q[:, 1] - 0.06, Q[:, 2] - 6.61, (0.14, 0.15), 0.06)
+        d = raise_(d, inter(ear, 0.2 - x), 0.012)                                            # ear plates
+        d = cut(d, inter(np.abs(ear + 0.025) - 0.004, 0.2 - x), 0.006)
+        d = cut(d, inter(np.abs(rep(z - 6.55, 0.034)) - 0.0075, x - 0.12, 0.3 - y, slab(z, 6.49, 6.63)), 0.012)
         return d * Hs
     add("helmet", "armour", helmet, ((-0.5, -0.7, 6.1), (0.5, 0.6, 7.25)), head, voxel=0.004, budget=3.8,
         sym=True)
@@ -660,13 +666,20 @@ def marine(decals):
     add("helmet_skull", "metal", helmet_skull, ((-0.15, -0.45, 6.65), (0.15, -0.1, 7.05)), head, voxel=0.003,
         budget=2.0)
     reb_f = frame(V(0.25, -0.1, 6.45), (1, -0.55, -0.35), (0, 0, 1))
+    reb_hose = []
+    for t0, t1 in zip(np.linspace(0, 1, 7)[:-1], np.linspace(0, 1, 7)[1:]):
+        a, b, c = V(0.2, -0.04, 6.47), V(0.26, 0.08, 6.4), V(0.2, 0.18, 6.32)
+        reb_hose.append(tuple((1 - t) ** 2 * a + 2 * (1 - t) * t * b + t * t * c for t in (t0, t1)))
 
     def rebreathers(P):
         L = reb_f(absx(helmet_space(P)))
         d = sd_tube(L, -0.08, 0.07, 0.085, round_=0.015)
         d = cut(d, inter(np.abs(rep(L[:, 2], 0.022)) - 0.0055, L[:, 2] - 0.05), 0.012)       # coil ribs
         d = cut(d, inter(np.sqrt(L[:, 0] ** 2 + L[:, 1] ** 2) - 0.045, -L[:, 2] + 0.05), 0.015)   # open end
-        return d * Hs
+        Q = absx(helmet_space(P))
+        hose = union(*(sd_capsule(Q, p0, p1, 0.032) for p0, p1 in reb_hose))
+        hose = cut(hose, np.abs(rep(Q[:, 1] * 0.9 + Q[:, 2] * 0.3, 0.022)) - 0.005, 0.007)
+        return np.minimum(d, hose) * Hs
     add("rebreathers", "metal", rebreathers, ((-0.55, -0.45, 6.15), (0.55, 0.2, 6.65)), head, voxel=0.0035,
         budget=2.0, sym=True)
 
@@ -679,7 +692,7 @@ def marine(decals):
     collar_rivets = []
     for k in range(22):
         a = math.pi * (0.06 + 0.88 * k / 21)              # round the back and the sides, not the front
-        collar_rivets.append(C(0.66 * math.cos(a - math.pi / 2) * 0.95, 0.08 + 0.58 * math.sin(a - math.pi / 2) * -1, 0))
+        collar_rivets.append(C(0.575 * math.cos(a - math.pi / 2), 0.08 - 0.525 * math.sin(a - math.pi / 2), 0))
 
     def collar(P):
         """A massive two-stepped collar ring with rivets: the helmet sits sunk in it; low at the front,
@@ -688,9 +701,9 @@ def marine(decals):
         y, z = Q[:, 1], Q[:, 2]
         rise = smooth(-0.45, 0.35, y) - 0.07 * bump(Q[:, 0], 0, 0.16) * (y < 0)
         L = Q - C(0, 0.08, 0)
-        outer = superellipse(L[:, 0], L[:, 1], 0.7, 0.62, 2.4)
-        inner = superellipse(L[:, 0], L[:, 1], 0.41, 0.41, 2.2)
-        mid = superellipse(L[:, 0], L[:, 1], 0.54, 0.51, 2.3)
+        outer = superellipse(L[:, 0], L[:, 1], 0.64, 0.57, 2.4)
+        inner = superellipse(L[:, 0], L[:, 1], 0.4, 0.4, 2.2)
+        mid = superellipse(L[:, 0], L[:, 1], 0.51, 0.48, 2.3)
         top_low, top_high = 6.27 + 0.18 * rise, 6.37 + 0.24 * rise
         low = cmax(np.maximum(outer, -mid), inter(z - top_low, 5.95 - z), 0.035)
         high = cmax(np.maximum(mid + 0.012, -inner), inter(z - top_high, 5.95 - z), 0.03)
@@ -705,19 +718,19 @@ def marine(decals):
     # ---- torso: a barrel chest under a breastplate with the winged skull --------------------------------
     def chest_form(P):
         Q = absx(P)
-        d = sd_superq(Q - C(0, 0.06, 5.55), (0.88, 0.62, 0.6), 2.6)                       # rib cage
-        d = smin(d, sd_superq(Q - C(0.36, -0.37, 5.7), (0.42, 0.26, 0.3), 2.3), 0.08)     # pectorals
+        d = sd_superq(Q - C(0, 0.06, 5.55), (0.83, 0.6, 0.6), 2.6)                        # rib cage
+        d = smin(d, sd_superq(Q - C(0.34, -0.36, 5.7), (0.4, 0.25, 0.3), 2.3), 0.08)      # pectorals
         d = smin(d, sd_superq(Q - C(0, -0.42, 5.64), (0.2, 0.22, 0.36), 2.2), 0.08)       # sternum
         d = smin(d, sd_superq(Q - C(0, 0.32, 5.82), (0.78, 0.46, 0.4), 2.2), 0.1)        # upper back
-        d = smin(d, sd_superq(Q - C(0.6, 0.12, 5.35), (0.28, 0.4, 0.42), 2.2), 0.12)     # lats
+        d = smin(d, sd_superq(Q - C(0.56, 0.12, 5.35), (0.27, 0.4, 0.42), 2.2), 0.12)    # lats
         return smin(d, sd_superq(Q - C(0, 0.06, 4.98), (0.62, 0.45, 0.34), 2.4), 0.12)   # waist
     add("chest", "armour", chest_form, ((-1.1, -0.85, 4.55), (1.1, 0.95, 6.35)), spine, sym=True, budget=0.45,
         voxel=0.008)
 
     def breast_region(Q):
         x, y, z = Q[:, 0], Q[:, 1], Q[:, 2]
-        u = x / 0.84
-        return inter(x - 0.84, 5.06 + 0.32 * u * u - z, z - 6.16 + 0.12 * u * u, y + 0.04)
+        u = x / 0.8
+        return inter(x - 0.8, 5.06 + 0.32 * u * u - z, z - 6.16 + 0.12 * u * u, y + 0.04)
 
     g1 = claws(V(0.46, -0.7, 5.78), (1, 0, -0.6), (0.25, -1, 0.1))
     g2 = claws(V(-0.56, -0.62, 5.36), (0.4, 0, 1), (-0.35, -1, 0), n=2, length=0.16)
@@ -732,7 +745,8 @@ def marine(decals):
         d = plate(chest_form(P), reg, t=0.08, k=0.03)
         d = cut(d, np.abs(reg + 0.08) - 0.0065, 0.011)                                       # inset panel line
         d = raise_(d, inter(x - 0.028, slab(z, 5.1, 5.36), y + 0.3), 0.014)                  # keel
-        d = cut(d, inter(np.abs(rep(x - 0.5, 0.075)) - 0.017, slab(x, 0.4, 0.62), slab(z, 5.16, 5.32), y + 0.3),
+        d = raise_(d, cmax(inter(slab(x, 0.36, 0.7), slab(z, 5.1, 5.38)), y + 0.3, 0.0), 0.014)   # vent plates
+        d = cut(d, inter(np.abs(rep(x - 0.5, 0.07)) - 0.016, slab(x, 0.41, 0.64), slab(z, 5.15, 5.33), y + 0.3),
                 0.03)                                                                         # chest vents
         d = d - 0.036 * aquila(P) * (y < -0.3)
         return d + 0.016 * breast_paint(P)
@@ -991,7 +1005,10 @@ def marine(decals):
             L = pfr(Ps)
             ef, eb = pauldron_edges(L)
             d = plate(pauldron_dome(L), -np.minimum(ef, eb), t=0.06, gap=-0.06, k=0.02)
-            d = cut(d, inter(np.abs(L[:, 2] - 0.5) - 0.0065, ef - 0.25), 0.009)
+            m = np.minimum(ef, eb)
+            d = raise_(d, inter(slab(m, 0.115, 0.165), -m), 0.009)                            # stepped border
+            d = raise_(d, inter(np.abs(L[:, 1] + 0.02) - 0.012, 0.3 - L[:, 0], -m + 0.2), 0.006)    # crease
+            d = cut(d, inter(np.abs(L[:, 2] - 0.44) - 0.0065, ef - 0.25), 0.009)
             d = d - 0.012 * icon(Ps) * (Ps[:, 0] > 1.4)
             return d + 0.015 * pg(P)
         add(sn + "pauldron", "armour", pauldron, mirror_box(around(A, PAULDRON_C, pad=1.4), s), pw, paint=pg,
@@ -1001,12 +1018,12 @@ def marine(decals):
             Ps = to_stance(P, s)
             L = pfr(Ps)
             ef, eb = pauldron_edges(L)
-            band = inter(-ef, -eb, np.minimum(ef, eb) - 0.14)
+            band = inter(-ef, -eb, np.minimum(ef, eb) - 0.12)
             d = plate(pauldron_dome(L), band, t=0.055, gap=-0.02, k=0.012)
             along = np.arctan2(L[:, 1], L[:, 0]) * 0.8
-            chevron = np.abs(rep(along + np.abs(eb - 0.07) * 1.3, 0.05)) - 0.011             # braided lower band
-            d = cut(d, inter(chevron, eb - ef, eb - 0.13), 0.011)
-            d = cut(d, np.abs(np.minimum(ef, eb) - 0.124) - 0.005, 0.006)                    # inner border
+            chevron = np.abs(rep(along + np.abs(eb - 0.06) * 1.3, 0.045)) - 0.01              # braided lower band
+            d = cut(d, inter(chevron, eb - ef, eb - 0.08), 0.011)
+            d = cut(d, np.abs(np.minimum(ef, eb) - 0.106) - 0.0045, 0.006)                   # inner border
             return np.minimum(d, nearest(L, rivets) - 0.022)
         add(sn + "pauldron_trim", "trim", trim, mirror_box(around(A, PAULDRON_C, pad=1.4), s), pw, voxel=0.0045,
             budget=1.4, stance_side=s)
