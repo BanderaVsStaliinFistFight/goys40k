@@ -11,6 +11,8 @@ Fandom wiki (warhammer40k.fandom.com) instead:
     textures (window, national spirits, news picture, flag),
   * replaces the equipment designer with a loadout view that shows the
     artwork of every fitted module (armour, weapons, backpack, wargear),
+  * uses the Space Marine unit model made from the Space Marine 2 model by
+    tools/build_sm2_marine.py (art_cache/sm2_marine/), if it has been built,
   * writes build/Goys40K-install.zip (goys40k.mod + goys40k/).
 
 The artwork is (c) Games Workshop.  It is for a personal, non-distributed
@@ -806,11 +808,28 @@ def build_designers():
         f.write(text)
 
 
+def use_sm2_model():
+    """The Space Marine unit model converted from the Space Marine 2 model (tools/build_sm2_marine.py)
+    replaces the mod's own."""
+    src = os.path.join(CACHE, "sm2_marine")
+    names = ["space_marine.mesh"] + [f"space_marine_{k}.dds" for k in ("diffuse", "normal", "specular")]
+    if not all(os.path.exists(os.path.join(src, n)) for n in names):
+        print("  (no art_cache/sm2_marine: keeping the mod's own Space Marine model)")
+        return
+    dst = os.path.join(MOD_OUT, "gfx", "models", "units", "goys40k")
+    for n in names:
+        shutil.copy2(os.path.join(src, n), os.path.join(dst, n))
+    print("  Space Marine unit model: the Space Marine 2 model")
+
+
 def write_credits():
     lines = ["Goys40K personal build - artwork credits", "",
              "Warhammer 40,000 artwork (c) Games Workshop Limited, taken from the",
              "Warhammer 40k Fandom wiki (https://warhammer40k.fandom.com). Included",
              "for personal, non-commercial use only. Do not redistribute this build.", ""]
+    if os.path.exists(os.path.join(CACHE, "sm2_marine", "space_marine.mesh")):
+        lines += ["Space Marine unit model: made from the Space Marine 2 battle-brother model",
+                  "(c) Saber Interactive / Focus Entertainment / Games Workshop.", ""]
     for key, name in sorted(ART_SOURCES.items()):
         lines.append(f"{key:24s} https://warhammer40k.fandom.com/wiki/File:{urllib.parse.quote(name.replace(' ', '_'))}")
     with open(os.path.join(MOD_OUT, "ART_CREDITS.txt"), "w", encoding="utf-8", newline="\n") as f:
@@ -830,6 +849,7 @@ def main():
     build_thumbnail()
     print("Building equipment designer loadout views...")
     build_designers()
+    use_sm2_model()
     write_credits()
     zpath = os.path.join(BUILD, "Goys40K-install.zip")
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:

@@ -305,6 +305,8 @@ python3 tools/build_official_art.py
 
 It downloads the images into `art_cache/`, writes the mod to `build/goys40k/` and the install ZIP to `build/Goys40K-install.zip`. Both folders are gitignored. The artwork is © Games Workshop: keep the build for yourself and don't commit or upload it. Credits are listed in `build/goys40k/ART_CREDITS.txt`.
 
+The personal build can also use a Space Marine unit model made from the Space Marine 2 battle-brother model (`cc_sm_constructor_soldier.rar`). Run `python tools/build_sm2_marine.py` once with Blender as a Python module (`pip install bpy numpy pillow`; it needs `unar` or `bsdtar` to open the archive; about fifteen minutes). It writes the model to `art_cache/sm2_marine/`, and `build_official_art.py` then uses it instead of the mod's own model. The converter keeps the default armour, retargets it to the infantry skeleton, removes hidden faces, reduces it to about 18,000 triangles and bakes Ultramarines textures, because the model comes without its own. The model is © Saber Interactive / Focus Entertainment / Games Workshop, so the same personal-use rule applies.
+
 ## Adding a new module
 
 1. Add it to `goys40k_astartes_modules.txt` with a `category` that one of the slots allows.
