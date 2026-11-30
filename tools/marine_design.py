@@ -134,7 +134,8 @@ def side_name(s):
 
 REPLACED = ("chest", "breastplate", "Leftpauldron", "Rightpauldron", "Leftpauldron_trim", "Rightpauldron_trim",
             "helmet", "Leftthigh", "Rightthigh", "Leftgreave", "Rightgreave", "Leftvambrace", "Rightvambrace",
-            "Leftrerebrace", "Rightrerebrace")
+            "Leftrerebrace", "Rightrerebrace", "Leftkneepad", "Rightkneepad", "Leftboot", "Rightboot", "lenses",
+            "rebreathers", "vet_skull", "scroll", "seal", "strips")
 
 
 def marine(decals):
@@ -1025,14 +1026,67 @@ def torso_sdf(P):
     return np.maximum(d, np.maximum(TORSO[0][0] - P[:, 2], P[:, 2] - TORSO[-1][0]))
 
 
+# ---- pauldrons: a rounded dome over the shoulder whose rim curves - low at the front and outside,
+# rising to the back and up the neck side (stance space of the left arm, local frame P2_F) ------------------
+P2_C = V(1.0, 0.12, 5.74)
+P2_F = frame(P2_C, (0.45, 0, 1), (1, 0, 0))          # z: the dome's pole (outward and up), x: out, y: back
+P2_R, P2_N, P2_H = (0.74, 0.8, 0.72), 2.3, 0.8
+
+
+def p2_local(th, t):
+    """The pauldron's outer surface: azimuth th (0 out, -pi/2 front, pi/2 back, pi towards the neck),
+    t from the pole (0) to the equator (1) and down its flaring walls (t > 1)."""
+    a, b, c = P2_R
+    n = P2_N
+    phi = np.minimum(t, 1.0) * np.pi / 2
+    d = np.stack([np.sin(phi) * np.cos(th), np.sin(phi) * np.sin(th), np.cos(phi)], 1)
+    r = 1 / (np.abs(d[:, 0] / a) ** n + np.abs(d[:, 1] / b) ** n + np.abs(d[:, 2] / c) ** n) ** (1 / n)
+    P = d * r[:, None]
+    wall = np.maximum(t - 1.0, 0) * P2_H
+    f = 1 + 0.14 * np.clip(wall / 0.8, 0, 1)
+    P[:, 0] *= f
+    P[:, 1] *= f
+    P[:, 2] -= wall
+    return P
+
+
+def p2_edge(th):
+    """Height of the rim (local z) round the pauldron."""
+    return -0.5 + 0.12 * np.sin(th) + 0.95 * smooth(0.35, 0.97, np.cos(th + 2.25))      # rising at the front-inner side
+
+
+def p2_tedge(th):
+    z = p2_edge(th)
+    return np.where(z >= 0, (2 / np.pi) * np.arccos(np.clip(z / P2_R[2], -1, 1)), 1 + (-z) / P2_H)
+
+
+def p2_out(L):
+    n = np.stack([L[:, 0], L[:, 1], np.maximum(L[:, 2], 0)], 1)
+    return n / (np.linalg.norm(n, axis=1, keepdims=True) + 1e-9)
+
+
+def p2_to_stance(L):
+    return np.asarray(L) @ P2_F.R.T + P2_F.o
+
+
+_face = p2_to_stance(p2_local(np.array([-0.45]), np.array([0.92])))[0]     # centre of the outer face
+CHAPTER_PAULDRON = (1, _face[1] + 0.33, _face[1] - 0.33, 2, _face[2] - 0.3, _face[2] + 0.36, 0, 1)
+STAR_PAULDRON = (1, _face[1] - 0.32, _face[1] + 0.32, 2, _face[2] - 0.3, _face[2] + 0.34, 0, -1)
+SKULL_PAULDRON = (1, _face[1] - 0.17, _face[1] + 0.17, 2, _face[2] - 0.12, _face[2] + 0.22, 0, -1)
+
+
 def subd_parts(decals):
-    """The big forms as subdivision surfaces: torso, breastplate, pauldrons and their gold trim,
-    the helmet's shell and faceplate."""
-    import bpy
+    """The big forms as subdivision surfaces: torso, breastplate, pauldrons and their gold trim, the
+    helmet's shell and faceplate, limbs, kneepads, sabatons."""
+    import bmesh as _bmesh
     import marine_mesh as mm
     parts = []
     spine, head = rigid("back_mid"), rigid("head")
 
+    def reverse(bm):
+        _bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
+
+    # ---- torso and breastplate ----------------------------------------------------------------------
     def torso():
         secs = []
         for z, a, bf, bb, yc, n in TORSO:
@@ -1041,7 +1095,6 @@ def subd_parts(decals):
     parts.append(mm.MeshPart("torso", "armour", torso, spine, hi_levels=3, lo_levels=1, budget=0.5, sym=True))
 
     def breast_point(U, Vv):
-        """The breastplate's outer surface over u (across, -1..1) and v (up, 0..1)."""
         th = U * 1.28
         zb, zt = 5.12 + 0.3 * U * U, 6.12 - 0.12 * U * U
         z = zb + Vv * (zt - zb)
@@ -1065,61 +1118,102 @@ def subd_parts(decals):
     parts.append(mm.MeshPart("breastplate", "armour", breastplate, spine, hi_levels=3, lo_levels=1, budget=1.6,
                              sym=True, relief=lambda P: 0.034 * aquila(P) * (P[:, 1] < -0.3)))
 
+    # ---- pauldrons ------------------------------------------------------------------------------------
+    chapter_icon = Decal(decals["chapter"], *CHAPTER_PAULDRON)
+    skull_icon = Decal(decals["skull"], *SKULL_PAULDRON)
     for s in (1, -1):
         sn = side_name(s)
         pw = mix(**{sn + "Arm": 0.85, sn + "Shoulder": 0.15})
-        (nf, of), (nb, ob_) = PAULDRON_FRONT, PAULDRON_BOTTOM
 
-        def shell(s=s):
-            bm = mm.quad_sphere(14)
-            mm.project(bm, pauldron_dome, (0, 0, 0))
-            mm.cut(bm, nf * of, nf)
-            mm.cut(bm, nb * ob_, nb)
-            mm.place(bm, lambda P: from_stance(P @ PAULDRON_F.R.T + PAULDRON_F.o, s))
-            return mm.to_object(bm, f"pauldron{s}", solidify=(0.065, -1.0), bevel=(0.014, 2, 35))
-        icon = Decal(decals["chapter"], *CHAPTER_PAULDRON)
+        def to_bind(L, s=s):
+            return from_stance(p2_to_stance(L), s)
 
-        def icon_relief(P, s=s, icon=icon):
+        def shell(s=s, to_bind=to_bind):
+            def fn(I, J):
+                th = -np.pi + 2 * np.pi * I
+                return to_bind(p2_local(th, 0.05 + (p2_tedge(th) - 0.05) * J))
+            bm = mm.param_shell(fn, 64, 22)
+            if s < 0:
+                reverse(bm)
+            return mm.to_object(bm, f"pauldron{s}", solidify=(0.065, 0.0), bevel=(0.012, 2, 35))
+
+        def shell_relief(P, s=s):
             Ps = to_stance(P, s)
-            return 0.013 * icon(Ps) * (Ps[:, 0] > 1.35) if s > 0 else np.zeros(len(P), F32)
-        parts.append(mm.MeshPart(sn + "pauldron", "armour", shell, pw, hi_levels=3, lo_levels=1, budget=1.2,
-                                 stance_side=s, relief=icon_relief))
+            if s > 0:
+                return 0.014 * chapter_icon(Ps) * (Ps[:, 0] > 1.3)
+            return 0.02 * skull_icon(Ps) * (Ps[:, 0] > 1.3)
+        parts.append(mm.MeshPart(sn + "pauldron", "armour", shell, pw, hi_levels=3, lo_levels=1, budget=1.3,
+                                 stance_side=s, relief=shell_relief))
 
-        def trim(s=s):
-            bms = []
-            for (n1, o1), (n2, o2) in (((nf, of), (nb, ob_)), ((nb, ob_), (nf, of))):
-                bm = mm.quad_sphere(18)
-                mm.project(bm, lambda P: pauldron_dome(P) - 0.018, (0, 0, 0))
-                mm.cut(bm, n1 * o1, n1)                     # the edge
-                mm.cut(bm, n1 * (o1 - 0.13), -n1)           # 0.13 wide
-                mm.cut(bm, n2 * o2, n2)
-                bms.append(bm)
-            bm = bms[0]
-            me = bpy.data.meshes.new("tmp")
-            bms[1].to_mesh(me)
-            bms[1].free()
-            bm.from_mesh(me)
-            bpy.data.meshes.remove(me)
-            mm.place(bm, lambda P: from_stance(P @ PAULDRON_F.R.T + PAULDRON_F.o, s))
-            return mm.to_object(bm, f"trim{s}", solidify=(0.05, -1.0), bevel=(0.01, 2, 35))
+        def trim(s=s, to_bind=to_bind):
+            def fn(I, J):
+                th = -np.pi + 2 * np.pi * I
+                L = p2_local(th, p2_tedge(th) - 0.15 + 0.15 * J)
+                return to_bind(L + p2_out(L) * 0.034)
+            bm = mm.param_shell(fn, 128, 3, cap=False)
+            if s < 0:
+                reverse(bm)
+            return mm.to_object(bm, f"trim{s}", solidify=(0.05, 0.0), bevel=(0.01, 2, 35))
+
         def braid(P, s=s):
-            L = PAULDRON_F(to_stance(P, s))
-            ef, eb = pauldron_edges(L)
-            along = np.arctan2(L[:, 1], L[:, 0]) * 0.8
-            chev = np.abs(rep(along + np.abs(eb - 0.065) * 1.3, 0.045))
-            groove = (1 - smooth(0.006, 0.012, chev)) * (eb < ef) * (eb < 0.12)
-            line = 1 - smooth(0.004, 0.008, np.abs(np.minimum(ef, eb) - 0.115))
-            return -0.01 * np.maximum(groove, line)
-        parts.append(mm.MeshPart(sn + "pauldron_trim", "trim", trim, pw, hi_levels=4, lo_levels=1, budget=1.3,
+            L = P2_F(to_stance(P, s))
+            th = np.arctan2(L[:, 1], L[:, 0])
+            low = p2_edge(th) < -0.25
+            dz = L[:, 2] - p2_edge(th)
+            chev = np.abs(rep(th * 0.75 + np.abs(dz - 0.065) * 1.4, 0.04))
+            groove = (1 - smooth(0.005, 0.011, chev)) * low * (dz < 0.125)
+            line = 1 - smooth(0.004, 0.008, np.abs(dz - 0.118))
+            return -0.01 * np.maximum(groove, line * low)
+        parts.append(mm.MeshPart(sn + "pauldron_trim", "trim", trim, pw, hi_levels=3, lo_levels=1, budget=1.3,
                                  stance_side=s, relief=braid))
-        riv = _pauldron_rivets()
+        ths = np.linspace(-np.pi, np.pi, 400, endpoint=False)
+        ths = ths[p2_edge(ths) > -0.22]
+        riv, last = [], None
+        for th in ths:
+            L = p2_local(np.array([th]), np.array([p2_tedge(np.array([th]))[0] - 0.065]))
+            L = L + p2_out(L) * 0.06
+            if last is None or np.linalg.norm(L[0] - last) > 0.13:
+                riv.append(C(*L[0]))
+                last = L[0]
 
-        def rivets_sdf(P, s=s, riv=riv):
-            return nearest(PAULDRON_F(to_stance(P, s)), [r * F32(1.02) for r in riv]) - 0.024
-        parts.append(Part(sn + "pauldron_rivets", "trim", rivets_sdf, mirror_box(around(B("LeftArm"), PAULDRON_C,
-                                                                                         pad=1.4), s),
-                          pw, voxel=0.004, budget=1.0, stance_side=s))
+        def rivets(P, s=s, riv=riv):
+            return nearest(P2_F(to_stance(P, s)), riv) - 0.025
+        parts.append(Part(sn + "pauldron_rivets", "trim", rivets, mirror_box(around(B("LeftArm"), P2_C, pad=1.4), s), pw,
+                          voxel=0.004, budget=1.0, stance_side=s))
 
+    # a purity seal on the left pauldron's front
+    seal_l = p2_local(np.array([-1.35]), np.array([1.05]))
+    seal_s = p2_to_stance(seal_l + p2_out(seal_l) * 0.035)[0]
+    seal_c = from_stance(seal_s, 1)
+    sw = mix(LeftArm=0.85, LeftShoulder=0.15)
+    seal_decal = Decal(decals["aquila"], 0, seal_s[0] - 0.1, seal_s[0] + 0.1, 2, seal_s[2] - 0.05, seal_s[2] + 0.05,
+                       1, -1)
+
+    def seal(P):
+        Ps = to_stance(P, 1)
+        L = Ps - C(*seal_s)
+        rr = np.sqrt(L[:, 0] ** 2 + L[:, 2] ** 2)
+        ang = np.arctan2(L[:, 2], L[:, 0])
+        d = smax(rr - (0.11 + 0.011 * np.sin(ang * 9)), np.abs(L[:, 1]) - 0.028, 0.011)
+        d = cut(d, inter(np.abs(rr - 0.082) - 0.0055, L[:, 1] + 0.01), 0.006)
+        return d - 0.009 * seal_decal(Ps) * (L[:, 1] < 0)
+    parts.append(Part("seal", "wax", seal, around(seal_c, pad=0.3), sw, voxel=0.004))
+
+    def strips(P):
+        Ps = to_stance(P, 1)
+        d = None
+        for k, dx in enumerate((-0.045, 0.05)):
+            top = seal_s + V(dx, 0.005, -0.075)
+            t = np.clip((top[2] - Ps[:, 2]) / 0.46, 0, 1)
+            yc = top[1] - 0.05 * t - 0.04 * t * t + 0.006 * np.sin(Ps[:, 2] * 40 + k)
+            xc = top[0] + dx * 0.6 * t
+            b = inter(np.abs(Ps[:, 0] - xc) - 0.026, np.abs(Ps[:, 1] - yc) - 0.0055, slab(Ps[:, 2], top[2] - 0.46, top[2]))
+            d = b if d is None else np.minimum(d, b)
+        return d
+    parts.append(Part("strips", "parchment", strips, around(seal_c, pad=0.75), sw, voxel=0.004))
+
+    # ---- helmet: a round shell, a sculpted faceplate (a ridge, the halves angled back, a muzzle over a
+    # pointed chin) with almond eye sockets under a V brow and three vents a side; big rebreather coils ------
     Hs, Hp = HELMET_SCALE, HELMET_PIVOT
 
     def hw(P):
@@ -1127,97 +1221,137 @@ def subd_parts(decals):
 
     def shell_sdf(P):
         Q = np.abs(P) * [1, 0, 0] + P * [0, 1, 1]
-        d = sd_superq(Q - C(0, 0.09, 6.74), (0.3, 0.34, 0.3), 2.3)
-        d = smin(d, sd_box(Q - C(0, -0.06, 6.52), (0.25, 0.22, 0.15), 0.1), 0.08)          # cheeks round the face
-        return smin(d, sd_box(Q - C(0, 0.12, 6.47), (0.24, 0.2, 0.1), 0.08), 0.06)          # nape
+        d = sd_superq(Q - C(0, 0.08, 6.72), (0.31, 0.35, 0.28), 2.4)
+        d = smin(d, sd_box(Q - C(0, -0.05, 6.52), (0.26, 0.22, 0.15), 0.1), 0.08)
+        return smin(d, sd_box(Q - C(0, 0.13, 6.48), (0.25, 0.2, 0.1), 0.08), 0.06)
 
     def helmet_shell():
         bm = mm.quad_sphere(14)
-        mm.project(bm, shell_sdf, (0, 0.05, 6.62))
+        mm.project(bm, shell_sdf, (0, 0.04, 6.6))
         mm.place(bm, hw)
         return mm.to_object(bm, "helmet_shell", crease_boundary=False)
     parts.append(mm.MeshPart("helmet", "armour", helmet_shell, head, hi_levels=3, lo_levels=1, budget=3.0, sym=True))
 
-    face_f = euler(V(0, -0.27, 6.55), rx=-6)
-    poly = ((0, 0.11), (0.26, 0.21), (0.272, 0.03), (0.19, -0.11), (0, -0.215))
+    face_f = euler(V(0, -0.25, 6.54), rx=-8)
+    poly = ((0, 0.1), (0.27, 0.2), (0.29, 0.02), (0.15, -0.15), (0, -0.235))
+    tan32 = math.tan(math.radians(32))
 
-    def front(x, z):
+    def depth(x, z):
         ax = np.abs(x)
-        return -0.13 + math.tan(math.radians(22)) * ax + 1.9 * ax * ax + 0.35 * np.maximum(-z - 0.04, 0) ** 2
+        muzzle = 0.05 * np.exp(-(ax / 0.12) ** 2 - ((z + 0.08) / 0.1) ** 2)
+        return -0.17 + tan32 * ax + 1.4 * ax * ax - muzzle + 0.3 * np.maximum(-z - 0.1, 0) ** 2
+
+    def brow(x):
+        return 0.1 + 0.37 * np.abs(x)
+
+    eye_xc = 0.135
+    eye_zc = float(brow(eye_xc)) - 0.042
+    eye_ang = math.atan(0.37)
+    vent_u = unit((-0.62, -0.78))
+    vent_c = [np.array([0.195, -0.015]), np.array([0.17, -0.06]), np.array([0.145, -0.105])]
+
+    def face_world(L):
+        return hw(np.asarray(L) @ face_f.R.T + face_f.o)
+
+    def rot_y(a):
+        return np.array([[math.cos(a), 0, -math.sin(a)], [0, 1, 0], [math.sin(a), 0, math.cos(a)]])
 
     def faceplate():
-        bm = mm.grid(16, 22)
-        mm.place(bm, lambda P: np.stack([P[:, 0] * 0.3, np.zeros(len(P)), -0.24 + P[:, 1] * 0.48], 1))
+        bm = mm.grid(18, 26)
+        mm.place(bm, lambda P: np.stack([P[:, 0] * 0.32, np.zeros(len(P)), -0.26 + P[:, 1] * 0.5], 1))
         for (x0, z0), (x1, z1) in zip(poly[:-1], poly[1:]):
-            n = unit((-(z1 - z0), 0, x1 - x0))
-            mm.cut(bm, (x0, 0, z0), n)
-        mm.place(bm, lambda P: hw(np.stack([P[:, 0], front(P[:, 0], P[:, 2]), P[:, 2]], 1) @ face_f.R.T + face_f.o))
+            mm.cut(bm, (x0, 0, z0), unit((-(z1 - z0), 0, x1 - x0)))
+        mm.place(bm, lambda P: face_world(np.stack([P[:, 0], depth(P[:, 0], P[:, 2]), P[:, 2]], 1)))
         cutters = []
-        Rf = face_f.R
-        for side in (1, -1):                                   # eye slits along the brow
-            c = face_f.world((side * 0.115, -0.08, 0.11 + 0.383 * 0.115 - 0.048))
-            ang = math.atan(0.383) * side
-            R = Rf @ np.array([[math.cos(ang), 0, -math.sin(ang)], [0, 1, 0], [math.sin(ang), 0, math.cos(ang)]])
-            cutters.append(mm.box_cutter(f"eye{side}", hw(c), R, np.array([0.085, 0.12, 0.022]) * Hs))
-            for k in range(3):                                 # slanted vents
-                c = face_f.world((side * 0.115, -0.08, -0.04 - 0.048 * k))
-                a = math.atan2(0.6, 0.8) * side
-                R = Rf @ np.array([[math.cos(a), 0, -math.sin(a)], [0, 1, 0], [math.sin(a), 0, math.cos(a)]])
-                cutters.append(mm.box_cutter(f"vent{side}{k}", hw(c), R, np.array([0.06, 0.1, 0.011]) * Hs))
-        return mm.to_object(bm, "faceplate", solidify=(0.05, 1.0), bevel=(0.01, 2, 35), mirror=True, cutters=cutters)
+        for side in (1, -1):
+            yd = float(depth(eye_xc, eye_zc))
+            c = face_world((side * eye_xc, yd, eye_zc))
+            R = face_f.R @ rot_y(eye_ang * side)
+            cutters.append(mm.ellipsoid_cutter(f"eye{side}", c, R, np.array([0.115, 0.06, 0.04]) * Hs))
+            for k, vc in enumerate(vent_c):
+                yd = float(depth(vc[0], vc[1]))
+                c = face_world((side * vc[0], yd, vc[1]))
+                R = face_f.R @ rot_y(math.atan2(vent_u[1], side * vent_u[0]))
+                cutters.append(mm.box_cutter(f"vent{side}{k}", c, R, np.array([0.055, 0.08, 0.0105]) * Hs))
+        return mm.to_object(bm, "faceplate", solidify=(0.045, 0.0), bevel=(0.01, 2, 35), mirror=True, cutters=cutters)
     parts.append(mm.MeshPart("faceplate", "armour", faceplate, head, hi_levels=3, lo_levels=1, budget=3.0, sym=True))
 
-    # ---- limbs: lofted forms with plates draped on them -------------------------------------------
+    def lenses(P):
+        d = None
+        for side in (1, -1):
+            yd = float(depth(eye_xc, eye_zc)) + 0.05
+            c = face_world((side * eye_xc, yd, eye_zc))
+            R = face_f.R @ rot_y(eye_ang * side)
+            L = (P - C(*c)) @ R.astype(F32)
+            e = sd_superq(L, np.array([0.112, 0.022, 0.038]) * Hs, 2.0)
+            d = e if d is None else np.minimum(d, e)
+        return d
+    parts.append(Part("lenses", "lens", lenses, ((-0.4, -0.75, 6.5), (0.4, -0.2, 6.95)), head, voxel=0.0035,
+                      budget=1.5, sym=True))
+    reb_f = frame(V(0.255, -0.12, 6.42), (0.8, -0.5, -0.33), (0, 0, 1))
+
+    def coils(P):
+        Q = absx((P - C(*Hp)) / F32(Hs) + C(*Hp))
+        L = reb_f(Q)
+        d = sd_tube(L, -0.09, 0.08, 0.105, round_=0.015)
+        d = cut(d, inter(np.abs(rep(L[:, 2], 0.021)) - 0.0055, L[:, 2] - 0.055), 0.014)
+        d = cut(d, inter(np.sqrt(L[:, 0] ** 2 + L[:, 1] ** 2) - 0.055, 0.065 - L[:, 2]), 0.018)
+        return d * F32(Hs)
+    parts.append(Part("rebreathers", "metal", coils, ((-0.7, -0.6, 6.05), (0.7, 0.25, 6.7)), head, voxel=0.0035,
+                      budget=2.0, sym=True))
+
+    # ---- limbs ----------------------------------------------------------------------------------------
     A, F, H = B("LeftArm"), B("LeftForeArm"), B("LeftHand")
-    Uj, K, Af = B("LeftUpLeg"), B("LeftLeg"), B("LeftFoot")
+    Uj, K, Af, T = B("LeftUpLeg"), B("LeftLeg"), B("LeftFoot"), B("LeftToeBase")
     fa, ff = frame(A, F - A, (0, 0, 1)), frame(F, H - F, (0, 0, 1))
     ft, fs = frame(Uj, K - Uj, (1, 0, 0)), KNEE_FRAME
+    fb = frame(V(Af[0], Af[1], 0), (0, 0, 1), unit((T - Af) * [1, 1, 0]))
     la, lf = float(np.linalg.norm(F - A)), float(np.linalg.norm(H - F))
     lt, ls = float(np.linalg.norm(K - Uj)), float(np.linalg.norm(Af - K))
 
     def world(fr, L, s):
         return (np.asarray(L) @ fr.R.T + fr.o) * [s, 1, 1]
 
-    def finish(bm, s):
-        if s < 0:
-            bmesh_reverse(bm)
-
-    def bmesh_reverse(bm):
-        import bmesh as _b
-        _b.ops.reverse_faces(bm, faces=bm.faces[:])
-
     def form_tube(fr, z0, z1, radius, s, nz=14, n=24, cap=True):
-        """A closed tube along a limb frame; radius(z, ang) -> (rx, ry) superellipse radii and exponent."""
         secs = []
         for z in np.linspace(z0, z1, nz):
             rx, ry, e = radius(z)
             secs.append(world(fr, mm.superellipse_ring((0, 0, z), (1, 0, 0), (0, 1, 0), rx, ry, e, n), s))
         bm = mm.loft(secs, cap, cap)
-        finish(bm, s)
+        if s < 0:
+            reverse(bm)
         return bm
 
     def plate_on(fr, form_r, z0, z1, a0, a1, off, s, nu=18, nv=12):
         """A plate over a limb form between heights z0..z1 and angles a0..a1 (0 at the front, + outwards),
-        `off` above it."""
+        off(angle) above it."""
         bm = mm.grid(nu, nv)
 
         def placefn(P):
             ang = a0 + P[:, 0] * (a1 - a0)
             z = z0(ang) + P[:, 1] * (z1(ang) - z0(ang)) if callable(z0) else z0 + P[:, 1] * (z1 - z0)
+            o = off(ang) if callable(off) else np.full(len(ang), off)
             out = []
-            for zz, aa in zip(z, ang):
+            for zz, aa, oo in zip(z, ang, o):
                 rx, ry, e = form_r(zz)
                 c, sn_ = math.sin(aa), math.cos(aa)
-                k = (abs(c) ** e + abs(sn_) ** e) ** (1 / e)
-                r = 1 / k
-                out.append((rx * r * c * (1 + off / rx), ry * r * sn_ * (1 + off / ry), zz))
+                r = 1 / (abs(c) ** e + abs(sn_) ** e) ** (1 / e)
+                out.append((rx * r * c * (1 + oo / rx), ry * r * sn_ * (1 + oo / ry), zz))
             return world(fr, np.array(out), s)
         mm.place(bm, placefn)
-        finish(bm, s)
+        if s < 0:
+            reverse(bm)
         return bm
+
+    def ridge(width, base=0.035, h=0.045):
+        return lambda a: base + h * np.clip(1 - np.abs(a) / width, 0, 1)
+
+    def mk(fn, name, solid=None, bev=(0.012, 2, 35)):
+        return lambda: mm.to_object(fn(), name, solidify=solid, bevel=bev, crease_boundary=solid is not None)
 
     for s in (1, -1):
         sn = side_name(s)
+        M = np.array([s, 1, 1], float)
 
         def thigh_r(z):
             t = np.clip(z / lt, 0, 1)
@@ -1236,37 +1370,93 @@ def subd_parts(decals):
         def rere_r(z):
             return 0.33, 0.32, 2.4
 
-        def mk(fn, name, solid=None, bev=(0.012, 2, 35)):
-            return lambda: mm.to_object(fn(), name, solidify=solid, bevel=bev, crease_boundary=solid is not None)
-
         parts.append(mm.MeshPart(sn + "thigh", "armour", mk(lambda s=s: form_tube(ft, -0.04, lt - 0.06, thigh_r, s),
                                                               f"thigh{s}", bev=None), rigid(sn + "UpLeg"), budget=0.9))
+
+        def thigh_vents(P, s=s):
+            L = ft(mirror(P, s))
+            ang = np.arctan2(L[:, 0], L[:, 1])
+            slots_ = (1 - smooth(0.012, 0.02, np.abs(rep(L[:, 2] - 0.28, 0.075)))) * (L[:, 2] > 0.18) * (L[:, 2] < 0.42)
+            return -0.022 * slots_ * (ang > 0.45) * (ang < 0.95)
         parts.append(mm.MeshPart(sn + "cuisse", "armour",
                                  mk(lambda s=s: plate_on(ft, thigh_r, lambda a: 0.08 + 0.06 * np.abs(a),
-                                                         lambda a: lt - 0.16 - 0.12 * np.abs(a), -0.95, 1.15, 0.035, s),
-                                    f"cuisse{s}", solid=(0.07, 0.0)), rigid(sn + "UpLeg"), budget=1.3))
+                                                         lambda a: lt - 0.16 - 0.12 * np.abs(a), -0.95, 1.15,
+                                                         ridge(0.5), s, 24, 14),
+                                    f"cuisse{s}", solid=(0.07, 0.0)), rigid(sn + "UpLeg"), budget=1.4,
+                                 relief=thigh_vents))
         parts.append(mm.MeshPart(sn + "thighside", "armour",
                                  mk(lambda s=s: plate_on(ft, thigh_r, 0.02, 0.9, 1.3, 2.3, 0.03, s, 10, 10),
                                     f"thighside{s}", solid=(0.06, 0.0)), rigid(sn + "UpLeg"), budget=1.0))
         parts.append(mm.MeshPart(sn + "greave", "armour", mk(lambda s=s: form_tube(fs, 0.06, ls - 0.02, shin_r, s),
                                                               f"greave{s}", bev=None), rigid(sn + "Leg"), budget=0.9))
         parts.append(mm.MeshPart(sn + "shinplate", "armour",
-                                 mk(lambda s=s: plate_on(fs, shin_r, lambda a: 0.32 + 0.1 * np.abs(a),
-                                                         lambda a: ls - 0.18 - 0.1 * np.abs(a), -0.9, 0.9, 0.035, s),
-                                    f"shin{s}", solid=(0.07, 0.0)), rigid(sn + "Leg"), budget=1.3))
+                                 mk(lambda s=s: plate_on(fs, shin_r, lambda a: 0.36 + 0.12 * np.abs(a),
+                                                         lambda a: ls + 0.02 - 0.2 * np.abs(a), -0.95, 0.95,
+                                                         ridge(0.55, 0.04, 0.06), s, 22, 16),
+                                    f"shin{s}", solid=(0.07, 0.0)), rigid(sn + "Leg"), budget=1.4))
         parts.append(mm.MeshPart(sn + "calfplate", "armour",
                                  mk(lambda s=s: plate_on(fs, shin_r, 0.25, 1.0, np.pi - 0.75, np.pi + 0.75, 0.03, s,
                                                          12, 10),
                                     f"calf{s}", solid=(0.06, 0.0)), rigid(sn + "Leg"), budget=1.0))
-        vw = blend(sn + "ForeArm", sn + "ForeArmRoll", F * [s, 1, 1], H * [s, 1, 1], 0.8)
+        vw = blend(sn + "ForeArm", sn + "ForeArmRoll", F * M, H * M, 0.8)
         parts.append(mm.MeshPart(sn + "vambrace", "armour", mk(lambda s=s: form_tube(ff, 0.08, lf - 0.02, vamb_r, s),
                                                                 f"vamb{s}", bev=None), vw, budget=1.0))
         parts.append(mm.MeshPart(sn + "vambplate", "armour",
                                  mk(lambda s=s: plate_on(ff, vamb_r, 0.12, lf - 0.06, -1.5, 1.9, 0.03, s, 20, 10),
                                     f"vplate{s}", solid=(0.06, 0.0)), vw, budget=1.4))
-        for k, (z0, z1, r0) in enumerate(((0.32, 0.64, 0.31), (0.58, 0.93, 0.325))):
+        for k, (z0, z1) in enumerate(((0.32, 0.64), (0.58, 0.93))):
             parts.append(mm.MeshPart(f"{sn}rerebrace{k}", "armour",
                                      mk(lambda s=s, z0=z0, z1=z1: plate_on(fa, rere_r, z0, z1, -np.pi, np.pi, -0.02, s,
                                                                            24, 6),
                                         f"rere{s}{k}", solid=(0.04, 0.0)), rigid(sn + "Arm"), budget=0.8))
+
+        # kneepad: a big rounded shield with a ridge down its middle, a raised rim, the Chapter symbol (left)
+        kc = KNEE_C
+
+        def knee_sdf(L):
+            Lk = L - C(*kc)
+            d = sd_superq(Lk, (0.42, 0.25, 0.5), 2.6)
+            return cmax(d, np.abs(Lk[:, 0]) * 0.25 + Lk[:, 1] * 0.97 - 0.235, 0.03)
+
+        def kneepad(s=s):
+            bm = mm.quad_sphere(12)
+            mm.project(bm, knee_sdf, kc)
+            mm.cut(bm, kc + V(0, -0.02, 0), (0, -1, 0))
+            mm.place(bm, lambda P: world(fs, P, s))
+            if s < 0:
+                reverse(bm)
+            return mm.to_object(bm, f"kneepad{s}", solidify=(0.05, 0.0), bevel=(0.012, 2, 35))
+        kicon = Decal(decals["chapter"], *CHAPTER_KNEE) if s > 0 else None
+
+        def knee_relief(P, s=s, kicon=kicon):
+            L = fs(mirror(P, s)) - C(*kc)
+            k2 = ((np.abs(L[:, 0]) / 0.42) ** 2.6 + (np.abs(L[:, 2]) / 0.5) ** 2.6) ** (1 / 2.6)
+            rim = 0.012 * (1 - smooth(0.02, 0.04, np.abs(k2 - 0.86)))
+            icon = 0.011 * kicon(P) if kicon is not None else 0.0
+            return (rim + icon) * (L[:, 1] > 0.05)
+        parts.append(mm.MeshPart(sn + "kneepad", "armour", kneepad, rigid(sn + "Leg"), budget=1.6, relief=knee_relief))
+
+        # sabaton: a chunky lofted boot with stepped toe plates and a ridge
+        heel, tip = fb.world((-0.48, 0, 0.2)), fb.world((1.0, 0, 0.15))
+        bw = blend(sn + "Foot", sn + "ToeBase", heel * M, tip * M, 0.5)
+        boot_secs = ((-0.5, 0.27, 0.33, 0.17), (-0.25, 0.28, 0.38, 0.2), (0.1, 0.27, 0.41, 0.2), (0.45, 0.22, 0.4, 0.15),
+                     (0.75, 0.17, 0.35, 0.1), (0.98, 0.14, 0.25, 0.06))
+
+        def boot(s=s):
+            secs = [world(fb, mm.superellipse_ring((x, 0, zc), (0, 1, 0), (0, 0, 1), w, h, 3.0, 24), s)
+                    for x, zc, w, h in boot_secs]
+            bm = mm.loft(secs, True, True)
+            if s < 0:
+                reverse(bm)
+            return mm.to_object(bm, f"boot{s}", bevel=None, crease_boundary=False)
+
+        def boot_relief(P, s=s):
+            L = fb(mirror(P, s))
+            x, y, z = L[:, 0], L[:, 1], L[:, 2]
+            top = z > 0.16
+            steps = 0.02 * (smooth(0.28, 0.31, x) - smooth(0.6, 0.63, x)) + 0.02 * smooth(0.6, 0.63, x) * (x < 0.97)
+            rid = 0.012 * (1 - smooth(0.012, 0.022, np.abs(y))) * (x > 0.3)
+            heelp = 0.018 * smooth(-0.22, -0.26, x) * (z > 0.14) * (z < 0.4)
+            return (steps + rid) * top * (np.abs(y) < 0.33) + heelp
+        parts.append(mm.MeshPart(sn + "boot", "armour", boot, bw, hi_levels=3, budget=1.3, relief=boot_relief))
     return parts

@@ -123,6 +123,40 @@ def box_cutter(name, center, R, half):
     return ob
 
 
+def ellipsoid_cutter(name, center, R, radii):
+    """An ellipsoid object (for boolean cuts): centre, rotation matrix (columns = axes), radii."""
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=12, radius=1.0)
+    for v in bm.verts:
+        v.co = Vector(np.asarray(center) + np.asarray(R) @ (np.asarray(v.co) * np.asarray(radii)))
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.hide_render = ob.hide_viewport = True
+    return ob
+
+
+def param_shell(fn, n_around, n_out, closed=True, cap=True):
+    """A cage over a parameter domain: fn(i_around_fraction (N,), j_fraction (N,)) -> points; rows of
+    n_around vertices (closed round) from j = 0 to 1; the j = 0 ring is capped."""
+    bm = bmesh.new()
+    I = np.arange(n_around) / n_around
+    rows = []
+    for j in range(n_out + 1):
+        P = fn(I, np.full(n_around, j / n_out))
+        rows.append([bm.verts.new(tuple(p)) for p in P])
+    m = n_around if closed else n_around - 1
+    for a_, b_ in zip(rows[:-1], rows[1:]):
+        for i in range(m):
+            bm.faces.new((a_[i], a_[(i + 1) % n_around], b_[(i + 1) % n_around], b_[i]))
+    if cap:
+        bm.faces.new(rows[0][::-1])
+    bm.normal_update()
+    return bm
+
+
 def to_object(bm, name, solidify=None, bevel=None, mirror=False, crease_boundary=True, smooth=True, cutters=()):
     """A Blender object of the cage with its modifiers: mirror, solidify (thickness, offset), bevel
     (width, segments, angle) and subdivision (added at evaluation)."""
