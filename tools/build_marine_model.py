@@ -329,9 +329,11 @@ def setup_materials(ob, imgs, dust_on=True):
             ar = sh.math("MULTIPLY", sh.projected(imgs["arrow"], *geo.ARROW_PAULDRON),
                          sh.math("LESS_THAN", sep[0], -1.0))
             ax = sh.math("ABSOLUTE", sep[0])
-            top = sh.math("MULTIPLY", sh.math("GREATER_THAN", sep[2], 6.8), sh.math("LESS_THAN", sep[1], 0.42))
-            stripe = sh.math("MULTIPLY", top, sh.math("LESS_THAN", ax, 0.12))
-            line = sh.math("MULTIPLY", top, sh.math("LESS_THAN", ax, 0.028))
+            hs, hp = geo.HELMET_SCALE, geo.HELMET_PIVOT        # the crest stripe of the (scaled) helmet
+            top = sh.math("MULTIPLY", sh.math("GREATER_THAN", sep[2], hp[2] + (6.8 - hp[2]) * hs),
+                          sh.math("LESS_THAN", sep[1], hp[1] + (0.42 - hp[1]) * hs))
+            stripe = sh.math("MULTIPLY", top, sh.math("LESS_THAN", ax, geo.STRIPE_HALF_WIDTH - 0.005 * hs))
+            line = sh.math("MULTIPLY", top, sh.math("LESS_THAN", ax, 0.028 * hs))
             color = sh.mix(sh.mix(sh.mix(sh.mix(col, GOLD, aq), WHITE, sh.math("MAXIMUM", ch, kn)), WHITE, ar),
                            RED, stripe)
             color = sh.mix(color, WHITE, line)
