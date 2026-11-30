@@ -74,6 +74,10 @@ BUDGET = {"soldier_helmet_01": 5.0, "soldier_helmet_01.001": 3.0, "soldier_neck_
           "soldier_hand_R_01.001": 1.3, "soldier_shoulder_L_01": 1.3, "soldier_shoulder_R_01": 1.3,
           "soldier_cuirasse_02": 1.3, "soldier_torso_base": 0.6, "soldier_backpack": 0.8}
 
+# finish (specular, metalness, gloss): satin, battle-worn ceramite rather than polished paint
+FINISH = {"armour": (0.28, 0.04, 0.36), "joint": (0.16, 0.03, 0.22), "leather": (0.12, 0.0, 0.2),
+          "metal": (0.42, 0.65, 0.4), "lens": (0.6, 0.1, 0.7)}
+
 # paint: by the source material's name, then by the object's
 PAINT = [("glass", "lens"), ("undersuit", "joint"), ("belt_0", "leather"), ("caps", "metal")]
 PAINT_OBJECT = {"cmn_R_side_plate_01": "armour", "cmn_R_side_plate_01.001": "armour",
@@ -530,6 +534,7 @@ def setup_bake_materials(ob, imgs):
         name = mat.name.split(".")[0]
         base = "armour" if name.startswith("pauldron") else name
         col, spec, metal, gloss, painted = M[base]
+        spec, metal, gloss = FINISH.get(base, (spec, metal, gloss))
         sh = bm.Shader(mat)
         color = col
         if name.startswith("pauldron"):
