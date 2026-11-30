@@ -453,8 +453,13 @@ def bake(low, highs, kind, size, samples=1):
         bpy.ops.object.bake(type="AO", **kw)
     else:
         bpy.ops.object.bake(type="EMIT", **kw)
-    a = np.array(img.pixels[:], dtype=np.float32).reshape(size, size, 4)
-    return np.flipud(a)
+    a = np.empty(size * size * 4, np.float32)          # read without a Python copy (4096^2 images)
+    img.pixels.foreach_get(a)
+    for ob in [low] + list(highs):
+        for slot in ob.material_slots:
+            slot.material.node_tree.nodes["bake_target"].image = None
+    bpy.data.images.remove(img)
+    return np.flipud(a.reshape(size, size, 4)).copy()
 
 
 def downsample(a, size):
