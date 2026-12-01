@@ -6,6 +6,7 @@ with that Python; about fifteen minutes).  Writes, inside goys40k/gfx/models/uni
   space_marine.mesh                      the power-armoured Space Marine
   space_marine_bolter.mesh               his boltgun (muzzle and cartridge locators)
   space_marine[_bolter]_{diffuse,normal,specular}.dds
+The boltgun is designed in tools/bolter_design.py; --bolter rebuilds only it (a few minutes).
 
 How it is made, like a game artist's asset:
   * tools/marine_geometry.py models every armour piece as a signed distance field: rounded
@@ -43,6 +44,7 @@ from PIL import Image, ImageDraw
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(TOOLS)
 sys.path.insert(0, TOOLS)
+import bolter_design  # noqa: E402
 import marine_design as design  # noqa: E402
 import marine_geometry as geo  # noqa: E402
 import pdx_mesh  # noqa: E402
@@ -69,7 +71,9 @@ MATERIALS = {
     "leather": ((0.17, 0.105, 0.06), 0.3, 0.00, 0.4, False),
     "cloth": ((0.52, 0.45, 0.33), 0.10, 0.00, 0.12, False),
     "white": ((0.72, 0.7, 0.62), 0.35, 0.05, 0.45, True),
-    "gun_casing": ((0.075, 0.075, 0.085), 0.50, 0.45, 0.55, True),
+    "gun_casing": ((0.075, 0.075, 0.085), 0.42, 0.45, 0.42, True),
+    "copper": ((0.46, 0.2, 0.11), 0.65, 0.85, 0.5, False),
+    "steel": ((0.4, 0.41, 0.43), 0.6, 0.5, 0.45, False),
 }
 GOLD = MATERIALS["trim"][0]
 RED = (0.46, 0.035, 0.025)
@@ -588,24 +592,51 @@ def build():
                locator_nodes(SKELETON["locators"]))
     print(f"space_marine.mesh: {len(buf['p'])} vertices, {len(buf['tri'])} triangles", flush=True)
 
-    gsurfs = design.bolter(alphas)
+    glow = build_bolter(imgs, alphas)
+
+    if PREVIEW_DIR:
+        high.hide_render = True
+        preview_material(low, passes, d, s, "body")
+        render_previews(low, glow)
+
+
+def build_bolter(imgs, alphas):
+    """The boltgun (tools/bolter_design.py): mesh, textures and locators; returns the game mesh."""
+    gsurfs = bolter_design.bolter(alphas)
     glowt = build_object(gsurfs, "space_marine_bolter", high=False)
     ghight = build_object(gsurfs, "space_marine_bolter_sculpt", high=True)
     glow, ghigh = glowt[0], ghight[0]
     unwrap(glow, margin=0.005)
     setup_materials(glow, imgs, dust_on=False)
+    setup_materials(ghigh, imgs, dust_on=False)       # the sculpt has pieces of its own (the reliefs)
     gpasses, gd, gs = bake_all(glowt, ghight, TEX // 2, "space_marine_bolter", lighten=1.15)
     gbuf = mesh_buffers(glow, skinned=False)
     write_mesh(os.path.join(OUT_DIR, "space_marine_bolter.mesh"),
                [mesh_shape("space_marine_bolter", gbuf, "space_marine_bolter", False)],
-               locator_nodes(weapon_locators((0.0, 0.3, -2.58), (0.0, 0.95, -0.55))))
+               locator_nodes(weapon_locators(*bolter_design.locators())))
     print(f"space_marine_bolter.mesh: {len(gbuf['p'])} vertices, {len(gbuf['tri'])} triangles", flush=True)
+    ghigh.hide_render = True
+    preview_material(glow, gpasses, gd, gs, "gun")
+    return glow
 
+
+def build_bolter_only():
+    """python tools/build_marine_model.py --bolter: only the boltgun (a few minutes), with preview
+    pictures of it alone."""
+    reset_scene()
+    setup_render()
+    alphas = decal_alphas()
+    imgs = {k: bl_image(k, a) for k, a in alphas.items()}
+    glow = build_bolter(imgs, alphas)
     if PREVIEW_DIR:
-        high.hide_render = ghigh.hide_render = True
-        preview_material(low, passes, d, s, "body")
-        preview_material(glow, gpasses, gd, gs, "gun")
-        render_previews(low, glow)
+        sc = bpy.context.scene
+        sc.cycles.samples = 64
+        sc.render.resolution_x, sc.render.resolution_y = 900, 640
+        lighting("studio")
+        render_views(os.path.join(PREVIEW_DIR, "bolter_side.png"), [(90, 0), (-90, 0)], Vector((0, -1.1, -0.1)),
+                     dist=7.5)
+        render_views(os.path.join(PREVIEW_DIR, "bolter_3q.png"), [(60, 18), (130, 25), (-35, 30)],
+                     Vector((0, -1.1, -0.1)), dist=7.5)
 
 
 def preview_material(ob, passes, diffuse, specular, name):
@@ -1072,4 +1103,4 @@ def _aquila_decal(size=(880, 400)):
 
 
 if __name__ == "__main__":
-    build()
+    build_bolter_only() if "--bolter" in sys.argv else build()

@@ -814,21 +814,46 @@ def setup_bake_materials(ob, imgs):
 
 
 def bolter_object():
-    """The mod's boltgun (for the previews), read from its .mesh."""
-    path = os.path.join(REPO, "goys40k", "gfx", "models", "units", "goys40k", "space_marine_bolter.mesh")
-    root = pdx_mesh.read(open(path, "rb").read())
+    """The mod's boltgun (for the previews), read from its .mesh, with its diffuse texture."""
+    from PIL import Image
+    gdir = os.path.join(REPO, "goys40k", "gfx", "models", "units", "goys40k")
+    root = pdx_mesh.read(open(os.path.join(gdir, "space_marine_bolter.mesh"), "rb").read())
     mesh = next(n for n in root.walk() if n.name == "mesh" and n.prop("p") and n.prop("n"))
     P = np.array(mesh.prop("p")).reshape(-1, 3)[:, [0, 2, 1]]
     T = np.array(mesh.prop("tri")).reshape(-1, 3)[:, [0, 2, 1]]
+    U = np.array(mesh.prop("u0")).reshape(-1, 2)
     me = geo.mesh_from_arrays("gun", P, T)
+    uv = np.stack([U[T.ravel(), 0], 1 - U[T.ravel(), 1]], 1)
+    me.uv_layers.new(name="UVMap").data.foreach_set("uv", uv.astype(np.float32).ravel())
     me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
     mat = bpy.data.materials.new("gun")
     mat.use_nodes = True
-    mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.05, 0.05, 0.06, 1)
+    nt = mat.node_tree
+    a = np.asarray(Image.open(os.path.join(gdir, "space_marine_bolter_diffuse.dds")).convert("RGBA"))
+    img = bpy.data.images.new("gun_diffuse", a.shape[1], a.shape[0], alpha=True)
+    img.pixels = np.flipud(a.astype(np.float32) / 255).ravel()
+    img.pack()
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = img
+    bsdf = nt.nodes["Principled BSDF"]
+    nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = 0.55
     me.materials.append(mat)
     ob = bpy.data.objects.new("gun", me)
     bpy.context.scene.collection.objects.link(ob)
     return ob
+
+
+def gun_views(gun):
+    """The boltgun in the hand, close (in the marching pose render_previews leaves)."""
+    sc = bpy.context.scene
+    sc.render.resolution_x, sc.render.resolution_y = 520, 640
+    bm.lighting("studio")
+    bpy.context.view_layer.update()
+    corners = [gun.matrix_world @ Vector(c) for c in gun.bound_box]
+    target = sum(corners, Vector()) / 8
+    bm.render_views(os.path.join(bm.PREVIEW_DIR, "marine_gun.png"), [(70, 15), (20, 10), (-40, 20)], target,
+                    dist=6.0)
 
 
 def side_views(body):
@@ -912,7 +937,9 @@ def build():
     if bm.PREVIEW_DIR:
         hi_ob.hide_render = True
         bm.preview_material(lo_ob, passes, d, s, "body")
-        bm.render_previews(lo_ob, bolter_object())
+        gun = bolter_object()
+        bm.render_previews(lo_ob, gun)
+        gun_views(gun)
         side_views(lo_ob)
     if os.environ.get("GOYS40K_SM2_BLEND"):            # keep the scene, to look into it
         bpy.ops.wm.save_as_mainfile(filepath=os.environ["GOYS40K_SM2_BLEND"])
