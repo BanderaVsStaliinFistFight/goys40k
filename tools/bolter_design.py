@@ -134,6 +134,32 @@ def winged_skull_height(k=3):
     return np.asarray(img).astype(np.float32) / 255
 
 
+def cog_skull_height(size=160):
+    """Height map of the small cog with a skull in it (the Mechanicus's mark, by the rear sight)."""
+    img = Image.new("L", (size, size), 0)
+    d = ImageDraw.Draw(img)
+    c, r = size / 2, size * 0.36
+    for k in range(10):                                         # teeth
+        a = 2 * math.pi * k / 10
+        ca, sa = math.cos(a), math.sin(a)
+        pts = [(c + ca * rr - sa * w, c + sa * rr + ca * w) for rr, w in ((r * 0.8, -9), (r * 1.3, -7), (r * 1.3, 7),
+                                                                         (r * 0.8, 9))]
+        d.polygon(pts, fill=200)
+    d.ellipse([c - r, c - r, c + r, c + r], fill=200)
+    d.ellipse([c - r * 0.72, c - r * 0.72, c + r * 0.72, c + r * 0.72], fill=60)     # the ring's hollow
+    d.ellipse([c - r * 0.5, c - r * 0.62, c + r * 0.5, c + r * 0.3], fill=255)       # skull
+    d.rectangle([c - r * 0.3, c + r * 0.1, c + r * 0.3, c + r * 0.55], fill=255)    # jaw
+    for sx in (-1, 1):
+        d.ellipse([c + sx * r * 0.22 - r * 0.15, c - r * 0.3, c + sx * r * 0.22 + r * 0.15, c - r * 0.02], fill=90)
+    img = img.filter(ImageFilter.GaussianBlur(size / 90))
+    return np.asarray(img).astype(np.float32) / 255
+
+
+def curve(x_of_y, y0, y1, n):
+    """Points (x(y), y) of an edge in the drawing, y from y0 to y1."""
+    return [(float(x_of_y(y)), float(y)) for y in np.linspace(y0, y1, n)]
+
+
 # --------------------------------------------------------------------------------------------
 # the gun
 # --------------------------------------------------------------------------------------------
@@ -152,7 +178,8 @@ def bolter(decals):
         parts.append(p)
 
     # ---- receiver: the ejection slot, bolt heads, the rear sight's notch, the Chapter mark --------
-    recv = profile(RECEIVER, HALF, 0.022)
+    recv = profile(RECEIVER, HALF, 0.034)
+    cog = Decal(cog_skull_height(), 1, py(824), py(870), 2, pz(434), pz(388), 0, 1)
     bolts = [(190, 372), (190, 522), (548, 522), (948, 356), (948, 522)]
     slot = px((588, 396), (765, 456))
     mark = Decal(decals["chapter"], 1, py(645), py(717), 2, pz(538), pz(468), 0, 1)
@@ -171,6 +198,7 @@ def bolter(decals):
             d = raise_(d, sd_hex(y - py(bx), z - pz(by), 0.032), 0.012)
         d = cut(d, inter(sd_box2(y - py(848), z - pz(300), (0.06, 0.03), 0.01), np.abs(P[:, 0]) - 0.03), 0.04)
         d = raise_(d, inter(0.5 - mark(P), side), 0.008)                     # the Chapter mark
+        d = raise_(d, inter(0.2 - cog(P), side), 0.01 * np.clip(cog(P) * 1.3, 0, 1))   # the cog and skull
         # panel line round the back of the receiver
         d = cut(d, inter(np.abs(y - py(915)) - 0.006, z - pz(345), side), 0.01)
         return d
@@ -201,7 +229,8 @@ def bolter(decals):
 
     def muzzle(P):
         L = mz(P)
-        d = sd_tube(L, 0.0, (165 - 40) * S, 0.118, round_=0.02)
+        n = (165 - 40) * S
+        d = np.minimum(sd_tube(L, 0.0, n - 0.05, 0.118, round_=0.02), sd_tube(L, n - 0.07, n, 0.104, round_=0.015))
         d = smax(d, -sd_tube(L, 0.05, 0.6, 0.064), 0.008)                    # the bore
         return cut(d, inter(np.abs(L[:, 2] - 0.12) - 0.012, np.sqrt(L[:, 0] ** 2 + L[:, 1] ** 2) - 0.2), 0.012)
     add("muzzle", "gun_casing", muzzle, ((-0.2, py(30), pz(600)), (0.2, py(175), pz(410))), budget=1.5)
@@ -214,7 +243,7 @@ def bolter(decals):
 
     # ---- fore-grip: five rounded pockets on each side, a lug under the muzzle -----------------------
     fore = [(160, 546), (556, 546), (556, 640), (532, 668), (186, 668), (160, 642)]
-    fg = profile(fore, 0.15, 0.025)
+    fg = profile(fore, 0.15, 0.036)
 
     def foregrip(P):
         d = fg(P)
@@ -230,7 +259,7 @@ def bolter(decals):
 
     # ---- lower receiver (steel): magazine well, trigger guard, magazine release -------------------
     lower = [(545, 546), (978, 546), (978, 588), (868, 588), (868, 700), (700, 700), (700, 648), (556, 648)]
-    lw = profile(lower, 0.155, 0.02)
+    lw = profile(lower, 0.155, 0.03)
     hole = px((786, 606), (858, 606), (858, 668), (800, 668), (786, 640))
 
     def lower_receiver(P):
@@ -253,10 +282,11 @@ def bolter(decals):
     add("knob", "steel", knob, ((-HALF - 0.1, py(805), pz(580)), (HALF + 0.1, py(895), pz(488))))
 
     # ---- sickle magazine: curved, two channels down each side, ribbed base plate ----------------
-    left = [(558, 648), (553, 700), (542, 780), (527, 860), (510, 958)]
-    right = [(700, 648), (698, 720), (687, 800), (668, 880), (645, 958)]
+    sweep = lambda y: ((y - 648) / 310) ** 1.6                                # noqa: E731
+    left = curve(lambda y: 558 - 64 * sweep(y), 648, 958, 9)
+    right = curve(lambda y: 700 - 74 * sweep(y), 648, 958, 9)
     mag = left + right[::-1]
-    mg = profile(mag, 0.12, 0.018)
+    mg = profile(mag, 0.12, 0.026)
     L_ = px(*left)
     R_ = px(*right)
 
@@ -272,29 +302,35 @@ def bolter(decals):
                              0.12 - 0.03 - np.abs(P[:, 0])), 0.016)
         return d
     add("magazine", "steel", magazine, box_of(mag, 0.12))
-    base = [(494, 952), (656, 952), (656, 992), (494, 992)]
+    base = [(478, 950), (640, 950), (640, 992), (478, 992)]
     bp = profile(base, 0.14, 0.015)
     add("mag_base", "steel",
-        lambda P: cut(bp(P), inter(np.abs(rep(P[:, 1] - py(515), 0.11)) - 0.02, P[:, 2] - pz(980)), 0.03),
+        lambda P: cut(bp(P), inter(np.abs(rep(P[:, 1] - py(500), 0.11)) - 0.02, P[:, 2] - pz(980)), 0.03),
         box_of(base, 0.14))
 
     # ---- pistol grip (rubber) with finger grooves, steel cap -------------------------------------
-    grip = [(866, 586), (986, 586), (1002, 652), (1022, 740), (1040, 820), (1052, 884), (925, 900), (905, 862),
-            (898, 815), (882, 806), (888, 770), (876, 728), (882, 690), (870, 680), (874, 640)]
-    gp = profile(grip, 0.13, 0.03)
+    front = curve(lambda y: 872 + 0.17 * (y - 600) + 11 * np.sin((y - 628) / 78 * np.pi) * (y > 628), 600, 880, 16)
+    back = curve(lambda y: 988 + 0.22 * (y - 588) + 9 * np.sin(np.clip((y - 588) / 300, 0, 1) * np.pi), 588, 884, 10)
+    grip = [(866, 588)] + back + [(925, 900)] + front[::-1]
+    gp = profile(grip, 0.13, 0.05)
+    inner = px(*[(x + 18, y) for x, y in front[2:-1]] + [(x - 18, y) for x, y in back[1:-1][::-1]])
 
     def pistol_grip(P):
         d = gp(P)
-        z = P[:, 2]
-        return cut(d, inter(np.abs(rep(z - pz(700), 0.07)) - 0.008, slab(z, pz(870), pz(640)),
-                            0.13 - 0.035 - np.abs(P[:, 0])), 0.008)
-    add("grip", "joint", pistol_grip, box_of(grip, 0.13), budget=1.2)
+        y, z, ax = P[:, 1], P[:, 2], np.abs(P[:, 0])
+        side = 0.13 - 0.045 - ax
+        panel = sd_poly(y, z, inner)
+        d = cut(d, inter(np.abs(panel) - 0.006, side), 0.01)                   # the panel's outline
+        ry, rz = rep(y, 0.034), rep(z + 0.017 * np.round(y / 0.034) % 0.034, 0.034)
+        dots = np.sqrt(ry * ry + rz * rz) - 0.009                             # stippling on the panel
+        return cut(d, inter(dots, panel + 0.012, side), 0.006)
+    add("grip", "joint", pistol_grip, box_of(grip, 0.13), budget=1.3)
     cap = [(914, 884), (1050, 868), (1064, 934), (934, 950)]
-    add("grip_cap", "steel", profile(cap, 0.145, 0.02), box_of(cap, 0.145))
+    add("grip_cap", "steel", profile(cap, 0.145, 0.03), box_of(cap, 0.145))
 
     # ---- stock block (steel): an inset panel, a seam --------------------------------------------
     stock = [(975, 384), (1098, 384), (1150, 470), (1150, 562), (1118, 600), (986, 600)]
-    sk = profile(stock, 0.165, 0.025)
+    sk = profile(stock, 0.165, 0.038)
 
     def stock_block(P):
         d = sk(P)

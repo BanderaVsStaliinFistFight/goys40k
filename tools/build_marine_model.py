@@ -73,7 +73,7 @@ MATERIALS = {
     "white": ((0.72, 0.7, 0.62), 0.35, 0.05, 0.45, True),
     "gun_casing": ((0.075, 0.075, 0.085), 0.42, 0.45, 0.42, True),
     "copper": ((0.46, 0.2, 0.11), 0.65, 0.85, 0.5, False),
-    "steel": ((0.4, 0.41, 0.43), 0.6, 0.5, 0.45, False),
+    "steel": ((0.46, 0.47, 0.5), 0.6, 0.5, 0.45, False),
 }
 GOLD = MATERIALS["trim"][0]
 RED = (0.46, 0.035, 0.025)
@@ -386,6 +386,9 @@ def setup_materials(ob, imgs, dust_on=True):
         if name in ("armour", "white"):     # a little lighter towards the top, as painted from above
             var = sh.math("MULTIPLY", var, sh.math("ADD", sh.math("MULTIPLY", sh.smooth(1.0, 7.0, sh.sep.outputs[2]),
                                                                    0.12), 0.92))
+        if name == "steel":                 # worn: rubbed brighter in patches, fine grain
+            var = sh.math("ADD", sh.math("MULTIPLY", sh.smooth(0.35, 0.7, sh.noise(14.0, 4.0)), 0.2),
+                          sh.math("ADD", sh.math("MULTIPLY", sh.noise(110.0, 2.0), 0.1), 0.8))
         if name == "leather":               # grain and worn, lighter patches
             var = sh.math("ADD", sh.math("MULTIPLY", sh.noise(160.0, 2.0), 0.22),
                           sh.math("ADD", sh.math("MULTIPLY", sh.noise(6.0, 3.0), 0.25), 0.62))
@@ -493,8 +496,9 @@ def scratch_lines(size, seed=7):
     return lines * np.clip((field - 0.3) * 2.2, 0.15, 1.0)
 
 
-def compose(p, lighten=1.0):
-    """Diffuse, normal and specular maps (uint8 RGBA) from the baked passes."""
+def compose(p, lighten=1.0, drybrush=0.0):
+    """Diffuse, normal and specular maps (uint8 RGBA) from the baked passes; drybrush > 0 catches the
+    raised edges in light steel, as a drybrushed model (the boltgun)."""
     col = p["color"][..., :3]
     ao = np.clip(p["ao"][..., :1], 0, 1)
     curv = np.clip(p["curv"][..., :1], 0, 1)
@@ -523,6 +527,9 @@ def compose(p, lighten=1.0):
     grime = np.clip(cavity * 0.4 + (1 - ao) * 0.2, 0, 0.55)
     d = d * (1 - grime) + np.array(GRIME) * grime
     d = d * (1 - 0.3 * dust) + np.array(DUST) * 0.3 * dust
+    if drybrush:
+        catch = np.clip((curv - 0.52) / 0.14, 0, 1) * drybrush
+        d = d * (1 - catch) + np.array((0.6, 0.61, 0.63)) * catch
     d = d * (0.58 + 0.42 * ao) * lighten
     diffuse = np.dstack([np.clip(d, 0, 1), np.ones(d.shape[:2])])
     # normal map: Blender bakes +Y along +V (up the image); the game's +Y runs down the image
@@ -545,7 +552,7 @@ def compose(p, lighten=1.0):
     return to8(diffuse), to8(normal), to8(specular)
 
 
-def bake_all(low, high, size, name, lighten=1.0):
+def bake_all(low, high, size, name, lighten=1.0, drybrush=0.0):
     """Bake the passes at twice the texture size, downsample, compose and save the DDS files.
     low and high are (object, positions, exploded positions): the surface passes are baked
     exploded, the occlusion assembled."""
@@ -560,7 +567,7 @@ def bake_all(low, high, size, name, lighten=1.0):
     set_positions(hi, hp)
     passes["ao"] = bake(lo, [hi], "ao", size, 32)
     print(f"  baked {name} ao", flush=True)
-    d, n, s = compose(passes, lighten)
+    d, n, s = compose(passes, lighten, drybrush)
     for kind, arr in (("diffuse", d), ("normal", n), ("specular", s)):
         save_dds_dxt5(arr, os.path.join(OUT_DIR, f"{name}_{kind}.dds"))
     return passes, d, s
@@ -609,7 +616,7 @@ def build_bolter(imgs, alphas):
     unwrap(glow, margin=0.005)
     setup_materials(glow, imgs, dust_on=False)
     setup_materials(ghigh, imgs, dust_on=False)       # the sculpt has pieces of its own (the reliefs)
-    gpasses, gd, gs = bake_all(glowt, ghight, TEX // 2, "space_marine_bolter", lighten=1.15)
+    gpasses, gd, gs = bake_all(glowt, ghight, TEX // 2, "space_marine_bolter", lighten=1.1, drybrush=0.75)
     gbuf = mesh_buffers(glow, skinned=False)
     write_mesh(os.path.join(OUT_DIR, "space_marine_bolter.mesh"),
                [mesh_shape("space_marine_bolter", gbuf, "space_marine_bolter", False)],
