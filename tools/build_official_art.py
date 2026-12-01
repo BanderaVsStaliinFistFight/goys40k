@@ -14,6 +14,8 @@ Fandom wiki (warhammer40k.fandom.com) instead:
   * uses the Space Marine unit model made from the Space Marine 2 model by
     tools/build_sm2_marine.py (art_cache/sm2_marine/), if it has been built,
   * uses art_cache/user/imperium_flag.png, if there, as the Imperium's flag,
+  * gives the Necron Dynasty official art: Imotekh's portrait, the news event, the national
+    spirits and the Sautekh sigil on its flag,
   * writes build/Goys40K-install.zip (goys40k.mod + goys40k/).
 
 The artwork is (c) Games Workshop.  It is for a personal, non-distributed
@@ -193,6 +195,12 @@ ART_SOURCES = {
     "u_ws_bikes": "Bike Squadron White Scars.jpg",
     "u_land_speeder": "Land Speeder.jpg",
     "u_rg_assault": "RavenGuardAssaultMarine.jpg",
+    # the Necron Dynasty
+    "necron_imotekh": "Imotekh the Stormlord.jpg",
+    "necron_damnos": "Fall of Damnos Warriors.jpg",
+    "necron_sautekh": "Sautekh.jpg",
+    "necron_warrior": "Necron Warrior army.jpg",
+    "necron_legion": "Necron Warriors Enmasse2.jpg",
 }
 
 # art spec: (source key, options).  Options:
@@ -386,6 +394,18 @@ PROJECT_ART = {  # sprite -> (key, opts), 161x98
 # Imperial Cult window pictures: purpose (see tools/cult_art.py) -> (key, opts).
 # bg="ink" turns a dark emblem on white into a silhouette coloured `tint`.
 C = lambda *box: dict(fit="cover", crop=box)  # noqa: E731
+
+# The Necron Dynasty (optional pictures of tools/cult_art.py): Imotekh the Stormlord, the warriors at
+# Damnos, the Sautekh dynasty's sigil on the flag.
+NECRON_ART = {
+    "necron_leader": ("necron_imotekh", C(0.02, 0.1, 0.58, 0.6)),
+    "necron_news": ("necron_damnos", C(0.0, 0.12, 1.0, 0.72)),
+    "necron_reanimation": ("necron_warrior", C(0.18, 0.0, 0.88, 0.55)),
+    "necron_legions": ("necron_legion", C(0.0, 0.05, 0.75, 0.95)),
+    "necron_flag": ("necron_sautekh", dict(bg="luma", tint=(70, 240, 130), fit="contain",
+                                           keep=((0.35, 0.1), (0.64, 0.1), (0.85, 0.35), (0.66, 0.92),
+                                                 (0.33, 0.92), (0.14, 0.35)))),
+}
 INK_GOLD = dict(bg="ink", tint=(232, 190, 92))
 CULT_ART = {
     "m_a1": ("missionary_preaching", C(0.28, 0.08, 0.78, 0.75)),
@@ -574,6 +594,12 @@ def art(key, opts, max_side=900):
         a = np.asarray(img).astype(np.float32)
         lum = a[..., :3].max(axis=2)
         a[..., 3] = np.clip((lum - 70.0) * 2.2, 0, 255) * (a[..., 3] / 255.0)
+        if opts.get("tint"):                        # the bright lines in one colour (e.g. a glowing sigil)
+            a[..., :3] = opts["tint"]
+        if opts.get("keep"):                        # only inside this polygon (fractions of the image)
+            mask = Image.new("L", img.size, 0)
+            ImageDraw.Draw(mask).polygon([(x * img.width, y * img.height) for x, y in opts["keep"]], fill=255)
+            a[..., 3] *= np.asarray(mask).astype(np.float32) / 255
         img = Image.fromarray(a.astype(np.uint8), "RGBA")
     elif opts.get("bg"):
         img = remove_background(img, opts["bg"], opts.get("tol", 228))
@@ -716,6 +742,8 @@ def build_textures(tex):
 def build_cult():
     """Imperial Cult window, national spirits, news picture and flags with official art."""
     pictures = {p: (art(key, opts), opts.get("fit", "contain")) for p, (key, opts) in CULT_ART.items()}
+    for purpose, (key, opts) in NECRON_ART.items():                # the Necron Dynasty
+        pictures[purpose] = (art(key, opts), opts.get("fit", "contain"))
     flag = os.path.join(CACHE, "user", "imperium_flag.png")      # a picture of the Imperium's flag, if given
     if os.path.exists(flag):
         pictures["flag_image"] = (Image.open(flag).convert("RGBA"), "cover")

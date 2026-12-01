@@ -578,8 +578,9 @@ def necron_glyph(size=256, color=NECRON_GREEN, glow_radius=None):
     return out
 
 
-def necron_flag(w, h):
-    """The Necron Dynasty's flag: the green sigil on a black field with a thin green border."""
+def necron_flag(w, h, emblem=None):
+    """The Necron Dynasty's flag: the green sigil (or the given emblem picture) on a black field with a
+    thin green border."""
     k = 8 if w >= 20 else 16
     W, H = w * k, h * k
     img = vgrad(W, H, (16, 30, 22, 255), (4, 8, 6, 255))
@@ -587,7 +588,14 @@ def necron_flag(w, h):
     if w >= 20:
         b = max(2, H // 26)
         d.rectangle([b, b, W - 1 - b, H - 1 - b], outline=(30, 140, 70, 255), width=max(1, H // 60))
-    g = necron_glyph(int(H * 0.9))
+    if emblem is None:
+        g = necron_glyph(int(H * 0.9))
+    else:                                   # the emblem, glowing
+        e = fit(emblem, int(W * 0.8), int(H * 0.84))
+        g = Image.new("RGBA", e.size, (0, 0, 0, 0))
+        halo = e.filter(ImageFilter.GaussianBlur(max(2, H / 40)))
+        for layer in (halo, halo, e):
+            g.alpha_composite(layer)
     img.alpha_composite(g, ((W - g.width) // 2, (H - g.height) // 2))
     return img.resize((w, h), Image.Resampling.LANCZOS)
 
@@ -790,20 +798,26 @@ def build(mod_root, pictures):
     sprite("GFX_sp_astartes_lectitio_divinitatus",
            framed(pictures["project"], 161, 98, r=6, bg_inner=(40, 26, 24, 255)), "sp_lectitio_divinitatus")
 
-    # The Necron Dynasty (tools: scripted effects in common/scripted_effects/goys40k_necrons.txt)
-    sprite("GFX_news_event_goys40k_necrons", news((necron_scene(), "cover")), "news_necrons")
-    sprite("GFX_portrait_goys40k_necron_overlord", portrait((necron_overlord(), "cover"), 156, 210),
-           "portrait_necron_overlord")
-    for key in ("goys40k_necron_reanimation", "goys40k_necron_legions"):
+    # The Necron Dynasty (common/scripted_effects/goys40k_necrons.txt): drawn here, unless the caller
+    # passes pictures for "necron_news", "necron_leader", "necron_reanimation", "necron_legions" and
+    # "necron_flag" (the flag's emblem)
+    sprite("GFX_news_event_goys40k_necrons", news(pictures.get("necron_news", (necron_scene(), "cover"))),
+           "news_necrons")
+    sprite("GFX_portrait_goys40k_necron_overlord",
+           portrait(pictures.get("necron_leader", (necron_overlord(), "cover")), 156, 210), "portrait_necron_overlord")
+    for key in ("reanimation", "legions"):
         icon = vgrad(128, 128, (20, 40, 30, 255), (4, 8, 6, 255))
         icon.alpha_composite(necron_glyph(128))
-        sprite(f"GFX_idea_{key}", framed((icon, "cover"), 64, 64, r=8, border=(40, 150, 80, 255)), f"idea_{key}")
+        sprite(f"GFX_idea_goys40k_necron_{key}",
+               framed(pictures.get(f"necron_{key}", (icon, "cover")), 64, 64, r=8, border=(40, 150, 80, 255)),
+               f"idea_goys40k_necron_{key}")
 
     # Flags (TGA, the three sizes the game uses): the Imperium (cosmetic tag; a picture of the flag
     # can be passed as "flag_image") and the Necron Dynasty.
     image = pictures.get("flag_image", (None,))[0]
     for sub, (w, h) in (("", (82, 52)), ("medium/", (41, 26)), ("small/", (10, 7))):
-        for tag, img in ((COSMETIC_TAG, imperium_flag(w, h, image)), ("NEC", necron_flag(w, h))):
+        necron = pictures.get("necron_flag", (None,))[0]
+        for tag, img in ((COSMETIC_TAG, imperium_flag(w, h, image)), ("NEC", necron_flag(w, h, necron))):
             p = os.path.join(mod_root, "gfx", "flags", sub, f"{tag}.tga")
             os.makedirs(os.path.dirname(p), exist_ok=True)
             img.save(p, format="TGA")
