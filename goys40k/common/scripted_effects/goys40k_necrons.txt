@@ -1,0 +1,182 @@
+# Goys40K - the Necron Awakening.
+#
+# When a country declares the Imperium of Mankind (ROOT), a Necron tomb world wakes in a state far
+# from it: the Necron Dynasty (NEC) is released there, with its government, its Phaeron and its
+# legions, and declares war on the Imperium and on the nation it rose in.  More legions wake every
+# two months while it is at war (events/goys40k_necrons.txt).  If the Dynasty is already awake when
+# another Imperium is declared, it turns on that one too.
+
+goys40k_necron_awakening = {
+	if = {
+		limit = { NOT = { country_exists = NEC } }
+		# a state far from the Imperium: not ours, nor our subjects' or allies', not on our borders,
+		# with land neighbours (no lone islands), not a capital
+		random_state = {
+			limit = {
+				is_capital = no
+				any_neighbor_state = { always = yes }
+				NOT = { any_neighbor_state = { owner = { tag = ROOT } } }
+				owner = {
+					NOT = { tag = ROOT }
+					NOT = { is_subject_of = ROOT }
+					NOT = { is_in_faction_with = ROOT }
+				}
+			}
+			goys40k_necron_raise_tomb_world = yes
+		}
+	}
+	if = {
+		# nowhere far enough: any state that is not ours
+		limit = { NOT = { country_exists = NEC } }
+		random_state = {
+			limit = {
+				is_capital = no
+				any_neighbor_state = { always = yes }
+				NOT = { owner = { tag = ROOT } }
+			}
+			goys40k_necron_raise_tomb_world = yes
+		}
+	}
+	if = {
+		limit = {
+			country_exists = NEC
+			NOT = { has_global_flag = goys40k_necrons_announced }
+		}
+		set_global_flag = goys40k_necrons_announced
+		every_country = { news_event = { id = goys40k_necron.1 } }
+	}
+	if = {
+		limit = {
+			country_exists = NEC
+			NOT = { tag = NEC }
+			NOT = { has_war_with = NEC }
+		}
+		NEC = { declare_war_on = { target = ROOT type = annex_everything } }
+	}
+}
+
+# State scope: the tomb world and up to two neighbouring states of the same nation become the
+# Necron Dynasty, which rises there with its first legions.
+goys40k_necron_raise_tomb_world = {
+	save_global_event_target_as = goys40k_tomb_world
+	set_state_flag = goys40k_tomb_world
+	add_core_of = NEC
+	owner = { set_country_flag = goys40k_necron_host }
+	random_neighbor_state = {
+		limit = {
+			owner = { has_country_flag = goys40k_necron_host }
+			is_capital = no
+		}
+		add_core_of = NEC
+	}
+	random_neighbor_state = {
+		limit = {
+			owner = { has_country_flag = goys40k_necron_host }
+			is_capital = no
+			NOT = { is_core_of = NEC }
+		}
+		add_core_of = NEC
+	}
+	owner = { release = NEC }
+	NEC = { goys40k_necron_rise = yes }
+	for_loop_effect = {
+		start = 0
+		end = 30
+		create_unit = {
+			division = "division_template = \"Necron Legion\" start_experience_factor = 0.75 start_equipment_factor = 1.0"
+			owner = NEC
+		}
+	}
+}
+
+# Country scope (the Dynasty): government, Phaeron, spirits, technology, the legion's template,
+# reserves, the wars, and the first wave of reinforcements in two months.
+goys40k_necron_rise = {
+	set_country_flag = goys40k_necron_dynasty
+	set_politics = {
+		ruling_party = neutrality
+		elections_allowed = no
+	}
+	set_popularities = {
+		democratic = 0
+		fascism = 0
+		communism = 0
+		neutrality = 100
+	}
+	create_country_leader = {
+		name = "Imotekh the Stormlord"
+		desc = goys40k_necron_overlord_desc
+		picture = "GFX_portrait_goys40k_necron_overlord"
+		expire = "9999.1.1"
+		ideology = despotism
+		traits = { goys40k_necron_phaeron }
+	}
+	add_ideas = { goys40k_necron_reanimation goys40k_necron_legions }
+	set_technology = {
+		infantry_weapons = 1
+		infantry_weapons1 = 1
+		infantry_weapons2 = 1
+		improved_infantry_weapons = 1
+		improved_infantry_weapons_2 = 1
+		advanced_infantry_weapons = 1
+		gw_artillery = 1
+		interwar_artillery = 1
+		artillery1 = 1
+		artillery2 = 1
+		artillery3 = 1
+		tech_support = 1
+		tech_engineers = 1
+		popup = no
+	}
+	division_template = {
+		name = "Necron Legion"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 2 y = 0 }
+			infantry = { x = 2 y = 1 }
+			infantry = { x = 2 y = 2 }
+			artillery_brigade = { x = 3 y = 0 }
+			artillery_brigade = { x = 3 y = 1 }
+		}
+		support = {
+			engineer = { x = 0 y = 0 }
+		}
+		is_locked = yes
+	}
+	add_manpower = 400000
+	add_equipment_to_stockpile = { type = infantry_equipment amount = 30000 }
+	add_equipment_to_stockpile = { type = artillery_equipment amount = 4000 }
+	add_equipment_to_stockpile = { type = support_equipment amount = 3000 }
+	set_variable = { goys40k_necron_waves = 0 }
+	country_event = { id = goys40k_necron.2 days = 60 }
+	# war on the nation the tomb world rose in, then on the Imperium
+	every_country = {
+		limit = { has_country_flag = goys40k_necron_host }
+		clr_country_flag = goys40k_necron_host
+		NEC = { declare_war_on = { target = PREV type = annex_everything } }
+	}
+	declare_war_on = { target = ROOT type = annex_everything }
+}
+
+# Country scope (the Dynasty): six more legions wake in the capital, with their reserves.
+goys40k_necron_wave = {
+	add_to_variable = { goys40k_necron_waves = 1 }
+	capital_scope = {
+		for_loop_effect = {
+			start = 0
+			end = 6
+			create_unit = {
+				division = "division_template = \"Necron Legion\" start_experience_factor = 0.75 start_equipment_factor = 1.0"
+				owner = NEC
+			}
+		}
+	}
+	add_manpower = 60000
+	add_equipment_to_stockpile = { type = infantry_equipment amount = 6000 }
+	add_equipment_to_stockpile = { type = artillery_equipment amount = 800 }
+}

@@ -1,0 +1,53 @@
+# Goys40K - the Necron Awakening (common/scripted_effects/goys40k_necrons.txt).
+
+add_namespace = goys40k_necron
+
+# The Necrons awaken (sent to every country; FROM is the Imperium that woke them).
+news_event = {
+	id = goys40k_necron.1
+	title = goys40k_necron.1.t
+	desc = goys40k_necron.1.d
+	picture = GFX_news_event_goys40k_necrons
+	is_triggered_only = yes
+
+	option = {
+		name = goys40k_necron.1.a
+		trigger = { tag = FROM }
+	}
+
+	option = {
+		name = goys40k_necron.1.b
+		trigger = { tag = NEC }
+	}
+
+	option = {
+		name = goys40k_necron.1.c
+		trigger = {
+			NOT = { tag = FROM }
+			NOT = { tag = NEC }
+		}
+	}
+}
+
+# Every two months more legions wake in the Dynasty's capital while it is at war (eight waves).
+country_event = {
+	id = goys40k_necron.2
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		tag = NEC
+		exists = yes
+	}
+
+	immediate = {
+		if = {
+			limit = { has_war = yes }
+			goys40k_necron_wave = yes
+		}
+		if = {
+			limit = { check_variable = { goys40k_necron_waves < 8 } }
+			country_event = { id = goys40k_necron.2 days = 60 }
+		}
+	}
+}

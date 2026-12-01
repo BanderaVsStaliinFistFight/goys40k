@@ -28,8 +28,11 @@ How it plays:
       - Decisions: EU4-style decisions with a cost, cooldown and requirements;
         most need a mission to be completed first.  They raise Devotion.
   * Devotion (0-100) grows every month and drives the Imperial Cult national
-    modifier.  Two years after founding the cult, with the Faith and Throne
-    missions done, the leader can declare the Imperium of Mankind.
+    modifier.  Three years after founding the cult, with the Faith, Sword and
+    Throne missions done, a Chapter chosen, full Devotion and a great realm
+    (30 states, 60 divisions, 80 factories), the leader can declare the
+    Imperium of Mankind - and wakes the Necrons (common/scripted_effects/
+    goys40k_necrons.txt).
 """
 
 import os
@@ -400,11 +403,13 @@ DECISIONS = [
 ]
 
 DECLARE = dict(
-    requires=["a4", "c4"],
-    reqs=[dev(90), ("check_variable = { goys40k_cult_months > 23.99 }",
-                    "The Imperial Cult was founded at least §Y24§! months ago "
-                    "(§Y[?goys40k_cult_months|0]§! months)")],
-    cost=150,
+    requires=["a4", "b4", "c4"],
+    reqs=[dev(100), ("check_variable = { goys40k_cult_months > 35.99 }",
+                     "The Imperial Cult was founded at least §Y36§! months ago "
+                     "(§Y[?goys40k_cult_months|0]§! months)"),
+          ("has_country_flag = goys40k_chapter_chosen", "Chosen a §YChapter§! (Chapters tab)"),
+          stab(70), ws(60), states(30), army(60), factories(80)],
+    cost=300,
     effect=[
         "set_country_flag = goys40k_imperium_declared",
         "set_cosmetic_tag = GOYS40K_IMPERIUM",
@@ -419,6 +424,7 @@ DECLARE = dict(
         "goys40k_recruit_high_lords = yes",
         "every_state = { add_core_of = ROOT }",
         "every_country = { news_event = { id = goys40k_cult.1 } }",
+        "goys40k_necron_awakening = yes",
     ],
     effect_text=["[ROOT.GetNameDefCap] becomes §YThe Imperium of Mankind§!, with a new name and flag",
                  "Adds the national spirit §Y$goys40k_imperium_of_mankind$§!",
@@ -430,7 +436,9 @@ DECLARE = dict(
                  "§YEvery state in the world§! becomes a core of the Imperium",
                  "§RThe Imperium no longer conducts diplomacy:§! it can only declare war and justify war goals "
                  "(and end existing treaties)",
-                 "Opens the §YImperium§! missions"],
+                 "Opens the §YImperium§! missions",
+                 "§RThe Necrons awaken:§! a tomb world rises somewhere far from the Imperium, and its "
+                 "legions declare war on [ROOT.GetNameDef] and on the nation it rose in"],
 )
 
 # --------------------------------------------------------------------------
@@ -776,6 +784,10 @@ EXTRA_LOC = {
         "Every mission, decision, Chapter, office and the §YDeclare the Imperium§! button can be "
         "pressed regardless of requirements, costs and cooldowns\\n"
         "£pol_power §G+1000§! Political Power, £army_experience §G+500§! Army Experience",
+    "goys40k_debug_necrons": "Wake the Necrons",
+    "goys40k_debug_necrons_desc":
+        "A Necron tomb world awakens somewhere far from us, as when the Imperium of Mankind is declared, "
+        "and its legions declare war on us.",
     "goys40k_debug_disable": "Disable Debug Mode",
     "goys40k_debug_disable_desc": "Requirements, costs and cooldowns apply again. Unlocked technologies stay.",
     "goys40k_debug_disable_tt": "Requirements, costs and cooldowns apply again",
@@ -2132,6 +2144,10 @@ def build_debug_decisions():
            "\t\t\t\tpopup = no", "\t\t\t}",
            "\t\t\tadd_political_power = 1000", "\t\t\tarmy_experience = 500",
            "\t\t\tcustom_effect_tooltip = goys40k_debug_enable_tt", "\t\t}", "",
+           "\t\tai_will_do = { factor = 0 }", "\t}", "",
+           "\tgoys40k_debug_necrons = {", "\t\ticon = generic_research", "",
+           f"\t\tvisible = {{ {DEBUG} }}", "", "\t\tcost = 0", "",
+           "\t\tcomplete_effect = {", "\t\t\tgoys40k_necron_awakening = yes", "\t\t}", "",
            "\t\tai_will_do = { factor = 0 }", "\t}", "",
            "\tgoys40k_debug_disable = {", "\t\ticon = generic_research", "",
            f"\t\tvisible = {{ {DEBUG} }}", "", "\t\tcost = 0", "",

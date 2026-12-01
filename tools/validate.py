@@ -27,6 +27,11 @@ VANILLA_SPRITES = {
 VANILLA_TEXT_ICONS = {"trigger_yes", "trigger_no", "pol_power", "stability_texticon",
                       "army_experience", "manpower_texticon"}
 VANILLA_CATEGORY_ICONS = {"generic_industry", "generic_propaganda", "generic_political_actions"}
+# Base-game battalions and support companies (templates made by script may use them, e.g. the Necrons).
+VANILLA_SUB_UNITS = {"infantry", "artillery_brigade", "anti_tank_brigade", "anti_air_brigade", "cavalry",
+                     "motorized", "mechanized", "light_armor", "medium_armor", "heavy_armor", "engineer",
+                     "recon", "artillery", "military_police", "maintenance_company", "field_hospital",
+                     "logistics_company", "signal_company"}
 VANILLA_DECISION_ICONS = {"generic_research", "generic_political_discourse", "generic_construction"}
 VANILLA_FONTS = {"hoi_16mbs", "hoi_18mbs", "hoi_20b", "hoi_36header"}
 VANILLA_TEXTURE_PREFIXES = ("gfx/interface/counters/",)
@@ -480,6 +485,43 @@ def check_imperial_cult(loc, sprites):
     return len(elements)
 
 
+def check_countries(loc, sprites):
+    """Countries the mod adds (common/country_tags): a tag the base game doesn't use, the country
+    file, a history file, flags in the three sizes, names; the scripted effects the mod calls exist;
+    country leader portraits exist."""
+    vanilla = set(open(os.path.join(REPO, "tools", "data", "vanilla_country_tags.txt"),
+                       encoding="utf-8").read().split())
+    for f in glob.glob(os.path.join(ROOT, "common/country_tags/*.txt")):
+        for tag, _, path in load(os.path.relpath(f, ROOT)):
+            if tag in vanilla:
+                err(f"country {tag}: the base game already uses this tag")
+            if not os.path.isfile(os.path.join(ROOT, "common", path)):
+                err(f"country {tag}: missing common/{path}")
+            if not glob.glob(os.path.join(ROOT, "history", "countries", f"{tag} - *.txt")):
+                err(f"country {tag}: no history/countries/{tag} - *.txt")
+            for sub in ("", "medium/", "small/"):
+                if not os.path.isfile(os.path.join(ROOT, "gfx", "flags", sub, tag + ".tga")):
+                    err(f"country {tag}: flag gfx/flags/{sub}{tag}.tga missing")
+            for key in (tag, tag + "_DEF", tag + "_ADJ"):
+                if key not in loc:
+                    err(f"country {tag}: missing localisation {key}")
+    effects = set()
+    for f in glob.glob(os.path.join(ROOT, "common/scripted_effects/*.txt")):
+        effects |= {k for k, _, _ in load(os.path.relpath(f, ROOT)) if k}
+    script = "".join(open(p, encoding="utf-8-sig").read() for p in
+                     glob.glob(os.path.join(ROOT, "common", "**", "*.txt"), recursive=True) +
+                     glob.glob(os.path.join(ROOT, "events", "*.txt")))
+    triggers = set()
+    for f in glob.glob(os.path.join(ROOT, "common/scripted_triggers/*.txt")):
+        triggers |= {k for k, _, _ in load(os.path.relpath(f, ROOT)) if k}
+    for name in set(re.findall(r"\b(goys40k_\w+) = yes", script)):
+        if name not in effects and name not in triggers:
+            err(f"scripted effect or trigger {name} is used but not defined")
+    for pic in set(re.findall(r'picture = "(GFX_portrait_\w+)"', script)):
+        if pic not in sprites:
+            err(f"unknown portrait {pic}")
+
+
 def check_unit_models(units):
     """3D unit models: a sub-unit with a goys40k_ sprite needs <sprite>_entity; entities, their
     meshes and attachments must exist, and every .mesh must parse and find its textures.  Skinned
@@ -705,10 +747,10 @@ def main():
     for m in re.finditer(r'division_template = \{\s*name = "([^"]+)"\s*regiments = \{(.*?)\n\s*\}', script, re.S):
         made[m.group(1)] = re.findall(r"(\w+) = \{ x = \d+ y = \d+ \}", m.group(2))
         for u in made[m.group(1)]:
-            if u not in units:
+            if u not in units and u not in VANILLA_SUB_UNITS:
                 err(f"division template {m.group(1)}: unknown sub-unit {u}")
             unlocked_units.add(u)
-    for t in set(re.findall(r'create_unit = \{ division = "(?:[^"\\]|\\.)*?division_template = \\"([^"\\]+)\\"', script)):
+    for t in set(re.findall(r'create_unit = \{\s*division = "(?:[^"\\]|\\.)*?division_template = \\"([^"\\]+)\\"', script)):
         if t not in made:
             err(f"create_unit: division template {t!r} is never made by a division_template effect")
     for target in set(re.findall(r"\badd_unit_bonus = \{ (\w+) = \{", script)):
@@ -974,6 +1016,7 @@ def main():
                 err(f"{rel}: unknown sprite {r}")
 
     n_cult = check_imperial_cult(loc, sprites)
+    check_countries(loc, sprites)
 
     # ---- equipment designer layout --------------------------------------
     for a, aslots in sorted(designable.items()):

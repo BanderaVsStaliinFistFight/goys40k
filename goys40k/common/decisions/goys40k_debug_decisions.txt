@@ -63,6 +63,20 @@ goys40k_debug_category = {
 		ai_will_do = { factor = 0 }
 	}
 
+	goys40k_debug_necrons = {
+		icon = generic_research
+
+		visible = { has_country_flag = goys40k_debug }
+
+		cost = 0
+
+		complete_effect = {
+			goys40k_necron_awakening = yes
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
 	goys40k_debug_disable = {
 		icon = generic_research
 

@@ -1804,7 +1804,6 @@ def cult_pictures():
                   fill=(255, 200, 90, 40))
     rays.alpha_composite(glyph_picture("aquila", 250, 140), (73, 8))
     pics["news"] = (rays, "cover")
-    pics["flag_emblem"] = (glyph_picture("aquila", line=(10, 8, 6, 255), fill=(24, 20, 18, 255)), "contain")
     return pics
 
 

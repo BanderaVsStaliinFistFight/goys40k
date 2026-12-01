@@ -13,6 +13,7 @@ Fandom wiki (warhammer40k.fandom.com) instead:
     artwork of every fitted module (armour, weapons, backpack, wargear),
   * uses the Space Marine unit model made from the Space Marine 2 model by
     tools/build_sm2_marine.py (art_cache/sm2_marine/), if it has been built,
+  * uses art_cache/user/imperium_flag.png, if there, as the Imperium's flag,
   * writes build/Goys40K-install.zip (goys40k.mod + goys40k/).
 
 The artwork is (c) Games Workshop.  It is for a personal, non-distributed
@@ -416,7 +417,6 @@ CULT_ART = {
     "category": ("golden_throne", C(0.1, 0.25, 0.9, 0.75)),
     "news": ("emperor_crusade", C(0.0, 0.05, 1.0, 0.62)),
     "project": ("cathedral", dict(fit="cover")),
-    "flag_emblem": ("adeptus_terra_icon", dict(bg="ink", tint=(12, 10, 8))),
     # Age of the Imperium
     "m_d1": ("imperial_palace", C(0.3, 0.2, 0.7, 0.8)),
     "m_d2": ("if_banner", dict(bg="white")),
@@ -716,6 +716,9 @@ def build_textures(tex):
 def build_cult():
     """Imperial Cult window, national spirits, news picture and flags with official art."""
     pictures = {p: (art(key, opts), opts.get("fit", "contain")) for p, (key, opts) in CULT_ART.items()}
+    flag = os.path.join(CACHE, "user", "imperium_flag.png")      # a picture of the Imperium's flag, if given
+    if os.path.exists(flag):
+        pictures["flag_image"] = (Image.open(flag).convert("RGBA"), "cover")
     cult_art.build(MOD_OUT, pictures)
 
 

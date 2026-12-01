@@ -961,4 +961,24 @@ spriteTypes = {
 		textureFile = "gfx/interface/goys40k/imperial_cult/sp_lectitio_divinitatus.dds"
 		legacy_lazy_load = no
 	}
+	spriteType = {
+		name = "GFX_news_event_goys40k_necrons"
+		textureFile = "gfx/interface/goys40k/imperial_cult/news_necrons.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_portrait_goys40k_necron_overlord"
+		textureFile = "gfx/interface/goys40k/imperial_cult/portrait_necron_overlord.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_idea_goys40k_necron_reanimation"
+		textureFile = "gfx/interface/goys40k/imperial_cult/idea_goys40k_necron_reanimation.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_idea_goys40k_necron_legions"
+		textureFile = "gfx/interface/goys40k/imperial_cult/idea_goys40k_necron_legions.dds"
+		legacy_lazy_load = no
+	}
 }

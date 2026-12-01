@@ -1745,7 +1745,7 @@ defined_text = {
 defined_text = {
 	name = goys40k_declare_r2
 	text = {
-		trigger = { has_country_flag = goys40k_m_c4_done }
+		trigger = { has_country_flag = goys40k_m_b4_done }
 		localization_key = goys40k_declare_r2_yes
 	}
 	text = {
@@ -1756,7 +1756,7 @@ defined_text = {
 defined_text = {
 	name = goys40k_declare_r3
 	text = {
-		trigger = { check_variable = { goys40k_devotion > 89.99 } }
+		trigger = { has_country_flag = goys40k_m_c4_done }
 		localization_key = goys40k_declare_r3_yes
 	}
 	text = {
@@ -1767,7 +1767,7 @@ defined_text = {
 defined_text = {
 	name = goys40k_declare_r4
 	text = {
-		trigger = { check_variable = { goys40k_cult_months > 23.99 } }
+		trigger = { check_variable = { goys40k_devotion > 99.99 } }
 		localization_key = goys40k_declare_r4_yes
 	}
 	text = {
@@ -1778,11 +1778,88 @@ defined_text = {
 defined_text = {
 	name = goys40k_declare_r5
 	text = {
-		trigger = { has_political_power > 149.99 }
+		trigger = { check_variable = { goys40k_cult_months > 35.99 } }
 		localization_key = goys40k_declare_r5_yes
 	}
 	text = {
 		localization_key = goys40k_declare_r5_no
+	}
+}
+
+defined_text = {
+	name = goys40k_declare_r6
+	text = {
+		trigger = { has_country_flag = goys40k_chapter_chosen }
+		localization_key = goys40k_declare_r6_yes
+	}
+	text = {
+		localization_key = goys40k_declare_r6_no
+	}
+}
+
+defined_text = {
+	name = goys40k_declare_r7
+	text = {
+		trigger = { has_stability > 0.699 }
+		localization_key = goys40k_declare_r7_yes
+	}
+	text = {
+		localization_key = goys40k_declare_r7_no
+	}
+}
+
+defined_text = {
+	name = goys40k_declare_r8
+	text = {
+		trigger = { has_war_support > 0.599 }
+		localization_key = goys40k_declare_r8_yes
+	}
+	text = {
+		localization_key = goys40k_declare_r8_no
+	}
+}
+
+defined_text = {
+	name = goys40k_declare_r9
+	text = {
+		trigger = { num_of_controlled_states > 29 }
+		localization_key = goys40k_declare_r9_yes
+	}
+	text = {
+		localization_key = goys40k_declare_r9_no
+	}
+}
+
+defined_text = {
+	name = goys40k_declare_r10
+	text = {
+		trigger = { has_army_size = { size > 59 } }
+		localization_key = goys40k_declare_r10_yes
+	}
+	text = {
+		localization_key = goys40k_declare_r10_no
+	}
+}
+
+defined_text = {
+	name = goys40k_declare_r11
+	text = {
+		trigger = { num_of_factories > 79 }
+		localization_key = goys40k_declare_r11_yes
+	}
+	text = {
+		localization_key = goys40k_declare_r11_no
+	}
+}
+
+defined_text = {
+	name = goys40k_declare_r12
+	text = {
+		trigger = { has_political_power > 299.99 }
+		localization_key = goys40k_declare_r12_yes
+	}
+	text = {
+		localization_key = goys40k_declare_r12_no
 	}
 }
 

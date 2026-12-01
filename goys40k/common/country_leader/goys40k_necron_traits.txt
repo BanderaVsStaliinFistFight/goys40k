@@ -1,0 +1,9 @@
+# Goys40K - country leader trait of the Necron Dynasty's Phaeron.
+
+leader_traits = {
+	goys40k_necron_phaeron = {
+		random = no
+		army_attack_factor = 0.10
+		army_core_defence_factor = 0.15
+	}
+}

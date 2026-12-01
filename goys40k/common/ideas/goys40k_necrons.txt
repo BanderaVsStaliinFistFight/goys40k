@@ -1,0 +1,40 @@
+# Goys40K - national spirits of the Necron Dynasty.
+
+ideas = {
+	country = {
+		# Fallen warriors stand up again; the legions feel no hunger, cold or fear.
+		goys40k_necron_reanimation = {
+			picture = goys40k_necron_reanimation
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				army_attack_factor = 0.30
+				army_defence_factor = 0.50
+				army_org_factor = 0.25
+				army_morale_factor = 0.50
+				land_reinforce_rate = 0.50
+				attrition = -0.75
+				supply_consumption_factor = -0.75
+				max_dig_in = 5
+			}
+		}
+
+		# The tomb worlds hold countless sleeping warriors.
+		goys40k_necron_legions = {
+			picture = goys40k_necron_legions
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				conscription_factor = 1.0
+				industrial_capacity_factory = 0.50
+				stability_factor = 0.50
+				war_support_factor = 0.50
+				surrender_limit = 0.40
+			}
+		}
+	}
+}

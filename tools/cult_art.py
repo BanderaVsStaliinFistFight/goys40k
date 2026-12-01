@@ -2,9 +2,11 @@
 tools/build_official_art.py).
 
 The window chrome (frames, bars, buttons, panel) is drawn here.  The pictures
-inside it (mission and decision icons, national spirits, banner, news event,
-flag emblem) are passed in by the caller: procedural glyphs for the public
-repository, official artwork for the personal build.
+inside it (mission and decision icons, national spirits, banner, news event)
+are passed in by the caller: procedural glyphs for the public repository,
+official artwork for the personal build.  The Imperium's flag (a gold
+double-headed eagle on red) and the Necron Dynasty's art are drawn here; the
+personal build can pass a picture of the flag as "flag_image".
 
 build(mod_root, pictures) writes the textures and interface/goys40k_imperial_cult.gfx.
 `pictures` maps a purpose (see PURPOSES) to (RGBA image, mode) where mode is
@@ -42,7 +44,7 @@ PURPOSES = ([f"m_{m}" for m in MISSIONS] + [f"d_{d}" for d in DECISIONS] +
             [f"unit_{u}" for u in CHAPTER_UNITS] +
             ["declare", "idea_cult", "idea_sororitas", "idea_imperium", "idea_eternal", "idea_command",
              "idea_traditions", "banner", "category", "command_banner", "news", "fealty", "project",
-             "flag_emblem", "primarch", "primarch_banner"])
+             "primarch", "primarch_banner"])
 
 
 def chapter_mission_picture(chapter, m):
@@ -62,7 +64,6 @@ def chapter_mission_picture(chapter, m):
 # the special project drawn here (generate_art.py skips it)
 PROJECTS = ["sp_astartes_lectitio_divinitatus"]
 COSMETIC_TAG = "GOYS40K_IMPERIUM"
-FLAG_FIELD = (205, 160, 44, 255)
 SS = 4
 
 
@@ -468,19 +469,192 @@ def news(pic, w=397, h=153):
     return base
 
 
-def flag(emblem, w, h):
-    img = Image.new("RGBA", (w, h), FLAG_FIELD)
+IMPERIUM_RED = (158, 8, 8, 255)
+IMPERIUM_GOLD = (186, 154, 72, 255)
+
+
+def imperium_aquila(W=1920, H=1080):
+    """The Imperium's flag: a flat gold double-headed eagle on a red field (drawn on a 1920 x 1080
+    plan): two wings of seven feathers fanning from the shoulders with slanted, stepped tips, two
+    heads looking outward, a body like a spearhead, a fanned tail and two taloned legs."""
+    k = 2
+    img = Image.new("RGBA", (W * k, H * k), IMPERIUM_RED)
+    d = ImageDraw.Draw(img)
+    gold, red = IMPERIUM_GOLD, IMPERIUM_RED
+    sx, sy = W * k / 1920, H * k / 1080
+
+    def P(x, y, side):
+        return (sx * (960 + side * (x - 960)), sy * y)
+
+    def poly(pts, side, fill=gold):
+        d.polygon([P(x, y, side) for x, y in pts], fill=fill)
+
+    for side in (1, -1):
+        # wing: feathers between rays from the shoulder to the straight outer edge; each tip is cut
+        # back along its lower ray, which steps the edge
+        pv = np.array([1012.0, 520.0])
+        e0, e1 = np.array([1524.0, 336.0]), np.array([1186.0, 606.0])
+        n = 7
+        for f in range(n):
+            a = e0 + (e1 - e0) * (f / n) + (e1 - e0) / np.linalg.norm(e1 - e0) * 7
+            b = e0 + (e1 - e0) * ((f + 1) / n) - (e1 - e0) / np.linalg.norm(e1 - e0) * 7
+            ua, ub = (a - pv) / np.linalg.norm(a - pv), (b - pv) / np.linalg.norm(b - pv)
+            back = 46 - 3 * f
+            pts = [pv + ua * 96, a, b - ub * back, pv + ub * 96]
+            if f == 0:                                   # the top feather runs level along the top
+                pts = [(1068.0, 334.0), a, b - ub * back, pv + ub * 96]
+            poly([tuple(p) for p in pts], side)
+        # shoulder (the coverts)
+        poly([(1000, 440), (1068, 334), (1150, 345), (1160, 420), (1120, 560), (1040, 600), (990, 560)], side)
+        # a short thick neck rising from the body, the head looking outward with a hooked beak, outlined
+        # in red against the wing
+        lw = int(7 * sx)
+        d.polygon([P(x, y, side) for x, y in ((954, 462), (992, 476), (1036, 420), (998, 376))],
+                  fill=gold, outline=red, width=lw)
+        cx = P(1012, 398, side)[0]
+        d.ellipse([cx - 36 * sx, 362 * sy, cx + 36 * sx, 434 * sy], fill=gold, outline=red, width=lw)
+        d.polygon([P(x, y, side) for x, y in ((1040, 380), (1094, 394), (1086, 416), (1064, 432), (1066, 412),
+                                              (1042, 414))], fill=gold, outline=red, width=lw)
+        bx0, bx1 = sorted((P(1034, 384, side)[0], P(1046, 384, side)[0]))
+        d.rectangle([bx0, 384 * sy, bx1, 412 * sy], fill=gold)                          # beak joins the head
+        ex = P(1020, 390, side)[0]
+        d.ellipse([ex - 7 * sx, 383 * sy, ex + 7 * sx, 397 * sy], fill=red)
+        # leg and talons
+        poly([(1006, 612), (1036, 616), (1062, 650), (1086, 664), (1084, 690), (1070, 676), (1076, 712),
+              (1084, 742), (1052, 746), (1062, 722), (1046, 700), (1040, 724), (1024, 716), (1032, 690),
+              (1012, 664)], side)
+    # body: a spearhead pointing up between the necks, with a red line round it
+    body = [(960, 428), (1032, 612), (888, 612)]
+    d.polygon([P(x, y, 1) for x, y in body], fill=gold, outline=red, width=int(7 * sx))
+    # tail: feathers fanned below the body
+    tail = [(892, 616), (1028, 616), (1000, 690), (962, 742), (922, 690)]
+    poly(tail, 1)
+    for x in (930, 950, 970, 990):
+        d.line([P(x, 622, 1), P(962 + (x - 960) * 0.35, 724, 1)], fill=red, width=int(6 * sx))
+    return img.resize((W, H), Image.Resampling.LANCZOS)
+
+
+def imperium_flag(w, h, image=None):
+    """The Imperium's flag at w x h: the given picture cropped to the flag's shape, else the drawn one."""
+    if image is None:
+        image = imperium_aquila(max(w * 8, 656), max(h * 8, 416))
+    img = image.convert("RGBA")
+    scale = max(w / img.width, h / img.height)
+    img = img.resize((max(w, round(img.width * scale)), max(h, round(img.height * scale))), Image.Resampling.LANCZOS)
+    x0, y0 = (img.width - w) // 2, (img.height - h) // 2
+    return img.crop((x0, y0, x0 + w, y0 + h))  # 32-bit RGBA, like the base game flags
+
+
+# --------------------------------------------------------------------------
+# the Necron Dynasty (flag, news picture, leader portrait, national spirits)
+# --------------------------------------------------------------------------
+
+NECRON_GREEN = (60, 235, 120, 255)
+NECRON_DARK = (8, 14, 12, 255)
+
+
+def necron_glyph(size=256, color=NECRON_GREEN, glow_radius=None):
+    """A Necron dynasty sigil: a ring over a staff, a crossbar, two wings sweeping down and a crescent
+    below, glowing."""
+    s = size
+    img = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    w = max(2, s // 22)
+    d.ellipse([s * 0.38, s * 0.06, s * 0.62, s * 0.30], outline=color, width=w)                # ring
+    d.line([(s * 0.5, s * 0.30), (s * 0.5, s * 0.86)], fill=color, width=w)                    # staff
+    d.line([(s * 0.24, s * 0.40), (s * 0.76, s * 0.40)], fill=color, width=w)                  # crossbar
+    for sd in (-1, 1):                                                                          # wings
+        d.line([(s * 0.5 + sd * s * 0.06, s * 0.48), (s * 0.5 + sd * s * 0.36, s * 0.62),
+                (s * 0.5 + sd * s * 0.40, s * 0.80)], fill=color, width=w, joint="curve")
+        d.line([(s * 0.5 + sd * s * 0.06, s * 0.58), (s * 0.5 + sd * s * 0.24, s * 0.68),
+                (s * 0.5 + sd * s * 0.26, s * 0.80)], fill=color, width=w, joint="curve")
+    d.arc([s * 0.30, s * 0.66, s * 0.70, s * 0.96], 20, 160, fill=color, width=w)               # crescent
+    d.ellipse([s * 0.47, s * 0.15, s * 0.53, s * 0.21], fill=color)                             # the eye in the ring
+    halo = img.filter(ImageFilter.GaussianBlur(glow_radius or s / 28))
+    out = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    out.alpha_composite(halo)
+    out.alpha_composite(halo)
+    out.alpha_composite(img)
+    return out
+
+
+def necron_flag(w, h):
+    """The Necron Dynasty's flag: the green sigil on a black field with a thin green border."""
+    k = 8 if w >= 20 else 16
+    W, H = w * k, h * k
+    img = vgrad(W, H, (16, 30, 22, 255), (4, 8, 6, 255))
+    d = ImageDraw.Draw(img)
     if w >= 20:
-        d = ImageDraw.Draw(img)
-        b = max(1, h // 13)
-        d.rectangle([0, 0, w - 1, b - 1], fill=CRIMSON)
-        d.rectangle([0, h - b, w - 1, h - 1], fill=CRIMSON)
-        e = fit(emblem, int(w * 0.78), int(h * 0.74))
-        img.alpha_composite(e, ((w - e.width) // 2, (h - e.height) // 2))
-    else:
-        e = fit(emblem, w, h)
-        img.alpha_composite(e)
-    return img  # 32-bit RGBA, like the base game flags
+        b = max(2, H // 26)
+        d.rectangle([b, b, W - 1 - b, H - 1 - b], outline=(30, 140, 70, 255), width=max(1, H // 60))
+    g = necron_glyph(int(H * 0.9))
+    img.alpha_composite(g, ((W - g.width) // 2, (H - g.height) // 2))
+    return img.resize((w, h), Image.Resampling.LANCZOS)
+
+
+def necron_scene(w=794, h=306):
+    """The tomb world wakes: a night sky, a pyramid on the horizon pouring green light into the sky,
+    ranks of glowing eyes in the dark below, the dynasty's sigil above."""
+    img = vgrad(w, h, (6, 14, 12, 255), (18, 34, 26, 255))
+    d = ImageDraw.Draw(img)
+    rng = np.random.default_rng(3)
+    for _ in range(160):                                                         # stars
+        x, y = rng.uniform(0, w), rng.uniform(0, h * 0.55)
+        d.point((x, y), fill=(160, 220, 190, int(rng.uniform(60, 200))))
+    beam = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    bd = ImageDraw.Draw(beam)
+    bd.polygon([(w * 0.47, h * 0.42), (w * 0.53, h * 0.42), (w * 0.6, 0), (w * 0.4, 0)], fill=(80, 255, 140, 90))
+    img.alpha_composite(beam.filter(ImageFilter.GaussianBlur(12)))
+    d.polygon([(w * 0.28, h * 0.78), (w * 0.5, h * 0.40), (w * 0.72, h * 0.78)], fill=(34, 50, 42, 255),
+              outline=(60, 235, 120, 200))
+    for t in np.linspace(0.15, 0.95, 6):                                         # glowing courses
+        y = h * (0.40 + 0.38 * t)
+        half = w * 0.22 * t
+        d.line([(w * 0.5 - half, y), (w * 0.5 + half, y)], fill=(60, 235, 120, 150), width=1)
+    d.polygon([(0, h), (0, h * 0.78), (w, h * 0.74), (w, h)], fill=(8, 12, 10, 255))
+    eyes = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ed = ImageDraw.Draw(eyes)
+    for row in range(3):                                                         # the legions
+        for i in range(34):
+            x = 14 + i * (w - 28) / 33 + (row % 2) * 9
+            y = h * (0.83 + row * 0.055)
+            for dx in (-2.5, 2.5):
+                ed.ellipse([x + dx - 1.3, y - 1.1, x + dx + 1.3, y + 1.1], fill=(90, 255, 150, 230))
+    img.alpha_composite(eyes.filter(ImageFilter.GaussianBlur(1.6)))
+    img.alpha_composite(eyes)
+    g = necron_glyph(int(h * 0.36))
+    img.alpha_composite(g, (int(w * 0.5 - g.width / 2), int(h * 0.02)))
+    return img
+
+
+def necron_overlord(w=312, h=420):
+    """The Phaeron: a metal skull face with green eyes under a striped headdress."""
+    img = vgrad(w, h, (20, 34, 28, 255), (4, 8, 6, 255))
+    d = ImageDraw.Draw(img)
+    cx = w / 2
+    d.polygon([(cx - w * 0.42, h * 0.95), (cx - w * 0.30, h * 0.30), (cx + w * 0.30, h * 0.30),
+               (cx + w * 0.42, h * 0.95)], fill=(26, 30, 30, 255))                           # headdress
+    for i in range(7):
+        y = h * (0.40 + i * 0.075)
+        d.line([(cx - w * 0.33 - i * 3, y), (cx - w * 0.2, y)], fill=(170, 140, 60, 255), width=5)
+        d.line([(cx + w * 0.2, y), (cx + w * 0.33 + i * 3, y)], fill=(170, 140, 60, 255), width=5)
+    d.ellipse([cx - w * 0.2, h * 0.24, cx + w * 0.2, h * 0.62], fill=(120, 126, 128, 255))   # skull
+    d.polygon([(cx - w * 0.14, h * 0.56), (cx + w * 0.14, h * 0.56), (cx + w * 0.09, h * 0.78),
+               (cx - w * 0.09, h * 0.78)], fill=(104, 110, 112, 255))                         # jaw
+    for i in range(5):
+        x = cx - w * 0.07 + i * w * 0.035
+        d.line([(x, h * 0.62), (x, h * 0.74)], fill=(50, 54, 56, 255), width=2)
+    d.polygon([(cx - w * 0.2, h * 0.24), (cx + w * 0.2, h * 0.24), (cx + w * 0.26, h * 0.16),
+               (cx - w * 0.26, h * 0.16)], fill=(170, 140, 60, 255))                          # crown band
+    eyes = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ed = ImageDraw.Draw(eyes)
+    for sd in (-1, 1):
+        ed.polygon([(cx + sd * w * 0.04, h * 0.40), (cx + sd * w * 0.15, h * 0.37), (cx + sd * w * 0.14, h * 0.45),
+                    (cx + sd * w * 0.05, h * 0.46)], fill=(70, 255, 140, 255))
+    ed.ellipse([cx - 7, h * 0.2 - 7, cx + 7, h * 0.2 + 7], fill=(70, 255, 140, 255))           # gem
+    img.alpha_composite(eyes.filter(ImageFilter.GaussianBlur(5)))
+    img.alpha_composite(eyes)
+    return img
 
 
 # --------------------------------------------------------------------------
@@ -616,12 +790,23 @@ def build(mod_root, pictures):
     sprite("GFX_sp_astartes_lectitio_divinitatus",
            framed(pictures["project"], 161, 98, r=6, bg_inner=(40, 26, 24, 255)), "sp_lectitio_divinitatus")
 
-    # Flags of the cosmetic tag (TGA, the three sizes the game uses).
-    emblem = pictures["flag_emblem"][0]
+    # The Necron Dynasty (tools: scripted effects in common/scripted_effects/goys40k_necrons.txt)
+    sprite("GFX_news_event_goys40k_necrons", news((necron_scene(), "cover")), "news_necrons")
+    sprite("GFX_portrait_goys40k_necron_overlord", portrait((necron_overlord(), "cover"), 156, 210),
+           "portrait_necron_overlord")
+    for key in ("goys40k_necron_reanimation", "goys40k_necron_legions"):
+        icon = vgrad(128, 128, (20, 40, 30, 255), (4, 8, 6, 255))
+        icon.alpha_composite(necron_glyph(128))
+        sprite(f"GFX_idea_{key}", framed((icon, "cover"), 64, 64, r=8, border=(40, 150, 80, 255)), f"idea_{key}")
+
+    # Flags (TGA, the three sizes the game uses): the Imperium (cosmetic tag; a picture of the flag
+    # can be passed as "flag_image") and the Necron Dynasty.
+    image = pictures.get("flag_image", (None,))[0]
     for sub, (w, h) in (("", (82, 52)), ("medium/", (41, 26)), ("small/", (10, 7))):
-        p = os.path.join(mod_root, "gfx", "flags", sub, f"{COSMETIC_TAG}.tga")
-        os.makedirs(os.path.dirname(p), exist_ok=True)
-        flag(emblem, w, h).save(p, format="TGA")
+        for tag, img in ((COSMETIC_TAG, imperium_flag(w, h, image)), ("NEC", necron_flag(w, h))):
+            p = os.path.join(mod_root, "gfx", "flags", sub, f"{tag}.tga")
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            img.save(p, format="TGA")
 
     out = ["# Generated by tools/cult_art.py (via tools/generate_art.py) - do not edit by hand.", "",
            "spriteTypes = {"]

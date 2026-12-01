@@ -314,7 +314,7 @@ goys40k_d_palace_ready = {
 # Declare the Imperium of Mankind
 goys40k_declare_ready = {
 	NOT = { has_country_flag = goys40k_imperium_declared }
-	OR = { has_country_flag = goys40k_debug AND = { has_country_flag = goys40k_imperial_cult_founded has_country_flag = goys40k_m_a4_done has_country_flag = goys40k_m_c4_done check_variable = { goys40k_devotion > 89.99 } check_variable = { goys40k_cult_months > 23.99 } has_political_power > 149.99 } }
+	OR = { has_country_flag = goys40k_debug AND = { has_country_flag = goys40k_imperial_cult_founded has_country_flag = goys40k_m_a4_done has_country_flag = goys40k_m_b4_done has_country_flag = goys40k_m_c4_done check_variable = { goys40k_devotion > 99.99 } check_variable = { goys40k_cult_months > 35.99 } has_country_flag = goys40k_chapter_chosen has_stability > 0.699 has_war_support > 0.599 num_of_controlled_states > 29 has_army_size = { size > 59 } num_of_factories > 79 has_political_power > 299.99 } }
 }
 
 # ---- Chapter tab ----------------------------------------------------------
