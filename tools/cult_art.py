@@ -819,10 +819,8 @@ def build(mod_root, pictures):
            framed(pictures["project"], 161, 98, r=6, bg_inner=(40, 26, 24, 255)), "sp_lectitio_divinitatus")
 
     # The Imperial Laws window (tools/build_imperial_laws.py)
+    sprite("GFX_goys40k_laws_tab_button", law_tab(False), "laws/tab_button", effect=BUTTON)
     sprite("GFX_goys40k_laws_tab_on", law_tab(True), "laws/tab_on")
-    sprite("GFX_goys40k_laws_tab_off", law_tab(False), "laws/tab_off")
-    sprite("GFX_goys40k_laws_tab_hit", Image.new("RGBA", (216, 58), HIT), "laws/tab_hit",
-           kind="textSpriteType", effect=BUTTON)
     sprite("GFX_goys40k_laws_card", law_panel(720, 150), "laws/card")
     sprite("GFX_goys40k_laws_row", law_panel(720, 88, 6), "laws/row")
     for t in laws_spec.TABS:

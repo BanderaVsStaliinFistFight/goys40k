@@ -46,15 +46,24 @@ guiTypes = {
 			clicksound = click_close
 			pdx_tooltip = "goys40k_laws_close_tt"
 		}
+		buttonType = {
+			name = "goys40k_laws_tab_faith"
+			position = { x = 24 y = 128 }
+			spriteType = "GFX_goys40k_laws_tab_button"
+			pdx_tooltip = "goys40k_laws_tab_faith_tt"
+			clicksound = click_default
+		}
 		iconType = {
 			name = "goys40k_laws_tab_faith_bg"
-			spriteType = "GFX_goys40k_laws_tab_off"
+			spriteType = "GFX_goys40k_cult_blank"
 			position = { x = 24 y = 128 }
+			alwaystransparent = yes
 		}
 		iconType = {
 			name = "goys40k_laws_tab_faith_icon"
 			spriteType = "GFX_goys40k_laws_tab_faith"
 			position = { x = 29 y = 133 }
+			alwaystransparent = yes
 		}
 		instantTextBoxType = {
 			name = "goys40k_laws_tab_faith_name"
@@ -66,23 +75,26 @@ guiTypes = {
 			maxHeight = 40
 			format = left
 			fixedsize = yes
+			alwaystransparent = yes
 		}
 		buttonType = {
-			name = "goys40k_laws_tab_faith"
-			position = { x = 24 y = 128 }
-			quadTextureSprite = "GFX_goys40k_laws_tab_hit"
-			pdx_tooltip = "goys40k_laws_tab_faith_tt"
+			name = "goys40k_laws_tab_tithe"
+			position = { x = 24 y = 192 }
+			spriteType = "GFX_goys40k_laws_tab_button"
+			pdx_tooltip = "goys40k_laws_tab_tithe_tt"
 			clicksound = click_default
 		}
 		iconType = {
 			name = "goys40k_laws_tab_tithe_bg"
-			spriteType = "GFX_goys40k_laws_tab_off"
+			spriteType = "GFX_goys40k_cult_blank"
 			position = { x = 24 y = 192 }
+			alwaystransparent = yes
 		}
 		iconType = {
 			name = "goys40k_laws_tab_tithe_icon"
 			spriteType = "GFX_goys40k_laws_tab_tithe"
 			position = { x = 29 y = 197 }
+			alwaystransparent = yes
 		}
 		instantTextBoxType = {
 			name = "goys40k_laws_tab_tithe_name"
@@ -94,23 +106,26 @@ guiTypes = {
 			maxHeight = 40
 			format = left
 			fixedsize = yes
+			alwaystransparent = yes
 		}
 		buttonType = {
-			name = "goys40k_laws_tab_tithe"
-			position = { x = 24 y = 192 }
-			quadTextureSprite = "GFX_goys40k_laws_tab_hit"
-			pdx_tooltip = "goys40k_laws_tab_tithe_tt"
+			name = "goys40k_laws_tab_militarum"
+			position = { x = 24 y = 256 }
+			spriteType = "GFX_goys40k_laws_tab_button"
+			pdx_tooltip = "goys40k_laws_tab_militarum_tt"
 			clicksound = click_default
 		}
 		iconType = {
 			name = "goys40k_laws_tab_militarum_bg"
-			spriteType = "GFX_goys40k_laws_tab_off"
+			spriteType = "GFX_goys40k_cult_blank"
 			position = { x = 24 y = 256 }
+			alwaystransparent = yes
 		}
 		iconType = {
 			name = "goys40k_laws_tab_militarum_icon"
 			spriteType = "GFX_goys40k_laws_tab_militarum"
 			position = { x = 29 y = 261 }
+			alwaystransparent = yes
 		}
 		instantTextBoxType = {
 			name = "goys40k_laws_tab_militarum_name"
@@ -122,23 +137,26 @@ guiTypes = {
 			maxHeight = 40
 			format = left
 			fixedsize = yes
+			alwaystransparent = yes
 		}
 		buttonType = {
-			name = "goys40k_laws_tab_militarum"
-			position = { x = 24 y = 256 }
-			quadTextureSprite = "GFX_goys40k_laws_tab_hit"
-			pdx_tooltip = "goys40k_laws_tab_militarum_tt"
+			name = "goys40k_laws_tab_astartes"
+			position = { x = 24 y = 320 }
+			spriteType = "GFX_goys40k_laws_tab_button"
+			pdx_tooltip = "goys40k_laws_tab_astartes_tt"
 			clicksound = click_default
 		}
 		iconType = {
 			name = "goys40k_laws_tab_astartes_bg"
-			spriteType = "GFX_goys40k_laws_tab_off"
+			spriteType = "GFX_goys40k_cult_blank"
 			position = { x = 24 y = 320 }
+			alwaystransparent = yes
 		}
 		iconType = {
 			name = "goys40k_laws_tab_astartes_icon"
 			spriteType = "GFX_goys40k_laws_tab_astartes"
 			position = { x = 29 y = 325 }
+			alwaystransparent = yes
 		}
 		instantTextBoxType = {
 			name = "goys40k_laws_tab_astartes_name"
@@ -150,23 +168,26 @@ guiTypes = {
 			maxHeight = 40
 			format = left
 			fixedsize = yes
+			alwaystransparent = yes
 		}
 		buttonType = {
-			name = "goys40k_laws_tab_astartes"
-			position = { x = 24 y = 320 }
-			quadTextureSprite = "GFX_goys40k_laws_tab_hit"
-			pdx_tooltip = "goys40k_laws_tab_astartes_tt"
+			name = "goys40k_laws_tab_mechanicus"
+			position = { x = 24 y = 384 }
+			spriteType = "GFX_goys40k_laws_tab_button"
+			pdx_tooltip = "goys40k_laws_tab_mechanicus_tt"
 			clicksound = click_default
 		}
 		iconType = {
 			name = "goys40k_laws_tab_mechanicus_bg"
-			spriteType = "GFX_goys40k_laws_tab_off"
+			spriteType = "GFX_goys40k_cult_blank"
 			position = { x = 24 y = 384 }
+			alwaystransparent = yes
 		}
 		iconType = {
 			name = "goys40k_laws_tab_mechanicus_icon"
 			spriteType = "GFX_goys40k_laws_tab_mechanicus"
 			position = { x = 29 y = 389 }
+			alwaystransparent = yes
 		}
 		instantTextBoxType = {
 			name = "goys40k_laws_tab_mechanicus_name"
@@ -178,23 +199,26 @@ guiTypes = {
 			maxHeight = 40
 			format = left
 			fixedsize = yes
+			alwaystransparent = yes
 		}
 		buttonType = {
-			name = "goys40k_laws_tab_mechanicus"
-			position = { x = 24 y = 384 }
-			quadTextureSprite = "GFX_goys40k_laws_tab_hit"
-			pdx_tooltip = "goys40k_laws_tab_mechanicus_tt"
+			name = "goys40k_laws_tab_inquisition"
+			position = { x = 24 y = 448 }
+			spriteType = "GFX_goys40k_laws_tab_button"
+			pdx_tooltip = "goys40k_laws_tab_inquisition_tt"
 			clicksound = click_default
 		}
 		iconType = {
 			name = "goys40k_laws_tab_inquisition_bg"
-			spriteType = "GFX_goys40k_laws_tab_off"
+			spriteType = "GFX_goys40k_cult_blank"
 			position = { x = 24 y = 448 }
+			alwaystransparent = yes
 		}
 		iconType = {
 			name = "goys40k_laws_tab_inquisition_icon"
 			spriteType = "GFX_goys40k_laws_tab_inquisition"
 			position = { x = 29 y = 453 }
+			alwaystransparent = yes
 		}
 		instantTextBoxType = {
 			name = "goys40k_laws_tab_inquisition_name"
@@ -206,23 +230,26 @@ guiTypes = {
 			maxHeight = 40
 			format = left
 			fixedsize = yes
+			alwaystransparent = yes
 		}
 		buttonType = {
-			name = "goys40k_laws_tab_inquisition"
-			position = { x = 24 y = 448 }
-			quadTextureSprite = "GFX_goys40k_laws_tab_hit"
-			pdx_tooltip = "goys40k_laws_tab_inquisition_tt"
+			name = "goys40k_laws_tab_telepathica"
+			position = { x = 24 y = 512 }
+			spriteType = "GFX_goys40k_laws_tab_button"
+			pdx_tooltip = "goys40k_laws_tab_telepathica_tt"
 			clicksound = click_default
 		}
 		iconType = {
 			name = "goys40k_laws_tab_telepathica_bg"
-			spriteType = "GFX_goys40k_laws_tab_off"
+			spriteType = "GFX_goys40k_cult_blank"
 			position = { x = 24 y = 512 }
+			alwaystransparent = yes
 		}
 		iconType = {
 			name = "goys40k_laws_tab_telepathica_icon"
 			spriteType = "GFX_goys40k_laws_tab_telepathica"
 			position = { x = 29 y = 517 }
+			alwaystransparent = yes
 		}
 		instantTextBoxType = {
 			name = "goys40k_laws_tab_telepathica_name"
@@ -234,23 +261,26 @@ guiTypes = {
 			maxHeight = 40
 			format = left
 			fixedsize = yes
+			alwaystransparent = yes
 		}
 		buttonType = {
-			name = "goys40k_laws_tab_telepathica"
-			position = { x = 24 y = 512 }
-			quadTextureSprite = "GFX_goys40k_laws_tab_hit"
-			pdx_tooltip = "goys40k_laws_tab_telepathica_tt"
+			name = "goys40k_laws_tab_arbites"
+			position = { x = 24 y = 576 }
+			spriteType = "GFX_goys40k_laws_tab_button"
+			pdx_tooltip = "goys40k_laws_tab_arbites_tt"
 			clicksound = click_default
 		}
 		iconType = {
 			name = "goys40k_laws_tab_arbites_bg"
-			spriteType = "GFX_goys40k_laws_tab_off"
+			spriteType = "GFX_goys40k_cult_blank"
 			position = { x = 24 y = 576 }
+			alwaystransparent = yes
 		}
 		iconType = {
 			name = "goys40k_laws_tab_arbites_icon"
 			spriteType = "GFX_goys40k_laws_tab_arbites"
 			position = { x = 29 y = 581 }
+			alwaystransparent = yes
 		}
 		instantTextBoxType = {
 			name = "goys40k_laws_tab_arbites_name"
@@ -262,13 +292,7 @@ guiTypes = {
 			maxHeight = 40
 			format = left
 			fixedsize = yes
-		}
-		buttonType = {
-			name = "goys40k_laws_tab_arbites"
-			position = { x = 24 y = 576 }
-			quadTextureSprite = "GFX_goys40k_laws_tab_hit"
-			pdx_tooltip = "goys40k_laws_tab_arbites_tt"
-			clicksound = click_default
+			alwaystransparent = yes
 		}
 	}
 	containerWindowType = {
@@ -314,7 +338,7 @@ guiTypes = {
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_creed_name"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 24
 			format = left
 			fixedsize = yes
@@ -326,7 +350,7 @@ guiTypes = {
 			font = "hoi_18mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_creed_current_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 22
 			format = left
 			fixedsize = yes
@@ -350,7 +374,7 @@ guiTypes = {
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_creed_status_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 20
 			format = left
 			fixedsize = yes
@@ -382,7 +406,7 @@ guiTypes = {
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_frateris_name"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 24
 			format = left
 			fixedsize = yes
@@ -394,7 +418,7 @@ guiTypes = {
 			font = "hoi_18mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_frateris_current_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 22
 			format = left
 			fixedsize = yes
@@ -418,7 +442,7 @@ guiTypes = {
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_frateris_status_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 20
 			format = left
 			fixedsize = yes
@@ -450,7 +474,7 @@ guiTypes = {
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_missionaria_name"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 24
 			format = left
 			fixedsize = yes
@@ -462,7 +486,7 @@ guiTypes = {
 			font = "hoi_18mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_missionaria_current_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 22
 			format = left
 			fixedsize = yes
@@ -486,7 +510,7 @@ guiTypes = {
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_missionaria_status_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 20
 			format = left
 			fixedsize = yes
@@ -545,7 +569,7 @@ guiTypes = {
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_grade_name"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 24
 			format = left
 			fixedsize = yes
@@ -557,7 +581,7 @@ guiTypes = {
 			font = "hoi_18mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_grade_current_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 22
 			format = left
 			fixedsize = yes
@@ -581,7 +605,7 @@ guiTypes = {
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_grade_status_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 20
 			format = left
 			fixedsize = yes
@@ -613,7 +637,7 @@ guiTypes = {
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_reach_name"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 24
 			format = left
 			fixedsize = yes
@@ -625,7 +649,7 @@ guiTypes = {
 			font = "hoi_18mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_reach_current_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 22
 			format = left
 			fixedsize = yes
@@ -649,7 +673,7 @@ guiTypes = {
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_reach_status_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 20
 			format = left
 			fixedsize = yes
@@ -681,7 +705,7 @@ guiTypes = {
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_traders_name"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 24
 			format = left
 			fixedsize = yes
@@ -693,7 +717,7 @@ guiTypes = {
 			font = "hoi_18mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_traders_current_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 22
 			format = left
 			fixedsize = yes
@@ -717,7 +741,7 @@ guiTypes = {
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_traders_status_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 20
 			format = left
 			fixedsize = yes
@@ -776,7 +800,7 @@ guiTypes = {
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_blood_tithe_name"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 24
 			format = left
 			fixedsize = yes
@@ -788,7 +812,7 @@ guiTypes = {
 			font = "hoi_18mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_blood_tithe_current_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 22
 			format = left
 			fixedsize = yes
@@ -812,7 +836,7 @@ guiTypes = {
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_blood_tithe_status_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 20
 			format = left
 			fixedsize = yes
@@ -844,7 +868,7 @@ guiTypes = {
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_training_name"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 24
 			format = left
 			fixedsize = yes
@@ -856,7 +880,7 @@ guiTypes = {
 			font = "hoi_18mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_training_current_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 22
 			format = left
 			fixedsize = yes
@@ -880,7 +904,7 @@ guiTypes = {
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_training_status_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 20
 			format = left
 			fixedsize = yes
@@ -912,7 +936,7 @@ guiTypes = {
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_commissariat_name"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 24
 			format = left
 			fixedsize = yes
@@ -924,7 +948,7 @@ guiTypes = {
 			font = "hoi_18mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_commissariat_current_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 22
 			format = left
 			fixedsize = yes
@@ -948,7 +972,7 @@ guiTypes = {
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_commissariat_status_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 20
 			format = left
 			fixedsize = yes
@@ -1007,7 +1031,7 @@ guiTypes = {
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_codex_name"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 24
 			format = left
 			fixedsize = yes
@@ -1019,7 +1043,7 @@ guiTypes = {
 			font = "hoi_18mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_codex_current_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 22
 			format = left
 			fixedsize = yes
@@ -1043,7 +1067,7 @@ guiTypes = {
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_codex_status_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 20
 			format = left
 			fixedsize = yes
@@ -1075,7 +1099,7 @@ guiTypes = {
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_recruitment_name"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 24
 			format = left
 			fixedsize = yes
@@ -1087,7 +1111,7 @@ guiTypes = {
 			font = "hoi_18mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_recruitment_current_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 22
 			format = left
 			fixedsize = yes
@@ -1111,7 +1135,7 @@ guiTypes = {
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_recruitment_status_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 20
 			format = left
 			fixedsize = yes
@@ -1143,7 +1167,7 @@ guiTypes = {
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_autonomy_name"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 24
 			format = left
 			fixedsize = yes
@@ -1155,7 +1179,7 @@ guiTypes = {
 			font = "hoi_18mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_autonomy_current_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 22
 			format = left
 			fixedsize = yes
@@ -1179,7 +1203,7 @@ guiTypes = {
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_autonomy_status_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 20
 			format = left
 			fixedsize = yes
@@ -1238,7 +1262,7 @@ guiTypes = {
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_olympus_name"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 24
 			format = left
 			fixedsize = yes
@@ -1250,7 +1274,7 @@ guiTypes = {
 			font = "hoi_18mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_olympus_current_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 22
 			format = left
 			fixedsize = yes
@@ -1274,7 +1298,7 @@ guiTypes = {
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_olympus_status_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 20
 			format = left
 			fixedsize = yes
@@ -1306,7 +1330,7 @@ guiTypes = {
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_forges_name"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 24
 			format = left
 			fixedsize = yes
@@ -1318,7 +1342,7 @@ guiTypes = {
 			font = "hoi_18mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_forges_current_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 22
 			format = left
 			fixedsize = yes
@@ -1342,7 +1366,7 @@ guiTypes = {
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_forges_status_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 20
 			format = left
 			fixedsize = yes
@@ -1374,7 +1398,7 @@ guiTypes = {
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_tech_heresy_name"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 24
 			format = left
 			fixedsize = yes
@@ -1386,7 +1410,7 @@ guiTypes = {
 			font = "hoi_18mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_tech_heresy_current_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 22
 			format = left
 			fixedsize = yes
@@ -1410,7 +1434,7 @@ guiTypes = {
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_tech_heresy_status_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 20
 			format = left
 			fixedsize = yes
@@ -1469,7 +1493,7 @@ guiTypes = {
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_hereticus_name"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 24
 			format = left
 			fixedsize = yes
@@ -1481,7 +1505,7 @@ guiTypes = {
 			font = "hoi_18mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_hereticus_current_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 22
 			format = left
 			fixedsize = yes
@@ -1505,7 +1529,7 @@ guiTypes = {
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_hereticus_status_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 20
 			format = left
 			fixedsize = yes
@@ -1537,7 +1561,7 @@ guiTypes = {
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_agents_name"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 24
 			format = left
 			fixedsize = yes
@@ -1549,7 +1573,7 @@ guiTypes = {
 			font = "hoi_18mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_agents_current_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 22
 			format = left
 			fixedsize = yes
@@ -1573,7 +1597,7 @@ guiTypes = {
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_agents_status_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 20
 			format = left
 			fixedsize = yes
@@ -1605,7 +1629,7 @@ guiTypes = {
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_exterminatus_name"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 24
 			format = left
 			fixedsize = yes
@@ -1617,7 +1641,7 @@ guiTypes = {
 			font = "hoi_18mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_exterminatus_current_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 22
 			format = left
 			fixedsize = yes
@@ -1641,7 +1665,7 @@ guiTypes = {
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_exterminatus_status_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 20
 			format = left
 			fixedsize = yes
@@ -1700,7 +1724,7 @@ guiTypes = {
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_black_ships_name"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 24
 			format = left
 			fixedsize = yes
@@ -1712,7 +1736,7 @@ guiTypes = {
 			font = "hoi_18mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_black_ships_current_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 22
 			format = left
 			fixedsize = yes
@@ -1736,7 +1760,7 @@ guiTypes = {
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_black_ships_status_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 20
 			format = left
 			fixedsize = yes
@@ -1768,7 +1792,7 @@ guiTypes = {
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_sanctioned_name"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 24
 			format = left
 			fixedsize = yes
@@ -1780,7 +1804,7 @@ guiTypes = {
 			font = "hoi_18mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_sanctioned_current_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 22
 			format = left
 			fixedsize = yes
@@ -1804,7 +1828,7 @@ guiTypes = {
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_sanctioned_status_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 20
 			format = left
 			fixedsize = yes
@@ -1836,7 +1860,7 @@ guiTypes = {
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_astronomican_name"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 24
 			format = left
 			fixedsize = yes
@@ -1848,7 +1872,7 @@ guiTypes = {
 			font = "hoi_18mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_astronomican_current_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 22
 			format = left
 			fixedsize = yes
@@ -1872,7 +1896,7 @@ guiTypes = {
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_astronomican_status_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 20
 			format = left
 			fixedsize = yes
@@ -1931,7 +1955,7 @@ guiTypes = {
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_arbites_name"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 24
 			format = left
 			fixedsize = yes
@@ -1943,7 +1967,7 @@ guiTypes = {
 			font = "hoi_18mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_arbites_current_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 22
 			format = left
 			fixedsize = yes
@@ -1967,7 +1991,7 @@ guiTypes = {
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_arbites_status_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 20
 			format = left
 			fixedsize = yes
@@ -1999,7 +2023,7 @@ guiTypes = {
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_governors_name"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 24
 			format = left
 			fixedsize = yes
@@ -2011,7 +2035,7 @@ guiTypes = {
 			font = "hoi_18mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_governors_current_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 22
 			format = left
 			fixedsize = yes
@@ -2035,7 +2059,7 @@ guiTypes = {
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_governors_status_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 20
 			format = left
 			fixedsize = yes
@@ -2067,7 +2091,7 @@ guiTypes = {
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_senatorum_name"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 24
 			format = left
 			fixedsize = yes
@@ -2079,7 +2103,7 @@ guiTypes = {
 			font = "hoi_18mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_senatorum_current_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 22
 			format = left
 			fixedsize = yes
@@ -2103,7 +2127,7 @@ guiTypes = {
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_law_senatorum_status_text"
-			maxWidth = 440
+			maxWidth = 370
 			maxHeight = 20
 			format = left
 			fixedsize = yes

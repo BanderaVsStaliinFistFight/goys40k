@@ -626,7 +626,7 @@ def build_localisation():
         sl += two_state(p + "_sprite", f"check_variable = {{ {TAB_VAR} = {i} }}", "goys40k_laws_spr_tab_on",
                         "goys40k_laws_spr_tab_off")
     loc["goys40k_laws_spr_tab_on"] = "GFX_goys40k_laws_tab_on"
-    loc["goys40k_laws_spr_tab_off"] = "GFX_goys40k_laws_tab_off"
+    loc["goys40k_laws_spr_tab_off"] = "GFX_goys40k_cult_blank"
 
     for law in LAWS:
         p = lvar(law)
@@ -699,10 +699,12 @@ def build_gui():
     for i, t in enumerate(TABS):
         y = TAB_Y + i * (TAB_H + TAB_GAP)
         p = f"goys40k_laws_tab_{t['id']}"
-        g.icon(p + "_bg", "GFX_goys40k_laws_tab_off", TAB_X, y)
-        g.icon(p + "_icon", f"GFX_goys40k_laws_tab_{t['id']}", TAB_X + 5, y + 5)
-        g.text(p + "_name", TAB_X + 60, y + 10, TAB_W - 66, 40, p, font="hoi_18mbs")
-        g.button(p, "GFX_goys40k_laws_tab_hit", TAB_X, y, quad=True, pdx_tooltip=p + "_tt", clicksound="click_default")
+        # the tab is a button with a solid texture (so the whole tab takes the click); the selected
+        # tab's highlight, the picture and the name lie over it and let the clicks through
+        g.button(p, "GFX_goys40k_laws_tab_button", TAB_X, y, pdx_tooltip=p + "_tt", clicksound="click_default")
+        g.icon(p + "_bg", "GFX_goys40k_cult_blank", TAB_X, y, alwaystransparent="yes")
+        g.icon(p + "_icon", f"GFX_goys40k_laws_tab_{t['id']}", TAB_X + 5, y + 5, alwaystransparent="yes")
+        g.text(p + "_name", TAB_X + 60, y + 10, TAB_W - 66, 40, p, font="hoi_18mbs", alwaystransparent="yes")
     g.close()
 
     # one panel per tab: its three laws
@@ -715,10 +717,11 @@ def build_gui():
             tt = p + "_tt"
             g.icon(p + "_card", "GFX_goys40k_laws_card", 0, y)
             g.icon(p + "_pic", f"GFX_goys40k_laws_card_{t['id']}", 14, y + 14, pdx_tooltip=tt)
-            g.text(p + "_name", 92, y + 12, 440, 24, p + "_name", font="hoi_20b", pdx_tooltip=tt)
-            g.text(p + "_current", 92, y + 40, 440, 22, p + "_current_text", font="hoi_18mbs", pdx_tooltip=tt)
+            # (text never runs under the button, which must take the click)
+            g.text(p + "_name", 92, y + 12, 370, 24, p + "_name", font="hoi_20b", pdx_tooltip=tt)
+            g.text(p + "_current", 92, y + 40, 370, 22, p + "_current_text", font="hoi_18mbs", pdx_tooltip=tt)
             g.text(p + "_fx", 92, y + 66, 600, 44, p + "_fx_text", pdx_tooltip=tt)
-            g.text(p + "_status", 92, y + 118, 440, 20, p + "_status_text", pdx_tooltip=tt)
+            g.text(p + "_status", 92, y + 118, 370, 20, p + "_status_text", pdx_tooltip=tt)
             g.button(p + "_change", "GFX_button_221x34", PANEL_W - 221 - 16, y + 18, quad=True,
                      buttonText="goys40k_laws_change", buttonFont="hoi_16mbs", pdx_tooltip=tt)
         g.close()

@@ -40,7 +40,7 @@
  goys40k_laws_tab_arbites_desc:0 "The Adeptus Arbites enforce the Emperor's law; governors and lords rule the worlds in his name."
  goys40k_laws_tab_arbites_tt:0 "§YThe Lex Imperialis§!\nThe Adeptus Arbites enforce the Emperor's law; governors and lords rule the worlds in his name.\n\n• The Adeptus Arbites: §Y[goys40k_law_arbites_current]§!\n• Planetary Governors: §Y[goys40k_law_governors_current]§!\n• The Senatorum Imperialis: §Y[goys40k_law_senatorum_current]§!"
  goys40k_laws_spr_tab_on:0 "GFX_goys40k_laws_tab_on"
- goys40k_laws_spr_tab_off:0 "GFX_goys40k_laws_tab_off"
+ goys40k_laws_spr_tab_off:0 "GFX_goys40k_cult_blank"
  goys40k_law_creed_name:0 "The Imperial Creed"
  goys40k_law_creed_desc:0 "How strictly the worship of the God-Emperor is enforced."
  goys40k_law_creed_tolerant:0 "Local Cults Tolerated"

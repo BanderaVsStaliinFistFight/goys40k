@@ -962,19 +962,14 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	spriteType = {
-		name = "GFX_goys40k_laws_tab_on"
-		textureFile = "gfx/interface/goys40k/imperial_cult/laws/tab_on.dds"
+		name = "GFX_goys40k_laws_tab_button"
+		textureFile = "gfx/interface/goys40k/imperial_cult/laws/tab_button.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
 		legacy_lazy_load = no
 	}
 	spriteType = {
-		name = "GFX_goys40k_laws_tab_off"
-		textureFile = "gfx/interface/goys40k/imperial_cult/laws/tab_off.dds"
-		legacy_lazy_load = no
-	}
-	textSpriteType = {
-		name = "GFX_goys40k_laws_tab_hit"
-		textureFile = "gfx/interface/goys40k/imperial_cult/laws/tab_hit.dds"
-		effectFile = "gfx/FX/buttonstate.lua"
+		name = "GFX_goys40k_laws_tab_on"
+		textureFile = "gfx/interface/goys40k/imperial_cult/laws/tab_on.dds"
 		legacy_lazy_load = no
 	}
 	spriteType = {
