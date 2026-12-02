@@ -166,10 +166,19 @@ guiTypes = {
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "goys40k_cult_declared_text"
-			maxWidth = 890
+			maxWidth = 650
 			maxHeight = 24
 			format = center
 			fixedsize = yes
+		}
+		buttonType = {
+			name = "goys40k_cult_laws"
+			position = { x = 755 y = 650 }
+			quadTextureSprite = "GFX_button_221x34"
+			buttonText = "goys40k_cult_laws_button"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "goys40k_cult_laws_tt"
+			clicksound = click_default
 		}
 	}
 	containerWindowType = {
@@ -5926,7 +5935,7 @@ guiTypes = {
 	containerWindowType = {
 		name = "goys40k_cult_category_window"
 		position = { x = 0 y = 0 }
-		size = { width = 100% height = 120 }
+		size = { width = 100% height = 158 }
 		iconType = {
 			name = "goys40k_cult_category_banner"
 			spriteType = "GFX_goys40k_cult_category_banner"
@@ -5968,6 +5977,15 @@ guiTypes = {
 			buttonText = "goys40k_cult_open_primarch"
 			buttonFont = "hoi_16mbs"
 			pdx_tooltip = "goys40k_cult_primarch_button_tt"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "goys40k_cult_open_laws"
+			position = { x = 270 y = 118 }
+			quadTextureSprite = "GFX_button_221x34"
+			buttonText = "goys40k_cult_laws_button"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "goys40k_cult_laws_tt"
 			clicksound = click_default
 		}
 	}

@@ -422,6 +422,7 @@ DECLARE = dict(
         "add_war_support = 0.10",
         "army_experience = 50",
         "goys40k_recruit_high_lords = yes",
+        "goys40k_laws_init = yes",
         "every_state = { add_core_of = ROOT }",
         "every_country = { news_event = { id = goys40k_cult.1 } }",
         "goys40k_necron_awakening = yes",
@@ -436,7 +437,7 @@ DECLARE = dict(
                  "§YEvery state in the world§! becomes a core of the Imperium",
                  "§RThe Imperium no longer conducts diplomacy:§! it can only declare war and justify war goals "
                  "(and end existing treaties)",
-                 "Opens the §YImperium§! missions",
+                 "Opens the §YImperium§! missions and the §YImperial Laws§!",
                  "§RThe Necrons awaken:§! a tomb world rises somewhere far from the Imperium, and its "
                  "legions declare war on [ROOT.GetNameDef] and on the nation it rose in"],
 )
@@ -788,6 +789,11 @@ EXTRA_LOC = {
     "goys40k_debug_necrons_desc":
         "A Necron tomb world awakens somewhere far from us, as when the Imperium of Mankind is declared, "
         "and its legions declare war on us.",
+    "goys40k_cult_laws_button": "Imperial Laws",
+    "goys40k_cult_laws_tt":
+        "§YImperial Laws§!\\nThe laws of the Imperium of Mankind: the Ecclesiarchy, the Administratum, the Astra "
+        "Militarum, the Adeptus Astartes, the Adeptus Mechanicus, the Inquisition, the Astra Telepathica and the "
+        "Lex Imperialis.\\n\\n§gAvailable once the Imperium of Mankind has been declared.§!",
     "goys40k_debug_disable": "Disable Debug Mode",
     "goys40k_debug_disable_desc": "Requirements, costs and cooldowns apply again. Unlocked technologies stay.",
     "goys40k_debug_disable_tt": "Requirements, costs and cooldowns apply again",
@@ -2480,8 +2486,10 @@ def build_gui():
     g.icon("goys40k_cult_separator_bottom", "GFX_goys40k_cult_separator", 24, FOOT_Y + 4)
     g.icon("goys40k_cult_declare_icon", "GFX_goys40k_cult_declare_icon", 28, FOOT_Y + 12,
            pdx_tooltip="goys40k_declare_tt")
-    g.text("goys40k_cult_declared", 86, FOOT_Y + 26, WIN_W - 110, 24, "goys40k_cult_declared_text",
+    g.text("goys40k_cult_declared", 86, FOOT_Y + 26, WIN_W - 110 - 240, 24, "goys40k_cult_declared_text",
            font="hoi_20b", fmt="center")
+    g.button("goys40k_cult_laws", "GFX_button_221x34", WIN_W - 24 - 221, FOOT_Y + 20, quad=True,
+             buttonText="goys40k_cult_laws_button", buttonFont="hoi_16mbs", pdx_tooltip="goys40k_cult_laws_tt")
     g.close()
 
     # ---- missions tab -----------------------------------------------------
@@ -2608,7 +2616,7 @@ def build_gui():
     gui_primarch(g)
 
     # ---- decision category banner (opens the windows) ---------------------
-    g.container("goys40k_cult_category_window", 0, 0, "100%", 120)
+    g.container("goys40k_cult_category_window", 0, 0, "100%", 158)
     g.icon("goys40k_cult_category_banner", "GFX_goys40k_cult_category_banner", 8, 4)
     g.text("goys40k_cult_category_text", 16, 58, 240, 18, "goys40k_cult_category_text")
     g.button("goys40k_cult_open", "GFX_button_221x34", 270, 4, quad=True, buttonText="goys40k_cult_open",
@@ -2619,6 +2627,9 @@ def build_gui():
     g.button("goys40k_cult_open_primarch", "GFX_button_221x34", 270, 80, quad=True,
              buttonText="goys40k_cult_open_primarch", buttonFont="hoi_16mbs",
              pdx_tooltip="goys40k_cult_primarch_button_tt", clicksound="click_default")
+    g.button("goys40k_cult_open_laws", "GFX_button_221x34", 270, 118, quad=True,
+             buttonText="goys40k_cult_laws_button", buttonFont="hoi_16mbs",
+             pdx_tooltip="goys40k_cult_laws_tt", clicksound="click_default")
     g.close()
 
     g.lines.append("}")
@@ -2656,9 +2667,13 @@ def scripted_gui(name, comment, window, visible, properties=(), effects=(), trig
 
 
 OPEN_COMMAND = ["set_country_flag = goys40k_command_gui_open", "clr_country_flag = goys40k_cult_gui_open",
-                "clr_country_flag = goys40k_primarch_gui_open"]
+                "clr_country_flag = goys40k_primarch_gui_open", "clr_country_flag = goys40k_laws_gui_open"]
 OPEN_PRIMARCH = ["set_country_flag = goys40k_primarch_gui_open", "clr_country_flag = goys40k_cult_gui_open",
-                 "clr_country_flag = goys40k_command_gui_open"]
+                 "clr_country_flag = goys40k_command_gui_open", "clr_country_flag = goys40k_laws_gui_open"]
+# the Imperial Laws window (tools/build_imperial_laws.py)
+OPEN_LAWS = ["set_country_flag = goys40k_laws_gui_open", "clr_country_flag = goys40k_cult_gui_open",
+             "clr_country_flag = goys40k_command_gui_open", "clr_country_flag = goys40k_primarch_gui_open",
+             "goys40k_laws_init = yes"]
 TAB_EFFECTS = {"missions": ["clr_country_flag = goys40k_cult_tab_decisions",
                             "clr_country_flag = goys40k_cult_tab_chapters"],
                "decisions": ["set_country_flag = goys40k_cult_tab_decisions",
@@ -2679,10 +2694,12 @@ def build_scripted_gui():
                    [(f"goys40k_cult_tab_{t}_bg", "image", f'"[goys40k_cult_tab_{t}_sprite]"') for t in TABS],
         effects=[("goys40k_cult_close_click", ["clr_country_flag = goys40k_cult_gui_open"]),
                  ("goys40k_cult_command_click", OPEN_COMMAND),
-                 ("goys40k_cult_primarch_click", OPEN_PRIMARCH)] +
+                 ("goys40k_cult_primarch_click", OPEN_PRIMARCH),
+                 ("goys40k_cult_laws_click", OPEN_LAWS)] +
                 [(f"goys40k_cult_tab_{t}_click", TAB_EFFECTS[t]) for t in TABS],
         triggers=[("goys40k_cult_command_click_enabled", ["goys40k_command_unlocked = yes"]),
-                  ("goys40k_cult_primarch_click_enabled", ["goys40k_command_unlocked = yes"])])
+                  ("goys40k_cult_primarch_click_enabled", ["goys40k_command_unlocked = yes"]),
+                  ("goys40k_cult_laws_visible", ["goys40k_laws_unlocked = yes"])])
 
     props, effects, triggers = [], [], []
     for p, m in LINKS:
@@ -2764,13 +2781,15 @@ def build_scripted_gui():
         "goys40k_cult_category_window", [], context="decision_category",
         effects=[("goys40k_cult_open_click",
                   ["set_country_flag = goys40k_cult_gui_open", "clr_country_flag = goys40k_command_gui_open",
-                   "clr_country_flag = goys40k_primarch_gui_open",
+                   "clr_country_flag = goys40k_primarch_gui_open", "clr_country_flag = goys40k_laws_gui_open",
                    f"if = {{ limit = {{ NOT = {{ {FOUNDED} }} }} set_country_flag = goys40k_cult_tab_decisions "
                    "clr_country_flag = goys40k_cult_tab_chapters }"]),
                  ("goys40k_cult_open_command_click", OPEN_COMMAND),
-                 ("goys40k_cult_open_primarch_click", OPEN_PRIMARCH)],
+                 ("goys40k_cult_open_primarch_click", OPEN_PRIMARCH),
+                 ("goys40k_cult_open_laws_click", OPEN_LAWS)],
         triggers=[("goys40k_cult_open_command_click_enabled", ["goys40k_command_unlocked = yes"]),
-                  ("goys40k_cult_open_primarch_click_enabled", ["goys40k_command_unlocked = yes"])])
+                  ("goys40k_cult_open_primarch_click_enabled", ["goys40k_command_unlocked = yes"]),
+                  ("goys40k_cult_open_laws_click_enabled", ["goys40k_laws_unlocked = yes"])])
     out.append("}")
     return "\n".join(out) + "\n"
 

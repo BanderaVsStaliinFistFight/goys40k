@@ -36,11 +36,20 @@ scripted_gui = {
 				set_country_flag = goys40k_command_gui_open
 				clr_country_flag = goys40k_cult_gui_open
 				clr_country_flag = goys40k_primarch_gui_open
+				clr_country_flag = goys40k_laws_gui_open
 			}
 			goys40k_cult_primarch_click = {
 				set_country_flag = goys40k_primarch_gui_open
 				clr_country_flag = goys40k_cult_gui_open
 				clr_country_flag = goys40k_command_gui_open
+				clr_country_flag = goys40k_laws_gui_open
+			}
+			goys40k_cult_laws_click = {
+				set_country_flag = goys40k_laws_gui_open
+				clr_country_flag = goys40k_cult_gui_open
+				clr_country_flag = goys40k_command_gui_open
+				clr_country_flag = goys40k_primarch_gui_open
+				goys40k_laws_init = yes
 			}
 			goys40k_cult_tab_missions_click = {
 				clr_country_flag = goys40k_cult_tab_decisions
@@ -63,6 +72,9 @@ scripted_gui = {
 			}
 			goys40k_cult_primarch_click_enabled = {
 				goys40k_command_unlocked = yes
+			}
+			goys40k_cult_laws_visible = {
+				goys40k_laws_unlocked = yes
 			}
 		}
 
@@ -594,6 +606,7 @@ scripted_gui = {
 				set_country_flag = goys40k_primarch_gui_open
 				clr_country_flag = goys40k_cult_gui_open
 				clr_country_flag = goys40k_command_gui_open
+				clr_country_flag = goys40k_laws_gui_open
 			}
 		}
 
@@ -722,6 +735,7 @@ scripted_gui = {
 				set_country_flag = goys40k_primarch_gui_open
 				clr_country_flag = goys40k_cult_gui_open
 				clr_country_flag = goys40k_command_gui_open
+				clr_country_flag = goys40k_laws_gui_open
 			}
 		}
 
@@ -850,6 +864,7 @@ scripted_gui = {
 				set_country_flag = goys40k_primarch_gui_open
 				clr_country_flag = goys40k_cult_gui_open
 				clr_country_flag = goys40k_command_gui_open
+				clr_country_flag = goys40k_laws_gui_open
 			}
 		}
 
@@ -978,6 +993,7 @@ scripted_gui = {
 				set_country_flag = goys40k_primarch_gui_open
 				clr_country_flag = goys40k_cult_gui_open
 				clr_country_flag = goys40k_command_gui_open
+				clr_country_flag = goys40k_laws_gui_open
 			}
 		}
 
@@ -1106,6 +1122,7 @@ scripted_gui = {
 				set_country_flag = goys40k_primarch_gui_open
 				clr_country_flag = goys40k_cult_gui_open
 				clr_country_flag = goys40k_command_gui_open
+				clr_country_flag = goys40k_laws_gui_open
 			}
 		}
 
@@ -1234,6 +1251,7 @@ scripted_gui = {
 				set_country_flag = goys40k_primarch_gui_open
 				clr_country_flag = goys40k_cult_gui_open
 				clr_country_flag = goys40k_command_gui_open
+				clr_country_flag = goys40k_laws_gui_open
 			}
 		}
 
@@ -1362,6 +1380,7 @@ scripted_gui = {
 				set_country_flag = goys40k_primarch_gui_open
 				clr_country_flag = goys40k_cult_gui_open
 				clr_country_flag = goys40k_command_gui_open
+				clr_country_flag = goys40k_laws_gui_open
 			}
 		}
 
@@ -1596,17 +1615,27 @@ scripted_gui = {
 				set_country_flag = goys40k_cult_gui_open
 				clr_country_flag = goys40k_command_gui_open
 				clr_country_flag = goys40k_primarch_gui_open
+				clr_country_flag = goys40k_laws_gui_open
 				if = { limit = { NOT = { has_country_flag = goys40k_imperial_cult_founded } } set_country_flag = goys40k_cult_tab_decisions clr_country_flag = goys40k_cult_tab_chapters }
 			}
 			goys40k_cult_open_command_click = {
 				set_country_flag = goys40k_command_gui_open
 				clr_country_flag = goys40k_cult_gui_open
 				clr_country_flag = goys40k_primarch_gui_open
+				clr_country_flag = goys40k_laws_gui_open
 			}
 			goys40k_cult_open_primarch_click = {
 				set_country_flag = goys40k_primarch_gui_open
 				clr_country_flag = goys40k_cult_gui_open
 				clr_country_flag = goys40k_command_gui_open
+				clr_country_flag = goys40k_laws_gui_open
+			}
+			goys40k_cult_open_laws_click = {
+				set_country_flag = goys40k_laws_gui_open
+				clr_country_flag = goys40k_cult_gui_open
+				clr_country_flag = goys40k_command_gui_open
+				clr_country_flag = goys40k_primarch_gui_open
+				goys40k_laws_init = yes
 			}
 		}
 
@@ -1616,6 +1645,9 @@ scripted_gui = {
 			}
 			goys40k_cult_open_primarch_click_enabled = {
 				goys40k_command_unlocked = yes
+			}
+			goys40k_cult_open_laws_click_enabled = {
+				goys40k_laws_unlocked = yes
 			}
 		}
 

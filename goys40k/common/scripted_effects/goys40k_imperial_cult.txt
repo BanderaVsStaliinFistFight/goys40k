@@ -298,6 +298,7 @@ goys40k_declare_imperium = {
 	add_war_support = 0.10
 	army_experience = 50
 	goys40k_recruit_high_lords = yes
+	goys40k_laws_init = yes
 	every_state = { add_core_of = ROOT }
 	every_country = { news_event = { id = goys40k_cult.1 } }
 	goys40k_necron_awakening = yes

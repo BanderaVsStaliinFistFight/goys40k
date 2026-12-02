@@ -32,6 +32,7 @@ INK = (14, 12, 16, 255)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_imperial_cult as spec  # noqa: E402  (the missions, decisions, Chapters... lists)
+import build_imperial_laws as laws_spec  # noqa: E402  (the tabs of the Imperial Laws)
 
 MISSIONS = [m["id"] for m in spec.MISSIONS]
 DECISIONS = [d["id"] for d in spec.DECISIONS]
@@ -44,7 +45,8 @@ PURPOSES = ([f"m_{m}" for m in MISSIONS] + [f"d_{d}" for d in DECISIONS] +
             [f"unit_{u}" for u in CHAPTER_UNITS] +
             ["declare", "idea_cult", "idea_sororitas", "idea_imperium", "idea_eternal", "idea_command",
              "idea_traditions", "banner", "category", "command_banner", "news", "fealty", "project",
-             "primarch", "primarch_banner"])
+             "primarch", "primarch_banner"] +
+            [f"law_{t['id']}" for t in laws_spec.TABS])
 
 
 def chapter_mission_picture(chapter, m):
@@ -302,6 +304,20 @@ def tab(on):
     if on:
         return plate_button(180, 32, (150, 30, 30, 255), (70, 10, 14, 255), GOLD, (255, 220, 140, 120))
     return plate_button(180, 32, (52, 54, 62, 255), (24, 24, 30, 255), (110, 100, 80, 255), (255, 255, 255, 30))
+
+
+def law_tab(on, w=216, h=58):
+    """A tab of the Imperial Laws window (the picture and name are drawn over it)."""
+    if on:
+        return plate_button(w, h, (150, 30, 30, 255), (70, 10, 14, 255), GOLD, (255, 220, 140, 120))
+    return plate_button(w, h, (52, 54, 62, 255), (24, 24, 30, 255), (110, 100, 80, 255), (255, 255, 255, 30))
+
+
+def law_panel(w, h, r=8):
+    """A law card or a version row of the Imperial Laws window."""
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    img.paste(vgrad(w, h, (40, 34, 36, 235), (18, 14, 16, 235)), (0, 0), rounded_mask(w, h, r))
+    return rim(img, r, (130, 104, 50, 255), 2)
 
 
 def declare_button():
@@ -797,6 +813,20 @@ def build(mod_root, pictures):
 
     sprite("GFX_sp_astartes_lectitio_divinitatus",
            framed(pictures["project"], 161, 98, r=6, bg_inner=(40, 26, 24, 255)), "sp_lectitio_divinitatus")
+
+    # The Imperial Laws window (tools/build_imperial_laws.py)
+    sprite("GFX_goys40k_laws_tab_on", law_tab(True), "laws/tab_on")
+    sprite("GFX_goys40k_laws_tab_off", law_tab(False), "laws/tab_off")
+    sprite("GFX_goys40k_laws_tab_hit", Image.new("RGBA", (216, 58), (0, 0, 0, 0)), "laws/tab_hit",
+           kind="textSpriteType", effect=BUTTON)
+    sprite("GFX_goys40k_laws_card", law_panel(720, 150), "laws/card")
+    sprite("GFX_goys40k_laws_row", law_panel(720, 88, 6), "laws/row")
+    for t in laws_spec.TABS:
+        pic = pictures[f"law_{t['id']}"]
+        sprite(f"GFX_goys40k_laws_tab_{t['id']}", framed(pic, 48, 48, r=6, width=1), f"laws/tab_{t['id']}")
+        sprite(f"GFX_goys40k_laws_card_{t['id']}", framed(pic, 64, 64, r=8), f"laws/card_{t['id']}")
+    sprite("GFX_idea_goys40k_imperial_laws", framed(pictures["law_arbites"], 64, 64, r=8),
+           "idea_goys40k_imperial_laws")
 
     # The Necron Dynasty (common/scripted_effects/goys40k_necrons.txt): drawn here, unless the caller
     # passes pictures for "necron_news", "necron_leader", "necron_reanimation", "necron_legions" and

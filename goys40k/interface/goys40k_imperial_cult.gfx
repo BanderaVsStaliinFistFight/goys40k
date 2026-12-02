@@ -962,6 +962,117 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	spriteType = {
+		name = "GFX_goys40k_laws_tab_on"
+		textureFile = "gfx/interface/goys40k/imperial_cult/laws/tab_on.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_laws_tab_off"
+		textureFile = "gfx/interface/goys40k/imperial_cult/laws/tab_off.dds"
+		legacy_lazy_load = no
+	}
+	textSpriteType = {
+		name = "GFX_goys40k_laws_tab_hit"
+		textureFile = "gfx/interface/goys40k/imperial_cult/laws/tab_hit.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_laws_card"
+		textureFile = "gfx/interface/goys40k/imperial_cult/laws/card.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_laws_row"
+		textureFile = "gfx/interface/goys40k/imperial_cult/laws/row.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_laws_tab_faith"
+		textureFile = "gfx/interface/goys40k/imperial_cult/laws/tab_faith.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_laws_card_faith"
+		textureFile = "gfx/interface/goys40k/imperial_cult/laws/card_faith.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_laws_tab_tithe"
+		textureFile = "gfx/interface/goys40k/imperial_cult/laws/tab_tithe.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_laws_card_tithe"
+		textureFile = "gfx/interface/goys40k/imperial_cult/laws/card_tithe.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_laws_tab_militarum"
+		textureFile = "gfx/interface/goys40k/imperial_cult/laws/tab_militarum.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_laws_card_militarum"
+		textureFile = "gfx/interface/goys40k/imperial_cult/laws/card_militarum.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_laws_tab_astartes"
+		textureFile = "gfx/interface/goys40k/imperial_cult/laws/tab_astartes.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_laws_card_astartes"
+		textureFile = "gfx/interface/goys40k/imperial_cult/laws/card_astartes.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_laws_tab_mechanicus"
+		textureFile = "gfx/interface/goys40k/imperial_cult/laws/tab_mechanicus.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_laws_card_mechanicus"
+		textureFile = "gfx/interface/goys40k/imperial_cult/laws/card_mechanicus.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_laws_tab_inquisition"
+		textureFile = "gfx/interface/goys40k/imperial_cult/laws/tab_inquisition.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_laws_card_inquisition"
+		textureFile = "gfx/interface/goys40k/imperial_cult/laws/card_inquisition.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_laws_tab_telepathica"
+		textureFile = "gfx/interface/goys40k/imperial_cult/laws/tab_telepathica.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_laws_card_telepathica"
+		textureFile = "gfx/interface/goys40k/imperial_cult/laws/card_telepathica.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_laws_tab_arbites"
+		textureFile = "gfx/interface/goys40k/imperial_cult/laws/tab_arbites.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_goys40k_laws_card_arbites"
+		textureFile = "gfx/interface/goys40k/imperial_cult/laws/card_arbites.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_idea_goys40k_imperial_laws"
+		textureFile = "gfx/interface/goys40k/imperial_cult/idea_goys40k_imperial_laws.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
 		name = "GFX_news_event_goys40k_necrons"
 		textureFile = "gfx/interface/goys40k/imperial_cult/news_necrons.dds"
 		legacy_lazy_load = no

@@ -1708,6 +1708,9 @@ CULT_ART = {  # purpose -> glyph
     "role_techmarine": "cog", "role_apothecary": "narthecium",
     "idea_eternal": "throne", "idea_command": "helmet", "fealty": "laurel",
     "primarch": "laurel", "idea_traditions": "banner",
+    # Imperial Laws tabs
+    "law_faith": "mitre", "law_tithe": "coins", "law_militarum": "banner", "law_astartes": "helmet",
+    "law_mechanicus": "cog", "law_inquisition": "inquisition", "law_telepathica": "globe", "law_arbites": "scroll",
 }
 # High Lords of Terra: (robe colour, emblem glyph) of the procedural portraits
 HIGH_LORD_ART = {

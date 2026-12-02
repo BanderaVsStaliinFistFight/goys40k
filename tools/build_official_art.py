@@ -196,6 +196,10 @@ ART_SOURCES = {
     "u_land_speeder": "Land Speeder.jpg",
     "u_rg_assault": "RavenGuardAssaultMarine.jpg",
     # the Necron Dynasty
+    # Imperial Laws tabs
+    "guard_cadians": "Cadian Shock Troopers combat2.jpg",
+    "telepathica_icon": "Adeptus Astra Telepathica Symbol.jpg",
+    "arbites_icon": "Arbites Icon.jpg",
     "necron_imotekh": "Imotekh the Stormlord.jpg",
     "necron_damnos": "Fall of Damnos Warriors.jpg",
     "necron_sautekh": "Sautekh.jpg",
@@ -429,6 +433,15 @@ CULT_ART = {
     "d_ecclesiarchy": ("cardinal", C(0.2, 0.12, 0.8, 0.6)),
     "d_triumph": ("saint_celestine", C(0.3, 0.0, 0.7, 0.8)),
     "d_purge": ("inquisitor", dict(bg="white")),
+    # Imperial Laws tabs
+    "law_faith": ("cardinal", C(0.2, 0.0, 0.8, 0.6)),
+    "law_tithe": ("administratum_icon", INK_GOLD),
+    "law_militarum": ("guard_cadians", C(0.12, 0.0, 0.88, 0.55)),
+    "law_astartes": ("chapter_master", C(0.15, 0.0, 0.85, 0.6)),
+    "law_mechanicus": ("mars_icon", INK_GOLD),
+    "law_inquisition": ("inquisition_logo", C(0.08, 0.08, 0.92, 0.92)),
+    "law_telepathica": ("telepathica_icon", INK_GOLD),
+    "law_arbites": ("arbites_icon", INK_GOLD),
     "declare": ("adeptus_terra_icon", INK_GOLD),
     "idea_cult": ("ecclesiarchy_priest", C(0.36, 0.18, 0.7, 0.52)),
     "idea_sororitas": ("canoness", C(0.15, 0.0, 0.85, 0.55)),
