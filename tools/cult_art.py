@@ -699,6 +699,9 @@ def save_dds(img, path):
 
 
 BUTTON = "gfx/FX/buttonstate.lua"
+# Colour of the invisible buttons laid over the tabs: the game only takes clicks where a button's
+# texture is not fully transparent, so they get the faintest alpha.
+HIT = (0, 0, 0, 2)
 
 
 def build(mod_root, pictures):
@@ -729,7 +732,8 @@ def build(mod_root, pictures):
     # Tabs: an icon whose image switches between these two, under a transparent button.
     sprite("GFX_goys40k_cult_tab_on", tab(True), "tab_on")
     sprite("GFX_goys40k_cult_tab_off", tab(False), "tab_off")
-    sprite("GFX_goys40k_cult_tab_hit", Image.new("RGBA", (180, 32), (0, 0, 0, 0)), "tab_hit",
+    # (invisible but not fully transparent: the game only takes clicks where a button's texture has alpha)
+    sprite("GFX_goys40k_cult_tab_hit", Image.new("RGBA", (180, 32), HIT), "tab_hit",
            kind="textSpriteType", effect=BUTTON)
     sprite("GFX_goys40k_cult_blank", Image.new("RGBA", (4, 4), (0, 0, 0, 0)), "blank")
     sprite("GFX_goys40k_cult_declare_button", declare_button(), "declare_button", kind="textSpriteType",
@@ -817,7 +821,7 @@ def build(mod_root, pictures):
     # The Imperial Laws window (tools/build_imperial_laws.py)
     sprite("GFX_goys40k_laws_tab_on", law_tab(True), "laws/tab_on")
     sprite("GFX_goys40k_laws_tab_off", law_tab(False), "laws/tab_off")
-    sprite("GFX_goys40k_laws_tab_hit", Image.new("RGBA", (216, 58), (0, 0, 0, 0)), "laws/tab_hit",
+    sprite("GFX_goys40k_laws_tab_hit", Image.new("RGBA", (216, 58), HIT), "laws/tab_hit",
            kind="textSpriteType", effect=BUTTON)
     sprite("GFX_goys40k_laws_card", law_panel(720, 150), "laws/card")
     sprite("GFX_goys40k_laws_row", law_panel(720, 88, 6), "laws/row")
